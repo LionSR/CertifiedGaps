@@ -122,10 +122,11 @@ julia --project=code/julia code/models/heisenberg_ladder/scripts/refresh_provena
   $J_\perp = 4$ $n_0 = 4$ seed and the replay of the stored scans.
 
 Measured times (Julia 1.12, `OPENBLAS_NUM_THREADS=1`): on a 2-core aarch64 Linux server, `check.jl`
-25 s (12.4 s suite + 12.4 s coupled seeds), `test/runtests.jl` 57 s (68/68 assertions), and
-`certify.jl ritz` ~22 s with stored Ritz bounds (~6.2 min per coupling with `--fresh`). Earlier
-Apple M5 timings for the $n_0 = 4$ suite alone: `certify.jl` 76 s CPU, `check.jl` 22 s,
-`check.jl --full` 75 s, `scripts/audit.jl` 27 s, `scripts/replay_scans.jl` 7 s.
+25 s (12.4 s suite + 12.4 s coupled seeds), `check.jl --full` 57 min (201 s suite + 3211 s coupled
+seeds), `test/runtests.jl` 57 s (68/68 assertions), and `certify.jl ritz` ~22 s with stored Ritz
+bounds (~6.2 min per coupling with `--fresh`). Earlier Apple M5 timings for the $n_0 = 4$ suite
+alone: `certify.jl` 76 s CPU, `check.jl` 22 s, `check.jl --full` 75 s, `scripts/audit.jl` 27 s,
+`scripts/replay_scans.jl` 7 s.
 
 The exploratory floating-point scans are regenerated per coupling by `scripts/scan.jl <J>`
 (`float_ring_spectrum`: unverified eigenvalues of the core symmetry blocks up to 10 rungs, about
