@@ -177,4 +177,21 @@ theorem g_2_h_1 :
     Record.Seeded (model 2 1).spectrum 6 10773755e-4 2 6 13015338e-11 38610967e-11 :=
   RPRing.seeded (model 2 1) _ Chains.IsingLongitudinal.g_2_h_1_valid
 
+/-- The transverse-field Ising chain, `g = 2`, `h = 0` (free fermions). -/
+theorem g_2_h_0 :
+    Record.Seeded (model 2 0).spectrum 128 2892557000000000000000000000000000000 (175 / 4) 128
+      22318474e-45 15490344e-44 :=
+  RPRing.seeded (model 2 0) _ Chains.IsingLongitudinal.g_2_h_0_valid
+
+/-- The transverse-field Ising chain, `g = 5/4`, `h = 0` (free fermions). -/
+theorem g_5_4_h_0 :
+    Record.Seeded (model (5 / 4) 0).spectrum 144 2224957500000 63 144 49855656e-21 19344913e-20 :=
+  RPRing.seeded (model (5 / 4) 0) _ Chains.IsingLongitudinal.g_5_4_h_0_valid
+
+/-- The transverse-field Ising chain, `g = 11/10`, `h = 0` (free fermions). -/
+theorem g_11_10_h_0 :
+    Record.Seeded (model (11 / 10) 0).spectrum 384 171506090000000 (359 / 2) 384
+      60964519e-23 25256604e-22 :=
+  RPRing.seeded (model (11 / 10) 0) _ Chains.IsingLongitudinal.g_11_10_h_0_valid
+
 end Leaderboard.Records.IsingLongitudinal
