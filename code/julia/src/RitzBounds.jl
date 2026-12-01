@@ -54,13 +54,14 @@ function _float_up(q::RationalBig)
     return f
 end
 
-# Row data of a symmetric Float64 matrix: the largest number p of stored entries in a row, the
-# computed row sums Σⱼ|Mᵢⱼ|, and the computed Gershgorin lower ends Mᵢᵢ − Σ_{j≠i}|Mᵢⱼ|.
+# Row data of a real matrix whose absolute value is symmetric (symmetric or skew-symmetric):
+# largest number p of stored entries in a column/row, computed column sums Σ_i |M_{ij}|,
+# off-diagonal sums Σ_{i≠j} |M_{ij}|, and diagonal entries M_{jj}.
 function _rows(M::SparseMatrixCSC{Float64})
     N = size(M, 1)
     p, sums, gersh = 1, zeros(N), zeros(N)
     rows, vals = rowvals(M), nonzeros(M)
-    for j in 1:N                                  # column j is row j (M is symmetric)
+    for j in 1:N                                  # column j is row j (|M| is symmetric)
         range = nzrange(M, j)
         p = max(p, length(range))
         diag, off = 0.0, 0.0
@@ -83,23 +84,26 @@ end
     ritz_upper_bounds(M, V; matrix_error = 0) -> NamedTuple
 
 Rigorous upper bounds `upper[i] ≥ λᵢ(A)`, i = 1, …, k, on the k smallest eigenvalues of every
-real symmetric A with ‖A − M‖₂ ≤ `matrix_error`, from the Rayleigh–Ritz values of the span of
-the columns of an arbitrary `Float64` matrix V (N × k). `M` is an exactly symmetric `Float64`
-matrix, sparse or dense. Returns exact rationals `upper` (sorted), their `Float64` round-ups
-`upper_float`, the computed Ritz values `ritz` (approximations, not bounds), and the exact
-rational ingredients `shift` (c), `orthogonality` (η), `product_error` and `matrix_error`.
+Hermitian A with ‖A − M‖₂ ≤ `matrix_error`, from the Rayleigh–Ritz values of the span of the
+columns of an arbitrary `Float64` or `ComplexF64` matrix V (N × k). `M` is an exactly Hermitian
+matrix of the same element type, sparse or dense. Returns exact rationals `upper` (sorted), their
+`Float64` round-ups `upper_float`, the computed Ritz values `ritz` (approximations, not bounds),
+and the exact rational ingredients `shift` (c), `orthogonality` (η), `product_error` and
+`matrix_error`.
 
-Derivation. Write A₀ = VᵀMV and G = VᵀV (exact real numbers, V being the stored binary matrix).
+Derivation. Write A₀ = V†MV and G = V†V (exact matrices, V being the stored binary matrix).
 
-1. Rounding. With p the largest number of stored entries in a row of M and ρ ≥ ‖|M|‖_∞ ≥ ‖|M|‖₂
-   (M symmetric), Ŵ = fl(MV) obeys ‖Ŵ − MV‖_F ≤ γ_{p+2} ρ ‖V‖_F, and Â = fl(VᵀŴ) obeys
+1. Rounding. For real symmetric M with at most p stored entries per row and ρ ≥ ‖|M|‖_∞ ≥ ‖|M|‖₂,
+   Ŵ = fl(MV) obeys ‖Ŵ − MV‖_F ≤ γ_{p+2} ρ ‖V‖_F, and Â = fl(VᵀŴ) obeys
    ‖Â − VᵀŴ‖_F ≤ γ_{N+2} ‖V‖_F ‖Ŵ‖_F, so ‖Â − A₀‖_F ≤ ε_A := γ_{N+2}‖V‖_F‖Ŵ‖_F +
-   ‖V‖_F γ_{p+2} ρ ‖V‖_F (plus underflow allowances). The upper triangle of Â, mirrored, is an
-   exactly symmetric S with ‖S − A₀‖_F ≤ √2 ε_A, and `verified_eigen(S; matrix_error = √2 ε_A)`
-   gives μᵢ⁺ ≥ μᵢ := λᵢ(A₀). Likewise ‖G − I‖₂ ≤ η := ‖fl(VᵀV) − I‖_F + γ_{N+2}‖V‖_F²; we need
-   η < 1/2 (V is then of full rank).
-2. Shift. Gershgorin, evaluated with rounding bound γ_{p+2}ρ, gives c ≤ λ_min(M), so
-   B := A₀ − cG = Vᵀ(M − c)V ⪰ 0.
+   ‖V‖_F γ_{p+2} ρ ‖V‖_F (plus underflow allowances). For complex Hermitian M = M_r + iM_i and
+   V = V_r + iV_i, every product is evaluated as four real products (no complex BLAS kernel),
+   with the same γ bounds on the real and imaginary parts summed by the triangle inequality.
+   The upper triangle of Â, mirrored with real diagonal, is an exactly Hermitian S with
+   ‖S − A₀‖_F ≤ √2 ε_A, and `verified_eigen(S; matrix_error = √2 ε_A)` gives μᵢ⁺ ≥ μᵢ := λᵢ(A₀).
+   Likewise ‖G − I‖₂ ≤ η; we need η < 1/2 (V is then of full rank).
+2. Shift. Gershgorin (using |a + bi| ≤ |a| + |b| in the complex case), evaluated with its
+   rounding bound, gives c ≤ λ_min(M), so B := A₀ − cG = V†(M − c)V ⪰ 0.
 3. Pencil. The Ritz values θᵢ of span V are the eigenvalues of the pencil (A₀, G), and
    θᵢ ≥ λᵢ(M) by Courant–Fischer restricted to span V. Then θᵢ − c = λᵢ(G^{−1/2} B G^{−1/2}),
    and by Ostrowski's theorem λᵢ(G^{−1/2} B G^{−1/2}) = tᵢ λᵢ(B) with
@@ -112,30 +116,64 @@ Derivation. Write A₀ = VᵀMV and G = VᵀV (exact real numbers, V being the s
 
 No step trusts the eigensolver that produced V; a poor V only gives weaker bounds.
 """
-function ritz_upper_bounds(M::Union{SparseMatrixCSC{Float64},Matrix{Float64}},
-    V::Matrix{Float64}; matrix_error = 0)
+function ritz_upper_bounds(M::Union{SparseMatrixCSC{T},Matrix{T}},
+    V::Matrix{T}; matrix_error = 0) where {T<:Union{Float64,ComplexF64}}
     N, k = size(V)
     size(M) == (N, N) || throw(DimensionMismatch("M is $(size(M)), V has $N rows"))
     1 <= k <= N || throw(ArgumentError("need 1 ≤ k ≤ N basis vectors, got k = $k"))
-    issymmetric(M) || throw(ArgumentError("the block center is not exactly symmetric"))
+    ishermitian(M) || throw(ArgumentError("the block center is not exactly Hermitian"))
     all(isfinite, V) || throw(ArgumentError("V has non-finite entries"))
-    p, sums, gersh = _rows(M)
-    γp, γN = _gamma(p + 2), _gamma(N + 2)
-    ρ = RationalBig(maximum(sums)) / (1 - γp) + p * TINY
-    c = RationalBig(minimum(gersh)) - γp * ρ - p * TINY
-    W = M * V
-    Â = transpose(V) * W
-    G = transpose(V) * V
-    all(isfinite, W) && all(isfinite, Â) && all(isfinite, G) || error("non-finite products")
-    # fl(Gᵢᵢ − 1) is exact (Sterbenz) for Gᵢᵢ ∈ [1/2, 2], so D is the exact G − I of fl(VᵀV).
-    all(g -> 1 / 2 <= g <= 2, diag(G)) || error("basis vectors far from unit length")
-    D = G - I
-    nV, nW = _fnorm(V), _fnorm(W)
-    εW = γp * ρ * nV + N * k * p * TINY
-    εA = γN * nV * nW + nV * εW + k^2 * (N + 2) * TINY
-    η = _fnorm(D) + γN * nV^2 + k^2 * (N + 2) * TINY
-    η < 1 // 2 || error("basis far from orthonormal (‖VᵀV − I‖ ≤ $(Float64(η)))")
-    S = Matrix(Symmetric(Â, :U))
+    γN = _gamma(N + 2)
+    if T === Float64
+        p, sums, gersh = _rows(M)
+        γp = _gamma(p + 2)
+        ρ = RationalBig(maximum(sums)) / (1 - γp) + p * TINY
+        c = RationalBig(minimum(gersh)) - γp * ρ - p * TINY
+        W = M * V
+        Â = transpose(V) * W
+        G = transpose(V) * V
+        all(isfinite, W) && all(isfinite, Â) && all(isfinite, G) || error("non-finite products")
+        # fl(Gᵢᵢ − 1) is exact (Sterbenz) for Gᵢᵢ ∈ [1/2, 2], so D is the exact G − I of fl(VᵀV).
+        all(g -> 1 / 2 <= g <= 2, diag(G)) || error("basis vectors far from unit length")
+        D = G - I
+        nV, nW = _fnorm(V), _fnorm(W)
+        εW = γp * ρ * nV + N * k * p * TINY
+        εA = γN * nV * nW + nV * εW + k^2 * (N + 2) * TINY
+        η = _fnorm(D) + γN * nV^2 + k^2 * (N + 2) * TINY
+        S = Matrix(Symmetric(Â, :U))
+    else
+        Mr = M isa SparseMatrixCSC ? dropzeros(real(M)) : real(M)
+        Mi = M isa SparseMatrixCSC ? dropzeros(imag(M)) : imag(M)
+        pr, sums_r, gersh_r = _rows(Mr)
+        pi, sums_i, _ = _rows(Mi)
+        γpr, γpi = _gamma(pr + 2), _gamma(pi + 2)
+        ρr = RationalBig(maximum(sums_r)) / (1 - γpr) + pr * TINY
+        ρi = RationalBig(maximum(sums_i)) / (1 - γpi) + pi * TINY
+        # Mi has zero diagonal (M is Hermitian), so sums_i[j] = Σ_{l≠j} |Mi[l, j]|.
+        gersh = gersh_r .- sums_i
+        c = RationalBig(minimum(gersh)) - _gamma(pr + pi + 2) * (ρr + ρi) - (pr + pi + 2) * TINY
+        Vr, Vi = real(V), imag(V)
+        # Four real products per complex multiply; no complex BLAS kernel is involved.
+        Wr = Mr * Vr - Mi * Vi
+        Wi = Mr * Vi + Mi * Vr
+        Âr = transpose(Vr) * Wr + transpose(Vi) * Wi
+        Âi = transpose(Vr) * Wi - transpose(Vi) * Wr
+        Gr = transpose(Vr) * Vr + transpose(Vi) * Vi
+        Gi = transpose(Vr) * Vi - transpose(Vi) * Vr
+        all(isfinite, Wr) && all(isfinite, Wi) && all(isfinite, Âr) && all(isfinite, Âi) &&
+            all(isfinite, Gr) && all(isfinite, Gi) || error("non-finite products")
+        all(g -> 1 / 2 <= g <= 2, diag(Gr)) || error("basis vectors far from unit length")
+        Dr = Gr - I
+        nVr, nVi, nWr, nWi = _fnorm(Vr), _fnorm(Vi), _fnorm(Wr), _fnorm(Wi)
+        nV, nW = nVr + nVi, nWr + nWi
+        εWr = γpr * ρr * nVr + γpi * ρi * nVi + N * k * (pr + pi + 2) * TINY
+        εWi = γpr * ρr * nVi + γpi * ρi * nVr + N * k * (pr + pi + 2) * TINY
+        εW = εWr + εWi
+        εA = γN * nV * nW + nV * εW + 2 * k^2 * (2N + 2) * TINY
+        η = _fnorm(Dr) + _fnorm(Gi) + γN * nV^2 + 2 * k^2 * (2N + 2) * TINY
+        S = Matrix(Hermitian(complex.(Âr, Âi), :U))
+    end
+    η < 1 // 2 || error("basis far from orthonormal (‖V†V − I‖ ≤ $(Float64(η)))")
     errS = RationalBig(sup(sqrt(interval(BigFloat, 2)))) * εA
     e = verified_eigen(S; matrix_error = errS)
     ε = RationalBig(matrix_error)
@@ -150,14 +188,14 @@ end
         krylovdim = max(2howmany + 20, 64), maxiter = 200, seed = 1) -> NamedTuple
 
 Rigorous upper bounds on the `howmany` smallest eigenvalues of a block with center `M` (sparse
-or dense, exactly symmetric; the true block is within `matrix_error` in spectral norm).
-A block of dimension at most `dense_max` is enclosed completely by `verified_eigen` (every
-eigenvalue, `howmany` is ignored; complex Hermitian blocks are allowed here). A larger real block
-gets approximate eigenvectors from KrylovKit's Lanczos `eigsolve` (with a deterministic start
-vector from `seed`), turned into bounds by `ritz_upper_bounds`; non-convergence costs accuracy,
-never rigor. Returns `upper` (sorted `Float64` upper bounds), `method` ("dense" or "ritz"), and
-for "ritz" the Ritz record (`orthogonality`, `product_error`, `shift`) and the Lanczos residuals
-`residual_float` (diagnostics only).
+or dense, real symmetric or complex Hermitian; the true block is within `matrix_error` in
+spectral norm). A block of dimension at most `dense_max` is enclosed completely by
+`verified_eigen` (every eigenvalue, `howmany` is ignored). A larger block gets approximate
+eigenvectors from KrylovKit's Lanczos `eigsolve` (with a deterministic start vector from `seed`),
+turned into bounds by `ritz_upper_bounds`; non-convergence costs accuracy, never rigor. Returns
+`upper` (sorted `Float64` upper bounds), `method` ("dense" or "ritz"), and for "ritz" the Ritz
+record (`orthogonality`, `product_error`, `shift`) and the Lanczos residuals `residual_float`
+(diagnostics only).
 """
 function lowest_upper_bounds(M::AbstractMatrix, howmany::Integer; matrix_error = 0,
     dense_max::Integer = 1000, tol = 1e-10, krylovdim::Integer = max(2howmany + 20, 64),
@@ -168,14 +206,16 @@ function lowest_upper_bounds(M::AbstractMatrix, howmany::Integer; matrix_error =
         upper = _float_up.(RationalBig.(e.values) .+ e.radius)
         return (; upper, method = "dense", radius = e.radius)
     end
-    eltype(M) === Float64 ||
-        throw(ArgumentError("Ritz bounds for large complex blocks are not implemented"))
+    T = eltype(M)
+    T <: Union{Float64,ComplexF64} ||
+        throw(ArgumentError("Ritz bounds require Float64 or ComplexF64 blocks, got $T"))
     k = min(howmany, N)
-    x0 = randn(MersenneTwister(seed), N)
+    rng = MersenneTwister(seed)
+    x0 = T === Float64 ? randn(rng, N) : complex.(randn(rng, N), randn(rng, N))
     vals, vecs, info = eigsolve(M, x0, k, :SR; ishermitian = true, krylovdim = min(krylovdim, N),
         tol, maxiter, verbosity = 0)
     V = reduce(hcat, vecs[1:min(k, length(vecs))])
-    r = ritz_upper_bounds(M isa SparseMatrixCSC ? M : Matrix{Float64}(M), V; matrix_error)
+    r = ritz_upper_bounds(M isa SparseMatrixCSC ? M : Matrix{T}(M), V; matrix_error)
     return (; upper = r.upper_float, method = "ritz", r.orthogonality, r.product_error, r.shift,
         residual_float = maximum(info.normres[1:min(k, length(info.normres))]),
         converged = info.converged)
