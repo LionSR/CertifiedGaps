@@ -1282,6 +1282,7 @@ records:
     seed: {n0: 128, beta0: "189/4", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
     numerical_gap: "0.5"
     tier: certified
+    lean: {name: Leaderboard.Records.XYField.Jx_m1_Jy_1_4_h_1, r: "952665910", beta: "189/4", decimal: "0.437561"}
     method: 'free-fermion closed form, interval arithmetic'
     certificate: data/models/xy_field/certificate_Jxm1_1_Jy1_4_h1_1.json.gz
     check: code/models/xy_field/check.jl
@@ -1297,6 +1298,7 @@ records:
     seed: {n0: 128, beta0: "157/4", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
     numerical_gap: "1"
     tier: certified
+    lean: {name: Leaderboard.Records.XYField.Jx_m1_Jy_1_2_h_1, r: "4609972000000000", beta: "157/4", decimal: "0.918904"}
     method: 'free-fermion closed form, interval arithmetic'
     certificate: data/models/xy_field/certificate_Jxm1_1_Jy1_2_h1_1.json.gz
     check: code/models/xy_field/check.jl
@@ -1312,6 +1314,7 @@ records:
     seed: {n0: 128, beta0: "121/4", text: 'Free-fermion closed form for $Z_L$ in 512-bit interval arithmetic'}
     numerical_gap: "2"
     tier: certified
+    lean: {name: Leaderboard.Records.XYField.Jx_m1_Jy_1_h_1, r: "3167583900000000000000000", beta: "121/4", decimal: "1.864959"}
     method: 'free-fermion closed form, interval arithmetic'
     certificate: data/models/xy_field/certificate_Jxm1_1_Jy1_1_h1_1.json.gz
     check: code/models/xy_field/check.jl
