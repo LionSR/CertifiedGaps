@@ -25,6 +25,29 @@ $2^L$-dimensional Hilbert space into $(S^z, k)$ symmetry blocks.
 4. **Partial Krylov spectra (`KrylovKit`):** Useful for numerical seed exploration at $L = 20$
    ($n_0 = 10$) and weaker fields ($`h \in \{1/5, 3/20, 1/10\}`$), but cannot certify partition
    functions without a rigorous lower bound on all omitted eigenvalues.
+5. **Coupled half-length seeds with Rayleigh–Ritz lower bounds (`RitzBounds`):** By the exact
+   coupling identity and $P_{\mathrm{s}}(n_0, \beta_0) \le 1$ (even $n_0$, reflection positivity),
+   ```math
+   1 - P_{\mathrm{s}}(n_0, \beta_0) \le 1 - \frac{Z_{2n_0}(\beta_0)^-}{Z_{n_0}(\beta_0)^2}, \qquad
+   1 - P_\tau(2n_0, \beta_0) \le 1 - \frac{Z_{2n_0}(2\beta_0)^-}{Z_{n_0}(\beta_0)^4},
+   ```
+   so the doubled ring $2n_0$ only needs a rigorous *lower* bound on $Z_{2n_0}$ from
+   Courant–Fischer Rayleigh–Ritz upper bounds on its low-lying levels in selected symmetry blocks,
+   while $n_0$ gets a complete verified spectrum.
+   - At $n_0 = 10$ ($2n_0 = 20$ sites) on the unblocked one-site model (real symmetric blocks of
+     dimension up to $26{,}272$, ~40 s/point), the coupled thermal defect pays $P_{\mathrm{s}}(10,
+     2\beta_0) P_\tau(10, \beta_0)^2$, giving only modest gains over $n_0 = 8$ at $h \ge 7/20$
+     and failing to beat $n_0 = 8$ at $h = 1/4$ or to close at $h = 3/20$.
+   - At $n_0 = 12$ ($2n_0 = 24$ sites), the unblocked one-site model has $2^{23} \approx 8.4 \times
+     10^6$ states per parity sector, exceeding our 3.5 GB worker memory cap during orbit
+     enumeration. Using the two-site U(1) cell blocking `BLOCKING` instead reduces the largest
+     sector ($q = 0$) to $\binom{24}{12} = 2{,}704{,}156$ states (12 cell momenta, max block
+     dimension $225{,}351$, peak RAM $\approx 2.8$ GB, ~5 min/point). Because the blocked cell
+     model has no charge-preserving reflection, momenta $0 < k < \pi$ are complex Hermitian; adding
+     complex Hermitian support to core `RitzBounds` (four real sparse/dense products, no complex
+     BLAS) and `blocking` to `coupled_seed_bounds` unlocks $n_0 = 12$ directly. Verified 8- and
+     10-site gaps bridge $L \in \{8, 10\}$ so every certificate retains $L_0 = 8$. **Chosen route
+     for tightening $`h \in \{1, 3/4, 1/2, 7/20, 1/4\}`$ and certifying $h = 3/20$.**
 
 ## Outcome
 
@@ -36,3 +59,7 @@ rotated-frame model. The seed spectra are split by blocking into two-site cells,
 rotated frame conserves the U(1) cell charge $S^z_a - S^z_b$; this is the same reduction as
 route 1. Exploratory 20-site scans ($n_0 = 10$), with partial Krylov spectra for large blocks,
 identified stronger numerical candidate seeds down to $h = 3/20$.
+
+Route 5 (in progress): coupled $n_0 = 12$ seeds with two-site U(1) blocking and complex Hermitian
+`RitzBounds` (finite bridge $L \in \{8, 10\}$) will be computed for
+$`h \in \{1, 3/4, 1/2, 7/20, 1/4, 3/20\}`$.
