@@ -1231,6 +1231,7 @@ records:
     numerical_gap: "2"
     gap_source: 'exact (free fermions)'
     tier: certified
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_2_h_0, r: "2892557000000000000000000000000000000", beta: "175/4", decimal: "1.918976"}
     method: 'free-fermion closed form, interval arithmetic'
     certificate: data/models/tfim_free_fermions/certificate_g2_1.json.gz
     check: code/models/tfim_free_fermions/check.jl
@@ -1248,6 +1249,7 @@ records:
     numerical_gap: "0.5"
     gap_source: 'exact (free fermions)'
     tier: certified
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_5_4_h_0, r: "2224957500000", beta: "63", decimal: "0.451281"}
     method: 'free-fermion closed form, interval arithmetic'
     certificate: data/models/tfim_free_fermions/certificate_g5_4.json.gz
     check: code/models/tfim_free_fermions/check.jl
@@ -1265,6 +1267,7 @@ records:
     numerical_gap: "0.2"
     gap_source: 'exact (free fermions)'
     tier: certified
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_11_10_h_0, r: "171506090000000", beta: "359/2", decimal: "0.182594"}
     method: 'free-fermion closed form, interval arithmetic'
     certificate: data/models/tfim_free_fermions/certificate_g11_10.json.gz
     check: code/models/tfim_free_fermions/check.jl
