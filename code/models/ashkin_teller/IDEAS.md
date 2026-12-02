@@ -60,8 +60,9 @@ the physical frame the same identity holds with $Z \otimes I$, $I \otimes Z$, $Z
      certified bound down to every even $L \ge 2$).
    - $L = 4$: $4^4 = 256$ states, 12 real blocks, max dim $\le 24$ (instantaneous).
    - $L = 8$: $4^8 = 65{,}536$ states, 20 real blocks, max dim $\approx 2{,}100$ (complete dense
-     verified spectrum in ~1–2 min and < 1.5 GB RAM, with direct uncoupled $P_{\mathrm{s}}(4, \beta)$
-     and $P_\tau(8, \beta)$ — no coupling penalty and no `partial_*.json` files).
+     verified spectrum in ~1–2 min and < 1.5 GB RAM, with direct uncoupled
+     $P_{\mathrm{s}}(4, \beta)$ and $P_\tau(8, \beta)$ — no coupling penalty and no
+     `partial_*.json` files).
    - Furthermore, the bare paramagnetic excitation gap scales as $2g(1 + \lambda)$ (at
      $\lambda = 1$, $4g$), so larger $\lambda$ strengthens the gap at fixed $g > 1$ and makes
      complete $n_0 = 4$ seeds effective well below $g = 3$.
@@ -75,4 +76,18 @@ the physical frame the same identity holds with $Z \otimes I$, $I \otimes Z$, $Z
 
 ## Outcome
 
-*(To be updated after screening and certification.)*
+Route 3 (complete verified spectra at $n_0 = 4$ in the Hadamard-rotated frame with
+$P_a \times P_b \times$ momentum blocking and $L = 2$ verified finite bridges) succeeded cleanly
+within 1.25 GB peak RSS (~100–120 s per parameter point). Ten points on the $(\lambda, g)$ grid
+above the self-dual critical line $g_c(\lambda) = 1$ were certified for every even ring length
+$L \ge 2$:
+
+- **$\lambda = 1$ (4-state quantum Potts chain):**
+  $g = 3$ ($\ge 4.259981$), $g = 5/2$ ($\ge 2.836848$), $g = 2$ ($\ge 1.357142$),
+  $g = 7/4$ ($\ge 0.536318$); $g = 3/2$ has no admissible $n_0 = 4$ seed.
+- **$\lambda = 1/2$:**
+  $g = 3$ ($\ge 2.974781$), $g = 5/2$ ($\ge 1.896800$), $g = 2$ ($\ge 0.772742$);
+  $g = 7/4$ has no admissible $n_0 = 4$ seed.
+- **$\lambda = 1/4$:**
+  $g = 3$ ($\ge 2.123547$), $g = 5/2$ ($\ge 1.248983$), $g = 2$ ($\ge 0.294335$).
+
