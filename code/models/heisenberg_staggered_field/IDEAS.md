@@ -60,6 +60,15 @@ rotated frame conserves the U(1) cell charge $S^z_a - S^z_b$; this is the same r
 route 1. Exploratory 20-site scans ($n_0 = 10$), with partial Krylov spectra for large blocks,
 identified stronger numerical candidate seeds down to $h = 3/20$.
 
-Route 5 (in progress): coupled $n_0 = 12$ seeds with two-site U(1) blocking and complex Hermitian
-`RitzBounds` (finite bridge $L \in \{8, 10\}$) will be computed for
-$`h \in \{1, 3/4, 1/2, 7/20, 1/4, 3/20\}`$.
+Route 5 succeeded for all six fields $`h \in \{1, 3/4, 1/2, 7/20, 1/4, 3/20\}`$ at $n_0 = 12$
+($2n_0 = 24$ sites, 12 two-site cells, $|q| \le 1$, 8 levels in $q = 0$ and 4 in $q = \pm 1$),
+with verified 8- and 10-site finite bridges preserving $L_0 = 8$:
+- $h = 1$: $(12, 7)$, $\Delta_L \ge 1.302128$ (was $1.148970$);
+- $h = 3/4$: $(12, 57/8)$, $\Delta_L \ge 1.025472$ (was $0.890950$);
+- $h = 1/2$: $(12, 29/4)$, $\Delta_L \ge 0.709312$ (was $0.594821$);
+- $h = 7/20$: $(12, 15/2)$, $\Delta_L \ge 0.484757$ (was $0.383520$);
+- $h = 1/4$: $(12, 63/8)$, $\Delta_L \ge 0.308366$ (was $0.214491$);
+- $h = 3/20$: $(12, 9)$, $\Delta_L \ge 0.079405$ (new, below the $n_0 = 8$ and coupled $n_0 = 10$
+  thresholds).
+At $h = 1/8$, the coupled $n_0 = 12$ seed fails to close in the admissible region (consistent with
+the $h^{2/3}$ correlation-length scaling in `METHOD.md`).

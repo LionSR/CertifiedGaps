@@ -59,11 +59,15 @@ defects than these (charge, momentum) blocks of at most 1620 states (`METHOD.md`
 """
 const BLOCKING = (; cell = 2, charge = [0, 1, -1, 0], modulus = 0)
 
+"Model-local sources pinned by every certificate (src/ritz_points.jl is deliberately unpinned)."
+const SOURCES = (dirs = (), files = ("src/common.jl", "src/RitzSeeds.jl", "certify.jl",
+    "check.jl"))
+
 """
     point(h)
 
 Keyword arguments of `certify_point` and `check_point` for the field h: the seed (n₀, β₀), the
-exact parameter, the model directory, the RP data and the blocking.
+exact parameter, the model directory, the pinned sources, the RP data and the blocking.
 """
 point(h) = (; n0 = N0, β0 = Dict(SEEDS)[h], params = Dict("h" => h), model_dir = ROOT,
-    rp = site_rp(h), blocking = BLOCKING)
+    sources = SOURCES, rp = site_rp(h), blocking = BLOCKING)
