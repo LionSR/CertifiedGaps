@@ -43,8 +43,9 @@ $g$ ($F = I$, single-site unit cell). No frame change or constant energy shift i
 1. **Free fermions / closed forms.** The 3-state Potts chain is genuinely interacting (central
    charge $c = 4/5$ at $g_c = 1$, non-Abelian $S_3$ symmetry) and has no free-fermion mapping or
    closed-form finite-ring partition function away from $g = 0, \infty$.
-2. **Large-$g$ cluster expansion.** Perturbing around the polarized product state $|+\rangle^{\otimes L}$
-   at large $g$ could bound $\log Z_{2n} - 2\log Z_n$ uniformly in $n$, but requires a proved
+2. **Large-$g$ cluster expansion.** Perturbing around the polarized product state
+   $|+\rangle^{\otimes L}$ at large $g$ could bound $\log Z_{2n} - 2\log Z_n$ uniformly in $n$,
+   but requires a proved
    Kotecký–Preiss remainder bound tailored to the 3-state chain and would cover only very large
    $g$.
 3. **Complete verified spectra at $n_0 = 4$ ($L = 4, 8$).** In the real physical basis, the model
@@ -90,4 +91,23 @@ $g$ ($F = I$, single-site unit cell). No frame change or constant energy shift i
 
 ## Outcome
 
-*(To be updated after screening and certification.)*
+Route 4 (coupled half-length seeds at $n_0 = 6$ with $L = 6$ complete verified spectra, $L = 12$
+Rayleigh–Ritz upper bounds on 8 levels per block across all 14 real symmetric blocks, and
+$L \in \{2, 4\}$ verified finite bridges) succeeded cleanly and rapidly (~22 s per parameter
+point, peak RSS 1.42 GB). Six parameter points approaching $g_c = 1$ were certified for every
+even ring length $L \ge 2$:
+
+- $g = 4$: $(6, 1)$, $\Delta_L \ge 5.967840321$ (12-site gap $\approx 9.774$)
+- $g = 3$: $(6, 39/32)$, $\Delta_L \ge 3.593756568$ (vs. $2.965082$ at complete $n_0 = 4$; 12-site
+  gap $\approx 6.705$)
+- $g = 5/2$: $(6, 11/8)$, $\Delta_L \ge 2.399475702$ (12-site gap $\approx 5.152$)
+- $g = 2$: $(6, 27/16)$, $\Delta_L \ge 1.182177751$ (vs. $0.775306$ at complete $n_0 = 4$; 12-site
+  gap $\approx 3.571$)
+- $g = 7/4$: $(6, 2)$, $\Delta_L \ge 0.530554601$ (12-site gap $\approx 2.763$)
+- $g = 13/8$: $(6, 75/32)$, $\Delta_L \ge 0.103518638$ (12-site gap $\approx 2.351$)
+
+At $g = 8/5$ and $g = 3/2$, coupled $n_0 = 6$ seeds reach minimum coupled
+$\varepsilon_\tau \approx 0.1758$ and $0.2623$, outside the admissible region; certifying closer
+to $g_c = 1$ requires either an uncoupled upper bound on $Z_{12}(\beta)$, a larger seed length
+($n_0 \ge 8$), or a cluster/transfer-operator bound.
+
