@@ -60,4 +60,14 @@ rotated frame).
 
 ## Outcome
 
-*(To be updated after screening and certification.)*
+Route 2 (complete verified spectra at $n_0 = 8$ with two-site U(1) blocking and $L \in \{4, 6\}$
+verified finite bridges) succeeded cleanly in 14 min 02 s total (peak RSS 1.45 GB). Eight points
+spanning both easy-plane ($\Delta = 1/2$) and easy-axis ($\Delta = 2, 3$) regimes were certified
+for every even ring length $L \ge 4$:
+
+- **$\Delta = 1/2$ (easy-plane):** $h = 1$ ($\ge 0.829353$), $h = 1/2$ ($\ge 0.335712$);
+  $h = 1/4$ has no admissible $n_0 = 8$ seed.
+- **$\Delta = 2$ (easy-axis):** $h = 1$ ($\ge 1.841633$), $h = 1/2$ ($\ge 1.200001$),
+  $h = 1/4$ ($\ge 0.706359$), $h = 1/8$ ($\ge 0.277289$).
+- **$\Delta = 3$ (strong easy-axis):** $h = 1/2$ ($\ge 1.871078$), $h = 1/8$ ($\ge 0.501452$).
+
