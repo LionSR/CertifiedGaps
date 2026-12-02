@@ -20,4 +20,16 @@ The even seed length $n_0 = 6$ (requiring complete spectra of $6$- and $12$-site
 
 The route was later re-implemented on the shared core (`RingModel` in the physical frame, `certify_gap` per point) at the same seeds; the core enclosures are tighter, so every seed defect decreased and all 30 points remain certified (see [`METHOD.md`](METHOD.md)).
 
-Route 4 (in progress): coupled $n_0 = 10$ seeds (20-spin Rayleigh–Ritz bounds + verified $L \in \{6, 8\}$ finite bridge) will tighten small-$h$ and $E_8$-line ($g = 1$) records (leaving the unconditional Lean showcase record $g = 1/4, h = 1/20$ untouched) and certify new smaller longitudinal fields ($h < 1/20$).
+Route 4 succeeded for 18 parameter points at $n_0 = 10$ ($2n_0 = 20$ sites, 11 real symmetric
+momentum blocks, 8 levels per block, peak RSS 1.49 GB):
+- Twelve existing grid points were tightened while keeping $L_0 = 6$ via verified $L \in \{6, 8\}$
+  finite bridges, including a $3.91\times$ jump at the $E_8$-line point $(1, 1/20)$
+  ($0.076338 \to 0.298751$), $+95.8\%$ at $(3/2, 1/20)$ ($0.169181 \to 0.331220$), and $+70.6\%$
+  at $(1, 1/10)$ ($0.504297 \to 0.860246$).
+- Six new smaller-$h$ points were certified: the entire $h = 1/40$ column for
+  $`g \in \{1/4, 1/2, 3/4, 3/2, 2\}`$ ($L_0 = 6$ for $g \ge 3/4$, and $L_0 = 10$ for
+  $g \in \{1/4, 1/2\}$ where the finite-volume false-vacuum splitting $2Lh$ at $L = 6, 8$ lies
+  below the $L \ge 10$ bound) plus the $E_8$-line point $(1, 3/100)$ ($\Delta_L \ge 0.046957$,
+  $L_0 = 6$). At $(1, 1/40)$, the coupled $n_0 = 10$ seed fails to close.
+- The unconditional Lean showcase point $(1/4, 1/20)$ and all 30 original $n_0 = 6$ certificates
+  (Lean inputs) retain every certified number unchanged.

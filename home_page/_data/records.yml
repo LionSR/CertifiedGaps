@@ -703,6 +703,24 @@ records:
       Rayleigh–Ritz lower bounds on the partition functions of the 12-rung ring (24 spins); the
       verified gap of the 4-rung ring covers L = 4.
   # ---------------------------------------------------------------- ising-longitudinal
+  - id: ising-g-1-4-h-1-40
+    family: ising-longitudinal
+    parameter: '$g = 1/4,\ h = 1/40$'
+    params: {g: "1/4", h: "1/40"}
+    lengths: {L0: 10}
+    bound: {value: "1868235218970983/4503599627370496", decimal: "0.414831"}
+    seed: {n0: 10, beta0: "31", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring'}
+    numerical_gap: "0.992"
+    gap_source: '20-site ring, Lanczos'
+    tier: certified
+    certificate: data/models/tfim_longitudinal/certificate_g1_4_h1_40_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      Covers every even $L \ge 10$ (the finite-volume false-vacuum splitting $2Lh$ at $L = 6, 8$
+      lies below the $L \ge 10$ certified bound).
   - id: ising-g-1-4-h-1-20
     family: ising-longitudinal
     parameter: '$g = 1/4,\ h = 1/20$'
@@ -796,6 +814,24 @@ records:
     history:
       - {date: "2026-10-12", decimal: "2.033619", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
+  - id: ising-g-1-2-h-1-40
+    family: ising-longitudinal
+    parameter: '$g = 1/2,\ h = 1/40$'
+    params: {g: "1/2", h: "1/40"}
+    lengths: {L0: 10}
+    bound: {value: "3484757334998559/9007199254740992", decimal: "0.386885"}
+    seed: {n0: 10, beta0: "107/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring'}
+    numerical_gap: "0.9647"
+    gap_source: '20-site ring, Lanczos'
+    tier: certified
+    certificate: data/models/tfim_longitudinal/certificate_g1_2_h1_40_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      Covers every even $L \ge 10$ (the finite-volume false-vacuum splitting $2Lh$ at $L = 6, 8$
+      lies below the $L \ge 10$ certified bound).
   - id: ising-g-1-2-h-1-20
     family: ising-longitudinal
     parameter: '$g = 1/2,\ h = 1/20$'
@@ -881,6 +917,21 @@ records:
     history:
       - {date: "2026-10-12", decimal: "2.727629", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
+  - id: ising-g-3-4-h-1-40
+    family: ising-longitudinal
+    parameter: '$g = 3/4,\ h = 1/40$'
+    params: {g: "3/4", h: "1/40"}
+    lengths: {L0: 6}
+    bound: {value: "4767563581279529/18014398509481984", decimal: "0.264652"}
+    seed: {n0: 10, beta0: "15", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
+    numerical_gap: "0.9015"
+    gap_source: '20-site ring, Lanczos'
+    tier: certified
+    certificate: data/models/tfim_longitudinal/certificate_g3_4_h1_40_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
   - id: ising-g-3-4-h-1-20
     family: ising-longitudinal
     parameter: '$g = 3/4,\ h = 1/20$'
@@ -920,16 +971,21 @@ records:
     parameter: '$g = 3/4,\ h = 1/4$'
     params: {g: "3/4", h: "1/4"}
     lengths: {L0: 6}
-    bound: {value: "4743724555586547/2251799813685248", decimal: "2.106636"}
-    seed: {n0: 6, beta0: "7/2"}
+    bound: {value: "5603522858325985/2251799813685248", decimal: "2.488464"}
+    seed: {n0: 10, beta0: "21/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "3.0756"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_4_h_1_4, r: "1566019/1000", beta: "7/2", decimal: "2.101797"}
-    certificate: data/models/tfim_longitudinal/certificate_g3_4_h1_4.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_4_h_1_4, r: "1566019/1000", beta: "7/2", decimal: "2.101797", certificate: data/models/tfim_longitudinal/certificate_g3_4_h1_4.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g3_4_h1_4_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 7/2)$.
     history:
+      - {date: "2026-10-18", decimal: "2.106636", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 7/2) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "2.101813", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-3-4-h-1-2
@@ -966,21 +1022,44 @@ records:
     history:
       - {date: "2026-10-12", decimal: "3.137425", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
+  - id: ising-g-1-h-3-100
+    family: ising-longitudinal
+    parameter: '$g = 1,\ h = 3/100$'
+    params: {g: "1", h: "3/100"}
+    lengths: {L0: 6}
+    bound: {value: "3383676688495575/72057594037927936", decimal: "0.046957"}
+    seed: {n0: 10, beta0: "10", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
+    numerical_gap: "0.7679"
+    gap_source: '20-site ring, Lanczos'
+    tier: certified
+    certificate: data/models/tfim_longitudinal/certificate_g1_1_h3_100_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      Smaller longitudinal field along the $E_8$ critical line $g = 1$; at $h = 1/40$ the coupled
+      10-site seed fails to close.
   - id: ising-g-1-h-1-20
     family: ising-longitudinal
     parameter: '$g = 1,\ h = 1/20$'
     params: {g: "1", h: "1/20"}
     lengths: {L0: 6}
-    bound: {value: "5500771358720363/72057594037927936", decimal: "0.076338"}
-    seed: {n0: 6, beta0: "13/2"}
+    bound: {value: "5381820823442877/18014398509481984", decimal: "0.298751"}
+    seed: {n0: 10, beta0: "7", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "0.8676"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_20, r: "656893/400000", beta: "13/2", decimal: "0.076316"}
-    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_20.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_20, r: "656893/400000", beta: "13/2", decimal: "0.076316", certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_20.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_20_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 13/2)$.
     history:
+      - {date: "2026-10-18", decimal: "0.076338", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 13/2) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "0.076325", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-1-h-1-10
@@ -988,16 +1067,21 @@ records:
     parameter: '$g = 1,\ h = 1/10$'
     params: {g: "1", h: "1/10"}
     lengths: {L0: 6}
-    bound: {value: "4542310344697491/9007199254740992", decimal: "0.504297"}
-    seed: {n0: 6, beta0: "17/4"}
+    bound: {value: "7748410657741387/9007199254740992", decimal: "0.860246"}
+    seed: {n0: 10, beta0: "5", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "1.5324"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_10, r: "85257569/10000000", beta: "17/4", decimal: "0.504256"}
-    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_10.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_10, r: "85257569/10000000", beta: "17/4", decimal: "0.504256", certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_10.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_10_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 17/4)$.
     history:
+      - {date: "2026-10-18", decimal: "0.504297", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 17/4) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "0.504270", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-1-h-1-4
@@ -1005,16 +1089,21 @@ records:
     parameter: '$g = 1,\ h = 1/4$'
     params: {g: "1", h: "1/4"}
     lengths: {L0: 6}
-    bound: {value: "906174801796655/562949953421312", decimal: "1.609689"}
-    seed: {n0: 6, beta0: "3"}
+    bound: {value: "8685498682190641/4503599627370496", decimal: "1.928568"}
+    seed: {n0: 10, beta0: "9/2", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "2.573"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_4, r: "390352/3125", beta: "3", decimal: "1.609204"}
-    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_4.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_4, r: "390352/3125", beta: "3", decimal: "1.609204", certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_4.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_4_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 3)$.
     history:
+      - {date: "2026-10-18", decimal: "1.609689", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 3) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "1.609223", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-1-h-1-2
@@ -1022,16 +1111,21 @@ records:
     parameter: '$g = 1,\ h = 1/2$'
     params: {g: "1", h: "1/2"}
     lengths: {L0: 6}
-    bound: {value: "6235984795793523/2251799813685248", decimal: "2.769333"}
-    seed: {n0: 6, beta0: "3"}
+    bound: {value: "6779625983746237/2251799813685248", decimal: "3.010758"}
+    seed: {n0: 10, beta0: "9/2", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "3.7089"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_2, r: "38538963/10000", beta: "3", decimal: "2.752279"}
-    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_2.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_1_h_1_2, r: "38538963/10000", beta: "3", decimal: "2.752279", certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_2.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g1_1_h1_2_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 3)$.
     history:
+      - {date: "2026-10-18", decimal: "2.769333", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 3) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "2.752298", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-1-h-1
@@ -1051,21 +1145,41 @@ records:
     history:
       - {date: "2026-10-12", decimal: "3.640306", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
+  - id: ising-g-3-2-h-1-40
+    family: ising-longitudinal
+    parameter: '$g = 3/2,\ h = 1/40$'
+    params: {g: "3/2", h: "1/40"}
+    lengths: {L0: 6}
+    bound: {value: "4808342240341295/18014398509481984", decimal: "0.266916"}
+    seed: {n0: 10, beta0: "9/2", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
+    numerical_gap: "1.0229"
+    gap_source: '20-site ring, Lanczos'
+    tier: certified
+    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_40_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
   - id: ising-g-3-2-h-1-20
     family: ising-longitudinal
     parameter: '$g = 3/2,\ h = 1/20$'
     params: {g: "3/2", h: "1/20"}
     lengths: {L0: 6}
-    bound: {value: "761925211918607/4503599627370496", decimal: "0.169181"}
-    seed: {n0: 6, beta0: "7/2"}
+    bound: {value: "5966730186543169/18014398509481984", decimal: "0.331220"}
+    seed: {n0: 10, beta0: "9/2", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "1.0853"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_20, r: "723049/400000", beta: "7/2", decimal: "0.169146"}
-    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_20.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_20, r: "723049/400000", beta: "7/2", decimal: "0.169146", certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_20.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_20_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 7/2)$.
     history:
+      - {date: "2026-10-18", decimal: "0.169181", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 7/2) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "0.169162", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-3-2-h-1-10
@@ -1073,16 +1187,21 @@ records:
     parameter: '$g = 3/2,\ h = 1/10$'
     params: {g: "3/2", h: "1/10"}
     lengths: {L0: 6}
-    bound: {value: "6487251175964465/18014398509481984", decimal: "0.360114"}
-    seed: {n0: 6, beta0: "13/4"}
+    bound: {value: "4821147343257887/9007199254740992", decimal: "0.535254"}
+    seed: {n0: 10, beta0: "4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "1.2881"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_10, r: "6445599/2000000", beta: "13/4", decimal: "0.360077"}
-    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_10.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_10, r: "6445599/2000000", beta: "13/4", decimal: "0.360077", certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_10.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_10_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 13/4)$.
     history:
+      - {date: "2026-10-18", decimal: "0.360114", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 13/4) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "0.360094", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-3-2-h-1-4
@@ -1090,16 +1209,21 @@ records:
     parameter: '$g = 3/2,\ h = 1/4$'
     params: {g: "3/2", h: "1/4"}
     lengths: {L0: 6}
-    bound: {value: "4754495220929377/4503599627370496", decimal: "1.055710"}
-    seed: {n0: 6, beta0: "11/4"}
+    bound: {value: "5831285118696071/4503599627370496", decimal: "1.294805"}
+    seed: {n0: 10, beta0: "15/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "2.0626"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_4, r: "729083/40000", beta: "11/4", decimal: "1.055602"}
-    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_4.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_4, r: "729083/40000", beta: "11/4", decimal: "1.055602", certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_4.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_4_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 11/4)$.
     history:
+      - {date: "2026-10-18", decimal: "1.055710", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 11/4) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "1.055623", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-3-2-h-1-2
@@ -1107,16 +1231,21 @@ records:
     parameter: '$g = 3/2,\ h = 1/2$'
     params: {g: "3/2", h: "1/2"}
     lengths: {L0: 6}
-    bound: {value: "4797083242615055/2251799813685248", decimal: "2.130332"}
-    seed: {n0: 6, beta0: "5/2"}
+    bound: {value: "5421305444223039/2251799813685248", decimal: "2.407543"}
+    seed: {n0: 10, beta0: "15/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "3.204"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_2, r: "820097/4000", beta: "5/2", decimal: "2.129251"}
-    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_2.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_3_2_h_1_2, r: "820097/4000", beta: "5/2", decimal: "2.129251", certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_2.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g3_2_h1_2_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 5/2)$.
     history:
+      - {date: "2026-10-18", decimal: "2.130332", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 5/2) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "2.129273", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-3-2-h-1
@@ -1136,21 +1265,41 @@ records:
     history:
       - {date: "2026-10-12", decimal: "3.704972", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
+  - id: ising-g-2-h-1-40
+    family: ising-longitudinal
+    parameter: '$g = 2,\ h = 1/40$'
+    params: {g: "2", h: "1/40"}
+    lengths: {L0: 6}
+    bound: {value: "5039629192937077/4503599627370496", decimal: "1.119022"}
+    seed: {n0: 10, beta0: "13/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
+    numerical_gap: "2.0049"
+    gap_source: '20-site ring, Lanczos'
+    tier: certified
+    certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_40_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
   - id: ising-g-2-h-1-20
     family: ising-longitudinal
     parameter: '$g = 2,\ h = 1/20$'
     params: {g: "2", h: "1/20"}
     lengths: {L0: 6}
-    bound: {value: "8215796308923313/9007199254740992", decimal: "0.912136"}
-    seed: {n0: 6, beta0: "9/4"}
+    bound: {value: "5103786681314253/4503599627370496", decimal: "1.133268"}
+    seed: {n0: 10, beta0: "13/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "2.0196"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_2_h_1_20, r: "4865291/625000", beta: "9/4", decimal: "0.912057"}
-    certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_20.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_2_h_1_20, r: "4865291/625000", beta: "9/4", decimal: "0.912057", certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_20.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_20_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 9/4)$.
     history:
+      - {date: "2026-10-18", decimal: "0.912136", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 9/4) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "0.912082", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-2-h-1-10
@@ -1158,16 +1307,21 @@ records:
     parameter: '$g = 2,\ h = 1/10$'
     params: {g: "2", h: "1/10"}
     lengths: {L0: 6}
-    bound: {value: "8685753035308553/9007199254740992", decimal: "0.964312"}
-    seed: {n0: 6, beta0: "9/4"}
+    bound: {value: "2676380182364659/2251799813685248", decimal: "1.188551"}
+    seed: {n0: 10, beta0: "13/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "2.0763"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_2_h_1_10, r: "17508041/2000000", beta: "9/4", decimal: "0.964228"}
-    certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_10.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_2_h_1_10, r: "17508041/2000000", beta: "9/4", decimal: "0.964228", certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_10.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_10_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 9/4)$.
     history:
+      - {date: "2026-10-18", decimal: "0.964312", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 9/4) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "0.964252", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-2-h-1-4
@@ -1175,16 +1329,21 @@ records:
     parameter: '$g = 2,\ h = 1/4$'
     params: {g: "2", h: "1/4"}
     lengths: {L0: 6}
-    bound: {value: "1433150722555773/1125899906842624", decimal: "1.272893"}
-    seed: {n0: 6, beta0: "9/4"}
+    bound: {value: "6836611926984145/4503599627370496", decimal: "1.518032"}
+    seed: {n0: 10, beta0: "13/4", text: 'Coupled seed: complete verified 10-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 20-site ring; $L = 6, 8$ by verified gaps'}
     numerical_gap: "2.415"
     tier: certified
-    lean: {name: Leaderboard.Records.IsingLongitudinal.g_2_h_1_4, r: "17526371/1000000", beta: "9/4", decimal: "1.272758"}
-    certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_4.json.gz
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.IsingLongitudinal.g_2_h_1_4, r: "17526371/1000000", beta: "9/4", decimal: "1.272758", certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_4.json.gz}
+    certificate: data/models/tfim_longitudinal/certificate_g2_1_h1_4_n10.json.gz
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 10 sites (Rayleigh–Ritz bounds on 20 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (6, 9/4)$.
     history:
+      - {date: "2026-10-18", decimal: "1.272893", lengths: 'even L ≥ 6', tier: certified, pr: 81,
+         method: 'seed (6, 9/4) from complete 6- and 12-site spectra'}
       - {date: "2026-10-12", decimal: "1.272783", lengths: 'even L ≥ 6', tier: certified, pr: 5,
          method: 'an earlier computation from the same seed'}
   - id: ising-g-2-h-1-2

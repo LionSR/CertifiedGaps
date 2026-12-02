@@ -1,16 +1,17 @@
 # Transverse-field Ising model with longitudinal field
 
-**Certified at all 30 grid points.** For every even $L \ge 6$ sites, the periodic ring has a
-unique ground state and spectral gap $\Delta_L \ge$ the interval bound `interval_bound_decimal`
-(`certified_gap_bound`) of its certificate, and $\Delta_L >$ the exact rational chain bound
-`gap_lower_bound`, which is at most $`0.13\%`$ smaller. Each certificate is produced end to end by
-the shared core driver `CertifiedGaps.GapCertificates.certify_point` (exact RP identity, verified
-spectra of the 6- and 12-site rings, doubling recurrence). The smallest bound on the grid is
-$\Delta_L \ge 0.07634$ (interval; chain $76277619/10^9 \approx 0.07628$) at $g = 1, h = 1/20$.
+**Certified at 36 parameter points** (the original 30-point $n_0 = 6$ grid plus 6 new smaller-$h$
+points at $h = 1/40$ and $g = 1, h = 3/100$). For 12 existing points (including the $E_8$ critical
+line $g = 1$) and the 6 new points, coupled half-length seeds at $n_0 = 10$ sites (complete
+verified 10-site spectra and rigorous Rayleigh–Ritz lower bounds on $Z_{20}$ via core
+`RitzBounds`) sharply improve the lower bounds (up to $3.91\times$ at $g = 1, h = 1/20$:
+$0.076338 \to 0.298751$). All 30 original $n_0 = 6$ certificates (backing the Lean 4 theorems)
+keep every certified number unchanged.
 
 | parameters | seed $(n_0 \text{ sites}, \beta_0)$ | certified gap $\ge$ (interval bound) | lengths covered |
 |---|---|---:|---|
-| 30 points $`g \in \{1/4, \dots, 2\} \times h \in \{1/20, \dots, 1\}`$ | $`(6,\; 2\text{ to }97/4\text{ per point})`$ | 0.0763 ($g = 1, h = 1/20$) to 4.5202 ($g = 3/4, h = 1$) | every even $L \ge 6$ |
+| 30 grid points $`g \in \{1/4, \dots, 2\} \times h \in \{1/20, \dots, 1\}`$ | $(6, 2\text{ to }97/4)$ or coupled $(10, 13/4\text{ to }7)$ | $0.2987$ ($g = 1, h = 1/20$) to $4.5202$ ($g = 3/4, h = 1$) | every even $L \ge 6$ |
+| 6 smaller-$h$ points ($h = 1/40$ for $g \ne 1$; $g = 1, h = 3/100$) | coupled $(10, 13/4\text{ to }31)$ | $0.0469$ ($g = 1, h = 3/100$) to $1.1190$ ($g = 2, h = 1/40$) | even $L \ge 6$ ($g \ge 3/4$) or $L \ge 10$ ($g \le 1/2$) |
 
 ## Model
 
@@ -73,49 +74,80 @@ $\beta_0$ in parentheses):
 
 The interval bounds capture $`9\text{–}82\%`$ of the 12-site numerical gap and are at least the
 previous certificates' bounds at every point. The symmetric threshold
-$\varepsilon_* \approx 0.12731$ is sufficient but not necessary: at $g = 1, h = 1/20$ the seed has
-$\varepsilon_{\mathrm{s}} \approx 0.184$ and $\varepsilon_\tau \approx 0.0074$, which closes under
-the asymmetric recurrence.
+$\varepsilon_* \approx 0.12731$ is sufficient but not necessary: at $g = 1, h = 1/20$ the $n_0 = 6$
+seed has $\varepsilon_{\mathrm{s}} \approx 0.184$ and $\varepsilon_\tau \approx 0.0074$, which
+closes under the asymmetric recurrence.
+
+### Coupled $n_0 = 10$ seeds (`results/certificate_g<g>_h<h>_n10.json.gz`)
+
+By the coupling identity and $P_{\mathrm{s}}(10, \beta_0) \le 1$, the 10-site complete verified
+spectrum and 20-site Rayleigh–Ritz lower bounds on $Z_{20}$ (8 levels in each of the 11 real
+symmetric momentum blocks, max dim $52{,}488$, with $10^{-8}$ upward defect padding on the
+$10^{-15}$ grid) certify 18 points (12 improvements on the original grid + 6 new points at
+$h < 1/20$). Sixteen points bridge $L \in \{6, 8\}$ via verified spectral gaps to preserve
+$L_0 = 6$; at $(1/4, 1/40)$ and $(1/2, 1/40)$, the finite-volume false-vacuum splitting
+$2Lh$ at $L = 6, 8$ lies below the $L \ge 10$ certified bound, so $L_0 = 10$.
+
+| $(g, h)$ | $L_0$ | $\beta_0$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | Interval bound $\Delta_L \ge$ | Exact chain $\Delta_L >$ | Previous ($n_0 = 6$) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $(1/4, 1/40)$ | 10 | $31$ | $5.043 \times 10^{-7}$ | $9.987 \times 10^{-7}$ | $0.414831$ | $0.414422815$ | new |
+| $(1/2, 1/40)$ | 10 | $107/4$ | $6.167 \times 10^{-6}$ | $1.232 \times 10^{-5}$ | $0.386885$ | $0.386412107$ | new |
+| $(3/4, 1/40)$ | 6 | $15$ | $3.587 \times 10^{-3}$ | $7.163 \times 10^{-3}$ | $0.264652$ | $0.264441762$ | new |
+| $(3/4, 1/4)$ | 6 | $21/4$ | $1.017 \times 10^{-7}$ | $9.603 \times 10^{-7}$ | $2.488464$ | $2.486053300$ | $2.106636$ |
+| $(1, 3/100)$ | 6 | $10$ | $7.367 \times 10^{-2}$ | $1.428 \times 10^{-1}$ | $0.046957$ | $0.046918349$ | new |
+| $(1, 1/20)$ | 6 | $7$ | $2.120 \times 10^{-2}$ | $4.356 \times 10^{-2}$ | $0.298751$ | $0.298524804$ | $0.076338$ |
+| $(1, 1/10)$ | 6 | $5$ | $1.905 \times 10^{-3}$ | $5.572 \times 10^{-3}$ | $0.860246$ | $0.859612851$ | $0.504297$ |
+| $(1, 1/4)$ | 6 | $9/2$ | $7.718 \times 10^{-6}$ | $7.724 \times 10^{-5}$ | $1.928568$ | $1.927160261$ | $1.609689$ |
+| $(1, 1/2)$ | 6 | $9/2$ | $6.464 \times 10^{-8}$ | $5.913 \times 10^{-7}$ | $3.010758$ | $3.007946028$ | $2.769333$ |
+| $(3/2, 1/40)$ | 6 | $9/2$ | $3.411 \times 10^{-2}$ | $9.794 \times 10^{-2}$ | $0.266916$ | $0.266564646$ | new |
+| $(3/2, 1/20)$ | 6 | $9/2$ | $2.725 \times 10^{-2}$ | $7.802 \times 10^{-2}$ | $0.331220$ | $0.330868094$ | $0.169181$ |
+| $(3/2, 1/10)$ | 6 | $4$ | $1.217 \times 10^{-2}$ | $4.600 \times 10^{-2}$ | $0.535254$ | $0.534858915$ | $0.360114$ |
+| $(3/2, 1/4)$ | 6 | $15/4$ | $5.897 \times 10^{-4}$ | $3.437 \times 10^{-3}$ | $1.294805$ | $1.293115961$ | $1.055710$ |
+| $(3/2, 1/2)$ | 6 | $15/4$ | $6.947 \times 10^{-6}$ | $5.400 \times 10^{-5}$ | $2.407543$ | $2.405853813$ | $2.130332$ |
+| $(2, 1/40)$ | 6 | $13/4$ | $2.214 \times 10^{-3}$ | $1.137 \times 10^{-2}$ | $1.119022$ | $1.118047796$ | new |
+| $(2, 1/20)$ | 6 | $13/4$ | $2.111 \times 10^{-3}$ | $1.087 \times 10^{-2}$ | $1.133268$ | $1.132293620$ | $0.912136$ |
+| $(2, 1/10)$ | 6 | $13/4$ | $1.753 \times 10^{-3}$ | $9.115 \times 10^{-3}$ | $1.188551$ | $1.187576883$ | $0.964312$ |
+| $(2, 1/4)$ | 6 | $13/4$ | $5.741 \times 10^{-4}$ | $3.170 \times 10^{-3}$ | $1.518032$ | $1.516083442$ | $1.272893$ |
 
 ## Reproduce
 
 From the repository root, in the core environment `code/julia/` (this model has no environment of
-its own), with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1` (wall and CPU times on an Apple
-M-series laptop shared with other jobs):
+its own), with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`:
 
 ```sh
 julia --project=code/julia -e 'using Pkg; Pkg.instantiate()'
-julia --project=code/julia code/models/tfim_longitudinal/certify.jl         # 126 s wall, 56 s CPU
-julia --project=code/julia code/models/tfim_longitudinal/check.jl           #  55 s wall, 17 s CPU
-julia --project=code/julia code/models/tfim_longitudinal/check.jl --full    # 112 s wall, 30 s CPU
-julia --project=code/julia code/models/tfim_longitudinal/test/runtests.jl   # 186 s wall, 41 s CPU
-julia --project=code/julia code/models/tfim_longitudinal/scripts/scan.jl    #  71 s wall, 23 s CPU
+julia --project=code/julia code/models/tfim_longitudinal/certify.jl --ritz      # 772 s (18 points)
+julia --project=code/julia code/models/tfim_longitudinal/certify.jl --complete  # ~126 s (30 points)
+julia --project=code/julia code/models/tfim_longitudinal/check.jl               #  37 s (48 certs)
+julia --project=code/julia code/models/tfim_longitudinal/check.jl --full        # 766 s (48 certs)
+julia --project=code/julia code/models/tfim_longitudinal/test/runtests.jl       #  55 s (224 tests)
+julia --project=code/julia code/models/tfim_longitudinal/scripts/scan.jl        #  71 s
+julia --project=code/julia code/models/tfim_longitudinal/scripts/ritz_scan.jl   #  20-site scan
 ```
 
-`certify.jl` accepts optional point indices `1–30` ($g$-major order); after a run it rewrites
-`results/seeds.json` from all stored certificates.
+Measured run times for `--ritz`, `check.jl`, `check.jl --full`, and `test/runtests.jl` are
+wall-clock on a 2-core ARM server (peak RSS 1.49 GB); `--complete` and `scripts/scan.jl` are
+from the original run. `certify.jl` accepts optional point indices and `--reuse-partial`.
 
 ## What is rigorous
 
-- **Checked by `check.jl`:** per certificate, the core `check_point` against the grid point's
-  definition: the recorded model-local source hashes (enforced); the stored model (with its
-  reflection), RP factor, seed $(n_0, \beta_0)$ and params $(g, h)$; stored
-  $\varepsilon_{\mathrm{s}}, \varepsilon_\tau$ at most the seed defects of the Lean statement; the
-  exact RP identity, the exact rational chain reproducing the stored bound, and the interval bound
-  (core `check_certificate(cert; spectra = false)`). Then `results/seeds.json` against the
-  certificates. `--full` also re-encloses both seed spectra with the current core and requires
-  the fresh defect enclosures not to exceed the stored
-  $\varepsilon_{\mathrm{s}}, \varepsilon_\tau$, the only spectral inputs of the chain.
+- **Checked by `check.jl`:** per complete $n_0 = 6$ certificate, the core `check_point` against
+  the grid point's definition (enforced model-local source hashes `SOURCES`, stored model and
+  reflection, RP factor, seed, params, Lean seed constants, exact RP identity, rational chain,
+  interval bound) plus `results/seeds.json`. Per coupled $n_0 = 10$ certificate, `check_point`
+  with a freshly verified 10-site spectrum against the SHA-256-pinned 20-site Ritz bounds
+  (`results/partial_g<g>_h<h>_L20.json.gz`), fresh verified finite bridge gaps at $L \in \{6, 8\}$
+  (where $L_0 = 6$), and `results/ritz_summary.json`. `--full` also re-encloses all 30 complete
+  6-/12-site spectra and recomputes all 18 20-site Rayleigh–Ritz partial spectra from scratch.
 - **Trusted base:** exact rational arithmetic (RP identity, reflection, chain);
   `IntervalArithmetic` for block entries, $\log Z$ and the defects; and the eigenvalue enclosure
-  `CertifiedGaps.VerifiedSpectra.verified_eigen` under the IEEE binary64 + BLAS rounding model
+  `CertifiedGaps.VerifiedSpectra.verified_eigen` and Rayleigh–Ritz bound
+  `CertifiedGaps.RitzBounds.ritz_upper_bounds` under the IEEE binary64 + BLAS rounding model
   (round to nearest, $|\mathrm{fl}(\sum a_i b_i) - \sum a_i b_i| \le \gamma_K \sum |a_i b_i|$ for
-  any summation order and FMA, with $K = N + 8$, every block being real; Frobenius norms; an
-  underflow allowance), then Ostrowski or polar-factor and Weyl bounds. Gradual underflow is
-  checked at load time; BLAS runs single-threaded.
-- **Floating-point only:** the seed scan `scripts/scan.jl` and `results/scan.json` (it matches
-  `BETA0` at 29 of 30 points; at $g = 1/4, h = 1$ it prefers $\beta_0 = 23/4$ because its `Float64`
-  defects there are zero to rounding, so its float bound is meaningless).
+  any summation order and FMA, every block being real; Frobenius norms; an underflow allowance),
+  then Courant–Fischer, Ostrowski or polar-factor, and Weyl bounds. Gradual underflow is checked
+  at load time; BLAS runs single-threaded; KrylovKit Lanczos is an untrusted proposer.
+- **Floating-point only:** `scripts/scan.jl`, `results/scan.json`, and the 20-site reference gaps.
 
 ## Layout
 
@@ -124,23 +156,29 @@ this directory's `results/` is a relative symlink to that canonical location.
 
 | path | role |
 |---|---|
-| `certify.jl` | runs `certify_point` over the grid, writes the certificates and `results/seeds.json` |
-| `check.jl` | checker entry point (`--full` re-encloses the seed spectra) |
-| `src/LongitudinalCertificate.jl` | model, reflection, RP factor, grid and seeds, Lean seeds, seed table |
-| `scripts/scan.jl` | floating-point seed scan $\to$ `results/scan.json` |
-| `test/runtests.jl` | frame, reflection and RP, spectra vs ED, fast checks, tampering, seed table |
-| `METHOD.md` | pipeline, checker semantics and the old-versus-new comparisons |
-| `IDEAS.md` | candidate routes and selection rationale |
-| `results/certificate_g<g>_h<h>.json.gz` | core-format certificate of one grid point (gzip JSON) |
-| `results/seeds.json` | exact $g, h, n_0, \beta_0, \varepsilon_{\mathrm{s}}, \varepsilon_\tau$ and bounds of all points |
+| `certify.jl` | runs `certify_point` for $n_0 = 6$ (`--complete`) and coupled $n_0 = 10$ (`--ritz`) |
+| `check.jl` | checker entry point (`--full` replays all 6-/12-site spectra and 20-site Ritz bounds) |
+| `src/LongitudinalCertificate.jl` | model, reflection, RP factor, $n_0 = 6$ grid, `SOURCES`, Lean seeds, seed table |
+| `src/RitzSeeds.jl`, `src/ritz_points.jl` | coupled $n_0 = 10$ Ritz configuration, 20-site partial spectrum builder, finite bridge |
+| `scripts/scan.jl`, `scripts/ritz_scan.jl` | $n_0 = 6$ floating-point scan and $n_0 = 10$ Ritz $\beta_0$ scan |
+| `scripts/refresh_metadata.jl` | refreshes only `metadata` of the 30 $n_0 = 6$ certificates while preserving all numbers |
+| `test/runtests.jl` | frame, reflection, RP, spectra vs ED, fast checks, coupled seeds, tampering, seed table |
+| `METHOD.md`, `IDEAS.md` | pipeline details and route analysis |
+| `results/certificate_g<g>_h<h>.json.gz`, `results/seeds.json` | 30 complete $n_0 = 6$ certificates (Lean inputs) and exact seed table |
+| `results/certificate_g<g>_h<h>_n10.json.gz`, `results/partial_g<g>_h<h>_L20.json.gz`, `results/ritz_summary.json` | 18 coupled $n_0 = 10$ certificates, pinned 20-site Ritz bounds, and summary |
 | `results/scan.json` | floating-point scan diagnostics |
 
-No file is hash-pinned by a certificate except the model-local sources listed in each
-certificate's `metadata.source_sha256` (`src/`, `certify.jl`, `check.jl`); the core sources and
-environment (`code/julia/src`, `code/julia/Project.toml`, `code/julia/Manifest.toml`) are recorded under
-`core_sha256` as provenance only.
+No file is hash-pinned by its working-tree path; `src/ritz_points.jl` is deliberately outside
+`SOURCES` so adding coupled points leaves existing certificates' hashes valid.
 
 ## History
+
+- Added 18 coupled $n_0 = 10$ Ritz certificates (`src/RitzSeeds.jl`, 20-site Rayleigh–Ritz lower
+  bounds on $Z_{20}$, finite bridge $L \in \{6, 8\}$ where $\Delta_6, \Delta_8 \ge \Delta_{\mathrm{cert}}$):
+  12 tightened grid points (including $g = 1, h = 1/20$: $0.076338 \to 0.298751$) and 6 new
+  smaller-$h$ points ($h = 1/40$ for $g \ne 1$ plus $g = 1, h = 3/100$). All 30 original $n_0 = 6$
+  certificates kept every certified number identical to before (metadata refreshed via
+  `scripts/refresh_metadata.jl`).
 
 Migrated from `certificates/tfim_longitudinal/` and later tidied to the standard layout (the
 earlier audits, reports and migration records are in the git history). The certificates were
