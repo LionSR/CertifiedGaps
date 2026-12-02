@@ -1,15 +1,17 @@
 # Two-leg spin-1/2 Heisenberg ladder
 
-This module certifies uniform spectral gaps for the two-leg spin-1/2 Heisenberg ladder at rung couplings $J_\perp = 4$, $7/2$, $3$, $5/2$, and $163069/65536$ from verified complete spectra of rings of $2$, $4$, and $8$ rungs, computed entirely with the shared core pipeline (`CertifiedGaps.GapCertificates.certify_point`). Each certificate establishes a unique ground state and $\Delta_L \ge$ the bound below for every even $L \ge 4$ rungs. At $J_\perp = 2$ and $3/2$, every seed with $`n_0 \in \{2, 4\}`$ is rigorously rejected for all $\beta > 0$. The certificates are `results/certificate_J*.json` (one core certificate per coupling), the grid decisions and negative results are in [`results/suite.json`](results/suite.json), the route analysis is in [`IDEAS.md`](IDEAS.md), and the method and the failed perturbation route are documented in [`METHOD.md`](METHOD.md).
+This module certifies uniform spectral gaps for the two-leg spin-1/2 Heisenberg ladder at seven rung couplings: $J_\perp = 4$, $7/2$, $3$, $5/2$, $163069/65536$, $9/4$, and $17/8$. Each certificate establishes a unique ground state and $\Delta_L \ge$ the bound below for every even $L \ge 4$ rungs ($N = 8, 12, 16, \dots$ spins). The sharpest bounds at $J_\perp = 4, 7/2, 3, 5/2$ and the new bounds below the $n_0 = 4$ threshold at $J_\perp = 9/4$ and $17/8$ use **coupled seeds at $n_0 = 6$ rungs**: the complete verified 6-rung (12-spin) spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 12-rung (24-spin) ring (`CertifiedGaps.RitzBounds`), plus the verified 4-rung gap covering $L = 4$. The earlier complete-spectrum certificates at $n_0 = 4$ rungs (2, 4, and 8 rungs) remain certified and carry the seeds of the Lean 4 theorems. At $J_\perp = 2$ and $3/2$, every seed with $`n_0 \in \{2, 4\}`$ is rigorously rejected for all $\beta > 0$, and the coupled $n_0 = 6$ route fails at $J_\perp = 2$. See [`IDEAS.md`](IDEAS.md) and [`METHOD.md`](METHOD.md).
 
 | $J_\perp$ | seed $(n_0, \beta_0)$ | certified gap $\ge$ | lengths covered |
 |---|---|---:|---|
-| 4 | $(4, 2)$ | 1.102404333 | every even $L \ge 4$ rungs ($N = 8, 12, 16, \dots$ spins) |
-| 7/2 | $(4, 9/4)$ | 0.778648931 | every even $L \ge 4$ rungs |
-| 3 | $(4, 5/2)$ | 0.454189767 | every even $L \ge 4$ rungs |
-| 5/2 | $(4, 3)$ | 0.042434526 | every even $L \ge 4$ rungs |
+| 4 | $(6, 21/8)$, coupled | 1.460162199 | every even $L \ge 4$ rungs ($N = 8, 12, 16, \dots$ spins) |
+| 7/2 | $(6, 11/4)$, coupled | 1.101673502 | every even $L \ge 4$ rungs |
+| 3 | $(6, 25/8)$, coupled | 0.747042053 | every even $L \ge 4$ rungs |
+| 5/2 | $(6, 7/2)$, coupled | 0.388161529 | every even $L \ge 4$ rungs |
 | 163069/65536 | $(4, 3)$ | 0.001540056 | every even $L \ge 4$ rungs |
-| 2, 3/2 | none ($`n_0 \in \{2, 4\}`$ rejected for all $\beta$) | — | no certificate |
+| 9/4 | $(6, 4)$, coupled | 0.192585381 | every even $L \ge 4$ rungs |
+| 17/8 | $(6, 17/4)$, coupled | 0.061368059 | every even $L \ge 4$ rungs |
+| 2, 3/2 | none ($`n_0 \in \{2, 4\}`$ rejected for all $\beta$; coupled $n_0 = 6$ fails at $J_\perp = 2$) | — | no certificate |
 
 The gap column is the core interval bound `interval_bound_decimal` (`certified_gap_bound`, rounded down to nine digits); the exact rational chain bound of each certificate is listed below.
 
@@ -57,6 +59,21 @@ Each certified coupling has one core certificate `results/certificate_J<tag>.jso
 
 Asymmetric defect pairs where $\varepsilon_{\mathrm{s}}$ exceeds the symmetric diagonal threshold $\varepsilon_* \approx 0.12731$ (at $J_\perp \le 5/2$) are certified directly by the asymmetric two-purity recurrence.
 
+### Coupled seeds at $n_0 = 6$ rungs (24-spin doubled ring)
+
+By the coupling identity and reflection positivity at even $n_0 = 6$ ($P_{\mathrm{s}}(6, \beta) \le 1$), $P_\tau(12, \beta) \ge Z_{12}(2\beta)/Z_6(\beta)^4$, so `coupled_seed_bounds` needs only an upper bound on $Z_6(\beta_0)$ (complete verified 6-rung spectrum, 12 spins) and lower bounds on $Z_{12}(\beta_0)$ and $Z_{12}(2\beta_0)$. Those come from rigorous Rayleigh–Ritz upper bounds (`CertifiedGaps.RitzBounds.partial_ring_spectrum`) on the $16, 16, 10$ lowest levels of all 56 sparse real blocks with $|S^z| = 0, 1, 2$ of the 12-rung ring (24 spins; largest block dimension $104{,}006$), stored in `results/ritz_bounds_12_rungs_J*.json.gz` and pinned by SHA-256 in each certificate. Defects are padded by $10^{-9}$ (`padded_seed`). Each seed theorem covers every even $L \ge 6$ rungs, and the verified 4-rung gap (which exceeds every bound) covers $L = 4$.
+
+| $J_\perp$ | seed $(6, \beta_0)$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval $\Delta \ge$ | exact chain $\Delta >$ | verified $\Delta_4 \ge$ | 12-rung gap (Lanczos) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 4 | $(6, 21/8)$ | 0.002386904 | 0.009151258 | 1.460162199 | 1.458955457 | 3.150971 | 3.1375 |
+| 7/2 | $(6, 11/4)$ | 0.004884742 | 0.020156147 | 1.101673502 | 1.100521611 | 2.678408 | 2.6584 |
+| 3 | $(6, 25/8)$ | 0.011626252 | 0.037882341 | 0.747042053 | 0.746028389 | 2.217564 | 2.1863 |
+| 5/2 | $(6, 7/2)$ | 0.030028747 | 0.086862554 | 0.388161529 | 0.387709000 | 1.776851 | 1.7251 |
+| 9/4 | $(6, 4)$ | 0.052992760 | 0.127597248 | 0.192585381 | 0.192387399 | 1.568709 | 1.5005 |
+| 17/8 | $(6, 17/4)$ | 0.070505552 | 0.160444210 | 0.061368059 | 0.061321474 | 1.468968 | 1.3902 |
+
+Truncating the 12-rung Ritz bounds from $16/16/10$ to $8$ levels per block changes every bound above by less than $10^{-6}$. At $J_\perp = 2$, the actual 12-rung ground-energy mismatch $\delta(6) \approx 0.02126$ pushes the coupled defects to $(\varepsilon_{\mathrm{s}}, \varepsilon_\tau^{\mathrm{coupled}}) \approx (0.0938, 0.2039)$ near $\beta = 9/2$, outside the coupled admissibility region (see `IDEAS.md` and `METHOD.md`).
+
 ### Verification method
 
 For each coupling, `verified_ring_spectrum` encloses every eigenvalue of the $2$-, $4$-, and $8$-rung rings in blocks of charge, momentum $0 \le k \le \pi$, leg-exchange parity, and (at $S^z = 0$) flip parity, with exact multiplicities (91 blocks, largest 715, at 8 rungs); the lattice reflection makes every block a real symmetric matrix. `seed_bounds` turns them into defect enclosures for all 128 grid seeds $`n_0 \in \{2, 4\}`$, $\beta_0 = k/4$ ($k = 1, \dots, 64$), reusing the spectra, and each seed is classified as
@@ -78,30 +95,38 @@ From the repository root, in the core environment with one BLAS thread:
 export OPENBLAS_NUM_THREADS=1
 julia --project=code/julia -e 'using Pkg; Pkg.instantiate()'
 julia --project=code/julia code/models/heisenberg_ladder/certify.jl
+julia --project=code/julia code/models/heisenberg_ladder/certify.jl ritz
 julia --project=code/julia code/models/heisenberg_ladder/check.jl
 julia --project=code/julia code/models/heisenberg_ladder/check.jl --full
 julia --project=code/julia code/models/heisenberg_ladder/test/runtests.jl
 julia --project=code/julia code/models/heisenberg_ladder/scripts/audit.jl
 julia --project=code/julia code/models/heisenberg_ladder/scripts/replay_scans.jl
+julia --project=code/julia code/models/heisenberg_ladder/scripts/ritz_scan.jl
+julia --project=code/julia code/models/heisenberg_ladder/scripts/refresh_provenance.jl --verify 77b55881495a
 ```
 
 - `check.jl` (fast): model-local source hashes (`Results.verify_model_metadata`), exact frame and
-  RP identities, all grid decisions from the stored rational defects, the best seeds, each core
-  certificate with `check_point(...; spectra = false)` (the point's model, RP data, seed and
-  params, the Lean seed of `lean_points` at $J_\perp = 4$, RP, the exact chain and the interval
-  bound), the continuations, the coverage and witnesses of the all-$`\beta`$ exclusions
-  (`Exclusions.check_exclusion`), and the README claims (`CLAIMED_GAPS`), without spectra.
-- `check.jl --full`: also recomputes every verified spectrum, all 1,024 grid defect enclosures,
-  each certificate's seed (`check_point` with the fresh spectra), and every exclusion bound.
-- `certify.jl`: writes the five core certificates and `results/suite.json`.
+  RP identities, all $n_0 = 4$ grid decisions from the stored rational defects, the best seeds, each
+  $n_0 = 4$ core certificate with `check_point(...; spectra = false)`, the continuations, the
+  all-$`\beta`$ exclusions (`Exclusions.check_exclusion`), the README claims (`CLAIMED_GAPS`), and
+  for every coupled $n_0 = 6$ seed in `results/ritz_summary.json`, fresh 6-rung verified spectra
+  combined with the stored hash-pinned 12-rung Ritz bounds plus the verified 4-rung gap.
+- `check.jl --full`: also recomputes every verified spectrum of the $n_0 = 4$ suite (and every grid
+  defect and exclusion bound) and recomputes all six 12-rung Rayleigh–Ritz partial spectra from
+  scratch (~6.2 min per coupling on 1 ARM thread).
+- `certify.jl`: writes the $n_0 = 4$ suite (`certify.jl suite`) and the $n_0 = 6$ coupled
+  certificates (`certify.jl ritz`, reusing stored Ritz bounds unless `--fresh` is passed). The
+  committed $n_0 = 4$ results preserve every non-provenance value from upstream commit
+  `77b55881495a` via `scripts/refresh_provenance.jl`.
 - `scripts/audit.jl` and `scripts/replay_scans.jl`: the independent MPFR audit of the
-  $J_\perp = 4$ seed and the replay of the stored scans.
+  $J_\perp = 4$ $n_0 = 4$ seed and the replay of the stored scans.
 
-Measured CPU (user) times, Julia 1.12 on an Apple M5 with one BLAS thread, including start-up:
-`certify.jl` 76 s (121 s wall clock on a shared machine; 9–19 s per coupling, most of it the
-8-rung spectrum), `check.jl` 22 s, `check.jl --full` 75 s, `test/runtests.jl` 36 s,
-`scripts/audit.jl` 27 s, `scripts/replay_scans.jl` 7 s. Other jobs ran concurrently, so wall-clock times were up to twice as
-large.
+Measured times (Julia 1.12, `OPENBLAS_NUM_THREADS=1`): on a 2-core aarch64 Linux server, `check.jl`
+25 s (12.4 s suite + 12.4 s coupled seeds), `check.jl --full` 57 min (201 s suite + 3211 s coupled
+seeds), `test/runtests.jl` 57 s (68/68 assertions), and `certify.jl ritz` ~22 s with stored Ritz
+bounds (~6.2 min per coupling with `--fresh`). Earlier Apple M5 timings for the $n_0 = 4$ suite
+alone: `certify.jl` 76 s CPU, `check.jl` 22 s, `check.jl --full` 75 s, `scripts/audit.jl` 27 s,
+`scripts/replay_scans.jl` 7 s.
 
 The exploratory floating-point scans are regenerated per coupling by `scripts/scan.jl <J>`
 (`float_ring_spectrum`: unverified eigenvalues of the core symmetry blocks up to 10 rungs, about
@@ -132,12 +157,19 @@ extrapolated seed lengths are unchanged.
   directed-rounding MPFR partition sums and checks the exact trace moments $\mathrm{Tr} H = 0$
   and $\mathrm{Tr}(H^2)$ against the eigenvalue enclosures.
 - **Trusted base:** the two-purity doubling criterion with an internal cell reflection (proved in
-  `paper/` and formalized in `code/lean/` with the seeds as hypotheses) and IEEE binary64
-  round-to-nearest arithmetic with gradual underflow in OpenBLAS/LAPACK under the $\gamma_n$
-  rounding model, valid for any summation order and FMA.
+  `paper/` and formalized in `code/lean/` with the seeds as hypotheses), exact rational arithmetic,
+  `IntervalArithmetic` outward rounding, and IEEE binary64 round-to-nearest arithmetic with gradual
+  underflow in OpenBLAS/LAPACK under the $\gamma_n$ rounding model, valid for any summation order
+  and FMA (for both `VerifiedSpectra.verified_eigen` and `RitzBounds.ritz_upper_bounds`, with
+  $\gamma_{p+2}$ for sparse $MV$ and $\gamma_{N+2}$ for $V^\top W$ and $V^\top V$). LAPACK and
+  Lanczos (`KrylovKit`) accuracy is never trusted: poor vectors only weaken the bounds.
+- **Stored data in the fast check:** for the coupled $n_0 = 6$ seeds, `check.jl` re-derives the
+  defects from fresh 6-rung verified spectra and the hash-pinned 12-rung Ritz bounds; `--full`
+  recomputes the 12-rung Ritz bounds from the model as well.
 - **Floating-point only (labeled as such, never used in proofs):** everything under `results/scans/`
   (dense scans up to 10 rungs / 20 spins / $2^{20}$ states, their $\log Z$ grids and finite-ring
-  gaps, the threshold bisection, and the seed-scale extrapolation) and all timings.
+  gaps, the threshold bisection, and the seed-scale extrapolation), the 12-rung Lanczos gaps
+  reported in the table above, and all timings.
 
 ## Layout
 
@@ -145,27 +177,33 @@ Stored results live in [`data/models/heisenberg_ladder/`](../../../data/models/h
 this directory's `results/` is a relative symlink to that canonical location.
 
 ```text
-certify.jl, check.jl             certificate generator and verifier (fast or --full)
-METHOD.md                        frame, pipeline, perturbation analysis, and continuation
-src/HeisenbergLadder.jl          module entry point (model.jl, suite.jl)
-src/model.jl                     core RingModel in the leg-rotated frame, RP data, frame identities
-src/suite.jl                     grid classification, continuation, produce and check
-test/runtests.jl                 fast unit and verification tests
-scripts/audit.jl                 independent MPFR audit of the J⊥ = 4 seed
-scripts/                         exploratory floating-point scans and replay (not certificates)
-results/certificate_J*.json      core gap certificates (J4, J7_2, J3, J5_2, J163069_65536)
-results/suite.json               grid decisions, rejection witnesses, exclusions, continuations
-results/audit.json               output of scripts/audit.jl
-results/scan_replay.json         output of scripts/replay_scans.jl
-results/scans/                   floating-point scan data
+certify.jl, check.jl                         certificate generator and verifier (fast or --full)
+METHOD.md                                    frame, pipeline, perturbation analysis, coupled seeds
+src/HeisenbergLadder.jl                      module entry point (model.jl, suite.jl, RitzSeeds.jl)
+src/model.jl                                 core RingModel in leg-rotated frame, RP data, frame checks
+src/suite.jl                                 n₀ = 4 grid classification, continuation, produce/check
+src/RitzSeeds.jl                             n₀ = 6 coupled seeds from core RitzBounds, produce/check
+test/runtests.jl                             fast unit and verification tests
+scripts/audit.jl                             independent MPFR audit of the J⊥ = 4 n₀ = 4 seed
+scripts/ritz_scan.jl                         β₀ scan of coupled n₀ = 6 seeds and 8-level check
+scripts/refresh_provenance.jl                provenance-only metadata refresh for n₀ = 4 results
+scripts/                                     exploratory floating-point scans and replay (not certificates)
+results/certificate_J*.json                  n₀ = 4 core certificates (J4, J7_2, J3, J5_2, J163069_65536)
+results/certificate_J*_n0_6_beta_*.json      n₀ = 6 coupled certificates (J4, J7_2, J3, J5_2, J9_4, J17_8)
+results/ritz_bounds_12_rungs_J*.json.gz      24-spin Ritz bounds; hash-pinned by coupled certificates
+results/ritz_summary.json                    coupled-seed summary, hashes, and verified 4-rung gaps
+results/suite.json                           n₀ = 4 grid decisions, witnesses, exclusions, continuations
+results/audit.json                           output of scripts/audit.jl
+results/scan_replay.json                     output of scripts/replay_scans.jl
+results/scans/                               floating-point scan data
 ```
 
 Hash pinning: every result records by repository path the SHA-256 hashes of `src/`, `certify.jl`,
 and `check.jl` (`metadata.source_sha256`), and both checker modes require exactly this key set and
 every digest. The shared core and its environment (`code/julia/src`, `code/julia/Project.toml`,
 `code/julia/Manifest.toml`) are recorded under `metadata.core_sha256` as provenance only; `paper/` and
-`METHOD.md` are not hashed. The certificates are regenerated by `certify.jl` in about two
-minutes, so there are no layout exceptions.
+`METHOD.md` are not hashed. The hash-pinned data files are `results/ritz_bounds_12_rungs_J*.json.gz`
+(~6.2 min each to regenerate).
 
 ## History
 
@@ -192,3 +230,12 @@ model makes every block real; every grid decision, best seed, and exclusion is u
 defect bound decreased, and the interval gap bounds rose (old → new):
 $1.102404331 \to 1.102404333$, $0.778648930 \to 0.778648931$, $0.454189766 \to 0.454189767$,
 $0.042434525 \to 0.042434526$, $0.001540040 \to 0.001540056$.
+
+Coupled seeds at $n_0 = 6$ rungs (core `RitzBounds`, `coupled_seed_bounds`, verified 4-rung finite
+bridge) improved all four round couplings and certified two new couplings below the $n_0 = 4$
+threshold ($2.4882$): $\Delta_L \ge 1.460162199$ ($J_\perp = 4$), $1.101673502$ ($7/2$),
+$0.747042053$ ($3$), $0.388161529$ ($5/2$), $0.192585381$ ($9/4$), and $0.061368059$ ($17/8$),
+for every even $L \ge 4$ rungs. All $n_0 = 4$ certified numbers were kept unchanged via
+`scripts/refresh_provenance.jl` (only provenance hashes refreshed). At $J_\perp = 2$, the coupled
+$n_0 = 6$ route fails because $\delta(6) \approx 0.02126$ pushes $\varepsilon_{\mathrm{s}}$ above
+the coupled admissibility ceiling ($\approx 0.084$).

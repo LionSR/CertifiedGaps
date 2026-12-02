@@ -848,20 +848,21 @@
     "metadata": {
         "JSON3": "1.14.3",
         "source_sha256": {
-            "models/heisenberg_ladder/certify.jl": "c852220d6672e06b625c0f85886aa22342bc437e49320cad57e12905b7bf5727",
+            "models/heisenberg_ladder/certify.jl": "579b3348d48886f7ace4db4c3150e0624f53cc3656a4349f4fdac023ed82bc24",
             "models/heisenberg_ladder/src/model.jl": "463e4eafa89620323c10159a86bd378e83e0abde30da8652f575c4b8d0ef532f",
-            "models/heisenberg_ladder/src/HeisenbergLadder.jl": "655303c51c086e749ded0c528f0bf001db528cef0eea7878eaada74260bf2b37",
-            "models/heisenberg_ladder/src/suite.jl": "a868a01d4a55045cdcc91ce01cb8648c2894de478d33aa1b90b607ffdc3336f8",
-            "models/heisenberg_ladder/check.jl": "821c28e80654522d2125d42d86e015a7ae493979a43030de1386e880576ba198"
+            "models/heisenberg_ladder/src/RitzSeeds.jl": "d93c0fcaf56917c7f63782797b26a1bbd8cb99d04aaf998672f4d1319ae4393a",
+            "models/heisenberg_ladder/src/HeisenbergLadder.jl": "b4bc6f221d75a7b84c07696ad93bca8a9abcfa3b0f7f49102ad51a0e122f0a29",
+            "models/heisenberg_ladder/src/suite.jl": "d0d79086cf36c7a6bb4b5306aefd96c0b581c5cec989e83da77ad392bcfaf3cc",
+            "models/heisenberg_ladder/check.jl": "a5e565ad7145eda7ec3a81140eee9908cf6d33e3791b608353333059bc3e5c04"
         },
         "core_sha256": {
             "julia/src/ExactDiagonalization.jl": "521e0b95085eb898e62fd37a09342bb4d3ad5b8a010e5ee3f8290d07cee1805a",
             "julia/src/ReflectionPositivity.jl": "e8d5d3446f680f377bed27d0d9ba44dda8182b7c3055165b9b61701fe736040c",
             "julia/src/Recurrence.jl": "2dc12e517f9739e2064f5de119510c52caa0a2cfba53d0eb8b5d6c85e02f9729",
             "julia/src/RingModels.jl": "40bc01631c1f32b56436f13b4edc3b6572198724e8b4ca09939741003cd2bacd",
-            "julia/src/Seeds.jl": "3e2d5041103c7e6629f7a31a76ef381f9fcd40566b7872460793edfe433387d4",
+            "julia/src/Seeds.jl": "b3d279b067886bec760fb4c5710d7cb8f0bd2dfe15d3d32f67029850b4984c37",
             "julia/src/recurrence/map.jl": "bcd8ed97ed6701d6b030a8d834207b29276542993d1cb7f30d503bf430e43f61",
-            "julia/src/VerifiedSpectra.jl": "d2d939818290005048fa18accb1d4688d36e73f5ae54c2d4e97e55706384802d",
+            "julia/src/VerifiedSpectra.jl": "34a496d08c5980c0692a460dfbe7344cfac0e128168207a03d1cc28d02a6c21b",
             "julia/src/CertifiedMPO/GaugeSearch.jl": "96d9fcdcf031b5b84c502a7582ae5715022752276d3385db724143477b2eb4f5",
             "julia/src/CertifiedMPO/CertifiedMPO.jl": "1d57e931d6929a3fd143201862c2f079008f9b7fd8288f7b95b0c17e536ef9e0",
             "julia/src/CertifiedMPO/SchattenBridge.jl": "2300c4f86790906274adf9d50ac8bd43a7ef1ccbfc49e4a9aaafbbe2addc290f",
@@ -872,13 +873,14 @@
             "julia/src/Models.jl": "299d8bc7b0e377361276b26a99023e5a6130e73058639b0bdb13783b51855b2e",
             "julia/src/Purification.jl": "ea8a4b1a03a8a38b01d0289b06da72a8ea255e79287008ccf58456cfda9fadf3",
             "julia/src/ExactArithmetic.jl": "77feece9b1e56011667bd8241ff159864943433d2121f01f351dccefae769882",
-            "julia/src/GapCertificates.jl": "607be6eafe8ac46312e35c1adaebb63e0e98d3022f8cc678f7e59384949ac23e",
+            "julia/src/GapCertificates.jl": "107b72ed1e4870e26413911aefd842a7529fd9762b7aefcfb93f479d35f02746",
             "julia/src/Results.jl": "fbe920dfa26574a36bb8eb6ea277126a82a36f92d33925bdb474b0f1a2468dcf",
             "julia/src/CertifiedMPO/Products.jl": "5207b7d80375c538d531c67c699d048a0014409cf410425ffc633299959a9230",
             "julia/src/CertifiedMPO/Squaring.jl": "9e454f12d3149482d734f33d3a1f47b6c4dab21144329753cdd2826d05c5b03c",
             "julia/src/Exclusions.jl": "e04adc2f798497a47e087912dd21df57be73c5b6b6d5dec1069e1926092a7358",
             "julia/src/Spins.jl": "0474b313ac520bebeff4f986dc7bab369af04f8094640c2f68dd3832f2a962c9",
-            "julia/src/CertifiedGaps.jl": "c20ea38e4d4c87d2cdb4ccca7fc8e5e82bd1a8bc4fde3bb08bfa3014c3d08810",
+            "julia/src/CertifiedGaps.jl": "a1cfdc03eb960cf46738b6f3049d4dd2a05dc563b1322da7e8c3e7bbc3c47114",
+            "julia/src/RitzBounds.jl": "2f5292f8b0d7dc7bc8f27f96310b50cfdd3eee04f9995bf4a1041471ad704995",
             "julia/src/CertifiedMPO/ChargeBlocks.jl": "75304ed0190a6965a056bc24c042cd242afa097ceb1b8aef434e9bd46821b34c",
             "julia/src/CertifiedMPO/OperatorError.jl": "e13b4fa7c095cf278a77a0f4b36f15b94f6df3af73fa8ea658aa24b624884fd7",
             "julia/Manifest.toml": "422dd9dcc0c0257c0ccd5852c56a5bb43b214080ece90651b2ddd9209eff9b7f",
@@ -900,6 +902,12 @@
         "julia_threads": 1,
         "julia": "1.12.4",
         "IntervalArithmetic": "1.0.12",
-        "CertifiedGaps": "0.2.0"
+        "CertifiedGaps": "0.2.0",
+        "provenance_refresh": {
+            "utc": "2026-11-23T17:50:00.596",
+            "scope": "only source_sha256 and core_sha256 were rewritten; every other value, including the original run record, equals from_revision",
+            "script": "models/heisenberg_ladder/scripts/refresh_provenance.jl",
+            "from_revision": "77b55881495a059ed22123e4e85eaaa8c3faa422"
+        }
     }
 }

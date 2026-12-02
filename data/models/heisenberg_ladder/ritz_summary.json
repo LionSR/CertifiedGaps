@@ -1,0 +1,189 @@
+{
+    "format": "heisenberg-ladder-ritz-summary-v1",
+    "scope": "Coupled seeds at n0 = 6 rungs: complete verified spectrum of 12 spins, rigorous Rayleigh-Ritz lower bounds on Z of 24 spins (core RitzBounds)",
+    "rows": [
+        {
+            "eps_s": "298363//125000000",
+            "partial_spectrum_file": "results/ritz_bounds_12_rungs_J4.json.gz",
+            "interval_bound_decimal": 1.4601621997868053,
+            "gap_4_rungs_interval": [
+                "3150971//1000000",
+                "787743//250000"
+            ],
+            "seconds": 11.381263017654419,
+            "gap_lower_bound_decimal": 1.458955457,
+            "beta0": "21//8",
+            "partial_spectrum_sha256": "894a4d28a4f00991c4bb9ec5ec9243a421ddc0e02f2e5917a225063e2cdeace6",
+            "eps_t": "4575629//500000000",
+            "J": "4",
+            "gap_lower_bound": "1458955457//1000000000",
+            "lengths": "every even L >= 4 rungs: L >= 6 by the seed theorem, L = 4 by the enclosed gap of the 4-rung ring",
+            "sha256": "b66153baca787f087726466d952a930d4a468285067cbd89f6b60f8b9a1bbf71",
+            "file": "results/certificate_J4_n0_6_beta_21_8.json",
+            "n0": 6
+        },
+        {
+            "eps_s": "2442371//500000000",
+            "partial_spectrum_file": "results/ritz_bounds_12_rungs_J7_2.json.gz",
+            "interval_bound_decimal": 1.101673502344577,
+            "gap_4_rungs_interval": [
+                "334801//125000",
+                "2678409//1000000"
+            ],
+            "seconds": 1.680807113647461,
+            "gap_lower_bound_decimal": 1.100521611,
+            "beta0": "11//4",
+            "partial_spectrum_sha256": "5d0c7e8c75c15ca1874148d2ca219ec049588b54a5018615c921d6d0481550ee",
+            "eps_t": "20156147//1000000000",
+            "J": "7//2",
+            "gap_lower_bound": "1100521611//1000000000",
+            "lengths": "every even L >= 4 rungs: L >= 6 by the seed theorem, L = 4 by the enclosed gap of the 4-rung ring",
+            "sha256": "2d7ef181adb7aa7ca0c3ec1a81e93531e5cde8dda621ba24ebb69b1a22a74c06",
+            "file": "results/certificate_J7_2_n0_6_beta_11_4.json",
+            "n0": 6
+        },
+        {
+            "eps_s": "2906563//250000000",
+            "partial_spectrum_file": "results/ritz_bounds_12_rungs_J3.json.gz",
+            "interval_bound_decimal": 0.7470420533092328,
+            "gap_4_rungs_interval": [
+                "554391//250000",
+                "443513//200000"
+            ],
+            "seconds": 2.10074520111084,
+            "gap_lower_bound_decimal": 0.746028389,
+            "beta0": "25//8",
+            "partial_spectrum_sha256": "9fd9ae652a81a1c9d87ee0c523cbc5d71db4dce98b3ff4beb1078325c1b50715",
+            "eps_t": "37882341//1000000000",
+            "J": "3",
+            "gap_lower_bound": "746028389//1000000000",
+            "lengths": "every even L >= 4 rungs: L >= 6 by the seed theorem, L = 4 by the enclosed gap of the 4-rung ring",
+            "sha256": "90ded8de51e4746337cc649a5e943054cb0a5135a737390a9def5ee36481e873",
+            "file": "results/certificate_J3_n0_6_beta_25_8.json",
+            "n0": 6
+        },
+        {
+            "eps_s": "30028747//1000000000",
+            "partial_spectrum_file": "results/ritz_bounds_12_rungs_J5_2.json.gz",
+            "interval_bound_decimal": 0.388161529893856,
+            "gap_4_rungs_interval": [
+                "1776851//1000000",
+                "444213//250000"
+            ],
+            "seconds": 1.785351037979126,
+            "gap_lower_bound_decimal": 0.387709,
+            "beta0": "7//2",
+            "partial_spectrum_sha256": "06049b0af80a6b731ef8b16f503e235f5149507b9793d4e0a694375e1326c75b",
+            "eps_t": "43431277//500000000",
+            "J": "5//2",
+            "gap_lower_bound": "387709//1000000",
+            "lengths": "every even L >= 4 rungs: L >= 6 by the seed theorem, L = 4 by the enclosed gap of the 4-rung ring",
+            "sha256": "b724512d5bf6206322cc419cfd7101dd43f2f3f93bf1052a1b57e0e1b7c9b073",
+            "file": "results/certificate_J5_2_n0_6_beta_7_2.json",
+            "n0": 6
+        },
+        {
+            "eps_s": "1324819//25000000",
+            "partial_spectrum_file": "results/ritz_bounds_12_rungs_J9_4.json.gz",
+            "interval_bound_decimal": 0.19258538170891287,
+            "gap_4_rungs_interval": [
+                "1568709//1000000",
+                "156871//100000"
+            ],
+            "seconds": 2.140471935272217,
+            "gap_lower_bound_decimal": 0.192387399,
+            "beta0": "4//1",
+            "partial_spectrum_sha256": "9619eba5c6e9834308a4ac10a0ac47b21ecb94aae3644605a691db0e385a4f8d",
+            "eps_t": "1993707//15625000",
+            "J": "9//4",
+            "gap_lower_bound": "192387399//1000000000",
+            "lengths": "every even L >= 4 rungs: L >= 6 by the seed theorem, L = 4 by the enclosed gap of the 4-rung ring",
+            "sha256": "d606b0b1d296aa4bec01afe9d7fc0080c8ed6da696e0d6fdb4df817653fe758e",
+            "file": "results/certificate_J9_4_n0_6_beta_4.json",
+            "n0": 6
+        },
+        {
+            "eps_s": "4406597//62500000",
+            "partial_spectrum_file": "results/ritz_bounds_12_rungs_J17_8.json.gz",
+            "interval_bound_decimal": 0.061368059145578836,
+            "gap_4_rungs_interval": [
+                "183621//125000",
+                "1468969//1000000"
+            ],
+            "seconds": 1.7804169654846191,
+            "gap_lower_bound_decimal": 0.061321474,
+            "beta0": "17//4",
+            "partial_spectrum_sha256": "80cff166fa8f63998aa830d999877890d1ff2a806f8dbf73e45a09bd1ce877d2",
+            "eps_t": "16044421//100000000",
+            "J": "17//8",
+            "gap_lower_bound": "30660737//500000000",
+            "lengths": "every even L >= 4 rungs: L >= 6 by the seed theorem, L = 4 by the enclosed gap of the 4-rung ring",
+            "sha256": "91dc1f8ef052f9d1e260d7b194487c575b5a24bd9802c8ad4911dd346eb9b988",
+            "file": "results/certificate_J17_8_n0_6_beta_17_4.json",
+            "n0": 6
+        }
+    ],
+    "metadata": {
+        "JSON3": "1.14.3",
+        "source_sha256": {
+            "models/heisenberg_ladder/certify.jl": "579b3348d48886f7ace4db4c3150e0624f53cc3656a4349f4fdac023ed82bc24",
+            "models/heisenberg_ladder/src/model.jl": "463e4eafa89620323c10159a86bd378e83e0abde30da8652f575c4b8d0ef532f",
+            "models/heisenberg_ladder/src/RitzSeeds.jl": "d93c0fcaf56917c7f63782797b26a1bbd8cb99d04aaf998672f4d1319ae4393a",
+            "models/heisenberg_ladder/src/HeisenbergLadder.jl": "b4bc6f221d75a7b84c07696ad93bca8a9abcfa3b0f7f49102ad51a0e122f0a29",
+            "models/heisenberg_ladder/src/suite.jl": "d0d79086cf36c7a6bb4b5306aefd96c0b581c5cec989e83da77ad392bcfaf3cc",
+            "models/heisenberg_ladder/check.jl": "a5e565ad7145eda7ec3a81140eee9908cf6d33e3791b608353333059bc3e5c04"
+        },
+        "KrylovKit": "0.10.4",
+        "core_sha256": {
+            "julia/src/ExactDiagonalization.jl": "521e0b95085eb898e62fd37a09342bb4d3ad5b8a010e5ee3f8290d07cee1805a",
+            "julia/src/ReflectionPositivity.jl": "e8d5d3446f680f377bed27d0d9ba44dda8182b7c3055165b9b61701fe736040c",
+            "julia/src/Recurrence.jl": "2dc12e517f9739e2064f5de119510c52caa0a2cfba53d0eb8b5d6c85e02f9729",
+            "julia/src/RingModels.jl": "40bc01631c1f32b56436f13b4edc3b6572198724e8b4ca09939741003cd2bacd",
+            "julia/src/Seeds.jl": "b3d279b067886bec760fb4c5710d7cb8f0bd2dfe15d3d32f67029850b4984c37",
+            "julia/src/recurrence/map.jl": "bcd8ed97ed6701d6b030a8d834207b29276542993d1cb7f30d503bf430e43f61",
+            "julia/src/VerifiedSpectra.jl": "34a496d08c5980c0692a460dfbe7344cfac0e128168207a03d1cc28d02a6c21b",
+            "julia/src/CertifiedMPO/GaugeSearch.jl": "96d9fcdcf031b5b84c502a7582ae5715022752276d3385db724143477b2eb4f5",
+            "julia/src/CertifiedMPO/CertifiedMPO.jl": "1d57e931d6929a3fd143201862c2f079008f9b7fd8288f7b95b0c17e536ef9e0",
+            "julia/src/CertifiedMPO/SchattenBridge.jl": "2300c4f86790906274adf9d50ac8bd43a7ef1ccbfc49e4a9aaafbbe2addc290f",
+            "julia/src/recurrence/rational.jl": "2200190e83ddfca094cdbf41b0c959c4254c9244b361fc0ee647b1a7ea2a49f7",
+            "julia/src/CertifiedMPO/AdjointTrace.jl": "38f76a39b09196e1b1cd3d5fc754945e998c2b570d3ae277bd57765396908892",
+            "julia/src/CertifiedMPO/Norms.jl": "6aa188bc7a1725a51e7dd0806b7f0565ac434e5bfc6aba84e5dfdce73d749f8d",
+            "julia/src/CertifiedMPO/MPOAlgebra.jl": "e6da21eb0db582018d480677a4e8cb85e501277259c79d6035cea60f5c58811d",
+            "julia/src/Models.jl": "299d8bc7b0e377361276b26a99023e5a6130e73058639b0bdb13783b51855b2e",
+            "julia/src/Purification.jl": "ea8a4b1a03a8a38b01d0289b06da72a8ea255e79287008ccf58456cfda9fadf3",
+            "julia/src/ExactArithmetic.jl": "77feece9b1e56011667bd8241ff159864943433d2121f01f351dccefae769882",
+            "julia/src/GapCertificates.jl": "107b72ed1e4870e26413911aefd842a7529fd9762b7aefcfb93f479d35f02746",
+            "julia/src/Results.jl": "fbe920dfa26574a36bb8eb6ea277126a82a36f92d33925bdb474b0f1a2468dcf",
+            "julia/src/CertifiedMPO/Products.jl": "5207b7d80375c538d531c67c699d048a0014409cf410425ffc633299959a9230",
+            "julia/src/CertifiedMPO/Squaring.jl": "9e454f12d3149482d734f33d3a1f47b6c4dab21144329753cdd2826d05c5b03c",
+            "julia/src/Exclusions.jl": "e04adc2f798497a47e087912dd21df57be73c5b6b6d5dec1069e1926092a7358",
+            "julia/src/Spins.jl": "0474b313ac520bebeff4f986dc7bab369af04f8094640c2f68dd3832f2a962c9",
+            "julia/src/CertifiedGaps.jl": "a1cfdc03eb960cf46738b6f3049d4dd2a05dc563b1322da7e8c3e7bbc3c47114",
+            "julia/src/RitzBounds.jl": "2f5292f8b0d7dc7bc8f27f96310b50cfdd3eee04f9995bf4a1041471ad704995",
+            "julia/src/CertifiedMPO/ChargeBlocks.jl": "75304ed0190a6965a056bc24c042cd242afa097ceb1b8aef434e9bd46821b34c",
+            "julia/src/CertifiedMPO/OperatorError.jl": "e13b4fa7c095cf278a77a0f4b36f15b94f6df3af73fa8ea658aa24b624884fd7",
+            "julia/Manifest.toml": "422dd9dcc0c0257c0ccd5852c56a5bb43b214080ece90651b2ddd9209eff9b7f",
+            "julia/src/CertifiedMPO/PolynomialBounds.jl": "7acd92b77ef6bf1c22322a93bc33ff1eae741f5cd0f43330f47a6c632ab3ec4a",
+            "julia/Project.toml": "f9426a1bf9b3fb43b7d0efd3ff8ae1d603fe6354befce98fca4a41be195bc0ed",
+            "julia/src/CertifiedMPO/PositiveBounds.jl": "8921e7de4f45a27260dfc22e00719b06651674fc3dd792d6580e294b5fd68382",
+            "julia/src/recurrence/certified.jl": "3ea9426f0a87aed65cbd66f65d442c88437be11056aeb55b386c3b80eb9527e8"
+        },
+        "status": "certified",
+        "certified": true,
+        "blas_threads": 1,
+        "config": {
+            "charges": [
+                0,
+                1,
+                2
+            ],
+            "model": "heisenberg_ladder",
+            "n0": 6
+        },
+        "created_utc": "2026-11-23T17:49:53.673",
+        "julia_threads": 1,
+        "julia": "1.12.7",
+        "IntervalArithmetic": "1.0.12",
+        "CertifiedGaps": "0.2.0"
+    }
+}
