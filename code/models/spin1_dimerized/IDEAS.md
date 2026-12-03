@@ -56,3 +56,31 @@ with the odd seed passed as `positive_transfer`, $\Delta_L \ge 0.218793170$ ($\d
 local dihedral projectors and enclosure were removed. Without a lattice-reflection reduction the
 core's 6-cell blocks include complex ones of dimension $11{,}596$, so the run takes 109 min and
 a 22 GB peak footprint (17 min before), and the $\delta = 7/10$ bound is about $10^{-6}$ looser.
+
+## Coupled odd seed at $\delta = 9/10$ (route memo, 2026-12-03)
+
+The $\delta = 9/10$ certificate uses $n_0 = 2$ cells, although the floating-point scan
+(`results/scan_d9.json`) finds the direct odd seed $(3, 19/4)$ with a bound near $0.891$. The
+direct seed needs the complete verified spectrum of the 6-cell ring ($9^6 = 531{,}441$ states,
+real blocks up to $11{,}596$, 7–10 GB as for $\delta = 7/10$), beyond a 3.5 GB budget.
+
+- **Route A (chosen): coupled seed at $n_0 = 3$.** The core `coupled_seed_bounds` needs the
+  complete verified spectrum of the 3-cell ring (729 states) and only lower bounds on
+  $Z_6(\beta_0)$ and $Z_6(2\beta_0)$, which rigorous Rayleigh–Ritz upper bounds on the lowest
+  levels of the sparse 6-cell blocks give (core `RitzBounds.partial_ring_spectrum`; memory is a
+  few Lanczos vectors per block). The coupled thermal defect is
+  $1 - Z_6(2\beta_0)/Z_3(\beta_0)^4 \approx \varepsilon_\tau + 2\varepsilon_{\mathrm{s}}$; its bound
+  $P_{\mathrm{s}}(3, \beta_0) \le 1$ holds for the odd length because the cell transfer operator
+  is positive, $X_\beta = K K^* \ge 0$ (the same `positive_transfer` reference as $\delta = 7/10$).
+  With the scan's exact defects, $\varepsilon_\tau^{\mathrm{coupled}} = 1 - (1 - \varepsilon_\tau)(1 -
+  \varepsilon_{\mathrm{s}})^2$ gives a float estimate of $0.747$ at $\beta_0 = 9/2$ (versus $0.5288$),
+  if the Ritz bounds capture the one-triplet band (18 states near $E_0 + 1.8$, weight
+  $\approx 18 e^{-8}$ at $\beta_0 = 9/2$). Cost: the 6-cell blocks once (sparse), a handful of
+  Lanczos levels per block in the sectors $|q| \le 2$, and the ground level elsewhere.
+  The seed covers every even $L \ge 4$; the ring $L = 2$ (81 states) is bridged by its verified
+  gap, as in `two_leg_tfim`, so the row keeps $L_0 = 2$.
+- **Route B: direct seed $(3, 19/4)$.** Better bound ($0.891$), but needs an upper bound on
+  $Z_6$ as well, i.e. all $531{,}441$ levels; not feasible in the budget.
+- **Route C: $n_0 = 4$ cells.** The 8-cell ring has $9^8 \approx 4.3 \times 10^7$ states; even
+  partial Lanczos on its blocks exceeds the budget. Not pursued.
+- **$\delta = 7/10$ and below.** Already at $n_0 = 3$; a larger seed needs 8 cells (Route C).
