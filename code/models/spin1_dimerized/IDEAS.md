@@ -38,25 +38,6 @@ whereas $n_0 = 4$ cells would require a $16$-spin ring ($3^{16} = 43{,}046{,}721
    $\delta$, but deriving explicit finite-temperature remainder bounds is not needed to certify
    $\delta = 9/10$ and $\delta = 7/10$.
 
-## Outcome
-
-Combining Route 1 and Route 2 certified $\delta = 9/10$ at the even seed $(n_0, \beta_0) = (2, 7/2)$
-($\Delta_L \ge 0.528801949327$ for even $L \ge 2$ cells) and $\delta = 7/10$ at the odd seed
-$(n_0, \beta_0) = (3, 17/4)$ ($\Delta_L \ge 0.218794169839$ for even $L \ge 3$ cells), using exact
-integer dihedral projectors across all 79 blocks of the 12-spin ring (`METHOD.md`). Within the
-6-cell ($12$-spin) ring cap, $\delta = 3/5$ and $\delta = 1/2$ do not yet reach the admissible
-region; finite-size energy-defect extrapolations place their first admissible seeds near $n_0 \approx 5$
-and $n_0 \approx 7$ cells ($20\text{--}28$ spins).
-
-**Update (core consolidation).** Route 2 is now the shared core pipeline for both points: the
-cell ring in the $S^z$ basis with spin $b$ rotated by $\pi$ about $y$ is reflection positive with
-the cell swap and conserves the cell charge $z_a - z_b$, so `certify_gap` splits it into charge,
-momentum and flip-parity blocks and certifies $\Delta_L \ge 0.528802288$ ($\delta = 9/10$) and,
-with the odd seed passed as `positive_transfer`, $\Delta_L \ge 0.218793170$ ($\delta = 7/10$). The
-local dihedral projectors and enclosure were removed. Without a lattice-reflection reduction the
-core's 6-cell blocks include complex ones of dimension $11{,}596$, so the run takes 109 min and
-a 22 GB peak footprint (17 min before), and the $\delta = 7/10$ bound is about $10^{-6}$ looser.
-
 ## Coupled odd seed at $\delta = 9/10$ (route memo, 2026-12-03)
 
 The $\delta = 9/10$ certificate uses $n_0 = 2$ cells, although the floating-point scan
@@ -84,3 +65,31 @@ real blocks up to $11{,}596$, 7–10 GB as for $\delta = 7/10$), beyond a 3.5 GB
 - **Route C: $n_0 = 4$ cells.** The 8-cell ring has $9^8 \approx 4.3 \times 10^7$ states; even
   partial Lanczos on its blocks exceeds the budget. Not pursued.
 - **$\delta = 7/10$ and below.** Already at $n_0 = 3$; a larger seed needs 8 cells (Route C).
+
+## Outcome
+
+Combining Route 1 and Route 2 certified $\delta = 9/10$ at the even seed $(n_0, \beta_0) = (2, 7/2)$
+($\Delta_L \ge 0.528801949327$ for even $L \ge 2$ cells) and $\delta = 7/10$ at the odd seed
+$(n_0, \beta_0) = (3, 17/4)$ ($\Delta_L \ge 0.218794169839$ for even $L \ge 3$ cells), using exact
+integer dihedral projectors across all 79 blocks of the 12-spin ring (`METHOD.md`). Within the
+6-cell ($12$-spin) ring cap, $\delta = 3/5$ and $\delta = 1/2$ do not yet reach the admissible
+region; finite-size energy-defect extrapolations place their first admissible seeds near $n_0 \approx 5$
+and $n_0 \approx 7$ cells ($20\text{--}28$ spins).
+
+**Update (core consolidation).** Route 2 is now the shared core pipeline for both points: the
+cell ring in the $S^z$ basis with spin $b$ rotated by $\pi$ about $y$ is reflection positive with
+the cell swap and conserves the cell charge $z_a - z_b$, so `certify_gap` splits it into charge,
+momentum and flip-parity blocks and certifies $\Delta_L \ge 0.528802288$ ($\delta = 9/10$) and,
+with the odd seed passed as `positive_transfer`, $\Delta_L \ge 0.218793170$ ($\delta = 7/10$). The
+local dihedral projectors and enclosure were removed. Without a lattice-reflection reduction the
+core's 6-cell blocks include complex ones of dimension $11{,}596$, so the run takes 109 min and
+a 22 GB peak footprint (17 min before), and the $\delta = 7/10$ bound is about $10^{-6}$ looser.
+
+**Update (coupled odd seeds, 2026-12-03).** Route A works: the Rayleigh–Ritz bounds of the
+6-cell ring take about 2 min and 1.5 GB per point and lose nothing visible against the
+floating-point complete spectrum. Certified: $\delta = 9/10$ at $(3, 9/2)$ with
+$\Delta_L \ge 0.747441721$ (from $0.528802288$), and the new point $\delta = 4/5$ at $(3, 33/8)$
+with $\Delta_L \ge 0.330780087$, both for every even $L \ge 2$ cells with the verified
+2-cell gap as bridge. At $\delta = 7/10$ a coupled seed is not useful: with the stored direct
+defects, $\varepsilon_\tau + 2\varepsilon_{\mathrm{s}} \approx 0.28$ is outside the admissible region
+(estimate, not run).

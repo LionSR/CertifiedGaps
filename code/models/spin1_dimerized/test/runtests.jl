@@ -128,3 +128,45 @@ end
     @test rejects(c -> delete!(c["model"], "reflection"))
     @test rejects(c -> (h = c["metadata"]["source_sha256"]; h[first(keys(h))] = repeat("0", 64)))
 end
+
+# The coupled seeds n₀ = 3 (δ = 9/10, 4/5): the stored certificates against the stored Ritz
+# bounds of the 6-cell ring and a fresh 3-cell spectrum (check.jl --full recomputes the Ritz
+# bounds), the finite bridge, and tampering (δ = 9/10), including with the pinned partial spectrum.
+@testset "Coupled seed" begin
+    paths = D.ritz_result_paths()
+    @test basename.(paths) == ["certificate_d8_n3.json", "certificate_d9_n3.json"]
+    for p in paths
+        @test D.check_ritz(p)["gap_lower_bound"] == read_result(p)["gap_lower_bound"]
+    end
+    path = D.ritz_certificate_path(9 // 10)
+    original = read_result(path)
+    r = D.check_ritz(path)
+    @test r["gap_lower_bound"] == original["gap_lower_bound"]
+    @test r["defect_s_upper"] <= parse_rational(original["seed"]["eps_s"])
+    @test r["defect_t_upper"] <= parse_rational(original["seed"]["eps_t"])
+    s = original["seed"]
+    @test s["route"] == "coupled" && s["positive_transfer"] == D.POSITIVE_TRANSFER
+    @test [b["L"] for b in original["finite_bridge"]] == D.BRIDGE_LENGTHS
+    # The bridged 2-cell gap against dense floating-point ED of the physical 4-spin ring.
+    E = eigvals(Symmetric(Float64.(physical_ring(9 // 10, 2))))
+    @test abs(E[2] - E[1] - only(original["finite_bridge"])["gap_lower_decimal"]) < 1e-9
+    function rejects(edit!)
+        cert = deepcopy(original)
+        edit!(cert)
+        tmp = joinpath(mktempdir(), basename(path))
+        write_result(tmp, cert)
+        try
+            D.check_ritz(tmp)
+            return false
+        catch err
+            return err isa ErrorException
+        end
+    end
+    halve(x) = string(parse_rational(x) / 2)
+    @test rejects(c -> c["seed"]["eps_t"] = halve(c["seed"]["eps_t"]))
+    @test rejects(c -> c["seed"]["beta0"] = "4")
+    @test rejects(c -> c["gap_lower_bound"] = halve(c["gap_lower_bound"]))
+    @test rejects(c -> c["partial_spectrum"]["sha256"] = repeat("0", 64))
+    @test rejects(c -> c["finite_bridge"][1]["gap_lower"] = "1//100")
+    @test rejects(c -> delete!(c["seed"], "positive_transfer"))
+end

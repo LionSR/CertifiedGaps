@@ -1,17 +1,24 @@
 # Dimerized spin-1 Heisenberg ring
 
-**Certified at $\delta = 9/10$ and $\delta = 7/10$** by the shared core pipeline
-(`GapCertificates.certify_point`): a unique ground state and $\Delta_L \ge 0.528802288$ for every
-even ring of $L \ge 2$ two-spin cells at $\delta = 9/10$, and $\Delta_L \ge 0.218793401$ for every
-even $L \ge 3$ cells at $\delta = 7/10$ (interval bounds; the exact rational chain bounds are
-$0.528349759$ and $0.218607065$). The odd seed $n_0 = 3$ at $\delta = 7/10$ is valid because the
-cell transfer operator factors as $X_\beta = K K^* \ge 0$. Derivations and the audit are in
+**Certified at $\delta = 9/10$, $4/5$ and $7/10$** by the shared core pipeline
+(`GapCertificates.certify_point`): a unique ground state and $\Delta_L \ge 0.747441721$ for every
+even ring of $L \ge 2$ two-spin cells at $\delta = 9/10$, $\Delta_L \ge 0.330780087$ for every even
+$L \ge 2$ at $\delta = 4/5$, and $\Delta_L \ge 0.218793401$ for every even $L \ge 3$ cells at
+$\delta = 7/10$ (interval bounds; exact rational chain bounds below). All three use the odd seed
+$n_0 = 3$, which is valid because the cell transfer operator factors as $X_\beta = K K^* \ge 0$; at
+$\delta = 9/10$ and $4/5$ it is a **coupled seed**: the complete verified spectrum of the 3-cell
+ring and rigorous Rayleigh–Ritz lower bounds on the partition functions of the 6-cell ring (core
+`RitzBounds`), plus the verified gap of the 2-cell ring. Derivations and the audit are in
 [`METHOD.md`](METHOD.md); the route memo is in [`IDEAS.md`](IDEAS.md).
 
 | parameter | seed $(n_0\text{ cells}, \beta_0)$ | certified gap $\ge$ | lengths covered |
 |---|---|---:|---|
-| $\delta = 9/10$ | $(2, 7/2)$ | $0.528802288$ (chain: $0.528349759$) | every even $L \ge 2$ cells ($N = 2L$ spins) |
+| $\delta = 9/10$ | $(3, 9/2)$, coupled + bridge $L = 2$ | $0.747441721$ (chain: $0.746737788$) | every even $L \ge 2$ cells ($N = 2L$ spins) |
+| $\delta = 4/5$ | $(3, 33/8)$, coupled + bridge $L = 2$ | $0.330780087$ (chain: $0.330396123$) | every even $L \ge 2$ cells |
 | $\delta = 7/10$ | $(3, 17/4)$ | $0.218793401$ (chain: $0.218607065$) | every even $L \ge 3$ cells |
+
+The earlier $\delta = 9/10$ certificate with the seed $(2, 7/2)$, $\Delta_L \ge 0.528802288$, is
+kept: it carries the seeds of the Lean 4 theorem.
 
 ## Model
 
@@ -69,10 +76,13 @@ positive. The $\delta = 7/10$ certificate passes this reference to the core as
 
 | $\delta$ | seed | $\varepsilon_{\mathrm{s}} \ge 1 - P_{\mathrm{s}}(n_0, \beta_0)$ | $\varepsilon_\tau \ge 1 - P_\tau(2n_0, \beta_0)$ | interval bound | exact chain bound | 12-spin ED gap |
 |---|---|---|---|---:|---:|---:|
-| $9/10$ | $(2, 7/2)$ | `49715646642544//10^15` | `32054414033594//10^15` | $0.528802288$ | `528349759//10^9` | $1.7627$ |
+| $9/10$ | $(3, 9/2)$, coupled | `3549167357471//10^15` | `14585244818580//10^15` | $0.747441721$ | `746737788//10^9` | $1.7627$ |
+| $4/5$ | $(3, 33/8)$, coupled | `30420755357915//10^15` | `86189655411486//10^15` | $0.330780087$ | `330396123//10^9` | $1.5177$ |
+| $9/10$ | $(2, 7/2)$ (Lean seeds) | `49715646642544//10^15` | `32054414033594//10^15` | $0.528802288$ | `528349759//10^9` | $1.7627$ |
 | $7/10$ | $(3, 17/4)$ | `117195681829365//10^15` | `48363910725858//10^15` | $0.218793401$ | `218607065//10^9` | $1.2659$ |
 
-Each certificate `results/certificate_d<d>.json` stores both rigorous bounds: the
+Each certificate `results/certificate_d<d>.json` and `results/certificate_d<d>_n3.json`
+stores both rigorous bounds: the
 outward-rounded interval bound `certified_gap_bound(εₛ, εₜ, β₀)` (`interval_bound_decimal`, the
 headline value, rounded down here) and the exact rational chain bound $\Delta_L >$
 `gap_lower_bound`. At $\delta = 9/10$ the seed defects are below the values hardcoded in
@@ -80,9 +90,27 @@ headline value, rounded down here) and the exact rational chain bound $\Delta_L 
 $\varepsilon_\tau \le 0.03206$; read with `GapCertificates.lean_points` and checked by
 `check.jl`); the $\delta = 7/10$ point is proved in Lean 4 from the odd seed $n_0 = 3$ (the transfer operator factors as $X_\beta = K K^* \succeq 0$, `Leaderboard.OddSeed.Dimerized`), theorem `Leaderboard.Records.SpinOneDimerized.delta_7_10`. Each certificate records its point as
 `params` (`"delta"`).
-The 12-spin ED gaps are floating-point references. At $\delta = 4/5$ the scan also finds an
-admissible seed $(3, 17/4)$ with $\approx 0.5447$; $\delta = 3/5$ and $1/2$ need estimated seeds of
-$n_0 \approx 5$ and $7$ cells.
+The 12-spin ED gaps are floating-point references (Lanczos values of the 6-cell ring at
+$\delta = 4/5$). $\delta = 3/5$ and $1/2$ need estimated seeds of $n_0 \approx 5$ and $7$ cells.
+
+**Coupled seeds** (`results/certificate_d9_n3.json`, `certificate_d8_n3.json`). The direct
+seed $n_0 = 3$ needs the complete spectrum of the 6-cell ring ($9^6 = 531{,}441$ states, a 10 GB
+peak for $\delta = 7/10$). The core `coupled_seed_bounds` instead bounds
+```math
+1 - P_{\mathrm{s}}(3, \beta_0) \le 1 - \frac{Z_6(\beta_0)^-}{Z_3(\beta_0)^2}, \qquad
+1 - P_\tau(6, \beta_0) \le 1 - \frac{Z_6(2\beta_0)^-}{Z_3(\beta_0)^4},
+```
+from the complete verified spectrum of the 3-cell ring and lower bounds $Z_6^-$ from rigorous
+Rayleigh–Ritz upper bounds on the lowest levels of all 53 real blocks of the 6-cell ring (6
+levels for physical $|S^z| \le 1$, 3 for $|S^z| = 2$, 1 otherwise; stored in
+`results/partial_d<d>_L6.json` and pinned by SHA-256). The second bound uses
+$P_{\mathrm{s}}(3, \beta_0) \le 1$, which holds for the odd length because $X_\beta \ge 0$ (the
+`positive_transfer` reference). The stored defects are raised by $10^{-8}$ so that a fresh
+3-cell enclosure (whose radii vary from run to run) stays below them. The seeds cover every
+even $L \ge 4$; the verified gap of the 2-cell ring (`finite_bridge`: $\ge 1.7771$ at
+$\delta = 9/10$, $\ge 1.5784$ at $4/5$) covers $L = 2$. $\beta_0$ is the best point of
+`scripts/ritz_scan.jl` on a $1/16$ grid (`results/ritz_scan_d<d>.json`). At $\delta = 9/10$ the
+direct seed $(3, 19/4)$ would give $\approx 0.891$; the coupling costs the difference.
 
 ## Reproduce
 
@@ -128,11 +156,19 @@ keys `epsilon_s`, `epsilon_t`) and are to be regenerated later with the loop abo
   IntervalArithmetic, and the core code that `check.jl` reruns. Provenance:
   `Results.model_metadata` records `src/`, `certify.jl` and `check.jl` (enforced by
   `verify_model_metadata`) and the core with its environment (provenance only).
+- **Coupled seeds (rigorous):** the Rayleigh–Ritz bounds (`RitzBounds.ritz_upper_bounds`:
+  Lanczos vectors are only a trial basis; the Gram and projected matrices are formed in
+  `Float64` with a priori $\gamma$-type rounding bounds and the exact block error, so
+  non-convergence costs accuracy, never rigor), Cauchy interlacing, the exact block
+  multiplicities, the interval sums `log_partition_lower`, and the verified 2-cell gap
+  (`spectral_gap_enclosure`). The fast `check.jl` reruns the coupling from a fresh 3-cell
+  spectrum and the stored Ritz bounds (SHA-256 pinned); `check.jl --full` recomputes the Ritz
+  bounds as well.
 - **Analytic input:** the odd seed $n_0 = 3$ rests on the $X_\beta = K K^* \ge 0$ argument in
   `METHOD.md`, recorded as the certificate's `positive_transfer` reference, not on a computer
   check.
-- **Floating point only:** the $\beta_0$ scans (core `float_ring_spectrum`), the 12-spin
-  reference gaps, and the seed-size extrapolations for $`\delta \in \{3/5, 1/2\}`$.
+- **Floating point only:** the $\beta_0$ scans (core `float_ring_spectrum`; `ritz_scan.jl`
+  evaluates rigorous bounds but only to choose $\beta_0$), the 12-spin reference gaps, and the seed-size extrapolations for $`\delta \in \{3/5, 1/2\}`$.
 
 ## Layout
 
@@ -144,13 +180,19 @@ this directory's `results/` is a relative symlink to that canonical location.
 - `src/DimerizedCertificate.jl`: the model in the certificate frame with its lattice
   reflection, the physical cell model and frame unitary, RP factors, certified points, the
   `positive_transfer` reference, the Lean seed lookup, and `certify` / `check` (the core
-  `certify_point` / `check_point` at a point).
+  `certify_point` / `check_point` at a point); for the coupled points `RITZ_POINTS`,
+  `ritz_levels`, `doubled_ring_bounds`, `finite_bridge`, `certify_ritz` and `check_ritz`.
 - `scripts/scan.jl` (floating-point seed scan), `scripts/report.jl` (`results/summary.json` and
-  the last section of `METHOD.md`).
+  the last section of `METHOD.md`), `scripts/ritz_scan.jl` ($\beta_0$ scan of the coupled seed),
+  `scripts/refresh_metadata.jl` (refreshes only the provenance metadata of the
+  complete-spectrum certificates; every other value must stay identical).
 - `test/runtests.jl`: frame, Cartesian-identity, reflection, RP, spectrum and certificate tests,
   including tampering.
-- `results/`: `certificate_d9.json`, `certificate_d7.json` (core format), `scan_d*.json` and
-  `summary.json` (floating-point summaries). No hash-pinned files.
+- `results/`: `certificate_d9.json`, `certificate_d7.json`, `certificate_d9_n3.json`,
+  `certificate_d8_n3.json` (core format); `partial_d9_L6.json`, `partial_d8_L6.json` (Ritz
+  bounds of the 6-cell ring, SHA-256 pinned by the coupled certificates, regenerated in a few
+  minutes by `certify.jl <d> --ritz`, so not hash-pinned files in the sense of AGENTS.md);
+  `ritz_scan_d*.json`, `scan_d*.json` and `summary.json` (scan summaries).
 - No `Project.toml` or `Manifest.toml`: everything runs in the core environment
   (`--project=code/julia`).
 
@@ -179,3 +221,8 @@ this directory's `results/` is a relative symlink to that canonical location.
   $\delta = 7/10$: $\varepsilon_{\mathrm{s}}$ 0.117195722398 to 0.117195681829,
   $\varepsilon_\tau$ 0.048363998311 to 0.048363910726, interval bound 0.218793170 to
   0.218793401, chain 0.218606834 to 0.218607065 (block radii up to $6.6 \times 10^{-7}$).
+- 2026-12: coupled odd seeds $n_0 = 3$ from Rayleigh–Ritz bounds on the 6-cell ring:
+  $\delta = 9/10$ improved from $0.528802288$ (seed $(2, 7/2)$, kept for the Lean theorem) to
+  $0.747441721$, and $\delta = 4/5$ added ($0.330780087$). Since `src/`, `certify.jl` and
+  `check.jl` changed, the two complete-spectrum certificates had only their provenance metadata
+  refreshed (`scripts/refresh_metadata.jl`, which requires every other value to be unchanged).
