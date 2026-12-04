@@ -1328,6 +1328,7 @@ records:
     seed: {n0: 128, beta0: "175/2", text: 'Two-site cells; free-fermion closed form for $Z_L$ in 512-bit interval arithmetic; reflection positive in the cell frame $(H \otimes H)\,\mathrm{CS}$'}
     numerical_gap: "1"
     tier: certified
+    lean: {name: Leaderboard.Records.ClusterChain.g_1_2, r: "1446278500000000000000000000000000000", beta: "175/2", decimal: "0.951566"}
     method: 'free-fermion closed form, interval arithmetic'
     certificate: data/models/cluster_chain/certificate_g1_2.json.gz
     check: code/models/cluster_chain/check.jl
