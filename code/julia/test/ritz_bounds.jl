@@ -49,7 +49,37 @@ using CertifiedGaps.ExactArithmetic: RationalBig
     d = lowest_upper_bounds(Matrix(T[1:50, 1:50]) .+ 0im, 3)
     @test d.method == "dense" && length(d.upper) == 50
     @test all(d.upper .>= sort([-cospi(big(k) / 51) for k in 1:50]))
-    @test_throws ArgumentError lowest_upper_bounds(sparse(T .+ 0im), 3; dense_max = 10)
+    # Complex Hermitian sparse and dense blocks: exact bounds via four real products.
+    B = sprandn(rng, n, n, 0.02)
+    Mc = complex.(M, B - transpose(B))
+    @test ishermitian(Mc)
+    refc = verified_eigen(Matrix(Mc))
+    exactc = RationalBig.(refc.values) .- refc.radius
+    Fc = eigen(Hermitian(Matrix(Mc)))
+    for k in (1, 5, 16)
+        rc = ritz_upper_bounds(Mc, Fc.vectors[:, 1:k])
+        @test length(rc.upper) == k && issorted(rc.upper)
+        @test all(rc.upper .>= exactc[1:k]) && all(rc.upper_float .>= rc.upper)
+        @test maximum(Float64.(rc.upper - exactc[1:k])) < 1e-9
+        Vc = Fc.vectors[:, 1:k] + 1e-6 * complex.(randn(rng, n, k), randn(rng, n, k))
+        pc = ritz_upper_bounds(Mc, Vc)
+        @test all(pc.upper .>= exactc[1:k]) && pc.orthogonality > 1e-7
+        Qc = Matrix(qr(complex.(randn(rng, n, k), randn(rng, n, k))).Q)
+        @test all(ritz_upper_bounds(Mc, Qc).upper .>= exactc[1:k])
+    end
+    rc0 = ritz_upper_bounds(Matrix(Mc), Fc.vectors[:, 1:3])
+    rc1 = ritz_upper_bounds(Matrix(Mc), Fc.vectors[:, 1:3]; matrix_error = 1 // 1000)
+    @test rc1.upper == rc0.upper .+ 1 // 1000
+    sc = ritz_upper_bounds(Mc + 100I, Fc.vectors[:, 1:3])
+    @test maximum(Float64.(sc.upper .- 100 .- exactc[1:3])) < 1e-9
+    @test_throws ArgumentError ritz_upper_bounds(Mc + sparse([1], [2], [1e-3im], n, n), Fc.vectors)
+    @test_throws ErrorException ritz_upper_bounds(Mc, fill(1.0 + 0im, n, 2) / sqrt(n))
+    # Complex Lanczos on a sparse Hermitian Toeplitz matrix with a complex phase (same spectrum).
+    Tc = spdiagm(1 => fill(-0.5 * cis(0.3), m - 1), -1 => fill(-0.5 * cis(-0.3), m - 1))
+    bc = lowest_upper_bounds(Tc, 6; tol = 1e-12, krylovdim = 120, maxiter = 1000,
+        dense_max = 100)
+    @test bc.method == "ritz" && all(bc.upper .>= truth[1:6])
+    @test bc.upper[1] - truth[1] < 1e-8
 end
 
 @testset "sparse ring blocks and partial spectra" begin
@@ -140,4 +170,18 @@ end
     @test_throws ErrorException check_certificate(stored; spectra = Dict(4 => small, 8 => weaker))
     # An odd n0 needs a positive transfer operator (Pₛ ≤ 1).
     @test_throws ArgumentError coupled_seed_bounds(m, 3, 1; small, large)
+    # Coupled seed with two-site cell blocking (complex momentum blocks without a cell reflection).
+    blocking = (; cell = 2, charge = [0, 1, -1, 0], modulus = 0)
+    cm = cell_model(m, 2; charge = [0, 1, -1, 0], modulus = 0)
+    small_b = verified_ring_spectrum(cm, 2)
+    large_b = partial_ring_spectrum(cm, 4; howmany = 6, charges = [-1, 0, 1], dense_max = 10)
+    @test any(b.label["method"] == "ritz" && 0 < 2 * b.label["momentum"] < 4 for b in large_b)
+    seed_b = coupled_seed_bounds(m, 4, 1; blocking, small = small_b, large = large_b)
+    cert_b = certify_gap(m; n0 = 4, β0 = 1, rp, blocking, seed = seed_b)
+    @test haskey(cert_b, "blocking") && cert_b["seed"]["route"] == "coupled"
+    stored_b = parse_exact_json(JSON3.write(cert_b))
+    rechecked = check_certificate(stored_b; spectra = Dict(4 => small_b, 8 => large_b))
+    @test rechecked["defect_t_upper"] <= seed_b.eps_t
+    @test_throws ArgumentError coupled_seed_bounds(m, 3, 1; blocking, small = small_b,
+        large = large_b)
 end

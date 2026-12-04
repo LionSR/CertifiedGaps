@@ -259,18 +259,22 @@ records:
     parameter: '$h = 1$'
     params: {h: "1"}
     lengths: {L0: 8}
-    bound: {value: "5174501186977463/4503599627370496", decimal: "1.148970"}
-    seed: {n0: 8, beta0: "21/4"}
+    bound: {value: "733033032948335/562949953421312", decimal: "1.302128"}
+    seed: {n0: 12, beta0: "7", text: 'Coupled seed: complete verified 12-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 24-site ring (two-site U(1) blocking, $|q| \le 1$); $L = 8, 10$ by verified gaps'}
     numerical_gap: "1.87351193"
     tier: certified
-    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_1, r: "41501591/100000", beta: "21/4", decimal: "1.148250"}
-    certificate: data/models/heisenberg_staggered_field/certificate_1_1.json
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_1, r: "41501591/100000", beta: "21/4", decimal: "1.148250", certificate: data/models/heisenberg_staggered_field/certificate_1_1.json}
+    certificate: data/models/heisenberg_staggered_field/certificate_1_1_n12.json
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 12 sites (Rayleigh–Ritz bounds on 24 spins)'
     notes: >-
-      A separate computation with certified matrix-product operators gives 1.147699.
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (8, 21/4)$. A separate
+      computation with certified matrix-product operators gives 1.147699.
     history:
+      - {date: "2026-10-18", decimal: "1.148970", lengths: 'even L ≥ 8', tier: certified, pr: 81,
+         method: 'seed (8, 21/4) from complete 8- and 16-site spectra'}
       - {date: "2026-10-12", decimal: "1.148261", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
   - id: staggered-h-3-4
@@ -278,16 +282,21 @@ records:
     parameter: '$h = 3/4$'
     params: {h: "3/4"}
     lengths: {L0: 8}
-    bound: {value: "8024968066172727/9007199254740992", decimal: "0.890950"}
-    seed: {n0: 8, beta0: "21/4"}
+    bound: {value: "2309159405466629/2251799813685248", decimal: "1.025472"}
+    seed: {n0: 12, beta0: "57/8", text: 'Coupled seed: complete verified 12-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 24-site ring (two-site U(1) blocking, $|q| \le 1$); $L = 8, 10$ by verified gaps'}
     numerical_gap: "1.57089206"
     tier: certified
-    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_3_4, r: "10739897/100000", beta: "21/4", decimal: "0.890771"}
-    certificate: data/models/heisenberg_staggered_field/certificate_3_4.json
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_3_4, r: "10739897/100000", beta: "21/4", decimal: "0.890771", certificate: data/models/heisenberg_staggered_field/certificate_3_4.json}
+    certificate: data/models/heisenberg_staggered_field/certificate_3_4_n12.json
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 12 sites (Rayleigh–Ritz bounds on 24 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (8, 21/4)$.
     history:
+      - {date: "2026-10-18", decimal: "0.890950", lengths: 'even L ≥ 8', tier: certified, pr: 81,
+         method: 'seed (8, 21/4) from complete 8- and 16-site spectra'}
       - {date: "2026-10-12", decimal: "0.890782", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
   - id: staggered-h-1-2
@@ -295,16 +304,21 @@ records:
     parameter: '$h = 1/2$'
     params: {h: "1/2"}
     lengths: {L0: 8}
-    bound: {value: "41856826462519/70368744177664", decimal: "0.594821"}
-    seed: {n0: 8, beta0: "11/2"}
+    bound: {value: "6388918316159875/9007199254740992", decimal: "0.709312"}
+    seed: {n0: 12, beta0: "29/4", text: 'Coupled seed: complete verified 12-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 24-site ring (two-site U(1) blocking, $|q| \le 1$); $L = 8, 10$ by verified gaps'}
     numerical_gap: "1.23131976"
     tier: certified
-    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_1_2, r: "26344587/1000000", beta: "11/2", decimal: "0.594775"}
-    certificate: data/models/heisenberg_staggered_field/certificate_1_2.json
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_1_2, r: "26344587/1000000", beta: "11/2", decimal: "0.594775", certificate: data/models/heisenberg_staggered_field/certificate_1_2.json}
+    certificate: data/models/heisenberg_staggered_field/certificate_1_2_n12.json
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 12 sites (Rayleigh–Ritz bounds on 24 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (8, 11/2)$.
     history:
+      - {date: "2026-10-18", decimal: "0.594821", lengths: 'even L ≥ 8', tier: certified, pr: 81,
+         method: 'seed (8, 11/2) from complete 8- and 16-site spectra'}
       - {date: "2026-10-12", decimal: "0.594785", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
   - id: staggered-h-7-20
@@ -312,16 +326,21 @@ records:
     parameter: '$h = 7/20$'
     params: {h: "7/20"}
     lengths: {L0: 8}
-    bound: {value: "3454444990954477/9007199254740992", decimal: "0.383520"}
-    seed: {n0: 8, beta0: "23/4"}
+    bound: {value: "272893973239089/562949953421312", decimal: "0.484757"}
+    seed: {n0: 12, beta0: "15/2", text: 'Coupled seed: complete verified 12-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 24-site ring (two-site U(1) blocking, $|q| \le 1$); $L = 8, 10$ by verified gaps'}
     numerical_gap: "0.994380622"
     tier: certified
-    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_7_20, r: "90713109/10000000", beta: "23/4", decimal: "0.383498"}
-    certificate: data/models/heisenberg_staggered_field/certificate_7_20.json
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_7_20, r: "90713109/10000000", beta: "23/4", decimal: "0.383498", certificate: data/models/heisenberg_staggered_field/certificate_7_20.json}
+    certificate: data/models/heisenberg_staggered_field/certificate_7_20_n12.json
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 12 sites (Rayleigh–Ritz bounds on 24 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (8, 23/4)$.
     history:
+      - {date: "2026-10-18", decimal: "0.383520", lengths: 'even L ≥ 8', tier: certified, pr: 81,
+         method: 'seed (8, 23/4) from complete 8- and 16-site spectra'}
       - {date: "2026-10-12", decimal: "0.383508", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
   - id: staggered-h-1-4
@@ -329,18 +348,41 @@ records:
     parameter: '$h = 1/4$'
     params: {h: "1/4"}
     lengths: {L0: 8}
-    bound: {value: "7727881693491303/36028797018963968", decimal: "0.214491"}
-    seed: {n0: 8, beta0: "25/4"}
+    bound: {value: "10849678075947/35184372088832", decimal: "0.308366"}
+    seed: {n0: 12, beta0: "63/8", text: 'Coupled seed: complete verified 12-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 24-site ring (two-site U(1) blocking, $|q| \le 1$); $L = 8, 10$ by verified gaps'}
     numerical_gap: "0.812031433"
     tier: certified
-    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_1_4, r: "19104427/5000000", beta: "25/4", decimal: "0.214477"}
-    certificate: data/models/heisenberg_staggered_field/certificate_1_4.json
-    date: "2026-10-18"
-    pr: 81
-    contributors: ['LionSR']
+    lean: {name: Leaderboard.Records.StaggeredHeisenberg.h_1_4, r: "19104427/5000000", beta: "25/4", decimal: "0.214477", certificate: data/models/heisenberg_staggered_field/certificate_1_4.json}
+    certificate: data/models/heisenberg_staggered_field/certificate_1_4_n12.json
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 12 sites (Rayleigh–Ritz bounds on 24 spins)'
+    notes: >-
+      The Lean 4 theorem starts from the earlier seed $(n_0, \beta_0) = (8, 25/4)$.
     history:
+      - {date: "2026-10-18", decimal: "0.214491", lengths: 'even L ≥ 8', tier: certified, pr: 81,
+         method: 'seed (8, 25/4) from complete 8- and 16-site spectra'}
       - {date: "2026-10-12", decimal: "0.214486", lengths: 'even L ≥ 8', tier: certified, pr: 2,
          method: 'an earlier computation from the same seed'}
+  - id: staggered-h-3-20
+    family: heisenberg-staggered-field
+    parameter: '$h = 3/20$'
+    params: {h: "3/20"}
+    lengths: {L0: 8}
+    bound: {value: "2860871655849253/36028797018963968", decimal: "0.079405"}
+    seed: {n0: 12, beta0: "9", text: 'Coupled seed: complete verified 12-site spectrum and rigorous Rayleigh–Ritz lower bounds on the partition function of the 24-site ring (two-site U(1) blocking, $|q| \le 1$); $L = 8, 10$ by verified gaps'}
+    numerical_gap: "0.594026"
+    gap_source: '24-site ring, Lanczos'
+    tier: certified
+    certificate: data/models/heisenberg_staggered_field/certificate_3_20_n12.json
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'coupled seed at 12 sites (Rayleigh–Ritz bounds on 24 spins)'
+    notes: >-
+      Below the $n_0 = 8$ and coupled $n_0 = 10$ certifiability thresholds; at $h = 1/8$, the
+      coupled 12-site seed fails to close.
   # ---------------------------------------------------------------- dimerized-heisenberg
   - id: dimerized-delta-1-2
     family: dimerized-heisenberg

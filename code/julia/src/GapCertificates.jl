@@ -88,14 +88,15 @@ function seed_bounds(model::RingModel, n0::Integer, β0; blocking = nothing,
 end
 
 """
-    coupled_seed_bounds(model, n0, β0; small, large, positive_transfer = "") -> NamedTuple
+    coupled_seed_bounds(model, n0, β0; blocking = nothing, small, large,
+        positive_transfer = "") -> NamedTuple
 
 Rigorous seed defects at (`n0`, `β0`) by the coupling identity (`Seeds.coupled_seed_defects`),
 for rings whose doubled length 2n₀ is beyond complete spectra: `small` is the complete verified
-spectrum (`verified_ring_spectrum`) of the ring of n₀ sites, and `large` a partial spectrum of
-the ring of 2n₀ sites (`RitzBounds.partial_ring_spectrum`: Rayleigh–Ritz upper bounds on its low
-levels in any subset of blocks), which only has to bound log Z_{2n₀}(β₀) and log Z_{2n₀}(2β₀)
-from below:
+spectrum (`verified_ring_spectrum`) of the ring of n₀ sites (or n₀/c cells when `blocking` is
+given), and `large` a partial spectrum of the ring of 2n₀ sites (or 2n₀/c cells,
+`RitzBounds.partial_ring_spectrum`: Rayleigh–Ritz upper bounds on its low levels in any subset of
+blocks), which only has to bound log Z_{2n₀}(β₀) and log Z_{2n₀}(2β₀) from below:
 
     1 − Pₛ(n₀, β₀) ≤ 1 − Z_{2n₀}(β₀)⁻ / Z_{n₀}(β₀)²,
     1 − P_τ(2n₀, β₀) ≤ 1 − Z_{2n₀}(2β₀)⁻ / Z_{n₀}(β₀)⁴.
@@ -103,22 +104,24 @@ from below:
 The second bound uses Pₛ(n₀, β₀) ≤ 1, which reflection positivity gives at even n₀; an odd n₀
 needs `positive_transfer` (a positive transfer operator). The result has the fields of
 `seed_bounds` plus `route = "coupled"` and can be passed as `seed` to `certify_gap` and
-`certify_point`; the certificate records the route in its seed, and `check_certificate`
-recomputes such a seed only from spectra handed to it.
+`certify_point`; the certificate records the route (and any `blocking`) in its seed, and
+`check_certificate` recomputes such a seed only from spectra handed to it.
 """
-function coupled_seed_bounds(model::RingModel, n0::Integer, β0; small, large,
+function coupled_seed_bounds(model::RingModel, n0::Integer, β0; blocking = nothing, small, large,
     positive_transfer::AbstractString = "")
     n0 >= 2 || throw(ArgumentError("n0 must be at least 2"))
     iseven(n0) || !isempty(positive_transfer) ||
         throw(ArgumentError("an odd n0 needs a positive_transfer reference (Pₛ ≤ 1)"))
     β = RationalBig(β0)
     β > 0 || throw(ArgumentError("β0 must be positive"))
+    spectral, c = _spectral(model, blocking)
+    n0 % c == 0 || throw(ArgumentError("n0 = $n0 is not a whole number of $c-site cells"))
     zn = log_partition_enclosure(small, β)
     z2n, z2n2 = log_partition_lower(large, β), log_partition_lower(large, 2β)
     (; defect_s, defect_t) = coupled_seed_defects(zn, z2n, z2n2)
     lower(x) = string(RationalBig(inf(x)))
-    return (; n0, β0 = β, blocking = nothing, positive_transfer, route = "coupled",
-        eps_s = _upper(defect_s), eps_t = _upper(defect_t), defect_s, defect_t,
+    return (; n0, β0 = β, blocking = _blocking_record(blocking, spectral, c), positive_transfer,
+        route = "coupled", eps_s = _upper(defect_s), eps_t = _upper(defect_t), defect_s, defect_t,
         log_partition = Dict("logZ_n0_beta0" => _endpoints(zn),
             "logZ_2n0_beta0_lower" => lower(z2n), "logZ_2n0_2beta0_lower" => lower(z2n2)),
         spectra = Dict(string(n0) => spectrum_summary(small),
@@ -247,11 +250,11 @@ function check_certificate(cert; spectra = true, progress = false)
     route in ("complete", "coupled") || error("unknown seed route $route")
     if spectra !== false && route == "coupled"
         # The partial spectrum of the doubled ring is not determined by the certificate.
-        spectra isa AbstractDict && blocking === nothing ||
+        spectra isa AbstractDict ||
             error("a coupled seed is rechecked only from given spectra (n0 => complete, " *
                   "2n0 => partial)")
-        fresh = coupled_seed_bounds(model, n0, β; small = spectra[n0], large = spectra[2n0],
-            positive_transfer)
+        fresh = coupled_seed_bounds(model, n0, β; blocking, small = spectra[n0],
+            large = spectra[2n0], positive_transfer)
     elseif spectra !== false
         fresh = seed_bounds(model, n0, β; blocking, positive_transfer, progress,
             spectra = spectra === true ? nothing : spectra)
