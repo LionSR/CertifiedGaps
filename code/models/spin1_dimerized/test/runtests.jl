@@ -146,7 +146,7 @@ end
     @test r["defect_t_upper"] <= parse_rational(original["seed"]["eps_t"])
     s = original["seed"]
     @test s["route"] == "coupled" && s["positive_transfer"] == D.POSITIVE_TRANSFER
-    @test [b["L"] for b in original["finite_bridge"]] == D.BRIDGE_LENGTHS
+    @test [parse(Int, string(b["L"])) for b in original["finite_bridge"]] == D.BRIDGE_LENGTHS
     # The bridged 2-cell gap against dense floating-point ED of the physical 4-spin ring.
     E = eigvals(Symmetric(Float64.(physical_ring(9 // 10, 2))))
     @test abs(E[2] - E[1] - only(original["finite_bridge"])["gap_lower_decimal"]) < 1e-9

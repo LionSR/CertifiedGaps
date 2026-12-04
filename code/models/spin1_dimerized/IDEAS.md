@@ -53,8 +53,9 @@ real blocks up to $11{,}596$, 7–10 GB as for $\delta = 7/10$), beyond a 3.5 GB
   $1 - Z_6(2\beta_0)/Z_3(\beta_0)^4 \approx \varepsilon_\tau + 2\varepsilon_{\mathrm{s}}$; its bound
   $P_{\mathrm{s}}(3, \beta_0) \le 1$ holds for the odd length because the cell transfer operator
   is positive, $X_\beta = K K^* \ge 0$ (the same `positive_transfer` reference as $\delta = 7/10$).
-  With the scan's exact defects, $\varepsilon_\tau^{\mathrm{coupled}} = 1 - (1 - \varepsilon_\tau)(1 -
-  \varepsilon_{\mathrm{s}})^2$ gives a float estimate of $0.747$ at $\beta_0 = 9/2$ (versus $0.5288$),
+  With the scan's exact defects,
+  $\varepsilon_\tau^{\mathrm{coupled}} = 1 - (1 - \varepsilon_\tau)(1 - \varepsilon_{\mathrm{s}})^2$
+  gives a float estimate of $0.747$ at $\beta_0 = 9/2$ (versus $0.5288$),
   if the Ritz bounds capture the one-triplet band (18 states near $E_0 + 1.8$, weight
   $\approx 18 e^{-8}$ at $\beta_0 = 9/2$). Cost: the 6-cell blocks once (sparse), a handful of
   Lanczos levels per block in the sectors $|q| \le 2$, and the ground level elsewhere.
@@ -90,6 +91,6 @@ a 22 GB peak footprint (17 min before), and the $\delta = 7/10$ bound is about $
 floating-point complete spectrum. Certified: $\delta = 9/10$ at $(3, 9/2)$ with
 $\Delta_L \ge 0.747441721$ (from $0.528802288$), and the new point $\delta = 4/5$ at $(3, 33/8)$
 with $\Delta_L \ge 0.330780087$, both for every even $L \ge 2$ cells with the verified
-2-cell gap as bridge. At $\delta = 7/10$ a coupled seed is not useful: with the stored direct
-defects, $\varepsilon_\tau + 2\varepsilon_{\mathrm{s}} \approx 0.28$ is outside the admissible region
-(estimate, not run).
+2-cell gap as bridge. At $\delta = 7/10$ a coupled seed is not useful: with the stored
+direct defects, $\varepsilon_\tau + 2\varepsilon_{\mathrm{s}} \approx 0.28$ is outside the
+admissible region (estimate, not run).

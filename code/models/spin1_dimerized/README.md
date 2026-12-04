@@ -120,9 +120,14 @@ From the repository root, with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`:
 julia --project=code/julia -e 'using Pkg; Pkg.instantiate()'     # once
 julia --project=code/julia code/models/spin1_dimerized/certify.jl 9           # 2 min (16 s certify)
 julia --project=code/julia code/models/spin1_dimerized/certify.jl 7           # 173 min, 10 GB peak
-julia --project=code/julia code/models/spin1_dimerized/check.jl               # 2 min
+julia --project=code/julia code/models/spin1_dimerized/certify.jl 9 8 --ritz  # 5 min, 1.6 GB
+julia --project=code/julia code/models/spin1_dimerized/check.jl               # 8 min
 julia --project=code/julia code/models/spin1_dimerized/check.jl --full        # as long as certify.jl 7
 julia --project=code/julia code/models/spin1_dimerized/test/runtests.jl       # 11 min
+# β₀ scans of the coupled seeds (floating-point choice only; rigorous bounds per β₀):
+for d in 9 8; do
+    julia --project=code/julia code/models/spin1_dimerized/scripts/ritz_scan.jl $d
+done
 # Floating-point scan per δ = d/10, then summary.json and METHOD.md tables:
 for d in 9 8 7 6 5; do
     julia --project=code/julia code/models/spin1_dimerized/scripts/scan.jl $d 2,3,4,6
@@ -132,7 +137,9 @@ julia --project=code/julia code/models/spin1_dimerized/scripts/report.jl
 
 Times are wall clock including compilation (Apple silicon, one BLAS thread), measured on a
 heavily shared machine (load average about 200), so an idle machine is faster; the δ = 7/10
-certify used 122 CPU minutes. `certify.jl 7` and `check.jl --full` enclose the 6-cell ring
+certify used 122 CPU minutes. The `--ritz` certify, the 8 min `check.jl` (four certificates, the
+coupled ones with a fresh 3-cell spectrum) and the test time were measured on a shared 2-core
+aarch64 Linux machine. `certify.jl 7` and `check.jl --full` enclose the 6-cell ring
 ($9^6 = 531{,}441$ states) in 53 real core blocks, the largest of dimension $11{,}596$, with
 radii up to $6.6 \times 10^{-7}$; they reached 7.1 GB resident and a 10 GB peak footprint. The
 fast check skips the spectra; the tests replay the rings of 2 and 4 cells. The scan caches
@@ -168,7 +175,8 @@ keys `epsilon_s`, `epsilon_t`) and are to be regenerated later with the loop abo
   `METHOD.md`, recorded as the certificate's `positive_transfer` reference, not on a computer
   check.
 - **Floating point only:** the $\beta_0$ scans (core `float_ring_spectrum`; `ritz_scan.jl`
-  evaluates rigorous bounds but only to choose $\beta_0$), the 12-spin reference gaps, and the seed-size extrapolations for $`\delta \in \{3/5, 1/2\}`$.
+  evaluates rigorous bounds but only to choose $\beta_0$), the 12-spin reference gaps, and the
+  seed-size extrapolations for $`\delta \in \{3/5, 1/2\}`$.
 
 ## Layout
 

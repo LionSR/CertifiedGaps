@@ -304,12 +304,12 @@
             "delta": "9//10",
             "n0": 3
         },
-        "created_utc": "2026-12-03T19:09:56.206",
+        "created_utc": "2026-12-03T19:47:38.620",
         "certified": false,
         "source_sha256": {
-            "models/spin1_dimerized/check.jl": "f77f80bb36beae3af0087c4b921c1f2beff3d0849683812d5f419f65e2699629",
-            "models/spin1_dimerized/src/DimerizedCertificate.jl": "e6d0d810e51695a2080e360e69bb4c7981c1e95cae907afccbdf209241dc7fa2",
-            "models/spin1_dimerized/certify.jl": "99317518c843b632db55b30edd19db81ab20b7f1fba97776250bb9d0e478fac4"
+            "models/spin1_dimerized/check.jl": "caca4fe818f7be327fb8610b603eab4b9a01f9c986a21eadc0b2e7cad40719a9",
+            "models/spin1_dimerized/src/DimerizedCertificate.jl": "8c57d09a377bf2c7ab816882a90d6b9f4442a3d62099395751742ea021caba13",
+            "models/spin1_dimerized/certify.jl": "95f62e2fd9e7eb1349c769e2047600fa8b99eba974f71bd189a902b8189b27c2"
         },
         "core_sha256": {
             "julia/src/ExactDiagonalization.jl": "521e0b95085eb898e62fd37a09342bb4d3ad5b8a010e5ee3f8290d07cee1805a",
