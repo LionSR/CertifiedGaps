@@ -125,3 +125,20 @@ All 60 defects decreased strictly and all 30 interval bounds increased. The exac
 below the old interval bound at 13 points, by at most $`0.13\%`$ (relative); it is a separate,
 slightly more conservative exact rational evaluation of the recurrence, and it is the bound the
 certificate claims.
+
+
+## Coupled $n_0 = 10$ seeds with Rayleigh–Ritz bounds
+
+At $n_0 = 10$ ($2n_0 = 20$ sites), the 10-site ring ($2^{10} = 1{,}024$ states) gets a complete
+verified spectrum, while $Z_{20}(\beta_0)^-$ and $Z_{20}(2\beta_0)^-$ come from
+`CertifiedGaps.RitzBounds.partial_ring_spectrum` on all 11 real symmetric momentum blocks of the
+20-site ring (max dimension $52{,}488$, 8 lowest levels per block, `tol = 1e-8`,
+`krylovdim = 32`, ~38 s/point, peak RSS 1.49 GB). Combined via `GapCertificates.coupled_seed_bounds`
+with $10^{-8}$ upward defect padding on the $10^{-15}$ grid, this certifies 18 parameter points:
+12 existing grid points (all preserving $L_0 = 6$ via verified $L \in \{6, 8\}$ finite bridges)
+and 6 new smaller-$h$ points ($h = 1/40$ for $g \in \{1/4, 1/2, 3/4, 3/2, 2\}$ and $g = 1,
+h = 3/100$ along the $E_8$ critical line). In the ferromagnetic phase at $(1/4, 1/40)$ and
+$(1/2, 1/40)$, the finite-volume false-vacuum splitting $\approx 2Lh$ at $L = 6, 8$ lies below
+the $L \ge 10$ certified bound, so those two records carry $L_0 = 10$. All 30 original $n_0 = 6$
+certificates retain every certified number unchanged (metadata refreshed via
+`scripts/refresh_metadata.jl`).
