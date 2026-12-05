@@ -121,6 +121,7 @@ import CertifiedGaps.Models.HeisenbergLadderPhysical
 import CertifiedGaps.Models.HeisenbergLadderMagic
 import CertifiedGaps.Models.HeisenbergLadderSectors
 import CertifiedGaps.Models.HeisenbergLadderTwisted
+import CertifiedGaps.Models.HeisenbergLadderSanity
 import CertifiedGaps.Models.HeisenbergLadderSeed
 import CertifiedGaps.Models.HeisenbergLadderGap
 import CertifiedGaps.Models.StaggeredHeisenberg
