@@ -655,7 +655,7 @@ records:
     lean: {name: Leaderboard.Records.HeisenbergLadder.Jperp_1, r: "1715473/100000", beta: "99/5", decimal: "0.143549188"}
     certificate: data/models/heisenberg_ladder_isotropic/certificate_J1.json
     date: "2026-12-04"
-    pr: null
+    pr: 134
     contributors: ['timkmecl']
     notes: >-
       The seed $(32, 99/5)$ comes from twisted traces on rings of $4, 6, 8$ rungs (three symmetry
