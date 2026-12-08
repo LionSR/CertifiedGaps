@@ -43,4 +43,12 @@ theorem Jperp_163069_65536 :
   RPRing.seeded (model (163069 / 65536)) _ Chains.HeisenbergLadder.Jperp_163069_65536_valid
     |>.congr (by decide) fun _ _ hLe ↦ (physicalSpectrum_eq _ hLe).symm
 
+/-- The two-leg spin-½ Heisenberg ladder at the isotropic point `J⊥ = 1`
+(moment-and-trial seed `(32, 99/5)`, `models/heisenberg_ladder_isotropic`). The seed itself is
+proved from finite inputs in `CertifiedGaps.HeisenbergLadder.Magic.gap_of_inputs`. -/
+theorem Jperp_1 :
+    Record.Seeded (physicalSpectrum 1) 32 1715473e-5 (99 / 5) 32 1129392e-8 2109618e-8 :=
+  RPRing.seeded (model 1) _ Chains.HeisenbergLadder.Jperp_1_valid
+    |>.congr (by decide) fun _ _ hLe ↦ (physicalSpectrum_eq _ hLe).symm
+
 end Leaderboard.Records.HeisenbergLadder

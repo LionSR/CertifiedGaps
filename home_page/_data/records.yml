@@ -642,6 +642,29 @@ records:
     history:
       - {date: "2026-10-15", decimal: "0.001531165", lengths: 'even L ≥ 4 rungs', tier: certified, pr: 13,
          method: 'an earlier computation from the same seed'}
+  - id: ladder-Jperp-1
+    family: heisenberg-ladder
+    parameter: '$J_\perp = 1$ (isotropic)'
+    params: {Jperp: "1"}
+    lengths: {L0: 32}
+    bound: {value: "1293001613416843/9007199254740992", decimal: "0.143552016"}
+    seed: {n0: 32, beta0: "99/5"}
+    numerical_gap: "0.502"
+    tier: certified
+    method: 'moment-and-trial seed'
+    lean: {name: Leaderboard.Records.HeisenbergLadder.Jperp_1, r: "1715473/100000", beta: "99/5", decimal: "0.143549188"}
+    certificate: data/models/heisenberg_ladder_isotropic/certificate_J1.json
+    date: "2026-12-04"
+    pr: 134
+    contributors: ['timkmecl']
+    notes: >-
+      The seed $(32, 99/5)$ comes from twisted traces on rings of $4, 6, 8$ rungs (three symmetry
+      sectors, polynomial filters, capped masses at order 8, temperature lifting $9/5$) and a
+      $\chi = 32$ matrix-product trial state on $64$ rungs
+      (`code/models/heisenberg_ladder_isotropic/`). Besides the seeded record, Lean 4 proves the gap
+      from the finite inputs alone: `CertifiedGaps.HeisenbergLadder.Magic.gap_of_inputs` assumes only
+      the nine trace enclosures and the trial-state eigenvalue (the sector form of the twisted traces
+      and the seed are proved). Rings with $4 \le L < 32$ are not covered.
   # ---------------------------------------------------------------- two-leg-tfim
   - id: two-leg-tfim-g-11-4
     family: two-leg-tfim

@@ -87,4 +87,18 @@ def Jperp_163069_65536 : ChainCertificate where
 
 theorem Jperp_163069_65536_valid : Jperp_163069_65536.Valid := by decide +kernel
 
+/-- `ladder-Jperp-1`: seed `(n₀, β₀) = (32, 99/5)` from
+`data/models/heisenberg_ladder_isotropic/certificate_J1.json`; `log r / β₀ ≥ 0.143549188`. -/
+def Jperp_1 : ChainCertificate where
+  s := [1129392e-8, 10135048e-10, 45868085e-13, 62402309e-18, 8816339e-27, 15771146e-47,
+      49756061e-87, 49513315e-166, 49031368e-324, 48081501e-640, 46236615e-1272, 42756492e-2536,
+      36562353e-5064, 26736114e-10120, 14296396e-20232]
+  t := [2109618e-8, 99568684e-11, 19978962e-13, 79834757e-19, 12747177e-29, 32498105e-51,
+      21122537e-94, 89232314e-181, 15924812e-353, 50719928e-699, 51450222e-1390, 52942507e-2772,
+      56058181e-5536, 62850394e-11064, 79003441e-22120]
+  r := 1715473e-5
+  ε := 14296396e-20232
+
+theorem Jperp_1_valid : Jperp_1.Valid := by decide +kernel
+
 end Leaderboard.Chains.HeisenbergLadder
