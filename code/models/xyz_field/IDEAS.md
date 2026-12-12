@@ -88,4 +88,19 @@ and `Record.Seeded` theorems for every certified point in Lean 4.
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+**Succeeded via Route 3 (complete verified spectra at $n_0 = 8$) + Lean 4 formalization.**
+Screening $(J_x, J_y) = (-1, 1/2)$ across $J_z \in \{-1/4, -1/2, -1\}$ and
+$h \in \{1/8, 1/4, 1/2, 3/4, 1, 3/2\}$ identified 12 genuinely anisotropic, interacting parameter
+points admissible at $n_0 = 8$ ($L = 8, 16$ complete verified spectra; 18 real blocks at $L = 16$,
+max dim $2{,}068$, max eigenvalue radius $4.61 \times 10^{-8}$):
+
+- $J_z = -1/4$: $h \in \{3/2, 1, 3/4\}$ ($\Delta_L \ge 1.612896, 0.697470, 0.177276$);
+- $J_z = -1/2$: $h \in \{3/2, 1, 3/4, 1/2\}$ ($\Delta_L \ge 2.279594, 1.297765, 0.760812, 0.080482$);
+- $J_z = -1$: $h \in \{3/2, 1, 3/4, 1/2, 1/4\}$ ($\Delta_L \ge 3.671157, 2.590447, 1.971984, 1.247001, 0.207098$).
+
+All 12 certificates were generated in 20 m 47 s (1.35 GB peak RSS), verified by `check.jl` (22.5 s)
+and `check.jl --full`, and formalized in Lean 4 (`Leaderboard.Models.XYZField`,
+`Leaderboard.Chains.XYZField`, `Leaderboard.Records.XYZField`, audited with standard axioms only
+and replayed in `leanchecker`). Smaller fields ($h = 1/2$ at $J_z = -1/4$, $h = 1/4$ at
+$J_z = -1/2$, $h = 1/8$ at $J_z = -1$) are not admissible at $n_0 = 8$ and would require Route 4
+($n_0 = 10$ coupled Ritz) or larger seeds.
