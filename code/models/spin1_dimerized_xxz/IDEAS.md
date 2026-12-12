@@ -87,3 +87,13 @@ to map the certified region at $n_0 = 2$. If the $n_0 = 2$ grid already certifie
 multi-$\delta$ family across all four anisotropies, pair every certified point with a physical
 Cartesian-basis Lean 4 `Record.Seeded` theorem in `Leaderboard.Records.SpinOneDimerizedXXZ`;
 otherwise evaluate Route B at odd $n_0 = 3$ cells for smaller $\delta$.
+
+## Outcome
+
+**Route A succeeded** across all anisotropy regimes ($\Delta \in \{0, 1/2, 3/2, 2, 5/2, 3\}$)
+flanking the isotropic point $\Delta = 1$ (`spin1_dimerized`), certifying 12 parameter points at
+even cell seed $n_0 = 2$ (complete verified 2- and 4-cell spectra, covering **every even
+$L \ge 2$ cells**, $N \ge 4$ spins), with certified lower bounds up to $\Delta_L \ge 0.728680$
+at $(\Delta, \delta) = (3/2, 19/20)$. Every point is also paired with a physical Cartesian-basis
+Lean 4 `Record.Seeded` theorem in `Leaderboard.Records.SpinOneDimerizedXXZ` using zero edits to
+`code/lean/`.
