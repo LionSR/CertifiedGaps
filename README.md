@@ -56,6 +56,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Spin-½ dimerized Heisenberg chain | 4 | $0.6572$, at $\delta = 1/2$ | even $L \ge 4$ | [`code/models/dimerized_heisenberg`](code/models/dimerized_heisenberg/) |
 | Spin-1 dimerized Heisenberg chain | 2 | $0.5288$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/) |
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
+| Spin-1 XXZ chain with single-ion anisotropy | 16 | $2.2455$, at $\Delta = 3, D = 7$ | even $L \ge 6$ | [`code/models/spin1_xxz_largeD`](code/models/spin1_xxz_largeD/) |
 | Two-leg spin-½ Heisenberg ladder | 5 | $1.1024$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
 

@@ -91,4 +91,12 @@ in the physical Cartesian basis (`Leaderboard.Models.SpinOneXXZLargeD`,
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+Route 2 (coupled half-length $n_0 = 6$ Ritz seeds: complete verified $L = 6$ spectra plus sparse
+Rayleigh–Ritz lower bounds on $Z_{12}$ across $|S^z| \le 3$, 20/12/6 levels) succeeded cleanly
+across all four anisotropy slices $\Delta \in \{0, 1/2, 2, 3\}$. Sixteen parameter points were
+certified (4 per slice, reaching $D = 15/4$ at $\Delta = 0$, $D = 4$ at $\Delta = 1/2$,
+$D = 17/4$ at $\Delta = 2$, and $D = 19/4$ at $\Delta = 3$) and formalized directly in the
+physical Cartesian spin-1 basis in `Leaderboard.Models.SpinOneXXZLargeD`,
+`Leaderboard.Chains.SpinOneXXZLargeD`, and `Leaderboard.Records.SpinOneXXZLargeD`, covering every
+even $L \ge 6$ sites. Full certification ran in 2 m 55 s and full `--full` Ritz replay in
+2 m 32 s (~1.57 GB peak RSS).
