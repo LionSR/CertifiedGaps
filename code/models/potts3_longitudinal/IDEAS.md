@@ -78,3 +78,13 @@ Use **Route A** where $n_0 = 4$ gives strong bounds (every even $L \ge 4$ with c
 spectra), and check **Route B** ($n_0 = 6$ coupled Ritz, every even $L \ge 6$) if smaller $h$ near
 $g = 1$ warrants extending the grid. Pair every certified point with a physical-basis Lean 4
 `Record.Seeded` theorem in `Leaderboard.Records.Potts3Longitudinal`.
+
+## Outcome
+
+**Route A succeeded** across the full 2D $(g, h)$ phase diagram ($g \in \{1/2, 3/4, 1, 3/2, 2\}$,
+$h \in \{1, 1/2, 1/4, 1/8\}$, 19 parameter points — every cell of the $5 \times 4$ grid except
+$(3/2, 1/8)$), including all four longitudinal fields right at the self-dual $c = 4/5$ critical
+point $g = 1$ down to $h = 1/8$. Every point uses complete verified spectra of the 4- and 8-site
+rings, covers **every even ring length $L \ge 4$ sites**, and carries a companion physical-basis
+Lean 4 `Record.Seeded` theorem in `Leaderboard.Records.Potts3Longitudinal` with zero edits to
+`code/lean/`.
