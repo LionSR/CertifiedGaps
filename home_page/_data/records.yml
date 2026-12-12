@@ -112,6 +112,15 @@ families:
     slug: two_leg_tfim
     cells: 'rungs ($N = 2L$ spins)'
     gap_source: '8-rung ring, exact diagonalization'
+  - key: two-leg-tfim-longitudinal
+    name: 'Two-leg Ising ladder in transverse and longitudinal fields'
+    hamiltonian: >-
+      $H_L = -\sum_j (Z_{j,1} Z_{j+1,1} + Z_{j,2} Z_{j+1,2} + Z_{j,1} Z_{j,2}) - g \sum_j
+      (X_{j,1} + X_{j,2}) - h \sum_j (Z_{j,1} + Z_{j,2})$
+    slug: two_leg_tfim_longitudinal
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, sparse Rayleigh–Ritz'
+    grid: {rows: g, cols: h}
   - key: ising-longitudinal
     name: 'Ising chain in transverse and longitudinal fields'
     hamiltonian: '$H_L = -\sum_j Z_j Z_{j+1} - g \sum_j X_j - h \sum_j Z_j$'
@@ -702,6 +711,295 @@ records:
       Coupled half-length seed: the complete verified spectrum of the 6-rung ring and rigorous
       Rayleigh–Ritz lower bounds on the partition functions of the 12-rung ring (24 spins); the
       verified gap of the 4-rung ring covers L = 4.
+  # ---------------------------------------------------------------- two-leg-tfim-longitudinal
+  - id: two-leg-tfim-longitudinal-g-1-2-h-1
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1/2,\ h = 1$'
+    params: {g: "1/2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "3415671118587817/562949953421312", decimal: "6.067450"}
+    seed: {n0: 4, beta0: "19/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "7.8789"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_2_h_1, r: "9061792/5", beta: "19/8", decimal: "6.067427"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_2_h1_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-1-2-h-1-2
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1/2,\ h = 1/2$'
+    params: {g: "1/2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "2877583451541959/562949953421312", decimal: "5.111615"}
+    seed: {n0: 4, beta0: "5/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "6.7949"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_2_h_1_2, r: "17734183/50", beta: "5/2", decimal: "5.111592"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_2_h1_2_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-1-2-h-1-4
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1/2,\ h = 1/4$'
+    params: {g: "1/2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "7209493037049233/2251799813685248", decimal: "3.201658"}
+    seed: {n0: 4, beta0: "27/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "6.2228"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_2_h_1_4, r: "4929313/100", beta: "27/8", decimal: "3.201641"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_2_h1_4_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-1-2-h-1-8
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1/2,\ h = 1/8$'
+    params: {g: "1/2", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "6238799895237853/4503599627370496", decimal: "1.385291"}
+    seed: {n0: 4, beta0: "4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.9428"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_2_h_1_8, r: "12748061/50000", beta: "4", decimal: "1.385277"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_2_h1_8_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-1-h-1
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1,\ h = 1$'
+    params: {g: "1", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "3004389993897791/562949953421312", decimal: "5.336868"}
+    seed: {n0: 4, beta0: "15/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "7.5546"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_h_1, r: "22171719/1000", beta: "15/8", decimal: "5.336838"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_h1_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-1-h-1-2
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1,\ h = 1/2$'
+    params: {g: "1", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "4730469608550553/1125899906842624", decimal: "4.201501"}
+    seed: {n0: 4, beta0: "15/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "6.2533"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_h_1_2, r: "3297441/1250", beta: "15/8", decimal: "4.201471"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_h1_2_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-1-h-1-4
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1,\ h = 1/4$'
+    params: {g: "1", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "5886361258309247/2251799813685248", decimal: "2.614069"}
+    seed: {n0: 4, beta0: "19/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "5.4811"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_h_1_4, r: "24844263/50000", beta: "19/8", decimal: "2.614045"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_h1_4_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-1-h-1-8
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 1,\ h = 1/8$'
+    params: {g: "1", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "685176866087931/562949953421312", decimal: "1.217118"}
+    seed: {n0: 4, beta0: "4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.7496"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_1_h_1_8, r: "13011497/100000", beta: "4", decimal: "1.217104"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g1_h1_8_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-3-2-h-1
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 3/2,\ h = 1$'
+    params: {g: "3/2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "5213795148639653/1125899906842624", decimal: "4.630780"}
+    seed: {n0: 4, beta0: "3/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "7.1106"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_3_2_h_1, r: "2597761/2500", beta: "3/2", decimal: "4.630742"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g3_2_h1_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-3-2-h-1-2
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 3/2,\ h = 1/2$'
+    params: {g: "3/2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "7211364143214857/2251799813685248", decimal: "3.202489"}
+    seed: {n0: 4, beta0: "13/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "5.5002"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_3_2_h_1_2, r: "18199671/100000", beta: "13/8", decimal: "3.202454"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g3_2_h1_2_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-3-2-h-1-4
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 3/2,\ h = 1/4$'
+    params: {g: "3/2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "7826764675629863/4503599627370496", decimal: "1.737890"}
+    seed: {n0: 4, beta0: "2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.3862"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_3_2_h_1_4, r: "32321277/1000000", beta: "2", decimal: "1.737862"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g3_2_h1_4_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-3-2-h-1-8
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 3/2,\ h = 1/8$'
+    params: {g: "3/2", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "178210966137069/281474976710656", decimal: "0.633132"}
+    seed: {n0: 4, beta0: "25/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.2563"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_3_2_h_1_8, r: "9039707/1250000", beta: "25/8", decimal: "0.633114"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g3_2_h1_8_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-2-h-1
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 2,\ h = 1$'
+    params: {g: "2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "8874788975106721/2251799813685248", decimal: "3.941198"}
+    seed: {n0: 4, beta0: "11/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "6.6472"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_2_h_1, r: "5641849/25000", beta: "11/8", decimal: "3.941157"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g2_h1_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-2-h-1-2
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 2,\ h = 1/2$'
+    params: {g: "2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "2481579793170711/1125899906842624", decimal: "2.204085"}
+    seed: {n0: 4, beta0: "3/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.7218"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_2_h_1_2, r: "1363889/50000", beta: "3/2", decimal: "2.204048"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g2_h1_2_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-2-h-1-4
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 2,\ h = 1/4$'
+    params: {g: "2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "6610395662883901/9007199254740992", decimal: "0.733901"}
+    seed: {n0: 4, beta0: "15/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.2702"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_2_h_1_4, r: "4948837/1250000", beta: "15/8", decimal: "0.733871"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g2_h1_4_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-3-h-1
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 3,\ h = 1$'
+    params: {g: "3", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "1692284874112265/562949953421312", decimal: "3.006101"}
+    seed: {n0: 4, beta0: "9/8", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "6.1257"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_3_h_1, r: "14711969/500000", beta: "9/8", decimal: "3.006052"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g3_h1_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-3-h-1-2
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 3,\ h = 1/2$'
+    params: {g: "3", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "2862192475711669/2251799813685248", decimal: "1.271068"}
+    seed: {n0: 4, beta0: "5/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.1967"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_3_h_1_2, r: "24488851/5000000", beta: "5/4", decimal: "1.271024"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g3_h1_2_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-tfim-longitudinal-g-3-h-1-4
+    family: two-leg-tfim-longitudinal
+    parameter: '$g = 3,\ h = 1/4$'
+    params: {g: "3", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "1506064016313077/9007199254740992", decimal: "0.167206"}
+    seed: {n0: 4, beta0: "3/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.1900"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegIsingLongitudinal.g_3_h_1_4, r: "6424969/5000000", beta: "3/2", decimal: "0.167169"}
+    certificate: data/models/two_leg_tfim_longitudinal/certificate_g3_h1_4_n4.json
+    check: code/models/two_leg_tfim_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
   # ---------------------------------------------------------------- ising-longitudinal
   - id: ising-g-1-4-h-1-20
     family: ising-longitudinal

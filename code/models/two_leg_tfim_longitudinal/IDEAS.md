@@ -78,4 +78,13 @@ Lean 4 (`Leaderboard.Models.TwoLegIsingLongitudinal`,
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+Because $h \ne 0$ breaks spin-flip parity, dense $L = 8$ diagonalization took ~160 s per point,
+whereas switching to **coupled half-length $n_0 = 4$ Ritz seeds** (complete verified $L = 4$
+spectra plus sparse Rayleigh–Ritz lower bounds on $Z_8$ with 24/12 levels across all symmetry
+blocks) ran in **~2–4 s per point** while preserving nearly identical bounds (for example
+$\Delta_L \ge 6.067450$ vs $6.2426$ at $g = 1/2, h = 1$). Eighteen parameter points were
+certified across the ferromagnetic confined ($g = 1/2, 1, 3/2$), near-critical ($g = 2$), and
+paramagnetic ($g = 3$) regimes and formalized directly in the physical $Z$ basis in Lean 4
+(`Leaderboard.Models.TwoLegIsingLongitudinal`, `Chains.TwoLegIsingLongitudinal`,
+`Records.TwoLegIsingLongitudinal`), covering every even $L \ge 4$ rungs ($N \ge 8$ spins). Full
+certification ran in 1 m 49 s and full `--full` Ritz replay in 1 m 21 s (~1.49 GB peak RSS).
