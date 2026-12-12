@@ -104,6 +104,15 @@ families:
     slug: heisenberg_ladder
     cells: 'rungs ($N = 2L$ spins)'
     gap_source: '10-rung ring, exact diagonalization'
+  - key: heisenberg-ladder-staggered-field
+    name: 'Two-leg spin-1/2 Heisenberg ladder in a staggered field'
+    hamiltonian: >-
+      $H_L = \sum_j \sum_{a=1,2} \boldsymbol{S}_{a,j} \cdot \boldsymbol{S}_{a,j+1} + J_\perp \sum_j
+      \boldsymbol{S}_{1,j} \cdot \boldsymbol{S}_{2,j} + h \sum_j (-1)^j (S_{1,j}^z - S_{2,j}^z)$
+    slug: heisenberg_ladder_staggered_field
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, sparse Rayleigh–Ritz'
+    grid: {rows: Jperp, cols: h}
   - key: two-leg-tfim
     name: 'Two-leg transverse-field Ising ladder'
     hamiltonian: >-
@@ -642,6 +651,199 @@ records:
     history:
       - {date: "2026-10-15", decimal: "0.001531165", lengths: 'even L ≥ 4 rungs', tier: certified, pr: 13,
          method: 'an earlier computation from the same seed'}
+  # ---------------------------------------------------------------- heisenberg-ladder-staggered-field
+  - id: heisenberg-ladder-staggered-Jperp-1-2-h-3
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1/2,\ h = 3$'
+    params: {Jperp: "1/2", h: "3"}
+    lengths: {L0: 4}
+    bound: {value: "7224819549419825/4503599627370496", decimal: "1.604232"}
+    seed: {n0: 4, beta0: "2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.1619"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_2_h_3, r: "154623/6250", beta: "2", decimal: "1.604204"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_2_h3_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-2-h-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1/2,\ h = 2$'
+    params: {Jperp: "1/2", h: "2"}
+    lengths: {L0: 4}
+    bound: {value: "8165377302590133/9007199254740992", decimal: "0.906538"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.1156"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_2_h_2, r: "768797/100000", beta: "9/4", decimal: "0.906514"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_2_h2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-2-h-3-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1/2,\ h = 3/2$'
+    params: {Jperp: "1/2", h: "3/2"}
+    lengths: {L0: 4}
+    bound: {value: "580730313642221/1125899906842624", decimal: "0.515792"}
+    seed: {n0: 4, beta0: "5/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.5717"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_2_h_3_2, r: "453837/125000", beta: "5/2", decimal: "0.515769"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_2_h3_2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-3
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 3$'
+    params: {Jperp: "1", h: "3"}
+    lengths: {L0: 4}
+    bound: {value: "2004821462163107/1125899906842624", decimal: "1.780639"}
+    seed: {n0: 4, beta0: "7/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.3594"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_3, r: "4511477/200000", beta: "7/4", decimal: "1.780607"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h3_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 2$'
+    params: {Jperp: "1", h: "2"}
+    lengths: {L0: 4}
+    bound: {value: "2374323826045283/2251799813685248", decimal: "1.054411"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.2931"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_2, r: "1340347/125000", beta: "9/4", decimal: "1.054386"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-3-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 3/2$'
+    params: {Jperp: "1", h: "3/2"}
+    lengths: {L0: 4}
+    bound: {value: "3032837057112397/4503599627370496", decimal: "0.673425"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.7339"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_3_2, r: "2275053/500000", beta: "9/4", decimal: "0.673400"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h3_2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-1
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 1$'
+    params: {Jperp: "1", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "7088004653891485/36028797018963968", decimal: "0.196731"}
+    seed: {n0: 4, beta0: "11/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.1359"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_1, r: "17176481/10000000", beta: "11/4", decimal: "0.196711"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h1_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-3
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 3$'
+    params: {Jperp: "2", h: "3"}
+    lengths: {L0: 4}
+    bound: {value: "2373103484199135/1125899906842624", decimal: "2.107739"}
+    seed: {n0: 4, beta0: "7/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.7967"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_3, r: "2499021/62500", beta: "7/4", decimal: "2.107707"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h3_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 2$'
+    params: {Jperp: "2", h: "2"}
+    lengths: {L0: 4}
+    bound: {value: "6161676986084025/4503599627370496", decimal: "1.368167"}
+    seed: {n0: 4, beta0: "2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.7065"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_2, r: "7714727/500000", beta: "2", decimal: "1.368139"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-3-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 3/2$'
+    params: {Jperp: "2", h: "3/2"}
+    lengths: {L0: 4}
+    bound: {value: "8746948483953645/9007199254740992", decimal: "0.971106"}
+    seed: {n0: 4, beta0: "2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.1317"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_3_2, r: "34868877/5000000", beta: "2", decimal: "0.971078"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h3_2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-1
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 1$'
+    params: {Jperp: "2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "4619522186680141/9007199254740992", decimal: "0.512869"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.5194"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_1, r: "6341077/2000000", beta: "9/4", decimal: "0.512845"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h1_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-3-4
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 3/4$'
+    params: {Jperp: "2", h: "3/4"}
+    lengths: {L0: 4}
+    bound: {value: "238682741560589/1125899906842624", decimal: "0.211992"}
+    seed: {n0: 4, beta0: "5/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.1917"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_3_4, r: "16988067/10000000", beta: "5/2", decimal: "0.211970"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h3_4_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
   # ---------------------------------------------------------------- two-leg-tfim
   - id: two-leg-tfim-g-11-4
     family: two-leg-tfim

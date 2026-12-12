@@ -79,4 +79,12 @@ Heisenberg ladder (`Leaderboard.Models.HeisenbergLadderStaggeredField`,
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+Route 1 (coupled half-length $n_0 = 4$ rung Ritz seeds: complete verified $L = 4$ spectra plus
+sparse Rayleigh–Ritz lower bounds on $Z_8$ across all 20 real symmetry blocks, 24/12 levels)
+succeeded cleanly in ~2–3 s per point. Twelve parameter points were certified across
+$J_\perp \in \{1/2, 1, 2\}$ (including $h \in \{3, 2, 3/2, 1\}$ right at the isotropic ladder
+$J_\perp = 1$, and reaching $h = 3/4$ at $J_\perp = 2$) and formalized directly for the
+physical staggered-field ladder spectrum in `Leaderboard.Models.HeisenbergLadderStaggeredField`,
+`Chains.HeisenbergLadderStaggeredField`, and `Records.HeisenbergLadderStaggeredField`, covering
+every even $L \ge 4$ rungs ($N \ge 8$ spins). Full certification ran in 1 m 17 s and full
+`--full` Ritz replay in 57 s (~1.44 GB peak RSS).
