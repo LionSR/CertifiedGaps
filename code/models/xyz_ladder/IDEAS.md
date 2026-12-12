@@ -26,7 +26,8 @@ $R = 2i S^y = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$
 real symmetric rung involution $F = R \otimes R$ ($F^\top = F$, $F^2 = I_4$). Because $R^2 = -I_2$,
 conjugation by $F$ acts on single-leg generators as
 $F(S_\ell^x)F = -S_\ell^x$, $F(iS_\ell^y)F = +(iS_\ell^y)$, and $F(S_\ell^z)F = -S_\ell^z$, while
-preserving the rung exchange $F(\mathbf{S}_1 \cdot \mathbf{S}_2)F = \mathbf{S}_1 \cdot \mathbf{S}_2$.
+preserving the rung exchange
+$F(\mathbf{S}_1 \cdot \mathbf{S}_2)F = \mathbf{S}_1 \cdot \mathbf{S}_2$.
 Therefore the nearest-neighbor rung-to-rung interaction satisfies the exact reflected
 reflection-positivity identity
 
@@ -51,7 +52,8 @@ $o = J_\perp \mathbf{S}_1 \cdot \mathbf{S}_2$ and zero frame change.
      $I_4$. Every momentum block is real symmetric, reducing the $4^8 = 65{,}536$-dimensional
      8-rung space to 40 real blocks of maximum dimension $\le 1{,}056$.
    - *Scaling:* Complete dense `verified_eigen` at $L = 4$ and $L = 8$ takes ~10–15 s per point
-     and < 1.5 GB RAM, yields uncoupled seed enclosures $(\varepsilon_{\mathrm{s}}, \varepsilon_\tau)$
+     and < 1.5 GB RAM, yields uncoupled seed enclosures
+     $(\varepsilon_{\mathrm{s}}, \varepsilon_\tau)$
      without any Ritz truncation penalty, and supports direct physical-basis Lean 4 formalization
      for every even $L \ge 4$ rungs.
    - *Reach:* At strong-to-moderate $J_\perp \in [7/4, 3]$, the rung singlet gap is large and the
