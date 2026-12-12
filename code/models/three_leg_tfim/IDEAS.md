@@ -87,4 +87,20 @@ certified point in Lean 4 (`Leaderboard.Models.ThreeLegIsing`, `Leaderboard.Chai
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+Screening Route 1 ($n_0 = 2$ rungs, $L = 2, 4$) showed that only $g \ge 8$ is admissible because
+the $2$-rung periodic ring doubles every leg bond ($g = 6$ fails at all $\beta_0$). Switching to
+an **odd coupled half-length seed** at $n_0 = 3$ rungs ($L = 3$ complete verified spectrum plus
+$L = 6$ sparse Rayleigh–Ritz lower bounds, $9$ and $18$ spins; 24 real blocks, max dimension
+$11,116$, ~1.4 GB RAM) both removes the $L = 2$ doubled-bond artifact and stays well inside the
+3.5 GB worker memory budget.
+
+Moreover, for every $g \ge 0$, the spatial transfer operator of the first-order Trotter slice
+factors as $T_M = A^\dagger A \succeq 0$ (entrywise nonnegative $1 - \tau o$ for
+$0 \le \tau \le 1/2$ plus outer-product expansion of the diagonal $Z_a \otimes Z_a$ bonds),
+giving a clean self-contained Lean 4 proof of `HasSpatialMomentBoundsAll` in
+`Leaderboard.Models.ThreeLegIsing` without modifying `code/lean/`.
+
+Six parameter points were certified and formalized end-to-end in Lean 4 covering every even
+$L \ge 4$ rungs ($N = 3L \ge 12$ spins): $g = 10$ ($\Delta_L \ge 6.179754$), $g = 8$
+($\ge 3.854949$), $g = 7$ ($\ge 2.703906$), $g = 6$ ($\ge 1.507062$), $g = 11/2$ ($\ge 0.831789$),
+and $g = 21/4$ ($\ge 0.398610$). At $g = 5$, coupled $n_0 = 3$ seeds fail at all $\beta_0$.
