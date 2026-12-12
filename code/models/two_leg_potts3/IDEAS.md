@@ -73,3 +73,15 @@ across $g \in \{8, 6, 5, 4, 7/2, 3, 5/2\}$ first. If Route A certifies a clean f
 $g \approx 3\text{–}4$, certify with Route A and pair every point with a physical-basis Lean 4
 `Record.Seeded` theorem in `Leaderboard.Records.TwoLegPotts3`; also check whether Route B
 ($n_0 = 3$ rungs) extends significantly closer to $g_c$.
+
+## Outcome
+
+**Route B succeeded** and outperformed Route A decisively: while Route A ($n_0 = 2$ rungs)
+reached only $g = 6$ ($\Delta_L \ge 1.135$), Route B (odd seed $n_0 = 3$ rungs: complete
+verified 3-rung spectrum plus sparse Rayleigh–Ritz upper bounds across all 16 real symmetry
+blocks of the 6-rung ring, enabled by `LEG_SWAP` and `CHARGE_CONJ`) certified six parameter
+points down to $g = 17/4$ ($\Delta_L \ge 0.855866$ at $g = 17/4$ up to $\Delta_L \ge 7.040913$
+at $g = 8$, covering **every even $L \ge 4$ rungs**, $N \ge 8$ sites). The required odd-seed
+transfer positivity (`HasSpatialMomentBoundsAll`) is proved completely in Lean 4 in
+`Leaderboard.Models.TwoLegPotts3`, and all six points carry companion `RPRing.seededAll`
+theorems in `Leaderboard.Records.TwoLegPotts3` with zero edits to `code/lean/`.
