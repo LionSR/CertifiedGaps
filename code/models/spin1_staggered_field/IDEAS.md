@@ -90,4 +90,24 @@ staggered-field frame (`Leaderboard.Models.SpinOneStaggeredField`,
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+**Succeeded via Route 2 (coupled $n_0 = 6$ Ritz seeds) + physical-frame Lean 4 formalization.**
+Route 1 ($n_0 = 4$ complete spectra at $L = 4, 8$) certified $h \in \{4, 3, 2, 3/2, 1\}$
+($\Delta_L \ge 2.802, 2.031, 1.228, 0.787, 0.238$), failing at $h = 3/4$. Route 2 (complete 6-site
+spectrum plus 14 real symmetry blocks of $L = 12$ via `RitzBounds`, max dim $22{,}156$, 8 levels in
+charge 0 and 4 in charge 1, $10^{-8}$ defect padding) improved every bound by $19\text{–}161\%$ and
+extended certification down to $h = 3/4$ and $h = 7/10$:
+
+- $h = 4$: $(6, 7/4)$, $\Delta_L \ge 3.331408$ (Lean $> 3.331376$);
+- $h = 3$: $(6, 15/8)$, $\Delta_L \ge 2.499779$ (Lean $> 2.499749$);
+- $h = 2$: $(6, 17/8)$, $\Delta_L \ge 1.622601$ (Lean $> 1.622575$);
+- $h = 3/2$: $(6, 9/4)$, $\Delta_L \ge 1.152767$ (Lean $> 1.152742$);
+- $h = 1$: $(6, 5/2)$, $\Delta_L \ge 0.619806$ (Lean $> 0.619784$);
+- $h = 3/4$: $(6, 11/4)$, $\Delta_L \ge 0.285022$ (Lean $> 0.285001$);
+- $h = 7/10$: $(6, 23/8)$, $\Delta_L \ge 0.198654$ (Lean $> 0.198635$).
+
+All 7 certificates generated in 2 m 16 s (1.35 GB peak RSS), passed `check.jl` (34.3 s),
+`check.jl --full` (2 m 06 s, 1.48 GB peak RSS), `test/runtests.jl` (38/38, 46.3 s), and full
+Lean 4 formalization (`Leaderboard.Models.SpinOneStaggeredField` proving `physicalSpectrum_eq`,
+`Leaderboard.Chains.SpinOneStaggeredField`, `Leaderboard.Records.SpinOneStaggeredField`, audited
+with standard axioms only and replayed in `leanchecker`). At $h \le 5/8$, coupled $n_0 = 6$ seeds
+are no longer admissible.

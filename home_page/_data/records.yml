@@ -77,6 +77,12 @@ families:
     slug: heisenberg_staggered_field
     cells: 'sites'
     gap_source: '16-site ring, exact diagonalization'
+  - key: spin1-staggered-field
+    name: 'Spin-1 Heisenberg chain in a staggered field'
+    hamiltonian: '$H_L = \sum_j \boldsymbol{S}_j \cdot \boldsymbol{S}_{j+1} - h \sum_j (-1)^j S_j^z$'
+    slug: spin1_staggered_field
+    cells: 'sites'
+    gap_source: '12-site ring, Lanczos'
   - key: dimerized-heisenberg
     name: 'Dimerized spin-1/2 Heisenberg chain'
     hamiltonian: >-
@@ -1335,6 +1341,119 @@ records:
     pr: 113
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 0.932 at $(n_0, \beta_0) = (128, 64)$ cells'
+  # ---------------------------------------------------------------- spin1-staggered-field
+  - id: spin1-staggered-h-4
+    family: spin1-staggered-field
+    parameter: '$h = 4$'
+    params: {h: "4"}
+    lengths: {L0: 6}
+    bound: {value: "3750832033802793/1125899906842624", decimal: "3.331408"}
+    seed: {n0: 6, beta0: "7/4", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "5.7700"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneStaggeredField.h_4, r: "34032741/100000", beta: "7/4", decimal: "3.331376"}
+    certificate: data/models/spin1_staggered_field/certificate_h4_n6.json
+    check: code/models/spin1_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-staggered-h-3
+    family: spin1-staggered-field
+    parameter: '$h = 3$'
+    params: {h: "3"}
+    lengths: {L0: 6}
+    bound: {value: "5629003424956175/2251799813685248", decimal: "2.499779"}
+    seed: {n0: 6, beta0: "15/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "4.7062"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneStaggeredField.h_3, r: "5426523/50000", beta: "15/8", decimal: "2.499749"}
+    certificate: data/models/spin1_staggered_field/certificate_h3_n6.json
+    check: code/models/spin1_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-staggered-h-2
+    family: spin1-staggered-field
+    parameter: '$h = 2$'
+    params: {h: "2"}
+    lengths: {L0: 6}
+    bound: {value: "7307548598985493/4503599627370496", decimal: "1.622601"}
+    seed: {n0: 6, beta0: "17/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "3.5965"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneStaggeredField.h_2, r: "7859149/250000", beta: "17/8", decimal: "1.622575"}
+    certificate: data/models/spin1_staggered_field/certificate_h2_n6.json
+    check: code/models/spin1_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-staggered-h-3-2
+    family: spin1-staggered-field
+    parameter: '$h = 3/2$'
+    params: {h: "3/2"}
+    lengths: {L0: 6}
+    bound: {value: "5191603800038159/4503599627370496", decimal: "1.152767"}
+    seed: {n0: 6, beta0: "9/4", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "3.0062"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneStaggeredField.h_3_2, r: "13378797/1000000", beta: "9/4", decimal: "1.152742"}
+    certificate: data/models/spin1_staggered_field/certificate_h3_2_n6.json
+    check: code/models/spin1_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-staggered-h-1
+    family: spin1-staggered-field
+    parameter: '$h = 1$'
+    params: {h: "1"}
+    lengths: {L0: 6}
+    bound: {value: "2791360459819863/4503599627370496", decimal: "0.619806"}
+    seed: {n0: 6, beta0: "5/2", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.3658"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneStaggeredField.h_1, r: "11772321/2500000", beta: "5/2", decimal: "0.619784"}
+    certificate: data/models/spin1_staggered_field/certificate_h1_n6.json
+    check: code/models/spin1_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-staggered-h-3-4
+    family: spin1-staggered-field
+    parameter: '$h = 3/4$'
+    params: {h: "3/4"}
+    lengths: {L0: 6}
+    bound: {value: "1283625063465165/4503599627370496", decimal: "0.285022"}
+    seed: {n0: 6, beta0: "11/4", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.0110"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneStaggeredField.h_3_4, r: "10948391/5000000", beta: "11/4", decimal: "0.285001"}
+    certificate: data/models/spin1_staggered_field/certificate_h3_4_n6.json
+    check: code/models/spin1_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-staggered-h-7-10
+    family: spin1-staggered-field
+    parameter: '$h = 7/10$'
+    params: {h: "7/10"}
+    lengths: {L0: 6}
+    bound: {value: "1789322126736065/9007199254740992", decimal: "0.198654"}
+    seed: {n0: 6, beta0: "23/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "1.9356"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneStaggeredField.h_7_10, r: "1770171/1000000", beta: "23/8", decimal: "0.198635"}
+    certificate: data/models/spin1_staggered_field/certificate_h7_10_n6.json
+    check: code/models/spin1_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
   # ---------------------------------------------------------------- open targets (estimates only)
   - id: target-blbq-theta-0-1
     family: spin1-blbq
