@@ -102,4 +102,12 @@ paired with an end-to-end physical-frame Lean 4 formalization (`Leaderboard.Mode
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+Route 1 (complete verified $n_0 = 4$ rung spectra, $L = 4, 8$ rungs = $8, 16$ spins) succeeded
+cleanly across all four anisotropy slices $\Delta \in \{0, 1/2, 2, 3\}$. Sixteen parameter points
+were certified (4 per slice, reaching the $n_0 = 4$ admissibility threshold on each slice:
+$J_\perp = 17/4$ at $\Delta = 0$, $J_\perp = 3$ at $\Delta = 1/2$, $J_\perp = 15/4$ at
+$\Delta = 2$, and $J_\perp = 11/2$ at $\Delta = 3$) and formalized directly for the physical
+two-leg spin-1/2 XXZ ladder spectrum in `Leaderboard.Models.XXZLadder`,
+`Leaderboard.Chains.XXZLadder`, and `Leaderboard.Records.XXZLadder`, covering every even
+$L \ge 4$ rungs ($N \ge 8$ spins). Full certification ran in 2 m 42 s and full spectral replay
+in 2 m 21 s (~1.3 GB peak RSS).

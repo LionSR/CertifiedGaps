@@ -104,6 +104,16 @@ families:
     slug: heisenberg_ladder
     cells: 'rungs ($N = 2L$ spins)'
     gap_source: '10-rung ring, exact diagonalization'
+  - key: xxz-ladder
+    name: 'Two-leg spin-1/2 XXZ ladder'
+    hamiltonian: >-
+      $H_L = \sum_j \sum_{a=1,2} (S_{a,j}^x S_{a,j+1}^x + S_{a,j}^y S_{a,j+1}^y + \Delta\,
+      S_{a,j}^z S_{a,j+1}^z) + J_\perp \sum_j (S_{1,j}^x S_{2,j}^x + S_{1,j}^y S_{2,j}^y +
+      \Delta\, S_{1,j}^z S_{2,j}^z)$
+    slug: xxz_ladder
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, exact diagonalization'
+    grid: {rows: Delta, cols: Jperp}
   - key: two-leg-tfim
     name: 'Two-leg transverse-field Ising ladder'
     hamiltonian: >-
@@ -642,6 +652,247 @@ records:
     history:
       - {date: "2026-10-15", decimal: "0.001531165", lengths: 'even L ≥ 4 rungs', tier: certified, pr: 13,
          method: 'an earlier computation from the same seed'}
+  # ---------------------------------------------------------------- xxz-ladder
+  - id: xxz-ladder-Delta-0-Jperp-8
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 8$'
+    params: {Delta: "0", Jperp: "8"}
+    lengths: {L0: 4}
+    bound: {value: "6064349596252847/4503599627370496", decimal: "1.346556"}
+    seed: {n0: 4, beta0: "2"}
+    numerical_gap: "3.0657"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_8, r: "230887/15625", beta: "2", decimal: "1.346528"}
+    certificate: data/models/xxz_ladder/certificate_D0_J8_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-0-Jperp-6
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 6$'
+    params: {Delta: "0", Jperp: "6"}
+    lengths: {L0: 4}
+    bound: {value: "6201567376293703/9007199254740992", decimal: "0.688512"}
+    seed: {n0: 4, beta0: "5/2"}
+    numerical_gap: "2.0887"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_6, r: "13978431/2500000", beta: "5/2", decimal: "0.688489"}
+    certificate: data/models/xxz_ladder/certificate_D0_J6_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-0-Jperp-5
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 5$'
+    params: {Delta: "0", Jperp: "5"}
+    lengths: {L0: 4}
+    bound: {value: "3256056488517627/9007199254740992", decimal: "0.361494"}
+    seed: {n0: 4, beta0: "3"}
+    numerical_gap: "1.6076"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_5, r: "3697187/1250000", beta: "3", decimal: "0.361476"}
+    certificate: data/models/xxz_ladder/certificate_D0_J5_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-0-Jperp-17-4
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 17/4$'
+    params: {Delta: "0", Jperp: "17/4"}
+    lengths: {L0: 4}
+    bound: {value: "5687444554880499/72057594037927936", decimal: "0.078929"}
+    seed: {n0: 4, beta0: "15/4"}
+    numerical_gap: "1.2531"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_17_4, r: "6721869/5000000", beta: "15/4", decimal: "0.078914"}
+    certificate: data/models/xxz_ladder/certificate_D0_J17_4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-5
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 5$'
+    params: {Delta: "1/2", Jperp: "5"}
+    lengths: {L0: 4}
+    bound: {value: "5169951588761167/4503599627370496", decimal: "1.147959"}
+    seed: {n0: 4, beta0: "17/8"}
+    numerical_gap: "2.8367"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_5, r: "2293137/200000", beta: "17/8", decimal: "1.147933"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J5_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-4
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 4$'
+    params: {Delta: "1/2", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "5863227186882847/9007199254740992", decimal: "0.650948"}
+    seed: {n0: 4, beta0: "5/2"}
+    numerical_gap: "2.1103"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_4, r: "50901967/10000000", beta: "5/2", decimal: "0.650926"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-7-2
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 7/2$'
+    params: {Delta: "1/2", Jperp: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "7178577637866569/18014398509481984", decimal: "0.398491"}
+    seed: {n0: 4, beta0: "23/8"}
+    numerical_gap: "1.7525"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_7_2, r: "15721731/5000000", beta: "23/8", decimal: "0.398471"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J7_2_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-3
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 3$'
+    params: {Delta: "1/2", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "8323412186179481/72057594037927936", decimal: "0.115510"}
+    seed: {n0: 4, beta0: "27/8"}
+    numerical_gap: "1.4011"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_3, r: "14766737/10000000", beta: "27/8", decimal: "0.115493"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J3_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-6
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 6$'
+    params: {Delta: "2", Jperp: "6"}
+    lengths: {L0: 4}
+    bound: {value: "2073076399852293/1125899906842624", decimal: "1.841261"}
+    seed: {n0: 4, beta0: "5/4"}
+    numerical_gap: "4.0610"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_6, r: "19978733/2000000", beta: "5/4", decimal: "1.841216"}
+    certificate: data/models/xxz_ladder/certificate_D2_J6_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-5
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 5$'
+    params: {Delta: "2", Jperp: "5"}
+    lengths: {L0: 4}
+    bound: {value: "5050987436187447/4503599627370496", decimal: "1.121544"}
+    seed: {n0: 4, beta0: "11/8"}
+    numerical_gap: "3.0746"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_5, r: "23371227/5000000", beta: "11/8", decimal: "1.121503"}
+    certificate: data/models/xxz_ladder/certificate_D2_J5_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-4
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 4$'
+    params: {Delta: "2", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "3444154807293511/9007199254740992", decimal: "0.382377"}
+    seed: {n0: 4, beta0: "15/8"}
+    numerical_gap: "2.0970"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_4, r: "20480799/10000000", beta: "15/8", decimal: "0.382348"}
+    certificate: data/models/xxz_ladder/certificate_D2_J4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-15-4
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 15/4$'
+    params: {Delta: "2", Jperp: "15/4"}
+    lengths: {L0: 4}
+    bound: {value: "2731457830656051/18014398509481984", decimal: "0.151626"}
+    seed: {n0: 4, beta0: "2"}
+    numerical_gap: "1.8553"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_15_4, r: "846363/625000", beta: "2", decimal: "0.151598"}
+    certificate: data/models/xxz_ladder/certificate_D2_J15_4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-8
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 8$'
+    params: {Delta: "3", Jperp: "8"}
+    lengths: {L0: 4}
+    bound: {value: "4640769829682171/2251799813685248", decimal: "2.060915"}
+    seed: {n0: 4, beta0: "7/8"}
+    numerical_gap: "5.0342"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_8, r: "97109/16000", beta: "7/8", decimal: "2.060851"}
+    certificate: data/models/xxz_ladder/certificate_D3_J8_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-7
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 7$'
+    params: {Delta: "3", Jperp: "7"}
+    lengths: {L0: 4}
+    bound: {value: "3021913038638727/2251799813685248", decimal: "1.341998"}
+    seed: {n0: 4, beta0: "1"}
+    numerical_gap: "4.0402"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_7, r: "38264711/10000000", beta: "1", decimal: "1.341942"}
+    certificate: data/models/xxz_ladder/certificate_D3_J7_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-6
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 6$'
+    params: {Delta: "3", Jperp: "6"}
+    lengths: {L0: 4}
+    bound: {value: "5375193917058161/9007199254740992", decimal: "0.596766"}
+    seed: {n0: 4, beta0: "5/4"}
+    numerical_gap: "3.0498"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_6, r: "21083423/10000000", beta: "5/4", decimal: "0.596721"}
+    certificate: data/models/xxz_ladder/certificate_D3_J6_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-11-2
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 11/2$'
+    params: {Delta: "3", Jperp: "11/2"}
+    lengths: {L0: 4}
+    bound: {value: "3862317610949581/36028797018963968", decimal: "0.107200"}
+    seed: {n0: 4, beta0: "3/2"}
+    numerical_gap: "2.5576"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_11_2, r: "733991/625000", beta: "3/2", decimal: "0.107163"}
+    certificate: data/models/xxz_ladder/certificate_D3_J11_2_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
   # ---------------------------------------------------------------- two-leg-tfim
   - id: two-leg-tfim-g-11-4
     family: two-leg-tfim
