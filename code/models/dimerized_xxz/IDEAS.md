@@ -86,4 +86,21 @@ formalize the entire family and every certified point directly in the **physical
 
 ## Outcome
 
-*(To be updated after screening, certification, and Lean 4 formalization.)*
+**Succeeded via Route 1 (complete verified spectra at $n_0 = 4$ cells) + physical-frame Lean 4
+formalization.** Twelve genuinely interacting parameter points across easy-plane ($\Delta = 1/2$)
+and easy-axis ($\Delta = 2, 3$) anisotropies were certified at $n_0 = 4$ cells ($L = 4, 8$ cells,
+i.e. $8$ and $16$ spins; max eigenvalue radius $7.80 \times 10^{-9}$), covering every even
+$L \ge 4$ cells ($N \ge 8$ spins):
+
+- $\Delta = 1/2$: $\delta \in \{4/5, 3/5, 1/2, 2/5, 3/10\}$ ($\Delta_L \ge 0.801244, 0.511328,
+  0.373237, 0.233523, 0.080851$);
+- $\Delta = 2$: $\delta \in \{4/5, 3/5, 1/2, 2/5\}$ ($\Delta_L \ge 1.072772, 0.635362, 0.422312,
+  0.202833$);
+- $\Delta = 3$: $\delta \in \{4/5, 3/5, 1/2\}$ ($\Delta_L \ge 0.938844, 0.400016, 0.122302$).
+
+All 12 certificates generated in 4 m 29 s (1.43 GB peak RSS), verified by `check.jl` (26.0 s),
+`check.jl --full` (4 m 21 s, 1.38 GB peak RSS), `test/runtests.jl` (65/65, 39.6 s), and
+formalized directly in the physical frame in Lean 4 (`Leaderboard.Models.DimerizedXXZ`,
+`Leaderboard.Chains.DimerizedXXZ`, `Leaderboard.Records.DimerizedXXZ`). Smaller dimerizations
+($\delta = 1/4$ at $\Delta = 1/2$, $\delta = 3/10$ at $\Delta = 2$, $\delta = 2/5$ at $\Delta = 3$)
+fail at $n_0 = 4$ and would require Route 2 ($n_0 = 6$ coupled Ritz).
