@@ -1,0 +1,121 @@
+\chapter{Comparison of projected traces}
+\label{chap:projected}
+
+This criterion uses upper bounds on a single trace \(F(L,t)\) at two temperatures.
+Its application in Chapter~\ref{chap:spin-two} requires a trace that counts the
+ground state and detects the first excitation.
+
+\section{Length and temperature scales}
+
+\begin{definition}[Comparison grid]
+  \label{def:projected-grid}
+  \lean{CertifiedGaps.ProjectedCriterion.N, CertifiedGaps.ProjectedCriterion.ratio,
+    CertifiedGaps.ProjectedCriterion.beta, CertifiedGaps.ProjectedCriterion.rates,
+    CertifiedGaps.ProjectedCriterion.edgeRate, CertifiedGaps.ProjectedCriterion.Spatial,
+    CertifiedGaps.ProjectedCriterion.Projected}
+  \leanok
+  Start at \(N_0=256\). The ratio \(p_j=N_{j+1}/N_j\) is \(3/2\) for \(j<7\)
+  and \(2\) thereafter. Put \(t_j=9N_j/32\) and
+  \[
+    R_{ij}=\frac{\log F(N_i,t_j)}{N_i N_j},\qquad
+    e_j=\max(R_{j,j+1},R_{j+1,j}).
+  \]
+  The hypothesis \texttt{Projected} requires three properties.
+  \begin{enumerate}
+    \item For each \(t>0\), one sequence \(x_k\ge0\) gives
+      \(F(L,t)=\sum_k x_k^L\) for all positive even \(L\).
+    \item For each \(i\), one sequence \(y_k\ge0\) gives
+      \(F(N_i,t_j)=\sum_k y_k^{N_j}\) for all \(j\).
+    \item \(\limsup_j e_j\le0\).
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}[Spatial interpolation and grid directions]
+  \label{lem:projected-directions}
+  \lean{CertifiedGaps.ProjectedCriterion.Spatial.lift, CertifiedGaps.ProjectedCriterion.Lift.bound,
+    CertifiedGaps.ProjectedCriterion.Spatial.pos, CertifiedGaps.ProjectedCriterion.Projected.grid,
+    CertifiedGaps.ProjectedCriterion.Projected.directions,
+    CertifiedGaps.ProjectedCriterion.Line.decreasing}
+  \leanok
+  \uses{def:projected-grid}
+  For positive even \(n\le L\), \(F(L,t)\le F(n,t)^{L/n}\).
+  If \(F(512,t)>0\) for all \(t>0\), the grid traces are positive and their
+  normalized logarithms decrease in each index.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:real-capped}
+  Raise the weights \(x_k^n\) to \(L/n\) and bound each partial power sum by
+  the corresponding power of the total mass. A positive trace at length 512
+  forces at least one spatial weight to be positive. Taking logarithms gives
+  monotonicity in space. The same power-sum estimate applies in time.
+\end{proof}
+
+\begin{lemma}[A sequence of upper bounds]
+  \label{lem:projected-envelope}
+  \lean{CertifiedGaps.ProjectedCriterion.U, CertifiedGaps.ProjectedCriterion.Cross,
+    CertifiedGaps.ProjectedCriterion.crosses, CertifiedGaps.ProjectedCriterion.entries,
+    CertifiedGaps.ProjectedCriterion.tailCross}
+  \leanok
+  \uses{def:projected-grid}
+  The sequence \(U_j\) in \texttt{Table.lean} starts at \(1.068\).
+  For each \(j\), write \(p=p_j\), \(r=p_{j+1}\). There exist \(0\le d\le c\) with
+  \[
+    U_j^{pr}\le c+d,\qquad U_{j+2}\le c^{pr},\qquad c^p+d^p<U_{j+1}^r .
+  \]
+  Also \(U_j^{11/2}-1<e^{-t_j/100}\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Clear the rational exponents and check the first seven rows by integer arithmetic.
+  For \(j\ge7\), write \(U_j=1+w_j/10\) with \(w_7=0.0000042\).
+  Squaring \(w_j\) at each step preserves the inequalities.
+\end{proof}
+
+\begin{theorem}[Comparison at adjacent scales]
+  \label{thm:projected-comparison}
+  \lean{CertifiedGaps.ProjectedCriterion.Directions.moments,
+    CertifiedGaps.ProjectedCriterion.maximumExcess, CertifiedGaps.ProjectedCriterion.noPeak,
+    CertifiedGaps.ProjectedCriterion.comparison, CertifiedGaps.ProjectedCriterion.profile}
+  \leanok
+  \uses{def:projected-grid, lem:projected-envelope}
+  Assume \texttt{Projected}, positivity at length 512 and \(F(256,72)\le1.068\).
+  Then \(e_j\le \log(U_j)/N_j^2\) and
+  \(F(L,t_j)\le U_j^{L/N_j}\) for even \(L\ge2N_j\).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:projected-directions, lem:real-capped}
+  Monotonicity gives the first bound at \(j=0\). By the limit superior condition,
+  a positive excess would attain a maximum \(\mu\) at some \(j+1\).
+  Subtract \(\mu\) from all rates and select the row or column attaining that edge.
+  The preceding edge bounds the mass by \(c+d\), and the following edge bounds
+  each weight by \(c\). Thus the middle power sum is at most \(c^p+d^p\),
+  contradicting its value \(U_{j+1}^r\). Interpolate from length \(N_{j+1}\).
+\end{proof}
+
+\section{Detecting the first excitation}
+
+\begin{theorem}[Projected trace gap criterion]
+  \label{thm:projected-gap}
+  \lean{CertifiedGaps.ProjectedCriterion.Detected, CertifiedGaps.ProjectedCriterion.shortWindow,
+    CertifiedGaps.ProjectedCriterion.longWindow, CertifiedGaps.ProjectedCriterion.projectedGap}
+  \leanok
+  \uses{def:projected-grid}
+  Assume \texttt{Projected}, \(F(256,72)\le1.068\), and \(F(256,32)\le1.36\).
+  For each even \(L\ge512\), put \(g=E_1(L)-E_0(L)\). Suppose one of
+  \[
+    F(L,t)-1\ge e^{-tg},\qquad
+    F(L,t)-1\ge6e^{-t(g+24/L)}
+  \]
+  holds for every \(t>0\). Then \(g>1/100\) for all such lengths.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:projected-comparison, lem:projected-envelope, lem:projected-directions}
+  Either alternative gives positivity at length 512. In the first case choose
+  \(2\le L/N_j\le4\) and apply the entry bound at \(t_j\).
+  In the second case use \(t=32\) for \(512\le L\le704\). Above 704 choose
+  \(11/4\le L/N_j\le11/2\) and use \(t=t_j\). In both ranges the upper bound
+  gives \((F(L,t)-1)e^{24t/L}<6e^{-t/100}\).
+\end{proof}

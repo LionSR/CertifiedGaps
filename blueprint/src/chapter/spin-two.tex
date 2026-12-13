@@ -1,0 +1,151 @@
+\chapter{The spin-2 Heisenberg ring}
+\label{chap:spin-two}
+
+Theorem~\ref{thm:spin-two-gap} gives a conditional bound of \(1/100\) for even
+\(L\ge512\). It uses the comparison of Chapter~\ref{chap:projected}.
+The last section describes the part of the finite calculation proved in Lean.
+
+\section{The four traces}
+
+\begin{definition}[Periodic and twisted Hamiltonians]
+  \label{def:spin-two-ring}
+  \lean{CertifiedGaps.SpinTwo.Sz, CertifiedGaps.SpinTwo.Splus,
+    CertifiedGaps.SpinTwo.exchange, CertifiedGaps.SpinTwo.halfTurn,
+    CertifiedGaps.SpinTwoHeisenberg.hamiltonian,
+    CertifiedGaps.SpinTwoHeisenberg.twistedHamiltonian,
+    CertifiedGaps.SpinTwoHeisenberg.E₀, CertifiedGaps.SpinTwoHeisenberg.E₁}
+  \leanok
+  \uses{def:ring-operators, def:ring-spectrum}
+  In the magnetic basis \(m=-2,\ldots,2\), the raising operator has entries
+  \(\sqrt{6-m(m+1)}\) from \(m\) to \(m+1\). The ring \(H_L\) has bond
+  \[
+    S^z\otimes S^z + \tfrac12(S^+\otimes S^-+S^-\otimes S^+).
+  \]
+  The twisted ring \(H_L(z)\) conjugates the closing bond at site zero by
+  \(u_z=\mathrm{diag}(1,-1,1,-1,1)\). Write \(E_0(L),E_1(L)\) for the lowest
+  two energies of \(H_L\), counted with multiplicity.
+\end{definition}
+
+\begin{definition}[Shifted projected trace]
+  \label{def:spin-two-trace}
+  \lean{CertifiedGaps.SpinTwoHeisenberg.insertedTrace,
+    CertifiedGaps.SpinTwoHeisenberg.projectedTrace, CertifiedGaps.SpinTwoHeisenberg.F,
+    CertifiedGaps.SpinTwoHeisenberg.kappa}
+  \leanok
+  \uses{def:spin-two-ring}
+  Write \(Z_c(g,h)=e^{-ctL}\operatorname{Re}\Tr(U_h e^{-tH_L(g)})\),
+  where \(H_L(1)=H_L\), \(U_1=I\) and \(U_z=u_z^{\otimes L}\). Define
+  \[
+    4F_c(L,t)=Z_c(1,1)+3Z_c(1,z)+3Z_c(z,1)-3Z_c(z,z).
+  \]
+  The finite calculation uses \(\kappa=4.761248\).
+\end{definition}
+
+\begin{lemma}[Changing the energy shift]
+  \label{lem:spin-two-shift}
+  \lean{CertifiedGaps.shiftedTrace_change, CertifiedGaps.SpinTwoHeisenberg.trialBounds}
+  \leanok
+  \uses{def:spin-two-trace}
+  Suppose \(a\ge4.76124820\), \(F_\kappa(256,32)\le1.3588458\), and
+  \(F_\kappa(256,72)\le1.0717603\).
+  Then \(F_a(256,32)\le1.36\) and \(F_a(256,72)\le1.068\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both shifts multiply the same four traces. Thus
+  \(F_\kappa(L,t)=F_a(L,t)e^{(a-\kappa)Lt}\). Use \(e^x\ge1+x\).
+\end{proof}
+
+\section{The conditional gap bound}
+
+\begin{lemma}[Contributions of the lowest states]
+  \label{lem:spin-two-weights}
+  \lean{CertifiedGaps.SpinTwoHeisenberg.Weights, CertifiedGaps.SpinTwoHeisenberg.twistCost,
+    CertifiedGaps.SpinTwoHeisenberg.Weights.detect}
+  \leanok
+  \uses{def:spin-two-trace}
+  Write \(w_t(E)=e^{-t(E+aL)}\). Assume \(E_0+aL\le0\) and one of the following
+  bounds for all \(t>0\).
+  \begin{enumerate}
+    \item \(F_a(L,t)\ge w_t(E_0)+w_t(E_1)\).
+    \item \(F_a(L,t)\ge w_t(E_0)+6w_t(E')\) for a fixed
+      \(E'\le E_1+L(1-\cos(\pi/L))\sqrt{22}\).
+  \end{enumerate}
+  For positive \(L\), these hypotheses imply the corresponding excitation test in
+  Theorem~\ref{thm:projected-gap}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ground state contributes at least one. The additional energy in the second
+  case is at most \(\pi^2\sqrt{22}/(2L)\le24/L\).
+\end{proof}
+
+\begin{theorem}[Conditional spin-2 gap]
+  \label{thm:spin-two-gap}
+  \lean{CertifiedGaps.SpinTwoHeisenberg.gapGT_of_lt,
+    CertifiedGaps.SpinTwoHeisenberg.gapFromTrials}
+  \leanok
+  \uses{def:gapgt, def:spin-two-ring, def:spin-two-trace, def:projected-grid}
+  Assume the three bounds of Lemma~\ref{lem:spin-two-shift},
+  \texttt{Projected} for \(F_a\), and the hypotheses of
+  Lemma~\ref{lem:spin-two-weights} at every even \(L\ge512\).
+  Then the ground state is unique and \(E_1(L)-E_0(L)>1/100\) at every such length.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:spin-two-shift, lem:spin-two-weights, thm:projected-gap}
+  Apply the projected trace criterion with the two shifted bounds and the excitation tests.
+  In the sorted spectrum every entry except the last is at least \(E_1(L)\).
+  The strict separation gives \texttt{GapGT} for the spectrum indexed by configurations.
+\end{proof}
+
+The open steps are to prove the three bounds, construct both spectra for the four-trace
+expression, control the bulk limit, and derive the stated contributions of the lowest states.
+
+\section{The finite calculation}
+
+\begin{lemma}[From eight sites to sixteen]
+  \label{lem:spin-two-sixteen}
+  \lean{CertifiedGaps.SpinTwoHeisenberg.seedTwists, CertifiedGaps.SpinTwoHeisenberg.oddMoment,
+    CertifiedGaps.SpinTwoHeisenberg.seedSplit, CertifiedGaps.SpinTwoHeisenberg.seed16}
+  \leanok
+  \uses{def:spin-two-trace, def:seed-scheme}
+  Fix \(t=3\) and shift \(\kappa\). Let \(A,B\) be the first two inverse rows of
+  the three-sector scheme applied to \(Z_\kappa(1,1),Z_\kappa(z,1)\) and a third trace.
+  Put \(X=(Z_\kappa(1,z)-Z_\kappa(z,z))/8\).
+  Assume simultaneous sector approximations at lengths 8 and 16 for the three
+  traces and a separate power-sum approximation for \(X\).
+  If \(A_8\le1.602348\), \(B_8\le0.258885\), and \(X_8\le0.270948\),
+  then \(F_\kappa(16,3)\le3.14204\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:sector-double}
+  The third trace cancels in \(A+2B\). Thus
+  \(F_\kappa(16,3)=A_{16}+2B_{16}+6X_{16}\).
+  Square the three ceilings and sum with these multiplicities.
+\end{proof}
+
+\begin{lemma}[Variance and residual bounds]
+  \label{lem:spin-two-lift}
+  \lean{CertifiedGaps.VarianceCap.temple, CertifiedGaps.VarianceCap.timeCap,
+    CertifiedGaps.VarianceCap.spaceCap, CertifiedGaps.ProjectedLift.residual}
+  \leanok
+  If \(s>0\), \(s<g\), \(v\ge0\), and \(gr\le v\), then \(r\le v/s\).
+  For the residual estimate take \(p\ge1\), \(0\le u\le x\le v'\le R\), and
+  a nonempty finite family with \(w_i\ge0\), \(d_i>0\), \(r_i\ge0\),
+  \(\sum_i r_i=R-x\). An upper bound on
+  \[
+    x^p+\sum_i d_i\big((w_i+r_i/d_i)^p-w_i^p\big)
+  \]
+  follows by checking \(x=u,v'\) and placing the entire residual in each possible
+  single group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For positive \(r\) divide by \(g\). For nonpositive \(r\) use \(v\ge0\).
+  Convexity reduces the allocation to a single group and then to an endpoint in \(x\).
+\end{proof}
+
+The Julia replay uses trial data to propagate the bounds to length 256. The Lean gap
+theorem still assumes its numerical inputs directly.

@@ -343,6 +343,38 @@ eigenvalue and the remaining mass, as in \cite[Section 5]{OpenAIHaldane}.
   for negative coefficients.
 \end{proof}
 
+\begin{lemma}[Capped masses at real exponents]
+  \label{lem:real-capped}
+  \lean{CertifiedGaps.sum_rpow_le_of_sum_le, CertifiedGaps.rpow_pair_le,
+    CertifiedGaps.sum_rpow_le_pair, CertifiedGaps.sum_rpow_le_capped}
+  \leanok
+  For \(p\ge1\), let \(0\le t_i\le c\) and \(\sum_i t_i\le c+d\), with \(0\le d\le c\).
+  Then \(\sum_i t_i^p\le c^p+d^p\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  If all terms are at most \(d\), sum \(t_i^p\le d^{p-1}t_i\).
+  Otherwise isolate a term \(x>d\). The rest contribute at most \((c+d-x)^p\).
+  Convexity bounds \(x^p+(c+d-x)^p\) by its common value at \(d\) and \(c\).
+\end{proof}
+
+\begin{lemma}[Doubling a sector moment]
+  \label{lem:sector-double}
+  \lean{CertifiedGaps.sectorMoment, CertifiedGaps.sectorDouble}
+  \leanok
+  \uses{def:seed-scheme}
+  Suppose a valid sector scheme admits simultaneous approximations at \(n\) and \(2n\),
+  with \(n\) even. If one inverse row gives a moment at most \(u\) at \(n\), where
+  \(u\ge0\), the same row gives at most \(u^2\) at \(2n\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:real-capped}
+  On each approximation, \(\sum_i (x_i^n)^2\le(\sum_i x_i^n)^2\).
+  The sum of the absolute inverse coefficients bounds the error amplification at
+  both lengths. Let the approximation error tend to zero.
+\end{proof}
+
 \begin{lemma}[Capped masses and a dominant sector]
   \label{lem:seed-capped}
   \lean{CertifiedGaps.sum_pow_le_capped, CertifiedGaps.SectorSeed,
@@ -359,7 +391,8 @@ eigenvalue and the remaining mass, as in \cite[Section 5]{OpenAIHaldane}.
 \end{lemma}
 \begin{proof}
   \leanok
-  Concentrate a bounded mass at its cap. The validity inequalities force a dominant value
+  \uses{lem:real-capped}
+  Specialize the real exponent to an integer. The validity inequalities force a dominant value
   in sector \(0\), then bound the remaining mass.
 \end{proof}
 

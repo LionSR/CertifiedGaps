@@ -1,8 +1,8 @@
 # Spin-2 Heisenberg chain
 
-[Lean proves](src/SpinTwo/Physical.lean) $E_1(L)-E_0(L) \ge 1/100$ for every even $L \ge 512$
-under the [assumptions below](#result). Proving them for the spin-2 Heisenberg Hamiltonian
-remains open. The Julia code checks the numerical part of the argument separately.
+[Lean proves](../../lean/CertifiedGaps/SpinTwoHeisenberg/Gap.lean) $E_1(L)-E_0(L)>1/100$
+for every even $L\ge512$ under the [hypotheses below](#result). The energies are the two lowest
+eigenvalues of the periodic spin-2 Hamiltonian, counted with multiplicity.
 
 **No gap certificate.** The stored certificates bound finite-ring ground energies.
 
@@ -37,26 +37,26 @@ and the generator relations in `Float64` (an exact-rational RP certificate is no
 
 ### Hypotheses of the projected trace theorem
 
-Write $F_c$ for the [projected and twisted trace](METHOD.md#paper-v-projected-trace)
-with energy shift $c$ per site. Let $a$ be the limiting value of $-E_0(L)/L$ on even rings
-and $\kappa=4.761248$. The theorem [`gapFromTrials`](src/SpinTwo/Physical.lean)
-assumes the following.
+The [projected trace](METHOD.md#paper-v-projected-trace) $F_c$ uses an energy shift $c$
+per site. For $\kappa=4.761248$, the
+[gap theorem](../../lean/CertifiedGaps/SpinTwoHeisenberg/Gap.lean) requires three inputs.
 
-1. **Finite bounds and shift.** $a\ge4.76124820$, $F_\kappa(256,32)\le1.3588458$ and
-   $F_\kappa(256,72)\le1.0717603$. For every $t>0$ the two traces satisfy
-   $F_\kappa(256,t)=F_a(256,t)e^{256t(a-\kappa)}$.
-2. **Trace representations.** On the comparison grid, $F_a$ is a power sum of nonnegative
-   weights along each row and column. The normalized log traces at adjacent scales have
-   nonpositive limit superior. At fixed $t>0$, increasing a positive even length $n$ to an even
-   $L\ge n$ raises the weights to the power $L/n$.
-3. **Ground state and first excitation.** For every even $L\ge512$, $E_0(L)+aL\le0$.
-   At every $t>0$ the trace must count the ground state and either the first excitation or six
-   weights at a twisted energy no higher than $E_1(L)+L(1-\cos(\pi/L))\sqrt{22}$.
-   Energies count multiplicity.
+1. **Numerical bounds.** $a\ge4.76124820$, $F_\kappa(256,32)\le1.3588458$ and
+   $F_\kappa(256,72)\le1.0717603$. The intended $a$ is the limiting negative ground
+   energy per site.
+2. **[Trace representations](../../lean/CertifiedGaps/ProjectedCriterion/Criterion.lean).**
+   At each positive inverse temperature one nonnegative power sum gives $F_a$ at all
+   positive even lengths. Each grid row also has a thermal power sum. Adjacent normalized
+   log traces have nonpositive limit superior.
+3. **[Spectral weights](../../lean/CertifiedGaps/SpinTwoHeisenberg/TwistBound.lean).**
+   For every even $L\ge512$, $E_0(L)+aL\le0$. At all positive inverse temperatures
+   the trace counts the ground state and either the first excitation or six weights
+   at a common energy at most $E_1(L)+L(1-\cos(\pi/L))\sqrt{22}$.
 
-Lean derives $F_a(256,32)\le1.36$, $F_a(256,72)\le1.068$ and a twist cost of at most $24/L$.
-The [proof and numerical checks](METHOD.md#paper-v-projected-trace) use Paper V of
-`GapProofs`. The ordinary trace bound at $t=64$ below belongs to a separate argument.
+Lean proves the [shift identity](../../lean/CertifiedGaps/Seed/Limits.lean) and derives
+$F_a(256,32)\le1.36$, $F_a(256,72)\le1.068$ and a twist cost of at most $24/L$.
+The [Julia replay](METHOD.md#julia-replay) checks the finite calculations using archived
+enclosures. The ordinary trace bound at $t=64$ below belongs to a separate argument.
 
 ### Ordinary trace and variational bounds
 
@@ -88,15 +88,15 @@ and built mathlib dependencies. Set `D` to the unmodified extracted numerical su
 export OPENBLAS_NUM_THREADS=1
 D="$HOME/Downloads/GapProofs/Spin2Proof"
 P=code/models/spin2/scripts/paper_v
-julia --project=code/julia "$P/check_lean.jl"
+lake build CertifiedGaps.SpinTwoHeisenberg.Gap CertifiedGaps.SpinTwoHeisenberg.Seed16
 julia --project=code/julia "$P/run.jl" "$D" bounds
 julia --project=code/julia code/models/spin2/test/paper_v.jl "$D"
 # Optional full numerical replay, potentially hours
 julia --project=code/julia "$P/run.jl" "$D" --full
 ```
 
-On Apple Silicon the Lean check took 40 seconds. The `bounds` run took 4.2 seconds using
-the archived enclosures. See [replay coverage](METHOD.md#julia-replay) for the matrix
+On Apple Silicon the `bounds` run took 4.2 seconds using the archived enclosures.
+See [replay coverage](METHOD.md#julia-replay) for the matrix
 calculations and compiler requirements.
 
 ### Earlier thermal and variational experiments
@@ -180,8 +180,8 @@ this directory's `results/` is a relative symlink to that canonical location.
 
 | path | content |
 |---|---|
-| `src/SpinTwo/` | Lean lemmas and conditional projected-trace criterion |
-| `scripts/paper_v/`, `test/paper_v.jl` | Julia replay, Lean runner and tests |
+| [SpinTwoHeisenberg](../../lean/CertifiedGaps/SpinTwoHeisenberg/) | Hamiltonians, seed and conditional gap theorem |
+| `scripts/paper_v/`, `test/paper_v.jl` | Julia replay and tests |
 | `src/Spin2Gap.jl`, `model.jl`, `exact.jl`, `dmrg.jl`, `thermal.jl` | module `Spin2Gap`: $S = 2$ site type, bonds, Hamiltonian MPO, exact sector spectra, DMRG, thermal curves, provenance |
 | `src/Trials.jl`, `src/trial_certificate.jl` | `Spin2Gap.Trials`: $\mathrm{SU}(2)$ trial templates and exact integer energy certificates |
 | `src/Variational.jl` | `Spin2Gap.Variational`: reduced variational energies, analytic gradients, optimizers |

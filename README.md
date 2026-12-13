@@ -69,7 +69,7 @@ in Lean and is not included in the Lean leaderboard.
 | Square-lattice transverse-field Ising | 5 ($g/J=15,16,18,20,24$) | $8.14192J$, at $g/J=24$ | every even square side $L\ge4$ | [`code/models/square_tfim`](code/models/square_tfim/) |
 
 The [spin-2 Heisenberg chain](code/models/spin2/#result) has a conditional Lean bound
-of $1/100$ for even $L\ge512$. The trace and spectral hypotheses remain open.
+of $E_1(L)-E_0(L)>1/100$ for even $L\ge512$. The numerical and spectral hypotheses remain open.
 Other studies without a gap certificate include the [bilinear–biquadratic
 chain](code/models/blbq_haldane/) and [honeycomb AKLT](code/models/aklt/).
 

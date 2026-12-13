@@ -1341,54 +1341,29 @@ F_c(L,t)= e^{-cLt}
 The projection keeps singlets and removes triplets. The twisted term detects excitations of
 nonzero spin. Four equal twisted weights contribute with multiplicity $4\times3/2=6$.
 
-### Hypotheses in Lean
+### Lean proof
 
-[`gapFromTrials`](src/SpinTwo/Physical.lean) takes the traces and energies as arguments.
-For the spin-2 application, $E_0$ and $E_1$ must be the two lowest eigenvalues counted with
-multiplicity. The [finite bounds and change of shift](README.md#result) supply the two
-starting values. The remaining hypotheses concern the trace and the spectrum.
-
-**Trace.** Set $N_0=256$. Multiply by $3/2$ seven times to reach $N_7=4374$, then double
-at each step. Put $t_j=9N_j/32$. [`Projected`](src/SpinTwo/Criterion.lean) requires
-nonnegative sequences for each fixed row and column such that
+The [Hamiltonians](../../lean/CertifiedGaps/SpinTwoHeisenberg/Hamiltonian.lean) use
+the magnetic basis and a half turn on the closing bond. Lean defines the trace directly by
 
 ```math
-F_a(N_i,t_j)=\sum_k x_{jk}^{N_i}=\sum_k y_{ik}^{N_j},\qquad
-R_{ij}=\frac{\log F_a(N_i,t_j)}{N_iN_j},\qquad
-\limsup_{j\to\infty}\max(R_{j,j+1},R_{j+1,j})\le0.
+4F_c(L,t)=Z_c(1,1)+3Z_c(1,z)+3Z_c(z,1)-3Z_c(z,z),
+\qquad Z_c(g,h)=e^{-ctL}\mathrm{Re}\,\mathrm{Tr}(U_h e^{-tH_L(g)}).
 ```
 
-For any positive even $n\le L$ with $L$ even and any $t>0$, there must also be weights
-$z_k\ge0$ with $F_a(n,t)=\sum_k z_k$ and $F_a(L,t)=\sum_k z_k^{L/n}$.
+Here $U_z$ applies the half turn at every site. Identifying the resulting weights and
+constructing the two spectra are among the [open hypotheses](README.md#result).
+The [comparison chapter](../../../blueprint/src/chapter/projected.tex) gives the grid
+and the argument for arbitrary even lengths. The
+[spin-2 chapter](../../../blueprint/src/chapter/spin-two.tex) gives the application.
 
-**Spectrum.** Let $w_t(E)=e^{-t(E+aL)}$. For each even $L\ge512$,
-[`Weights`](src/SpinTwo/Physical.lean) requires $E_0+aL\le0$ and one of two inequalities.
-Either $F_a(L,t)\ge w_t(E_0)+w_t(E_1)$ for every $t>0$, or a single energy $E'$ satisfies
-
-```math
-E'\le E_1+L(1-\cos(\pi/L))\sqrt{22},\qquad
-F_a(L,t)\ge w_t(E_0)+6w_t(E')\quad(t>0).
-```
-
-Lean proves the upper bound $24/L$ on this energy cost. Deriving the two alternatives
-from the spin sectors and constructing the transfer operators remain open.
-
-### Proof of the implication
-
-If a normalized log trace exceeds the proposed bound, the limit superior gives a positive
-maximum excess. Subtract that excess from every rate. At the maximum, the preceding scale
-bounds the total weight and the next scale bounds each term.
-[Convexity](src/SpinTwo/Concentration.lean)
-then gives a strict inequality at the maximum, a [contradiction](src/SpinTwo/Comparison.lean).
-
-Lean checks [seven finite comparisons](src/SpinTwo/Table.lean) and the
-[doubling step](src/SpinTwo/Tail.lean). The resulting [intervals](src/SpinTwo/Scales.lean)
-cover all even lengths from 512 onward. The [excitation estimates](src/SpinTwo/Gap.lean)
-use $t=32$ for nonzero spin through length 704.
-
-[`Caps`](src/SpinTwo/Caps.lean) and [`Residual`](src/SpinTwo/Residual.lean) prove the
-variance and convexity estimates of Section III separately. Lean does not yet apply them
-to the trial spectra or verify the numerical enclosures.
+The [length-16 estimate](../../lean/CertifiedGaps/SpinTwoHeisenberg/Seed16.lean)
+uses the first two inverse rows of the existing three-sector scheme and a separate
+odd moment. Lean proves the estimate from two simultaneous sector approximations and
+three length-eight ceilings. The [variance](../../lean/CertifiedGaps/Seed/VarianceCap.lean)
+and [residual](../../lean/CertifiedGaps/Seed/ProjectedLift.lean) lemmas give the scalar
+inequalities for a propagation step. Connecting them to the trial spectra and verifying
+all 13 steps in Lean remain open.
 
 ### Julia replay
 
