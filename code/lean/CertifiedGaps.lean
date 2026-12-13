@@ -1,11 +1,19 @@
 -- The abstract criterion and its rational certificates
 import CertifiedGaps.PurityCriterion
+import CertifiedGaps.CubeCriterion
+import CertifiedGaps.CubeChain
 import CertifiedGaps.Chain
 import CertifiedGaps.ChainCheck
 -- Transfer-matrix tools
 import CertifiedGaps.Transfer.PiTensor
 import CertifiedGaps.Transfer.MomentForm
 import CertifiedGaps.Transfer.ProductLimit
+-- Continuous-time history prerequisites
+import CertifiedGaps.Transfer.TimeOrdering
+import CertifiedGaps.Transfer.PoissonHistory
+import CertifiedGaps.Transfer.HistoryShuffle
+import CertifiedGaps.Transfer.ProductPoissonHistory
+import CertifiedGaps.Transfer.SpinOneKernel
 import CertifiedGaps.Transfer.PolynomialFilter
 import CertifiedGaps.Transfer.RatioMonotone
 import CertifiedGaps.Transfer.MatrixProduct
