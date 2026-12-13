@@ -1,14 +1,10 @@
 # Spin-2 Heisenberg chain
 
-**No uniform spin-2 gap is certified here.** Lean proves a conditional lower bound of $1/100$
-for all even $L \ge 512$ using the projected trace in Paper V of the supplied `GapProofs`
-archive. The Julia port checks the finite inequalities separately. Connecting the trace, trial
-bounds and excitation weights to the physical Hamiltonian in Lean remains open.
+[Lean proves](src/SpinTwo/Physical.lean) $E_1(L)-E_0(L) \ge 1/100$ for every even $L \ge 512$
+under the [assumptions below](#result). Proving them for the spin-2 Heisenberg Hamiltonian
+remains open. The Julia code checks the numerical part of the argument separately.
 
-| route | finite inputs | conclusion if proved | lengths |
-|---|---|---|---|
-| Projected and twisted trace | $F_a(256,72) \le 1.068$, $F_a(256,32) \le 1.36$ plus the trace and excitation laws | $1/100$ | even $L \ge 512$ |
-| Earlier ordinary trace target | $\widehat{Z}_{256}(64) \le 1.08$ plus the trial bounds | $>0.003019921$ | even $L \ge 512$ |
+**No gap certificate.** The stored certificates bound finite-ring ground energies.
 
 ## Model
 
@@ -19,10 +15,8 @@ site; one site per cell, so lengths $L$ count sites; no on-site term) is
 H_L = \sum_{j=1}^L \mathbf{S}_j \cdot \mathbf{S}_{j+1}, \qquad \mathbf{S}_j^2 = 6I, \qquad J = 1, \qquad \mathbf{S}_{L+1} = \mathbf{S}_1.
 ```
 
-The thermal and variational codes shift energies by a rational per-bond constant (e.g.
-$a = 238061/50000$); the shift cancels in both purities. Numerical references: gap
-$\Delta \approx 0.0892$ and correlation length $\xi \approx 49.5$ (Todo–Kato), so sharp seeds need
-rings of order $10^3$ sites.
+A constant energy shift cancels in both purities. Todo and Kato estimate a gap of
+$\Delta \approx 0.0892$ and a correlation length of $\xi \approx 49.5$ sites.
 
 ## Reflection positivity
 
@@ -36,21 +30,38 @@ carrying the spin-2 representation, with $S^\alpha = -i G_\alpha$ for real antis
 
 with on-site term $o = 0$. `real_generators()` (= `CertifiedGaps.Spins.cartesian_generators(2)`)
 builds the $G_\alpha$ independently of the magnetic basis; `test/runtests.jl` checks the identity
-and the generator relations in `Float64` (an exact-rational RP certificate is not stored here). The
-transfer-operator argument behind the criterion is spelled out in [`METHOD.md`](METHOD.md), "Why the
-exact transfer argument extends".
+and the generator relations in `Float64` (an exact-rational RP certificate is not stored here). See
+[the transfer argument](METHOD.md#why-the-exact-transfer-argument-extends).
 
 ## Result
 
-Start with [`gapFromTrials`](src/SpinTwo/Physical.lean). It gives the gap implication from
-the rounded finite bounds, the bulk energy estimate, and explicit spectral assumptions.
-[The proof guide](METHOD.md#paper-v-projected-trace) explains the hypotheses and separates
-the Lean proofs from the numerical checks. The earlier ordinary trace study follows.
+### Hypotheses of the projected trace theorem
 
-- **No gap certificate.** No admissible seed has been certified or numerically located at accessible
-  sizes. DMRG at $L = 4, 8, 16$ and thermal MPOs at $n = 4$ (all floating point) show that small
-  seeds are hopeless: the necessary-condition $\beta$-window screen is empty at $n = 4$
-  ($\beta \ge 8.42$ for thermal purity, $\beta \le 0.0136$ for spatial purity).
+Write $F_c$ for the [projected and twisted trace](METHOD.md#paper-v-projected-trace)
+with energy shift $c$ per site. Let $a$ be the limiting value of $-E_0(L)/L$ on even rings
+and $\kappa=4.761248$. The theorem [`gapFromTrials`](src/SpinTwo/Physical.lean)
+assumes the following.
+
+1. **Finite bounds and shift.** $a\ge4.76124820$, $F_\kappa(256,32)\le1.3588458$ and
+   $F_\kappa(256,72)\le1.0717603$. For every $t>0$ the two traces satisfy
+   $F_\kappa(256,t)=F_a(256,t)e^{256t(a-\kappa)}$.
+2. **Trace representations.** On the comparison grid, $F_a$ is a power sum of nonnegative
+   weights along each row and column. The normalized log traces at adjacent scales have
+   nonpositive limit superior. At fixed $t>0$, increasing a positive even length $n$ to an even
+   $L\ge n$ raises the weights to the power $L/n$.
+3. **Ground state and first excitation.** For every even $L\ge512$, $E_0(L)+aL\le0$.
+   At every $t>0$ the trace must count the ground state and either the first excitation or six
+   weights at a twisted energy no higher than $E_1(L)+L(1-\cos(\pi/L))\sqrt{22}$.
+   Energies count multiplicity.
+
+Lean derives $F_a(256,32)\le1.36$, $F_a(256,72)\le1.068$ and a twist cost of at most $24/L$.
+The [proof and numerical checks](METHOD.md#paper-v-projected-trace) use Paper V of
+`GapProofs`. The ordinary trace bound at $t=64$ below belongs to a separate argument.
+
+### Ordinary trace and variational bounds
+
+- **Small rings.** At $n=4$ the floating-point estimates require $\beta\ge8.42$ for
+  thermal purity and $\beta\le0.0136$ for spatial purity. These ranges do not overlap.
 - **Certified finite variational energies** (exact integer or Arb arithmetic, tracked certificates):
   $\mathrm{SU}(2)$-structured periodic MPS trials give a trial energy per bond $< -4.7595$ at
   $D = 24$ ($N = 128, 256, 512$; `results/trial-certificate.json`), $< -4.76122$ at $D = 137$
@@ -84,10 +95,9 @@ julia --project=code/julia code/models/spin2/test/paper_v.jl "$D"
 julia --project=code/julia "$P/run.jl" "$D" --full
 ```
 
-On Apple Silicon the Lean check took 40 seconds and the scalar replay took 4.2 seconds.
-The latter reads stored enclosures.
-The [verification record](METHOD.md#paper-v-projected-trace) lists the stages actually
-regenerated, the native compiler requirements and the remaining work.
+On Apple Silicon the Lean check took 40 seconds. The `bounds` run took 4.2 seconds using
+the archived enclosures. See [replay coverage](METHOD.md#julia-replay) for the matrix
+calculations and compiler requirements.
 
 ### Earlier thermal and variational experiments
 
@@ -159,8 +169,7 @@ minutes to hours.
 - **Floating point only:** DMRG energies and gaps, thermal-MPO purities, the $\beta$-window screens,
   all optimization and gauge searches (used only to propose rational candidates that the verifiers
   then check from scratch), and the RP identity check in `test/runtests.jl`.
-- **Not established:** any thermal upper bound at a seed scale, any seed, any gap. Every stored
-  result says `uniform_gap_certified = false` or `certified = false`.
+- The ordinary trace bound at $(256,64)$ remains open.
 - Several results record SHA-256 hashes of the sources that produced them; format only the files you
   change (`.JuliaFormatter.toml`: margin 100, `for … in`).
 

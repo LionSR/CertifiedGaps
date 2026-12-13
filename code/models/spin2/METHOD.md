@@ -1327,17 +1327,10 @@ is certified by these benchmarks.
 
 ## Paper V projected trace
 
-This section concerns the December 13, 2026 draft in `GapProofs/Spin2Proof/note/Spin2Gap.tex`.
-The claim is a lower bound of $1/100$ for the periodic spin-2 gap at every even length from
-512 onward. The formal result here is an implication. Its arguments include functions for the
-traces and energies. Lean has yet to construct those functions from the spin-2 matrices and
-prove the hypotheses for them.
-
-### What changes in the trace
-
-Let $D$ consist of the identity and the three coordinate half turns. Let $P_D$ average their
-global actions. Let $H_L(z)$ have a half turn at the closing bond and let $M$ be total
-magnetization. The draft uses
+Paper V, *A uniform gap for the periodic spin-2 Heisenberg chain* (December 13, 2026),
+uses a projection onto states invariant under the three coordinate half turns. Denote the
+projection by $P_D$, the total magnetization by $M$, and the Hamiltonian with a half turn
+on the closing bond by $H_L(z)$. The trace at shift $c$ per site is
 
 ```math
 F_c(L,t)= e^{-cLt}
@@ -1345,65 +1338,64 @@ F_c(L,t)= e^{-cLt}
  + \frac32\mathrm{Tr}_{M\ \mathrm{odd}} e^{-tH_L(z)}\right).
 ```
 
-The first term includes singlets but omits triplets. The second term lets one detect an
-excitation of nonzero spin using a trial state with a distributed twist. The factor six in
-the proof comes from four equal twisted weights times $3/2$. Replacing this trace by the
-ordinary partition function would lose the argument.
+The projection keeps singlets and removes triplets. The twisted term detects excitations of
+nonzero spin. Four equal twisted weights contribute with multiplicity $4\times3/2=6$.
 
-### Reading the Lean proof
+### Hypotheses in Lean
 
-1. Start at [`gapFromTrials`](src/SpinTwo/Physical.lean). Write $G=F_\kappa$ for
-   $\kappa=4.761248$ and $F=F_a$ for the limiting energy shift. Given $a\ge4.76124820$,
-   the shift identity and the printed bounds $G(256,32)\le1.3588458$ and
-   $G(256,72)\le1.0717603$, Lean deduces the bounds $1.36$ and $1.068$ for $F$.
-2. [`Projected`](src/SpinTwo/Criterion.lean) lists the analytic assumptions. At scale
-   $j$ the length is $N_j$ and the inverse temperature is $9N_j/32$. The grid records log
-   traces divided by $N_i N_j$. [`PowerSums`](src/SpinTwo/PowerSums.lean) proves that a
-   common list of nonnegative weights in each direction gives the three moment inequalities
-   used in the comparison. Zero padding permits finite spectra.
-3. [`Comparison`](src/SpinTwo/Comparison.lean) takes the larger of the two neighboring
-   normalized log traces. If it exceeds the proposed bound anywhere, the bulk limit gives
-   a positive maximum excess. Subtract this excess from every rate. At the maximum, the
-   preceding scale limits the total weight and the next scale caps each term. The
-   [convex bound](src/SpinTwo/Concentration.lean) then contradicts equality.
-4. [`Table`](src/SpinTwo/Table.lean) checks seven rows by clearing fractional powers.
-   [`Bounds`](src/SpinTwo/Bounds.lean) gives the arithmetic rules. In
-   [`Tail`](src/SpinTwo/Tail.lean) the error parameter squares at each doubling.
-   [`Scales`](src/SpinTwo/Scales.lean) joins the two regimes and covers every required length.
-5. [`Gap`](src/SpinTwo/Gap.lean) treats the two excitation types separately. The
-   [window estimates](src/SpinTwo/Window.lean) use inverse temperature 32 for charged
-   excitations through length 704. For the larger lengths the scale depends on the ring.
-   [`Weights.detect`](src/SpinTwo/Physical.lean) derives the tests from Boltzmann
-   contributions and bounds the proposed twist cost by $24/L$.
+[`gapFromTrials`](src/SpinTwo/Physical.lean) takes the traces and energies as arguments.
+For the spin-2 application, $E_0$ and $E_1$ must be the two lowest eigenvalues counted with
+multiplicity. The [finite bounds and change of shift](README.md#result) supply the two
+starting values. The remaining hypotheses concern the trace and the spectrum.
 
-Two auxiliary modules cover Section III. [`Caps`](src/SpinTwo/Caps.lean) derives the
-singlet caps from two-level variance inequalities. [`Residual`](src/SpinTwo/Residual.lean)
-proves that, after pooling unspecified mass into a dummy group and filling the budget, it
-suffices to check two endpoints and one recipient group. These lemmas are independent of
-the final theorem. Applying them to concrete spectral lists and verifying the rounded
-witnesses inside Lean remain open.
+**Trace.** Set $N_0=256$. Multiply by $3/2$ seven times to reach $N_7=4374$, then double
+at each step. Put $t_j=9N_j/32$. [`Projected`](src/SpinTwo/Criterion.lean) requires
+nonnegative sequences for each fixed row and column such that
 
-### What still needs proof
+```math
+F_a(N_i,t_j)=\sum_k x_{jk}^{N_i}=\sum_k y_{ik}^{N_j},\qquad
+R_{ij}=\frac{\log F_a(N_i,t_j)}{N_iN_j},\qquad
+\limsup_{j\to\infty}\max(R_{j,j+1},R_{j+1,j})\le0.
+```
 
-- Construct the Hamiltonian, the projected trace and the two transfer representations.
-  Prove the bulk limit, the ground energy comparison and the spatial power law on arbitrary
-  even rings. The existing ordinary trace results do not directly supply the twisted sectors.
-- Prove the finite trial and spectral bounds, including the omitted spectra, the shift
-  lower bound and each propagation step. The Julia output is external evidence. Lean never
-  reads a numerical result as an axiom.
-- Identify the first two eigenvalues counted with multiplicity. Prove the singlet and
-  twisted contributions, the fourfold twisted multiplicity and the distributed twist
-  inequality with transverse norm $\sqrt{22}$. These are the contents needed for `Weights`.
+For any positive even $n\le L$ with $L$ even and any $t>0$, there must also be weights
+$z_k\ge0$ with $F_a(n,t)=\sum_k z_k$ and $F_a(L,t)=\sum_k z_k^{L/n}$.
 
-### Julia replay and verification record
+**Spectrum.** Let $w_t(E)=e^{-t(E+aL)}$. For each even $L\ge512$,
+[`Weights`](src/SpinTwo/Physical.lean) requires $E_0+aL\le0$ and one of two inequalities.
+Either $F_a(L,t)\ge w_t(E_0)+w_t(E_1)$ for every $t>0$, or a single energy $E'$ satisfies
 
-The [runner](scripts/paper_v/run.jl) checks the supplement's pinned SHA-256 manifest and
-each listed file. It reads the supplied JSON, compares literal thresholds with the original
-source tables, and never invokes Python. It leaves the supplement unchanged. With no stage
-argument it runs `bounds`. With `--full` it runs all nine stages serially and uses newly
-generated long-ring spectra for the final bounds. The user must supply the original archive
-for these replays. The Lean proof and the scalar regression tests without an archive
-argument are independent of it.
+```math
+E'\le E_1+L(1-\cos(\pi/L))\sqrt{22},\qquad
+F_a(L,t)\ge w_t(E_0)+6w_t(E')\quad(t>0).
+```
+
+Lean proves the upper bound $24/L$ on this energy cost. Deriving the two alternatives
+from the spin sectors and constructing the transfer operators remain open.
+
+### Proof of the implication
+
+If a normalized log trace exceeds the proposed bound, the limit superior gives a positive
+maximum excess. Subtract that excess from every rate. At the maximum, the preceding scale
+bounds the total weight and the next scale bounds each term.
+[Convexity](src/SpinTwo/Concentration.lean)
+then gives a strict inequality at the maximum, a [contradiction](src/SpinTwo/Comparison.lean).
+
+Lean checks [seven finite comparisons](src/SpinTwo/Table.lean) and the
+[doubling step](src/SpinTwo/Tail.lean). The resulting [intervals](src/SpinTwo/Scales.lean)
+cover all even lengths from 512 onward. The [excitation estimates](src/SpinTwo/Gap.lean)
+use $t=32$ for nonzero spin through length 704.
+
+[`Caps`](src/SpinTwo/Caps.lean) and [`Residual`](src/SpinTwo/Residual.lean) prove the
+variance and convexity estimates of Section III separately. Lean does not yet apply them
+to the trial spectra or verify the numerical enclosures.
+
+### Julia replay
+
+The [runner](scripts/paper_v/run.jl) checks the SHA-256 manifest of the external
+`GapProofs/Spin2Proof` supplement. The default `bounds` stage uses the stored spectra.
+`--full` runs all nine stages and uses regenerated long-ring spectra. Neither run invokes
+Python. Lean and the scalar regression tests run without the supplement.
 
 | Stage | What was checked on Apple Silicon with Julia 1.12.4 |
 |---|---|
@@ -1415,12 +1407,10 @@ argument are independent of it.
 | `spatial` | Full check at inverse temperature 5 and individual blocks at 10 and 15. Full checks at 7, 10, 15, 22 and 32 remain outstanding. |
 | `bounds` | Used all 26 archived sectors. Both scalar propagation methods and both continuation tests passed. |
 
-The large trial runs preceded final input checks, a phase-error check and formatting.
-Regression tests and the five stored filters passed afterward. A single full run of the
-final sources remains outstanding. The optional tighter seed is also unverified.
+After adding input and phase checks, we reran the regression tests and five stored filters.
+The full replay and the optional tighter seed remain unverified.
 
-The scalar code uses rational arithmetic with explicit rounding grids. The solver agrees
-with all 13 exact outputs of the supplied finite propagation. It gives
+The rational calculation matches all 13 steps in the supplement. With the archived inputs,
 
 ```math
 F_a(256,72)\le\frac{26695411161771}{25000000000000}=1.06781644647084.

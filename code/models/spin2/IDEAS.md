@@ -113,23 +113,19 @@ OPENBLAS_NUM_THREADS=1 julia --startup-file=no --project=models/spin2 \
 Omitting the output path prints the audit summary to stdout without writing a file. All checks use exact
 integer/rational arithmetic and 384-bit Nemo/Arb ball enclosures.
 
-## Projected trace route (Paper V, December 13, 2026)
+## Projected trace (Paper V, December 13, 2026)
 
-The supplied `Spin2Proof/note/Spin2Gap.tex` changes the observable. Its projected trace adds
-an odd-magnetization twisted term, so the old ordinary trace target does not apply. Direct
-diagonalization costs exponential space in the ring length. Replaying all trial and transfer
-matrices would also require formal enclosures for the numerical kernels. Start instead with
-Sections VII and VIII. Separate the two finite trace bounds, the power sums in each direction,
-bulk growth and the two physical excitation estimates from the real inequalities. Seven fixed
-comparisons followed by an inductive doubling tail should cover arbitrarily large lengths and
-inverse temperatures with a fixed proof, without constructing a matrix of dimension $5^L$.
-Keep the physical and finite inputs visible until independently proved.
+The spin-2 proof in `Spin2Proof/note/Spin2Gap.tex` combines a symmetry projection with a
+twisted trace. A trial energy controls one Boltzmann weight. The projection reduces the
+number of other weights that need bounds, and the twist accounts for the missing triplets.
+Full diagonalization would require a space of dimension $5^L$. The comparison argument
+uses seven fixed inequalities and a doubling step that applies at every larger scale.
 
 ## Outcome
 
-The projected route now has a conditional Lean theorem and an exact Julia scalar replay.
-The latter matches all 13 steps of the supplement. The finite enclosures and the physical
-realization still need Lean proofs. See [the verification record](METHOD.md#paper-v-projected-trace).
+Lean proves the comparison and gap bound under the [trace hypotheses](README.md#result).
+Julia reproduces all 13 scalar steps. The [matrix checks](METHOD.md#julia-replay)
+remain incomplete.
 
 The thermal starting-point audit (`scripts/polynomial/audit_thermal_start.jl`, 0.43 s runtime on
 Julia 1.12) established two conclusions that guide further spin-2 work:
