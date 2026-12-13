@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: thermal-mpo-gap contributors
+-/
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic.Linarith
@@ -9,7 +14,7 @@ import Mathlib.Tactic.GCongr
 
 /-! Rational witnesses for the real inequalities of Paper V, Sections VII and VIII. -/
 noncomputable section
-namespace SpinTwo
+namespace CertifiedGaps.ProjectedCriterion
 
 open Real
 
@@ -47,8 +52,6 @@ def beta (n : ℝ) := 9 * n / 32
 /-- Enough room to detect a singlet up to length 5.5 n. -/
 def Entry (n u : ℝ) : Prop := u ^ (5.5 : ℝ) - 1 < exp (-(beta n / 100))
 
-
-
 theorem entryOfBounds {n u d y : ℝ} (hu : 0 ≤ u) (hd : 0 ≤ d)
     (hu' : u ^ 11 ≤ (1 + d) ^ 2) (he : exp (beta n / 100) ≤ y)
     (h : d * y < 1) : Entry n u :=
@@ -73,4 +76,4 @@ theorem crossOfBounds {r u v w : ℝ} (c d a b : ℝ) (m k l : ℕ)
      (lt_of_pow_lt_pow_left₀ l (rpow_nonneg hv r)
        (hv'.trans_eq (clearPower hv k l hk).symm))⟩
 
-end SpinTwo
+end CertifiedGaps.ProjectedCriterion

@@ -1,7 +1,12 @@
-import SpinTwo.Bounds
+/-
+Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: thermal-mpo-gap contributors
+-/
+import CertifiedGaps.ProjectedCriterion.Bounds
 
 /-! The comparison after the seven finite rows. -/
-namespace SpinTwo
+namespace CertifiedGaps.ProjectedCriterion
 
 open Real
 
@@ -22,7 +27,6 @@ theorem tailMass {x : ℝ} (hx : 0 < x) (h : x ≤ 1 / 40) :
       sub_le_sub (pow_le_pow_left₀ (by positivity) (fourth hx.le h) 2) le_rfl
     _ < x := by nlinarith [mul_le_mul_of_nonneg_left h hx.le]
 
-
 theorem tailCross {x : ℝ} (hx : 0 < x) (h : x ≤ 1 / 40) :
     Cross 2 2 (1 + x / 10) (1 + x ^ 2 / 10) (1 + (x ^ 2) ^ 2 / 10) :=
   have h₂ : x ^ 2 ≤ (1 / 40 : ℝ) ^ 2 := pow_le_pow_left₀ hx.le h _
@@ -39,4 +43,4 @@ theorem tailCross {x : ℝ} (hx : 0 < x) (h : x ≤ 1 / 40) :
       (by linarith [fourth hx.le h, pow_pos hx 4]),
     by norm_cast⟩
 
-end SpinTwo
+end CertifiedGaps.ProjectedCriterion

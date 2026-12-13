@@ -1,9 +1,14 @@
-import SpinTwo.Table
-import SpinTwo.Tail
+/-
+Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: thermal-mpo-gap contributors
+-/
+import CertifiedGaps.ProjectedCriterion.Table
+import CertifiedGaps.ProjectedCriterion.Tail
 
 /-! Scale j has length N j and inverse temperature beta (N j). -/
 noncomputable section
-namespace SpinTwo
+namespace CertifiedGaps.ProjectedCriterion
 
 open Real
 
@@ -12,20 +17,6 @@ def ratio (j : ℕ) : ℝ := if j < 7 then 1.5 else 2
 def N : ℕ → ℝ
   | 0 => 256
   | j + 1 => N j * ratio j
-
-def weight : ℕ → ℝ
-  | 0 => 0.0000042
-  | j + 1 => weight j ^ 2
-
-def U : ℕ → ℝ
-  | 0 => 1.068
-  | 1 => 1.0501251
-  | 2 => 1.030262
-  | 3 => 1.0133974
-  | 4 => 1.0037288
-  | 5 => 1.0005254
-  | 6 => 1.0000273
-  | j + 7 => 1 + weight j / 10
 
 theorem ratioBounds (j : ℕ) : 1.5 ≤ ratio j ∧ ratio j ≤ 2 :=
   if h : j < 7 then by norm_num [ratio, h] else by norm_num [ratio, h]
@@ -47,7 +38,7 @@ theorem weightBounds : ∀ j, 0 < weight j ∧ weight j ≤ 1 / 40
   | j + 1 => ⟨pow_pos (weightBounds j).1 _,
     (pow_le_pow_left₀ (weightBounds j).1.le (weightBounds j).2 2).trans (by norm_num)⟩
 
-theorem crosses : ∀ j, Cross (ratio j) (ratio (j+1)) (U j) (U (j+1)) (U (j+2))
+theorem crosses : ∀ j, Cross (ratio j) (ratio (j + 1)) (U j) (U (j + 1)) (U (j + 2))
   | 0 => row1
   | 1 => row2
   | 2 => row3
@@ -83,17 +74,17 @@ theorem weightExp : ∀ j, weight j ≤ exp (-(beta (N (j + 7)) / 100))
       ring)
 
 theorem entries : ∀ j, Entry (N j) (U j)
-  | 0 => by convert entry0 using 1 <;> norm_num [N, ratio, U]
-  | 1 => by convert entry1 using 1 <;> norm_num [N, ratio, U]
-  | 2 => by convert entry2 using 1 <;> norm_num [N, ratio, U]
-  | 3 => by convert entry3 using 1 <;> norm_num [N, ratio, U]
-  | 4 => by convert entry4 using 1 <;> norm_num [N, ratio, U]
-  | 5 => by convert entry5 using 1 <;> norm_num [N, ratio, U]
-  | 6 => by convert entry6 using 1 <;> norm_num [N, ratio, U]
+  | 0 => by convert entry0 using 1; norm_num [N, ratio]
+  | 1 => by convert entry1 using 1; norm_num [N, ratio]
+  | 2 => by convert entry2 using 1; norm_num [N, ratio]
+  | 3 => by convert entry3 using 1; norm_num [N, ratio]
+  | 4 => by convert entry4 using 1; norm_num [N, ratio]
+  | 5 => by convert entry5 using 1; norm_num [N, ratio]
+  | 6 => by convert entry6 using 1; norm_num [N, ratio]
   | j + 7 =>
-    have h : U (j+7) ^ (5.5 : ℝ) ≤ U (j+7) ^ 8 :=
-      (rpow_le_rpow_of_exponent_le (uLower (j+7))
-        (by norm_num : (5.5:ℝ) ≤ (↑(8:ℕ):ℝ))).trans_eq
+    have h : U (j + 7) ^ (5.5 : ℝ) ≤ U (j + 7) ^ 8 :=
+      (rpow_le_rpow_of_exponent_le (uLower (j + 7))
+        (by norm_num : (5.5 : ℝ) ≤ (↑(8 : ℕ) : ℝ))).trans_eq
         (rpow_natCast _ _)
     (sub_le_sub h le_rfl).trans_lt
       ((tailMass (weightBounds j).1 (weightBounds j).2).trans_le (weightExp j))
@@ -102,8 +93,8 @@ theorem entries : ∀ j, Entry (N j) (U j)
 theorem cover {a L : ℝ} (ha : 1 ≤ a) (hL : a * 256 ≤ L) :
     ∃ j, a ≤ L / N j ∧ L / N j ≤ 2 * a :=
   have hex : ∃ j, L < a * N j :=
-    let ⟨j,hj⟩ := exists_nat_gt L
-    ⟨j, (hj.trans_le (by linarith [growth j] : (j:ℝ) ≤ N j)).trans_le
+    let ⟨j, hj⟩ := exists_nat_gt L
+    ⟨j, (hj.trans_le (by linarith [growth j] : (j : ℝ) ≤ N j)).trans_le
       (le_mul_of_one_le_left (nPos j).le ha)⟩
   let k := Nat.find hex
   have hk : L < a * N k := Nat.find_spec hex
@@ -118,4 +109,4 @@ theorem cover {a L : ℝ} (ha : 1 ≤ a) (hL : a * 256 ≤ L) :
   ⟨j, (le_div_iff₀ (nPos j)).mpr h₁, (div_le_iff₀ (nPos j)).mpr
     (h₂.le.trans (by linarith))⟩
 
-end SpinTwo
+end CertifiedGaps.ProjectedCriterion

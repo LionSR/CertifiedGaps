@@ -121,6 +121,10 @@ number of other weights that need bounds, and the twist accounts for the missing
 Full diagonalization would require a space of dimension $5^L$. The comparison argument
 uses seven fixed inequalities and a doubling step that applies at every larger scale.
 
+The comparison uses only power sums. It can therefore be proved independently of the
+spin matrices. The spin-2 application uses the shared ring Hamiltonian, energy shift and
+sector inverse.
+
 ## Outcome
 
 Lean proves the comparison and gap bound under the [trace hypotheses](README.md#result).
