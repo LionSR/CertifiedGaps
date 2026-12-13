@@ -14,6 +14,7 @@ import CertifiedGaps.Transfer.TimeOrdering
 import CertifiedGaps.Transfer.PoissonHistory
 import CertifiedGaps.Transfer.HistoryShuffle
 import CertifiedGaps.Transfer.ProductPoissonHistory
+import CertifiedGaps.Transfer.BoltzmannMoments
 import CertifiedGaps.Transfer.SpinOneKernel
 import CertifiedGaps.Transfer.PolynomialFilter
 import CertifiedGaps.Transfer.RatioMonotone
@@ -104,6 +105,9 @@ import CertifiedGaps.ProjectedCriterion.Gap
 import CertifiedGaps.ProjectedCriterion.Criterion
 -- The spin-two Heisenberg ring
 import CertifiedGaps.SpinTwoHeisenberg.Hamiltonian
+import CertifiedGaps.SpinTwoHeisenberg.Symmetry
+import CertifiedGaps.SpinTwoHeisenberg.SzBridge
+import CertifiedGaps.SpinTwoHeisenberg.SectorTransfer
 import CertifiedGaps.SpinTwoHeisenberg.TrialBound
 import CertifiedGaps.SpinTwoHeisenberg.TwistBound
 import CertifiedGaps.SpinTwoHeisenberg.Seed16
@@ -134,6 +138,8 @@ import CertifiedGaps.Local.SpinHalfRotation
 import CertifiedGaps.Local.SpinOne
 import CertifiedGaps.Local.SpinOneRotation
 import CertifiedGaps.Local.SpinTwo
+import CertifiedGaps.Local.SpinTwoCartesian
+import CertifiedGaps.Local.SpinTwoRotation
 import CertifiedGaps.Local.CellSwap
 -- Models (one file per directory `models/<slug>`; `*Physical` for rotated frames)
 import CertifiedGaps.Models.SpinOneLargeD

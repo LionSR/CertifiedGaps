@@ -80,6 +80,22 @@ The last section describes the part of the finite calculation proved in Lean.
   case is at most \(\pi^2\sqrt{22}/(2L)\le24/L\).
 \end{proof}
 
+\begin{lemma}[Thermal rows from finite spectra]
+  \label{lem:spin-two-thermal}
+  \lean{CertifiedGaps.BoltzmannRep.moments, CertifiedGaps.SpinTwoHeisenberg.projected_of_spectra}
+  \leanok
+  \uses{def:spin-two-trace, def:projected-grid, lem:seed-temperature-lift}
+  Suppose the unshifted projected trace at each \(N_i\) is a finite sum of
+  Boltzmann factors. Then \(F_a\) satisfies the thermal condition of the comparison
+  grid. With the spatial representation and the bulk bound this gives \texttt{Projected}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At length \(N_i\) set \(y_k=\exp(-9(E_k+aN_i)/32)\) and pad the finite
+  sequence with zeros. Raising each \(y_k\) to \(N_j>0\) gives the shifted
+  Boltzmann factors at \(t_j\).
+\end{proof}
+
 \begin{theorem}[Conditional spin-2 gap]
   \label{thm:spin-two-gap}
   \lean{CertifiedGaps.SpinTwoHeisenberg.gapGT_of_lt,
@@ -104,6 +120,32 @@ expression, control the bulk limit, and derive the stated contributions of the l
 
 \section{The finite calculation}
 
+\begin{lemma}[Ordinary spin-2 sectors]
+  \label{lem:spin-two-sectors}
+  \lean{CertifiedGaps.SpinTwo.G, CertifiedGaps.SpinTwo.U_unitary,
+    CertifiedGaps.SpinTwoHeisenberg.conj_exchange,
+    CertifiedGaps.SpinTwoHeisenberg.conj_twistedExchange,
+    CertifiedGaps.SpinTwoHeisenberg.spinTwoA4,
+    CertifiedGaps.SpinTwoHeisenberg.exists_ion_approx,
+    CertifiedGaps.SpinTwoHeisenberg.seedApprox}
+  \leanok
+  \uses{def:spin-two-ring, def:seed-scheme}
+  Let \(C\) cycle the three Cartesian labels on the closing bond.
+  At \(t\ge0\), the ordinary traces with seams \(1,z,C\) admit the three-sector
+  approximation on any finite set of lengths \(L\ge2\).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:single-site-sectors, thm:conj-spectrum}
+  In the Cartesian basis, the two half turns have the same signs on the
+  generators as for spin 1. Cycling the axes permutes the three off-diagonal
+  quadrupoles and rotates the two diagonal ones by a third of a turn.
+  The resulting \(A_4\) action gives the three sectors. The unitary change to the
+  magnetic basis identifies the periodic and half-turn bonds with those of
+  Definition~\ref{def:spin-two-ring}. Scaling all transfer eigenvalues by
+  \(e^{-\kappa t}\) gives the shifted version.
+\end{proof}
+
 \begin{lemma}[From eight sites to sixteen]
   \label{lem:spin-two-sixteen}
   \lean{CertifiedGaps.SpinTwoHeisenberg.seedTwists, CertifiedGaps.SpinTwoHeisenberg.oddMoment,
@@ -111,16 +153,15 @@ expression, control the bulk limit, and derive the stated contributions of the l
   \leanok
   \uses{def:spin-two-trace, def:seed-scheme}
   Fix \(t=3\) and shift \(\kappa\). Let \(A,B\) be the first two inverse rows of
-  the three-sector scheme applied to \(Z_\kappa(1,1),Z_\kappa(z,1)\) and a third trace.
+  the three-sector scheme applied to \(Z_\kappa(1,1),Z_\kappa(z,1)\) and \(Z_\kappa(C,1)\).
   Put \(X=(Z_\kappa(1,z)-Z_\kappa(z,z))/8\).
-  Assume simultaneous sector approximations at lengths 8 and 16 for the three
-  traces and a separate power-sum approximation for \(X\).
+  Assume a common power-sum approximation for \(X\) at lengths 8 and 16.
   If \(A_8\le1.602348\), \(B_8\le0.258885\), and \(X_8\le0.270948\),
   then \(F_\kappa(16,3)\le3.14204\).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:sector-double}
+  \uses{lem:spin-two-sectors, lem:sector-double}
   The third trace cancels in \(A+2B\). Thus
   \(F_\kappa(16,3)=A_{16}+2B_{16}+6X_{16}\).
   Square the three ceilings and sum with these multiplicities.

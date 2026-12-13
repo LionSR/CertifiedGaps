@@ -52,8 +52,9 @@ under explicit hypotheses for even $L\ge512$. It uses the
 and the [periodic and twisted Hamiltonians](CertifiedGaps/SpinTwoHeisenberg/Hamiltonian.lean).
 Its [hypotheses](../models/spin2/README.md#result) include the power sums, the bulk limit,
 the spectral weights and three numerical bounds.
-The [length-16 seed](CertifiedGaps/SpinTwoHeisenberg/Seed16.lean)
-is a separate result conditional on sector approximations and length-eight bounds.
+The [length-16 seed](CertifiedGaps/SpinTwoHeisenberg/Seed16.lean) uses the same
+[`A4Symmetry` theorem](CertifiedGaps/Transfer/SingleSiteA4.lean) as spin 1.
+It still needs a power-sum approximation for the odd moment and three length-eight bounds.
 
 ### The open chain with boundary fields
 

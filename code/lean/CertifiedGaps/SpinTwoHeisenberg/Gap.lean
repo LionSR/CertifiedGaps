@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
 import CertifiedGaps.PurityCriterion
+import CertifiedGaps.Transfer.BoltzmannMoments
 import CertifiedGaps.SpinTwoHeisenberg.TrialBound
 import CertifiedGaps.SpinTwoHeisenberg.TwistBound
 
@@ -18,6 +19,17 @@ projected trace, its bulk limit and the contribution of the lowest two states.
 namespace CertifiedGaps.SpinTwoHeisenberg
 
 open ProjectedCriterion
+
+/-- The finite thermal spectrum can be supplied before the energy shift, using the
+same Boltzmann representation as in the spin-one temperature lift. -/
+theorem projected_of_spectra {a : ℝ} (space : Spatial (F a))
+    (time : ∀ i, BoltzmannRep (projectedTrace (sites i)))
+    (bulk : ∀ ε > (0 : ℝ), ∃ k, ∀ j ≥ k, edgeRate (rates (F a)) j ≤ ε) : Projected (F a) :=
+  ⟨space, fun i ↦
+    let ⟨w, hw, hs⟩ := ((time i).shift a (sites i)).moments (9 / 32)
+    ⟨w, hw, fun j ↦ by
+      simpa only [F, show beta (N j) = 9 / 32 * N j by unfold beta; ring] using
+        hs (N j) (nPos j)⟩, bulk⟩
 
 /-- Convert the separation of the last two sorted eigenvalues into the library gap predicate. -/
 theorem gapGT_of_lt {L : ℕ} {c : ℝ} (h : c < E₁ L - E₀ L) : GapGT (spectrum L) c := by

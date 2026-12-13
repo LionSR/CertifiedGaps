@@ -1357,10 +1357,13 @@ The [comparison chapter](../../../blueprint/src/chapter/projected.tex) gives the
 and the argument for arbitrary even lengths. The
 [spin-2 chapter](../../../blueprint/src/chapter/spin-two.tex) gives the application.
 
+The [ordinary sectors](../../lean/CertifiedGaps/SpinTwoHeisenberg/SectorTransfer.lean)
+follow from the same $A_4$ transfer theorem as for spin 1. The third twist cycles the
+Cartesian axes. Identifying its trace with the distributed magnetic twist used in the
+numerical calculation remains open in Lean.
 The [length-16 estimate](../../lean/CertifiedGaps/SpinTwoHeisenberg/Seed16.lean)
-uses the first two inverse rows of the existing three-sector scheme and a separate
-odd moment. Lean proves the estimate from two simultaneous sector approximations and
-three length-eight ceilings. The [variance](../../lean/CertifiedGaps/Seed/VarianceCap.lean)
+still assumes a common power-sum approximation for the odd moment at lengths 8 and 16
+and three length-eight ceilings. The [variance](../../lean/CertifiedGaps/Seed/VarianceCap.lean)
 and [residual](../../lean/CertifiedGaps/Seed/ProjectedLift.lean) lemmas give the scalar
 inequalities for a propagation step. Connecting them to the trial spectra and verifying
 all 13 steps in Lean remain open.

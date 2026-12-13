@@ -28,9 +28,10 @@ carrying the spin-2 representation, with $S^\alpha = -i G_\alpha$ for real antis
 -\mathbf{S}_j \cdot \mathbf{S}_{j+1} = \sum_\alpha G_\alpha \otimes G_\alpha = \sum_\alpha G_\alpha \otimes \overline{G_\alpha}, \qquad \|G_\alpha\| = 2,
 ```
 
-with on-site term $o = 0$. `real_generators()` (= `CertifiedGaps.Spins.cartesian_generators(2)`)
-builds the $G_\alpha$ independently of the magnetic basis; `test/runtests.jl` checks the identity
-and the generator relations in `Float64` (an exact-rational RP certificate is not stored here). See
+with on-site term $o = 0$. Lean verifies the
+[change of basis](../../lean/CertifiedGaps/Local/SpinTwoRotation.lean) and the
+[bond identities](../../lean/CertifiedGaps/SpinTwoHeisenberg/SzBridge.lean) exactly.
+The Julia tests check `real_generators()` and the generator relations in `Float64`. See
 [the transfer argument](METHOD.md#why-the-exact-transfer-argument-extends).
 
 ## Result
