@@ -41,9 +41,11 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Two-leg spin-½ Heisenberg ladder | 5 | $1.1024$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
 | Two-leg transverse-field Ising ladder | 1 | $0.6368$, at $g = 3$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
 
-Pilot studies without a gap certificate: [`code/models/blbq_haldane`](code/models/blbq_haldane/)
-(bilinear–biquadratic chain), [`code/models/spin2`](code/models/spin2/) (spin-2 chain), and
-[`code/models/aklt`](code/models/aklt/) (honeycomb AKLT).
+The [spin-2 chain](code/models/spin2/) has a conditional Lean theorem for a gap of
+$1/100$ at even $L \ge 512$ and a separate Julia replay of the projected trace calculation.
+The [proof guide](code/models/spin2/METHOD.md#paper-v-projected-trace) lists the outstanding
+physical and numerical inputs. It remains outside the certified table, as do the
+[bilinear–biquadratic chain](code/models/blbq_haldane/) and [honeycomb AKLT](code/models/aklt/).
 
 ## Layout
 

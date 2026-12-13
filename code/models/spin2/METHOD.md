@@ -1324,3 +1324,121 @@ is certified by these benchmarks.
 - [Schollwöck and Jolicoeur, spin-2 gap and hidden order](https://arxiv.org/abs/cond-mat/9501115)
   (numerical physical context, not an input certificate)
 - [Todo and Kato, Cluster Algorithms for General-S Quantum Spin Systems](https://arxiv.org/abs/cond-mat/9911047), Table I: spin-1 gap 0.41048(6), spin-2 gap 0.08917(4), and spin-2 correlation length 49.49(1). These are numerical benchmarks, not certificate inputs.
+
+## Paper V projected trace
+
+This section concerns the December 13, 2026 draft in `GapProofs/Spin2Proof/note/Spin2Gap.tex`.
+The claim is a lower bound of $1/100$ for the periodic spin-2 gap at every even length from
+512 onward. The formal result here is an implication. Its arguments include functions for the
+traces and energies. Lean has yet to construct those functions from the spin-2 matrices and
+prove the hypotheses for them.
+
+### What changes in the trace
+
+Let $D$ consist of the identity and the three coordinate half turns. Let $P_D$ average their
+global actions. Let $H_L(z)$ have a half turn at the closing bond and let $M$ be total
+magnetization. The draft uses
+
+```math
+F_c(L,t)= e^{-cLt}
+\left(\mathrm{Tr}\,P_D e^{-tH_L}
+ + \frac32\mathrm{Tr}_{M\ \mathrm{odd}} e^{-tH_L(z)}\right).
+```
+
+The first term includes singlets but omits triplets. The second term lets one detect an
+excitation of nonzero spin using a trial state with a distributed twist. The factor six in
+the proof comes from four equal twisted weights times $3/2$. Replacing this trace by the
+ordinary partition function would lose the argument.
+
+### Reading the Lean proof
+
+1. Start at [`gapFromTrials`](src/SpinTwo/Physical.lean). Write $G=F_\kappa$ for
+   $\kappa=4.761248$ and $F=F_a$ for the limiting energy shift. Given $a\ge4.76124820$,
+   the shift identity and the printed bounds $G(256,32)\le1.3588458$ and
+   $G(256,72)\le1.0717603$, Lean deduces the bounds $1.36$ and $1.068$ for $F$.
+2. [`Projected`](src/SpinTwo/Criterion.lean) lists the analytic assumptions. At scale
+   $j$ the length is $N_j$ and the inverse temperature is $9N_j/32$. The grid records log
+   traces divided by $N_i N_j$. [`PowerSums`](src/SpinTwo/PowerSums.lean) proves that a
+   common list of nonnegative weights in each direction gives the three moment inequalities
+   used in the comparison. Zero padding permits finite spectra.
+3. [`Comparison`](src/SpinTwo/Comparison.lean) takes the larger of the two neighboring
+   normalized log traces. If it exceeds the proposed bound anywhere, the bulk limit gives
+   a positive maximum excess. Subtract this excess from every rate. At the maximum, the
+   preceding scale limits the total weight and the next scale caps each term. The
+   [convex bound](src/SpinTwo/Concentration.lean) then contradicts equality.
+4. [`Table`](src/SpinTwo/Table.lean) checks seven rows by clearing fractional powers.
+   [`Bounds`](src/SpinTwo/Bounds.lean) gives the arithmetic rules. In
+   [`Tail`](src/SpinTwo/Tail.lean) the error parameter squares at each doubling.
+   [`Scales`](src/SpinTwo/Scales.lean) joins the two regimes and covers every required length.
+5. [`Gap`](src/SpinTwo/Gap.lean) treats the two excitation types separately. The
+   [window estimates](src/SpinTwo/Window.lean) use inverse temperature 32 for charged
+   excitations through length 704. For the larger lengths the scale depends on the ring.
+   [`Weights.detect`](src/SpinTwo/Physical.lean) derives the tests from Boltzmann
+   contributions and bounds the proposed twist cost by $24/L$.
+
+Two auxiliary modules cover Section III. [`Caps`](src/SpinTwo/Caps.lean) derives the
+singlet caps from two-level variance inequalities. [`Residual`](src/SpinTwo/Residual.lean)
+proves that, after pooling unspecified mass into a dummy group and filling the budget, it
+suffices to check two endpoints and one recipient group. These lemmas are independent of
+the final theorem. Applying them to concrete spectral lists and verifying the rounded
+witnesses inside Lean remain open.
+
+### What still needs proof
+
+- Construct the Hamiltonian, the projected trace and the two transfer representations.
+  Prove the bulk limit, the ground energy comparison and the spatial power law on arbitrary
+  even rings. The existing ordinary trace results do not directly supply the twisted sectors.
+- Prove the finite trial and spectral bounds, including the omitted spectra, the shift
+  lower bound and each propagation step. The Julia output is external evidence. Lean never
+  reads a numerical result as an axiom.
+- Identify the first two eigenvalues counted with multiplicity. Prove the singlet and
+  twisted contributions, the fourfold twisted multiplicity and the distributed twist
+  inequality with transverse norm $\sqrt{22}$. These are the contents needed for `Weights`.
+
+### Julia replay and verification record
+
+The [runner](scripts/paper_v/run.jl) checks the supplement's pinned SHA-256 manifest and
+each listed file. It reads the supplied JSON, compares literal thresholds with the original
+source tables, and never invokes Python. It leaves the supplement unchanged. With no stage
+argument it runs `bounds`. With `--full` it runs all nine stages serially and uses newly
+generated long-ring spectra for the final bounds. The user must supply the original archive
+for these replays. The Lean proof and the scalar regression tests without an archive
+argument are independent of it.
+
+| Stage | What was checked on Apple Silicon with Julia 1.12.4 |
+|---|---|
+| `seed` | Full three-angle checks at lengths 2 through 7. At length 8, all block dimensions and the largest block at each angle. The complete length-eight trace remains unchecked. |
+| `quintets`, `small_twists` | All five quintets and ten twisted trials matched the reference ceilings. |
+| `short`, `medium` | All seven moments and filters at lengths 16, 24, 36, 54 and 80 matched. |
+| `twists` | Both momenta at lengths 160 and 256 passed. |
+| `long` | Regenerated both parities for $q=0,8,9,10,11,12$. Retained intervals overlapped the originals. The 14 sectors at $1\le q\le7$ still need regeneration. |
+| `spatial` | Full check at inverse temperature 5 and individual blocks at 10 and 15. Full checks at 7, 10, 15, 22 and 32 remain outstanding. |
+| `bounds` | Used all 26 archived sectors. Both scalar propagation methods and both continuation tests passed. |
+
+The large trial runs preceded final input checks, a phase-error check and formatting.
+Regression tests and the five stored filters passed afterward. A single full run of the
+final sources remains outstanding. The optional tighter seed is also unverified.
+
+The scalar code uses rational arithmetic with explicit rounding grids. The solver agrees
+with all 13 exact outputs of the supplied finite propagation. It gives
+
+```math
+F_a(256,72)\le\frac{26695411161771}{25000000000000}=1.06781644647084.
+```
+
+The independent Appendix A calculation uses the printed displacement at each step and
+restarts from the printed ceiling. Its final upper bound is below $1.06781664$. The
+smallest verified crossing slack in the refined comparison is at least $1.472099\times10^{-8}$.
+
+The seed verifier uses the core's verified eigensolver on small blocks. On large blocks
+it checks candidate residuals, orthogonality and a Cholesky witness for the complement
+under the IEEE binary64 model with round-to-nearest and gradual underflow. The Julia
+implementation uses pairwise sums for Gram entries. The trial contractions use integer
+centers with explicit radii. Floating-point trial proposals require independent checks.
+
+The spatial and long stages use the supplement's two hash-checked C++ kernels. They
+require a C++17 compiler and extended arithmetic. On Apple arm64 the runner uses
+`g++-16` and binary128 in temporary source copies because native `long double` has only
+53 significand bits. On x86-64 it expects extended precision with a 64-bit significand.
+Set `CXX` to select the compiler. The x86-64 path and the error analysis of these ports
+have not been independently validated.

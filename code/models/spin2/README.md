@@ -1,16 +1,14 @@
 # Spin-2 Heisenberg chain
 
-This directory (`Spin2Gap`) investigates the periodic spin-2 antiferromagnetic Heisenberg chain with
-the thermal-MPO and variational tools of the spin-1 certificate. **No uniform spin-2 gap is
-certified.** The reflection-positivity input and the scalar bootstrap carry over unchanged, and
-exact finite variational energies are certified up to 1024 sites; the missing ingredient is a
-rigorous thermal upper bound (one certified trace or two purities) at a useful seed scale, which no
-route here has reached. [`METHOD.md`](METHOD.md) is the dated lab notebook of every experiment;
-[`IDEAS.md`](IDEAS.md) is the route memo and its audit.
+**No uniform spin-2 gap is certified here.** Lean proves a conditional lower bound of $1/100$
+for all even $L \ge 512$ using the projected trace in Paper V of the supplied `GapProofs`
+archive. The Julia port checks the finite inequalities separately. Connecting the trace, trial
+bounds and excitation weights to the physical Hamiltonian in Lean remains open.
 
-| parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
+| route | finite inputs | conclusion if proved | lengths |
 |---|---|---|---|
-| $J = 1$, $S = 2$ | none; the conditional target $n_0 = 256$, $\beta_0 = 64$ needs a certified $\widehat{Z}_{256}(64) \le 1.08$ | no certificate ($0.003019921$ if that trace bound were proved) | — |
+| Projected and twisted trace | $F_a(256,72) \le 1.068$, $F_a(256,32) \le 1.36$ plus the trace and excitation laws | $1/100$ | even $L \ge 512$ |
+| Earlier ordinary trace target | $\widehat{Z}_{256}(64) \le 1.08$ plus the trial bounds | $>0.003019921$ | even $L \ge 512$ |
 
 ## Model
 
@@ -44,6 +42,11 @@ exact transfer argument extends".
 
 ## Result
 
+Start with [`gapFromTrials`](src/SpinTwo/Physical.lean). It gives the gap implication from
+the rounded finite bounds, the bulk energy estimate, and explicit spectral assumptions.
+[The proof guide](METHOD.md#paper-v-projected-trace) explains the hypotheses and separates
+the Lean proofs from the numerical checks. The earlier ordinary trace study follows.
+
 - **No gap certificate.** No admissible seed has been certified or numerically located at accessible
   sizes. DMRG at $L = 4, 8, 16$ and thermal MPOs at $n = 4$ (all floating point) show that small
   seeds are hopeless: the necessary-condition $\beta$-window screen is empty at $n = 4$
@@ -66,6 +69,27 @@ exact transfer argument extends".
   ([`IDEAS.md`](IDEAS.md)) recommends local gates with final-trace certification next.
 
 ## Reproduce
+
+For Paper V use Julia 1.12 with the shared core and the repository's existing Lean toolchain
+and built mathlib dependencies. Set `D` to the unmodified extracted numerical supplement.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+D="$HOME/Downloads/GapProofs/Spin2Proof"
+P=code/models/spin2/scripts/paper_v
+julia --project=code/julia "$P/check_lean.jl"
+julia --project=code/julia "$P/run.jl" "$D" bounds
+julia --project=code/julia code/models/spin2/test/paper_v.jl "$D"
+# Optional full numerical replay, potentially hours
+julia --project=code/julia "$P/run.jl" "$D" --full
+```
+
+On Apple Silicon the Lean check took 40 seconds and the scalar replay took 4.2 seconds.
+The latter reads stored enclosures.
+The [verification record](METHOD.md#paper-v-projected-trace) lists the stages actually
+regenerated, the native compiler requirements and the remaining work.
+
+### Earlier thermal and variational experiments
 
 From the repository root, with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`; the environment pins
 ITensors 0.9.32, ITensorMPS 0.4.2, and Nemo 0.57.0. `check.jl` runs in seconds (`--full` in under a
@@ -118,6 +142,9 @@ minutes to hours.
 
 ## What is rigorous
 
+- **Paper V.** The conditional Lean proof uses standard Lean axioms only. Julia uses exact
+  integer and rational scalar checks. Matrix checks also depend on floating-point error
+  bounds and two native kernels. The complete matrix replay has not been validated.
 - **Exact or interval (trusted base: integer/rational arithmetic and Nemo/FLINT Arb balls with
   outward rounding):**
   - *Variational MPS energy bounds (`src/trial_certificate.jl`, `src/Certificate.jl`):* integer
@@ -144,6 +171,8 @@ this directory's `results/` is a relative symlink to that canonical location.
 
 | path | content |
 |---|---|
+| `src/SpinTwo/` | Lean lemmas and conditional projected-trace criterion |
+| `scripts/paper_v/`, `test/paper_v.jl` | Julia replay, Lean runner and tests |
 | `src/Spin2Gap.jl`, `model.jl`, `exact.jl`, `dmrg.jl`, `thermal.jl` | module `Spin2Gap`: $S = 2$ site type, bonds, Hamiltonian MPO, exact sector spectra, DMRG, thermal curves, provenance |
 | `src/Trials.jl`, `src/trial_certificate.jl` | `Spin2Gap.Trials`: $\mathrm{SU}(2)$ trial templates and exact integer energy certificates |
 | `src/Variational.jl` | `Spin2Gap.Variational`: reduced variational energies, analytic gradients, optimizers |
