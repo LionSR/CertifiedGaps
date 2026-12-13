@@ -72,4 +72,20 @@ $o = J_\perp \mathbf{S}_1 \cdot \mathbf{S}_2$ and zero frame change.
 
 ## Outcome
 
-*(To be updated after certification.)*
+Route 1 succeeded cleanly across all three anisotropy regimes at $(J_x, J_y) = (1, 1/2)$,
+yielding 15 complete verified $n_0 = 4$ certificates ($L = 4, 8$ rungs; 8 and 16 spins; 40 real
+symmetry blocks at $L = 8$, largest block dimension 1,078, maximum eigenvalue enclosure radius
+$7.35 \times 10^{-9}$), covering **every even $L \ge 4$ rungs** ($N \ge 8$ spins, $4 \mid N$):
+
+- Planar asymmetric XY legs ($J_z = 0$): 6 points down to the $n_0 = 4$ admissibility boundary
+  $J_\perp = 15/8$ ($\Delta_L \ge 1.491297$ at $J_\perp = 4$ down to $0.078561$ at $J_\perp = 15/8$;
+  $J_\perp = 7/4$ is inadmissible at $n_0 = 4$).
+- Easy-plane XYZ legs ($J_z = 1/4$): 6 points down to $J_\perp = 15/8$ ($\Delta_L \ge 1.478836$ at
+  $J_\perp = 4$ down to $0.053736$ at $J_\perp = 15/8$; $J_\perp = 7/4$ is inadmissible at
+  $n_0 = 4$).
+- Easy-axis XYZ legs ($J_z = 3/2$): 3 points down to $J_\perp = 3$ ($\Delta_L \ge 0.859680$ at
+  $J_\perp = 4$ down to $0.175857$ at $J_\perp = 3$; $J_\perp = 11/4$ is inadmissible at $n_0 = 4$).
+
+Every certified point also has a companion physical-basis Lean 4 `Record.Seeded` theorem in
+`Leaderboard.Records.XYZLadder` backed by `Leaderboard.Models.XYZLadder` (proving `oc_eq` and
+`bondMatrix_eq` directly in the physical $S^z$ basis with zero edits to `code/lean/`).
