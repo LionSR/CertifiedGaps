@@ -75,4 +75,21 @@ on-site term $o = D\,(S^z)^2 = D\,\mathrm{diag}(1, 1, 0)$. This directly defines
 
 ## Outcome
 
-*(To be updated after certification.)*
+Route 1 succeeded cleanly across all four BLBQ regimes ($\lambda \in \{1/4, 1/2, 1, 2\}$),
+yielding 16 coupled half-length $n_0 = 6$ Ritz certificates (complete verified 6-site spectrum
+with max eigenvalue radius $3.70 \times 10^{-11}$, plus rigorous 12-site Rayleigh–Ritz upper
+bounds on the lowest 12 levels of all 28 real symmetry blocks, padded by $10^{-8}$), covering
+**every even $L \ge 6$ sites**:
+
+- Haldane BLBQ ($\lambda = 1/4$): $D \in \{6, 5, 9/2, 4\}$ ($\Delta_L \ge 1.796178$ down to
+  $0.122787$; $D = 7/2$ fails at coupled $n_0 = 6$).
+- Moderate biquadratic ($\lambda = 1/2$): $D \in \{6, 5, 9/2, 17/4\}$ ($\Delta_L \ge 1.842899$ down
+  to $0.367764$; $D = 4$ fails at coupled $n_0 = 6$).
+- Takhtajan–Babujian critical coupling ($\lambda = 1$): $D \in \{7, 6, 5, 9/2\}$
+  ($\Delta_L \ge 2.640978$ down to $0.376825$; $D = 4$ fails at coupled $n_0 = 6$).
+- Dimerized BLBQ ($\lambda = 2$): $D \in \{8, 7, 6, 11/2\}$ ($\Delta_L \ge 3.218778$ down to
+  $0.593715$).
+
+Every certified point also has a companion Cartesian-basis Lean 4 `Record.Seeded` theorem in
+`Leaderboard.Records.SpinOneBLBQLargeD` backed by `Leaderboard.Models.SpinOneBLBQLargeD` (proving
+`oc_eq` and `bondMatrix_eq` with zero edits to `code/lean/`).
