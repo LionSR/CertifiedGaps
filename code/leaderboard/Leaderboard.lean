@@ -12,6 +12,7 @@ import Leaderboard.OddSeed.Dimerized
 import Leaderboard.OddSeed.Record
 import Leaderboard.Records.SpinOneHeisenberg
 import Leaderboard.Records.StaggeredHeisenberg
+import Leaderboard.Records.SpinOneXXZStaggeredField
 import Leaderboard.Records.DimerizedHeisenberg
 import Leaderboard.Records.SpinOneDimerized
 import Leaderboard.Records.SpinOneLargeD
