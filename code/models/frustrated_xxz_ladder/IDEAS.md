@@ -28,8 +28,8 @@ a first-order transition to the spin-1 XXZ chain) across XY ($\Delta = 0$), easy
 In the physical $S^z$ basis (zero frame change, zero constant shift), let $G_y = i S^y$,
 $U = 2 G_y = e^{i\pi S^y}$, and $F = U \otimes U$. Since $U^\top = -U$ and $U^2 = -I_2$, the cell
 reflection $F$ is a real symmetric involution ($F^\top = F$, $F^2 = I_4$) satisfying
-$F S_a^x F = -S_a^x$, $F G_{y,a} F = +G_{y,a}$, and $F S_a^z F = -S_a^z$ for each leg $a \in \{1, 2\}$.
-Thus $F o F = o$ for the real symmetric rung term
+$F S_a^x F = -S_a^x$, $F G_{y,a} F = +G_{y,a}$, and $F S_a^z F = -S_a^z$ on each leg
+$a \in \{1, 2\}$. Thus $F o F = o$ for the real symmetric rung term
 $`o = J_\perp(S_1^x S_2^x - G_{y,1} G_{y,2} + \Delta S_1^z S_2^z)`$, and for every $\Delta \ge 0$
 and $|J_\times| \le 1$ the inter-rung bond satisfies the exact rational reflected RP identity
 
@@ -74,4 +74,14 @@ in `Leaderboard.Models.FrustratedXXZLadder` with no frame change and zero edits 
 
 ## Outcome
 
-*(To be updated after certification.)*
+Route 1 succeeded across both $J_\times = 1/2$ and $J_\times = 1$ for all four anisotropies
+$`\Delta \in \{0, 1/2, 2, 3\}`$. All 25 points were certified via `certify.jl` (4 m 04 s, max
+eigenvalue radius $4.56 \times 10^{-9}$), replayed in full via `check.jl --full` (3 m 31 s), passed
+all 42 unit tests (`test/runtests.jl`, 28 s), and were formalized directly in the physical $S^z$
+basis in Lean 4 (`Leaderboard.Models.FrustratedXXZLadder` and
+`Leaderboard.Records.FrustratedXXZLadder`), proving uniform gaps for every even $L \ge 4$ rungs. On
+the composite-spin line $J_\times = 1$, $n_0 = 4$ certifies all four anisotropies down to
+$J_\perp = 7/4$ ($\Delta_L \ge 0.300676, 0.659814, 1.033724, 0.913502$), directly above the
+first-order rung-singlet transition (crossed by $J_\perp = 3/2$ for all four $\Delta$). At
+$J_\times = 1/2$, $n_0 = 4$ reaches the admissibility boundary on every anisotropy ($J_\perp = 9/4$
+at $\Delta = 0, 2$; $J_\perp = 2$ at $\Delta = 1/2$; $J_\perp = 3$ at $\Delta = 3$).
