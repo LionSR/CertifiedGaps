@@ -41,7 +41,8 @@ $o_{\mathrm{phys}} = -Z_1 Z_2 - g(X_1 + X_2)$. This directly defines the physica
 `code/lean/`.
 
 For symmetry-reduced computation, conjugating every rung by the exact rational orthogonal
-Hadamard matrix $W = \frac{1}{2}(H \otimes H)$ ($H = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & -1 \end{smallmatrix}\bigr)$,
+Hadamard matrix $`W = \frac{1}{2}(H \otimes H)`$
+($`H = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & -1 \end{smallmatrix}\bigr)`$,
 $W^\top = W$, $W^2 = I_4$) swaps $X \leftrightarrow Z$ and preserves the exact rank-2 RP form
 (with factors $X_1 \pm X_2$) while diagonalizing the global $\mathbb{Z}_2$ spin-flip parity into
 `charge = [0, 1, 1, 0]` (`modulus = 2`) alongside leg exchange `SWAP` and trivial lattice
@@ -55,10 +56,11 @@ reflection `I_4`.
      `SWAP`, rung translations, and trivial lattice reflection `I_4`, the 8-rung
      ($4^8 = 65{,}536$-dimensional) Hamiltonian splits into 20 real symmetric blocks of maximum
      dimension $\le 2{,}116$.
-   - *Scaling:* Complete dense `verified_eigen` at $L = 4$ and $L = 8$ takes ~40–55 s per point
-     and $< 1.5$ GB RAM, yields uncoupled seed enclosures $(\varepsilon_{\mathrm{s}}, \varepsilon_\tau)$
-     with no Ritz truncation penalty, and directly feeds 14-step physical-basis Lean 4
-     `Record.Seeded` theorems covering every even $L \ge 4$ rungs ($N \ge 8$ spins, $4 \mid N$).
+   - *Scaling:* Complete dense `verified_eigen` at $L = 4$ and $L = 8$ takes ~40–150 s per point
+     and $< 1.5$ GB RAM, yields uncoupled seed enclosures
+     $(\varepsilon_{\mathrm{s}}, \varepsilon_\tau)$ with no Ritz truncation penalty, and directly
+     feeds 14-step physical-basis Lean 4 `Record.Seeded` theorems covering every even $L \ge 4$
+     rungs ($N \ge 8$ spins, $4 \mid N$).
    - *Reach:* Especially in the frustrated regime ($J_\times = -1/2, -1/4$), frustration reduces
      the critical field sharply, allowing $n_0 = 4$ to certify uniform gaps down to $g \approx 2$
      and below.
@@ -72,4 +74,14 @@ reflection `I_4`.
 
 ## Outcome
 
-*(To be updated after certification.)*
+Route 1 succeeded across all five reflection-positive slices
+$`J_\times \in \{-1, -1/2, -1/4, 1/2, 1\}`$ (extending the initial four slices to include the
+reinforcing rank-1 endpoint $J_\times = +1$). All 18 points were certified via `certify.jl`
+(34 m 06 s, max eigenvalue radius $1.11 \times 10^{-7}$), replayed in full via `check.jl --full` (31 m 44 s), passed all 47 unit tests (`test/runtests.jl`,
+24 s), and were formalized directly in the unrotated physical $Z$-basis in Lean 4
+(`Leaderboard.Models.FrustratedTwoLegIsing` and `Leaderboard.Records.FrustratedTwoLegIsing`),
+giving certified uniform gaps ranging from $0.128468$ at $(J_\times, g) = (-1/4, 9/4)$ up to
+$2.742075$ at $(J_\times, g) = (-1, 5)$ for every even $L \ge 4$ rungs. The non-monotonic
+frustration peak in the gap near $J_\times = -1/2$ (e.g., at $g = 4$: $\Delta_L \ge 1.445$ at
+$J_\times = -1$, $2.478$ at $J_\times = -1/2$, $2.594$ at $J_\times = -1/4$, and $0.568$ at
+$J_\times = 1/2$) is captured rigorously at $n_0 = 4$.

@@ -112,6 +112,15 @@ families:
     slug: two_leg_tfim
     cells: 'rungs ($N = 2L$ spins)'
     gap_source: '8-rung ring, exact diagonalization'
+  - key: frustrated-two-leg-tfim
+    name: 'Frustrated two-leg transverse-field Ising ladder'
+    hamiltonian: >-
+      $H_L = -\sum_j [Z_{1,j} Z_{1,j+1} + Z_{2,j} Z_{2,j+1} + J_\times (Z_{1,j} Z_{2,j+1} +
+      Z_{2,j} Z_{1,j+1}) + Z_{1,j} Z_{2,j}] - g \sum_j (X_{1,j} + X_{2,j})$
+    slug: frustrated_two_leg_tfim
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, exact diagonalization'
+    grid: {rows: Jx, cols: g}
   - key: ising-longitudinal
     name: 'Ising chain in transverse and longitudinal fields'
     hamiltonian: '$H_L = -\sum_j Z_j Z_{j+1} - g \sum_j X_j - h \sum_j Z_j$'
@@ -1335,6 +1344,277 @@ records:
     pr: 113
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 0.932 at $(n_0, \beta_0) = (128, 64)$ cells'
+  # ---------------------------------------------------------------- frustrated-two-leg-tfim
+  - id: frustrated-two-leg-tfim-Jx-m1-g-5
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 5$'
+    params: {Jx: "-1", g: "5"}
+    lengths: {L0: 4}
+    bound: {value: "385912794866583/140737488355328", decimal: "2.742075330"}
+    seed: {n0: 4, beta0: "3/4"}
+    numerical_gap: "6.9391"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_5, r: "78185611/10000000", beta: "3/4", decimal: "2.742000713"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g5_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 4$'
+    params: {Jx: "-1", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "6507345535931621/4503599627370496", decimal: "1.444920968"}
+    seed: {n0: 4, beta0: "15/16"}
+    numerical_gap: "4.8901"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_4, r: "38750457/10000000", beta: "15/16", decimal: "1.444861286"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g4_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-g-7-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 7/2$'
+    params: {Jx: "-1", g: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "6700211098945881/9007199254740992", decimal: "0.743872863"}
+    seed: {n0: 4, beta0: "9/8"}
+    numerical_gap: "3.8467"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_7_2, r: "23089687/10000000", beta: "9/8", decimal: "0.743823088"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g7_2.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-g-13-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 13/4$'
+    params: {Jx: "-1", g: "13/4"}
+    lengths: {L0: 4}
+    bound: {value: "2985563493644033/9007199254740992", decimal: "0.331464133"}
+    seed: {n0: 4, beta0: "5/4"}
+    numerical_gap: "3.3166"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_13_4, r: "15132719/10000000", beta: "5/4", decimal: "0.331419302"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g13_4.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 4$'
+    params: {Jx: "-1/2", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "697439682922665/281474976710656", decimal: "2.477803501"}
+    seed: {n0: 4, beta0: "1"}
+    numerical_gap: "6.1281"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_4, r: "11914397/1000000", beta: "1", decimal: "2.477747500"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g4_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-3
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 3$'
+    params: {Jx: "-1/2", g: "3"}
+    lengths: {L0: 4}
+    bound: {value: "5648756242480833/4503599627370496", decimal: "1.254275848"}
+    seed: {n0: 4, beta0: "21/16"}
+    numerical_gap: "4.1531"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_3, r: "1620979/312500", beta: "21/16", decimal: "1.254233217"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g3_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-5-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 5/2$'
+    params: {Jx: "-1/2", g: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "5831590031460279/9007199254740992", decimal: "0.647436552"}
+    seed: {n0: 4, beta0: "25/16"}
+    numerical_gap: "3.1692"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_5_2, r: "1099959/400000", beta: "25/16", decimal: "0.647400728"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g5_2.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-9-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 9/4$'
+    params: {Jx: "-1/2", g: "9/4"}
+    lengths: {L0: 4}
+    bound: {value: "5770639126924123/18014398509481984", decimal: "0.320334821"}
+    seed: {n0: 4, beta0: "29/16"}
+    numerical_gap: "2.6783"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_9_4, r: "714809/400000", beta: "29/16", decimal: "0.320303904"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g9_4.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 4$'
+    params: {Jx: "-1/4", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "5840282008736905/2251799813685248", decimal: "2.593606222"}
+    seed: {n0: 4, beta0: "17/16"}
+    numerical_gap: "5.4516"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_4, r: "1966409/125000", beta: "17/16", decimal: "2.593553485"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g4_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-3
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 3$'
+    params: {Jx: "-1/4", g: "3"}
+    lengths: {L0: 4}
+    bound: {value: "44278779116827/35184372088832", decimal: "1.258478593"}
+    seed: {n0: 4, beta0: "11/8"}
+    numerical_gap: "3.4157"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_3, r: "56426403/10000000", beta: "11/8", decimal: "1.258437886"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g3_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-5-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 5/2$'
+    params: {Jx: "-1/4", g: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "5043742690989667/9007199254740992", decimal: "0.559967926"}
+    seed: {n0: 4, beta0: "7/4"}
+    numerical_gap: "2.3800"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_5_2, r: "13320787/5000000", beta: "7/4", decimal: "0.559935905"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g5_2.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-9-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 9/4$'
+    params: {Jx: "-1/4", g: "9/4"}
+    lengths: {L0: 4}
+    bound: {value: "4628550549679415/36028797018963968", decimal: "0.128468084"}
+    seed: {n0: 4, beta0: "17/8"}
+    numerical_gap: "1.8533"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_9_4, r: "3284549/2500000", beta: "17/8", decimal: "0.128441703"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g9_4.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-2-g-5
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1/2,\; g = 5$'
+    params: {Jx: "1/2", g: "5"}
+    lengths: {L0: 4}
+    bound: {value: "1239639775186315/562949953421312", decimal: "2.202042593"}
+    seed: {n0: 4, beta0: "13/16"}
+    numerical_gap: "5.4903"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_2_g_5, r: "29920431/5000000", beta: "13/16", decimal: "2.201973717"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_2_g5_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-2-g-9-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1/2,\; g = 9/2$'
+    params: {Jx: "1/2", g: "9/2"}
+    lengths: {L0: 4}
+    bound: {value: "6405334022544405/4503599627370496", decimal: "1.422269862"}
+    seed: {n0: 4, beta0: "15/16"}
+    numerical_gap: "4.4260"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_2_g_9_2, r: "30349/8000", beta: "15/16", decimal: "1.422210161"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_2_g9_2.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-2-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1/2,\; g = 4$'
+    params: {Jx: "1/2", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "5113812456897181/9007199254740992", decimal: "0.567747233"}
+    seed: {n0: 4, beta0: "9/8"}
+    numerical_gap: "3.3451"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_2_g_4, r: "3787881/2000000", beta: "9/8", decimal: "0.567697403"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_2_g4_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-g-6
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1,\; g = 6$'
+    params: {Jx: "1", g: "6"}
+    lengths: {L0: 4}
+    bound: {value: "5004910845275701/2251799813685248", decimal: "2.222626902"}
+    seed: {n0: 4, beta0: "11/16"}
+    numerical_gap: "6.2810"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_g_6, r: "46089497/10000000", beta: "11/16", decimal: "2.222545454"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_1_g6_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-g-11-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1,\; g = 11/2$'
+    params: {Jx: "1", g: "11/2"}
+    lengths: {L0: 4}
+    bound: {value: "6359707177674113/4503599627370496", decimal: "1.412138667"}
+    seed: {n0: 4, beta0: "3/4"}
+    numerical_gap: "5.2063"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_g_11_2, r: "14418123/5000000", beta: "3/4", decimal: "1.412064059"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_1_g11_2.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-g-5
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1,\; g = 5$'
+    params: {Jx: "1", g: "5"}
+    lengths: {L0: 4}
+    bound: {value: "4561997046294257/9007199254740992", decimal: "0.506483415"}
+    seed: {n0: 4, beta0: "15/16"}
+    numerical_gap: "4.1167"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_g_5, r: "16076477/10000000", beta: "15/16", decimal: "0.506423525"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_1_g5_1.json
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
   # ---------------------------------------------------------------- open targets (estimates only)
   - id: target-blbq-theta-0-1
     family: spin1-blbq
