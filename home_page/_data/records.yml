@@ -84,6 +84,16 @@ families:
     slug: dimerized_heisenberg
     cells: 'two-spin cells ($N = 2L$ spins)'
     gap_source: '20-spin ring, Krylov method'
+  - key: dimerized-heisenberg-staggered
+    name: 'Dimerized spin-1/2 Heisenberg chain in a staggered field'
+    hamiltonian: >-
+      $H_L = \sum_{j=1}^L [(1 + \delta)\, \boldsymbol{S}_{2j-1} \cdot \boldsymbol{S}_{2j}
+      + (1 - \delta)\, \boldsymbol{S}_{2j} \cdot \boldsymbol{S}_{2j+1}
+      - h\,(S_{2j-1}^z - S_{2j}^z)]$
+    slug: dimerized_heisenberg_staggered
+    cells: 'two-spin cells ($N = 2L$ spins)'
+    gap_source: '16-spin ring, exact diagonalization'
+    grid: {rows: delta, cols: h}
   - key: spin1-dimerized
     name: 'Dimerized spin-1 Heisenberg chain'
     hamiltonian: '$H_L = \sum_{j=1}^{2L} [1 + (-1)^j \delta]\, \boldsymbol{S}_j \cdot \boldsymbol{S}_{j+1}$'
@@ -1335,6 +1345,199 @@ records:
     pr: 113
     contributors: ['lm1909']
     notes: 'Floating-point survey estimate before certification: 0.932 at $(n_0, \beta_0) = (128, 64)$ cells'
+  # ---------------------------------------------------------------- dimerized-heisenberg-staggered
+  - id: dimerized-staggered-d-1-10-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/10,\ h = 1/2$'
+    params: {delta: "1/10", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "5464057597392341/9007199254740992", decimal: "0.606632"}
+    seed: {n0: 4, beta0: "11/2"}
+    numerical_gap: "1.2441"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_10_h_1_2, r: "28118323/1000000", beta: "11/2", decimal: "0.606622"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_10_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-10-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/10,\ h = 1/4$'
+    params: {delta: "1/10", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "2136583746194725/9007199254740992", decimal: "0.237208"}
+    seed: {n0: 4, beta0: "49/8"}
+    numerical_gap: "0.8383"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_10_h_1_4, r: "10688159/2500000", beta: "49/8", decimal: "0.237199"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_10_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 1/2$'
+    params: {delta: "1/5", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "1444503371263487/2251799813685248", decimal: "0.641488"}
+    seed: {n0: 4, beta0: "11/2"}
+    numerical_gap: "1.2817"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_1_2, r: "4257527/125000", beta: "11/2", decimal: "0.641478"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 1/4$'
+    params: {delta: "1/5", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "5423305741612367/18014398509481984", decimal: "0.301053"}
+    seed: {n0: 4, beta0: "6"}
+    numerical_gap: "0.9121"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_1_4, r: "30438419/5000000", beta: "6", decimal: "0.301044"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-3-20
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 3/20$'
+    params: {delta: "1/5", h: "3/20"}
+    lengths: {L0: 4}
+    bound: {value: "1234259416643009/9007199254740992", decimal: "0.137030"}
+    seed: {n0: 4, beta0: "53/8"}
+    numerical_gap: "0.7538"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_3_20, r: "24787883/10000000", beta: "53/8", decimal: "0.137021"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h3_20.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-1-10
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 1/10$'
+    params: {delta: "1/5", h: "1/10"}
+    lengths: {L0: 4}
+    bound: {value: "4786020522419777/144115188075855872", decimal: "0.033209"}
+    seed: {n0: 4, beta0: "29/4"}
+    numerical_gap: "0.6814"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_1_10, r: "6360787/5000000", beta: "29/4", decimal: "0.033201"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h1_10.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-3-10-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 3/10,\ h = 1/2$'
+    params: {delta: "3/10", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "6291660749079913/9007199254740992", decimal: "0.698514"}
+    seed: {n0: 4, beta0: "45/8"}
+    numerical_gap: "1.3419"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_3_10_h_1_2, r: "50860623/1000000", beta: "45/8", decimal: "0.698504"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d3_10_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-3-10-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 3/10,\ h = 1/4$'
+    params: {delta: "3/10", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "1786430590397909/4503599627370496", decimal: "0.396667"}
+    seed: {n0: 4, beta0: "6"}
+    numerical_gap: "1.0212"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_3_10_h_1_4, r: "10804337/1000000", beta: "6", decimal: "0.396657"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d3_10_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-3-10-h-1-10
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 3/10,\ h = 1/10$'
+    params: {delta: "3/10", h: "1/10"}
+    lengths: {L0: 4}
+    bound: {value: "8066748352602919/36028797018963968", decimal: "0.223897"}
+    seed: {n0: 4, beta0: "51/8"}
+    numerical_gap: "0.8552"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_3_10_h_1_10, r: "41673859/10000000", beta: "51/8", decimal: "0.223888"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d3_10_h1_10.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-2-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/2,\ h = 1/2$'
+    params: {delta: "1/2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "7833604455676299/9007199254740992", decimal: "0.869704"}
+    seed: {n0: 4, beta0: "23/4"}
+    numerical_gap: "1.5172"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_2_h_1_2, r: "14852401/100000", beta: "23/4", decimal: "0.869695"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_2_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-2-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/2,\ h = 1/4$'
+    params: {delta: "1/2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "2925658093757129/4503599627370496", decimal: "0.649626"}
+    seed: {n0: 4, beta0: "6"}
+    numerical_gap: "1.2942"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_2_h_1_4, r: "49289131/1000000", beta: "6", decimal: "0.649617"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_2_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-2-h-1-10
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/2,\ h = 1/10$'
+    params: {delta: "1/2", h: "1/10"}
+    lengths: {L0: 4}
+    bound: {value: "2504292232135401/4503599627370496", decimal: "0.556064"}
+    seed: {n0: 4, beta0: "49/8"}
+    numerical_gap: "1.2074"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_2_h_1_10, r: "7534897/250000", beta: "49/8", decimal: "0.556055"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_2_h1_10.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: null
+    contributors: ['lm1909']
   # ---------------------------------------------------------------- open targets (estimates only)
   - id: target-blbq-theta-0-1
     family: spin1-blbq

@@ -80,4 +80,21 @@ Lean 4 formalization (`physicalSpectrum_eq`) with zero edits to `code/lean/`.
 
 ## Outcome
 
-*(To be updated after certification.)*
+Route 1 succeeded cleanly across all four dimerization slices $\delta \in \{1/10, 1/5, 3/10, 1/2\}$,
+yielding 12 complete verified $n_0 = 4$ cell certificates ($L = 4, 8$ cells; $N = 8, 16$ spins;
+77 symmetry blocks at $L = 8$, maximum block dimension 1,620, maximum eigenvalue enclosure radius
+$1.79 \times 10^{-8}$), covering **every even $L \ge 4$ cells** ($N \ge 8$ spins, $4 \mid N$):
+
+- At $\delta = 1/10$ (where $h = 0$ is uncertifiable at $n_0 = 4$): $h = 1/2$ ($\ge 0.606632$) and
+  $h = 1/4$ ($\ge 0.237208$); $h \le 3/20$ is inadmissible at $n_0 = 4$.
+- At $\delta = 1/5$ (where $h = 0$ is uncertifiable at $n_0 = 4$): $h \in \{1/2, 1/4, 3/20, 1/10\}$
+  ($\ge 0.641488$ down to $0.033209$); notably $(1/5, 3/20)$ and $(1/5, 1/10)$ both certify
+  strictly positive uniform gaps where neither single-axis $n_0 = 4$ cell ($L = 8$ site) seed alone
+  succeeds. $h = 1/20$ is inadmissible at $n_0 = 4$.
+- At $\delta = 3/10$: $h \in \{1/2, 1/4, 1/10\}$ ($\ge 0.698514, 0.396667, 0.223897$).
+- At $\delta = 1/2$: $h \in \{1/2, 1/4, 1/10\}$ ($\ge 0.869704, 0.649626, 0.556064$).
+
+Every certified point also has a companion physical-frame Lean 4 `Record.Seeded` theorem in
+`Leaderboard.Records.DimerizedHeisenbergStaggered` backed by
+`Leaderboard.Models.DimerizedHeisenbergStaggered` (proving `physicalSpectrum_eq` with zero edits
+to `code/lean/`).
