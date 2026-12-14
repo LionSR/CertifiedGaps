@@ -75,4 +75,20 @@ $q$-state quantum Potts chain with a **first-order quantum phase transition** at
 
 ## Outcome
 
-*(To be updated after certification.)*
+Route 1 succeeded cleanly, yielding 6 coupled half-length $n_0 = 4$ Ritz certificates across
+$g \in \{4, 7/2, 3, 5/2, 9/4, 2\}$ (complete verified 4-site spectrum with max eigenvalue radius
+$2.60 \times 10^{-11}$, plus rigorous 8-site Rayleigh–Ritz upper bounds on the lowest 12 levels of
+all 20 real symmetry blocks, padded by $10^{-8}$), covering **every even $L \ge 4$ sites**:
+
+- $g = 4$: $\Delta_L \ge 7.871083$ (Lean $> 7.870971$)
+- $g = 7/2$: $\Delta_L \ge 6.166988$ (Lean $> 6.166889$)
+- $g = 3$: $\Delta_L \ge 4.480075$ (Lean $> 4.479985$)
+- $g = 5/2$: $\Delta_L \ge 2.750316$ (Lean $> 2.750238$)
+- $g = 9/4$: $\Delta_L \ge 1.840819$ (Lean $> 1.840747$)
+- $g = 2$: $\Delta_L \ge 0.834492$ (Lean $> 0.834430$)
+
+At $g = 15/8$ and below, coupled $n_0 = 4$ is inadmissible; reaching closer to the first-order
+transition at $g_c = 1$ requires an uncoupled upper bound on $Z_8$ or a larger seed length.
+Every certified point has a companion physical-basis Lean 4 `Record.Seeded` theorem in
+`Leaderboard.Records.Potts5` backed by `Leaderboard.Models.Potts5` (proving `oc_eq` and
+`bondMatrix_eq` with zero edits to `code/lean/`).
