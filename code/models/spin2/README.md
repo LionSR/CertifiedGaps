@@ -82,14 +82,23 @@ enclosures. The ordinary trace bound at $t=64$ below belongs to a separate argum
 
 ## Reproduce
 
-For Paper V use Julia 1.12 with the shared core and the repository's existing Lean toolchain
-and built mathlib dependencies. Set `D` to the unmodified extracted numerical supplement.
+From the repository root, use Julia 1.12 and the pinned Lean toolchain. The Lean build
+and scalar regression tests run without the numerical supplement.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
+lake exe cache get
+lake build CertifiedGaps.SpinTwoHeisenberg.Gap CertifiedGaps.SpinTwoHeisenberg.Seed16
+julia --project=code/julia -e 'using Pkg; Pkg.instantiate()'
+julia --project=code/julia code/models/spin2/test/paper_v.jl
+```
+
+For the archive checks, set `D` to the extracted, unmodified `Spin2Proof` directory
+containing `SHA256SUMS`. Use the same Julia environment.
+
+```sh
 D="$HOME/Downloads/GapProofs/Spin2Proof"
 P=code/models/spin2/scripts/paper_v
-lake build CertifiedGaps.SpinTwoHeisenberg.Gap CertifiedGaps.SpinTwoHeisenberg.Seed16
 julia --project=code/julia "$P/run.jl" "$D" bounds
 julia --project=code/julia code/models/spin2/test/paper_v.jl "$D"
 # Optional full numerical replay, potentially hours
