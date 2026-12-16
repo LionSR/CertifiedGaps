@@ -135,6 +135,24 @@
   "beta": "9/4",
   "axioms": ["Classical.choice", "Quot.sound", "propext"],
   "L0": 4},
+ {"t": "6314151/2500000000000000000000",
+  "spectrum":
+  {"printed":
+   "CertifiedGaps.RPRing.spectrum (CertifiedGaps.IsingLongitudinal.model (11 / 10) 0)",
+   "params": ["11/10", "0"],
+   "model": "CertifiedGaps.IsingLongitudinal.model",
+   "frame": "spectrum"},
+  "seed2": null,
+  "s": "60964519/100000000000000000000000",
+  "r": "171506090000000",
+  "name": "Leaderboard.Records.IsingLongitudinal.g_11_10_h_0",
+  "n0": 384,
+  "module": "Leaderboard.Records.IsingLongitudinal",
+  "kind": "conditional",
+  "interval": null,
+  "beta": "359/2",
+  "axioms": ["Classical.choice", "Quot.sound", "propext"],
+  "L0": 384},
  {"t": "78848807/10000000000000",
   "spectrum":
   {"printed":
@@ -405,6 +423,24 @@
   "beta": "3",
   "axioms": ["Classical.choice", "Quot.sound", "propext"],
   "L0": 6},
+ {"t": "1936293/12500000000000000000000000000000000000000000",
+  "spectrum":
+  {"printed":
+   "CertifiedGaps.RPRing.spectrum (CertifiedGaps.IsingLongitudinal.model 2 0)",
+   "params": ["2", "0"],
+   "model": "CertifiedGaps.IsingLongitudinal.model",
+   "frame": "spectrum"},
+  "seed2": null,
+  "s": "11159237/500000000000000000000000000000000000000000000",
+  "r": "2892557000000000000000000000000000000",
+  "name": "Leaderboard.Records.IsingLongitudinal.g_2_h_0",
+  "n0": 128,
+  "module": "Leaderboard.Records.IsingLongitudinal",
+  "kind": "conditional",
+  "interval": null,
+  "beta": "175/4",
+  "axioms": ["Classical.choice", "Quot.sound", "propext"],
+  "L0": 128},
  {"t": "38610967/100000000000",
   "spectrum":
   {"printed":
@@ -675,6 +711,24 @@
   "beta": "7/2",
   "axioms": ["Classical.choice", "Quot.sound", "propext"],
   "L0": 6},
+ {"t": "19344913/100000000000000000000",
+  "spectrum":
+  {"printed":
+   "CertifiedGaps.RPRing.spectrum (CertifiedGaps.IsingLongitudinal.model (5 / 4) 0)",
+   "params": ["5/4", "0"],
+   "model": "CertifiedGaps.IsingLongitudinal.model",
+   "frame": "spectrum"},
+  "seed2": null,
+  "s": "6231957/125000000000000000000",
+  "r": "2224957500000",
+  "name": "Leaderboard.Records.IsingLongitudinal.g_5_4_h_0",
+  "n0": 144,
+  "module": "Leaderboard.Records.IsingLongitudinal",
+  "kind": "conditional",
+  "interval": null,
+  "beta": "63",
+  "axioms": ["Classical.choice", "Quot.sound", "propext"],
+  "L0": 144},
  {"t": "48363911/1000000000",
   "spectrum":
   {"printed":
