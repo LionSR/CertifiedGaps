@@ -6,9 +6,9 @@ authors:
   - name: "Sirui Lu"
     affiliation: "Max-Planck-Institut für Quantenoptik and Munich Center for Quantum Science and Technology"
     github: "LionSR"
-arxiv_id: ""
+arxiv_id: "2611.11049"
 paper_format: "latex"
-version: "1.0.0"
+version: "1.0.1"
 domain: "condensed-matter"
 tags: ["spectral gap", "Haldane gap", "spin chains", "tensor networks", "reflection positivity", "Lean 4", "computer-assisted proof"]
 recommended_external_skills: []
@@ -71,11 +71,15 @@ factorizations of each model, the Lean 4 blueprint, and the open-chain argument.
   verified spectra, exact reflection-positivity certificates). `code/models/<slug>/` holds one
   certificate generator and checker per model; `code/lean/` the Lean 4 formalization;
   `code/leaderboard/` the Lean records behind every leaderboard row.
+- `code/figure-reproduction/README.md`: canonical table and diagram reproduction map covering
+  Table I and Tables S1–S6 of `paper/certified-gap.tex`, together with quick claim-check commands.
 - `data/README.md`: provenance of the stored certificates in `data/models/<slug>/` and the pinned
   OpenAI evidence that `code/tools/fetch_upstream.jl` downloads.
 - `environment/README.md`: tested platform, canonical dependency files, setup commands, and runner
   prefixes (Julia 1.12 with `--project=code/julia`, Lean through `lake`).
-- `supplementary/README.md`: the interactive explainer; `blueprint/src/content.tex`: the Lean
+- `supplementary/README.md`: the interactive explainer, APP validation report
+  (`supplementary/validation-report.md`), and paper-agent smoke test
+  (`supplementary/paper-agent-test.md`); `blueprint/src/content.tex`: the Lean
   blueprint; `home_page/`: the website and leaderboard data.
 - `LICENSE`: reuse terms for the manuscript, code, data, and auxiliary materials.
 
@@ -110,10 +114,13 @@ Quick checks, from the repository root:
 
 ```bibtex
 @article{Lu2026BridgingGaps,
-  title  = {Bridging Gaps with Tensor Networks: From the {Haldane} Gap and Beyond},
-  author = {Lu, Sirui},
-  year   = {2026},
-  note   = {Companion repository: \url{https://github.com/LionSR/CertifiedGaps}}
+  title         = {Bridging Gaps with Tensor Networks: From the {Haldane} Gap and Beyond},
+  author        = {Lu, Sirui},
+  year          = {2026},
+  eprint        = {2611.11049},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  note          = {Companion repository: \url{https://github.com/LionSR/CertifiedGaps}}
 }
 ```
 
@@ -235,8 +242,10 @@ is valuable documentation.
 
 ### Repository layout
 
-- The top-level organization follows APP: `paper/`, `code/`, `data/`, `environment/`, and
-  `supplementary/`. This layout alone does not establish APP release validation.
+- The top-level organization follows APP 1.1.0: `paper/`, `code/`, `data/`, `environment/`, and
+  `supplementary/`. Release `v1.0.1` ships a full validation report
+  (`supplementary/validation-report.md`), paper-agent smoke test (`supplementary/paper-agent-test.md`),
+  and verified `APP_PUBLICATION.json` release manifest.
 - `environment/README.md`: setup commands and canonical dependency specifications.
 - `data/models/<slug>/`: canonical stored model results. The model-local `results/` path is
   a relative symlink to this directory, preserving checker paths and certificate contents.
