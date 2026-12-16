@@ -1,20 +1,22 @@
 # Spin-1/2 Heisenberg chain in a staggered field
 
-**Certified at $h = 1, 3/4, 1/2, 7/20, 1/4$: a unique ground state and a uniform spectral gap
-$\Delta_L \ge 1.148970, 0.890950, 0.594821, 0.383520, 0.214491$ for every even chain length
-$L \ge 8$ sites.** Each certificate is produced by the shared core pipeline
-(`CertifiedGaps.GapCertificates.certify_point`) from verified complete spectra of the 8- and
-16-site rings. These spectra are split by an exact two-site blocking with a conserved U(1) cell
-charge. Derivations, sector data and the 20-site exploration are in [`METHOD.md`](METHOD.md);
-the route memo is in [`IDEAS.md`](IDEAS.md).
+**Certified at $h = 1, 3/4, 1/2, 7/20, 1/4, 3/20$: a unique ground state and a uniform spectral
+gap $\Delta_L \ge 1.302128, 1.025472, 0.709312, 0.484757, 0.308366, 0.079405$ for every even
+chain length $L \ge 8$ sites.** The headline bounds come from coupled half-length seeds at
+$n_0 = 12$ sites (complete verified 12-site spectra, rigorous Rayleigh–Ritz lower bounds on
+$Z_{24}$ in two-site U(1) cell blocks via core `RitzBounds`, and verified 8- and 10-site finite
+bridges). The five earlier $n_0 = 8$ complete-spectrum certificates (backing the Lean 4 theorems)
+are kept unchanged in their certified numbers. Derivations, sector data and scaling are in
+[`METHOD.md`](METHOD.md); the route memo is in [`IDEAS.md`](IDEAS.md).
 
 | Staggered field $h$ | Seed $(n_0, \beta_0)$ | Certified gap $\Delta_L \ge$ | Lengths covered |
 |---|---|---:|---|
-| $1$ | $(8, 21/4)$ | $1.148970$ | every even $L \ge 8$ sites |
-| $3/4$ | $(8, 21/4)$ | $0.890950$ | every even $L \ge 8$ sites |
-| $1/2$ | $(8, 11/2)$ | $0.594821$ | every even $L \ge 8$ sites |
-| $7/20$ | $(8, 23/4)$ | $0.383520$ | every even $L \ge 8$ sites |
-| $1/4$ | $(8, 25/4)$ | $0.214491$ | every even $L \ge 8$ sites |
+| $1$ | $(12, 7)$ | $1.302128$ | every even $L \ge 8$ sites |
+| $3/4$ | $(12, 57/8)$ | $1.025472$ | every even $L \ge 8$ sites |
+| $1/2$ | $(12, 29/4)$ | $0.709312$ | every even $L \ge 8$ sites |
+| $7/20$ | $(12, 15/2)$ | $0.484757$ | every even $L \ge 8$ sites |
+| $1/4$ | $(12, 63/8)$ | $0.308366$ | every even $L \ge 8$ sites |
+| $3/20$ | $(12, 9)$ | $0.079405$ | every even $L \ge 8$ sites |
 
 ## Model
 
@@ -67,6 +69,33 @@ exchange is not on-site, so no charge flip is used.
 
 ## Seeds and certified bounds
 
+### Coupled $n_0 = 12$ seeds (`results/certificate_<h>_n12.json`)
+
+By the coupling identity and $P_{\mathrm{s}}(12, \beta_0) \le 1$ (even $n_0$, reflection
+positivity),
+```math
+\varepsilon_{\mathrm{s}} \ge 1 - \frac{Z_{24}(\beta_0)^-}{Z_{12}(\beta_0)^2}, \qquad
+\varepsilon_\tau \ge 1 - \frac{Z_{24}(2\beta_0)^-}{Z_{12}(\beta_0)^4} \ge 1 - P_\tau(24, \beta_0),
+```
+with $Z_{12}$ enclosed from the complete verified 12-site blocked spectrum and $Z_{24}$ bounded
+below by rigorous Rayleigh–Ritz upper bounds on 8 levels per block in $q = 0$ and 4 levels per
+block in $q = \pm 1$ of the 24-site ring (12 two-site cells, 21 sparse blocks, complex Hermitian
+at $0 < k < \pi$, max dimension $225{,}440$). Stored defects include an upward padding of
+$10^{-8}$ (`defect_padding`) on the $10^{-15}$ grid so replays on other platforms stay below
+them. Verified gaps of the 8- and 10-site rings (`finite_bridge`) exceed every certified bound,
+so every certificate covers every even $L \ge 8$ sites.
+
+| $h$ | Seed $(n_0, \beta_0)$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | Interval bound $\Delta_L \ge$ | Exact chain $\Delta_L >$ | Verified $\Delta_8, \Delta_{10} \ge$ | 24-site Lanczos gap |
+|---|---|---:|---:|---:|---:|---|---:|
+| $1$ | $(12, 7)$ | $7.377 \times 10^{-6}$ | $4.920 \times 10^{-5}$ | $1.302128$ | $1.301223180$ | $1.87379, 1.87353$ | $1.873512$ |
+| $3/4$ | $(12, 57/8)$ | $4.856 \times 10^{-5}$ | $2.988 \times 10^{-4}$ | $1.025472$ | $1.024583597$ | $1.57195, 1.57103$ | $1.570892$ |
+| $1/2$ | $(12, 29/4)$ | $4.811 \times 10^{-4}$ | $2.570 \times 10^{-3}$ | $0.709312$ | $0.708438573$ | $1.23647, 1.23236$ | $1.231311$ |
+| $7/20$ | $(12, 15/2)$ | $2.621 \times 10^{-3}$ | $1.122 \times 10^{-2}$ | $0.484757$ | $0.484334715$ | $1.00983, 0.99863$ | $0.994286$ |
+| $1/4$ | $(12, 63/8)$ | $1.005 \times 10^{-2}$ | $3.501 \times 10^{-2}$ | $0.308366$ | $0.307964149$ | $0.84657, 0.82399$ | $0.811465$ |
+| $3/20$ | $(12, 9)$ | $5.222 \times 10^{-2}$ | $1.333 \times 10^{-1}$ | $0.079405$ | $0.079317147$ | $0.68020, 0.63429$ | $0.594026$ |
+
+### Complete-spectrum $n_0 = 8$ seeds (`results/certificate_<h>.json`, Lean 4 inputs)
+
 | $h$ | Seed $(n_0, \beta_0)$ | $\varepsilon_{\mathrm{s}} \ge 1 - P_{\mathrm{s}}(8, \beta_0)$ | $\varepsilon_\tau \ge 1 - P_\tau(16, \beta_0)$ | Interval bound $\Delta_L \ge$ | Exact chain bound $\Delta_L >$ | 16-site ED gap |
 |---|---|---:|---:|---:|---:|---:|
 | $1$ | $(8, 21/4)$ | $6.926 \times 10^{-4}$ | $7.284 \times 10^{-4}$ | $1.148970$ | $1.147763329$ | $1.87351193$ |
@@ -94,22 +123,27 @@ environment (the model has no environment of its own):
 
 ```sh
 julia --project=code/julia -e 'using Pkg; Pkg.instantiate()'
-# All five certificates and results/summary.json (or one field: certify.jl '1//2'):
-julia --project=code/julia code/models/heisenberg_staggered_field/certify.jl
+# Coupled n₀ = 12 certificates (or one field: certify.jl '3//20' --ritz):
+julia --project=code/julia code/models/heisenberg_staggered_field/certify.jl --ritz
+# Complete n₀ = 8 certificates (or all 11 without flags):
+julia --project=code/julia code/models/heisenberg_staggered_field/certify.jl --complete
 julia --project=code/julia code/models/heisenberg_staggered_field/check.jl
 julia --project=code/julia code/models/heisenberg_staggered_field/check.jl --full
 julia --project=code/julia code/models/heisenberg_staggered_field/test/runtests.jl
-# Exploratory floating-point seed scan (gitignored output):
+# Exploratory floating-point / 24-site Ritz scans:
 julia --project=code/julia code/models/heisenberg_staggered_field/scripts/scan.jl 16
+julia --project=code/julia code/models/heisenberg_staggered_field/scripts/ritz_scan.jl
 ```
 
-Measured run times (Julia 1.12, 1 BLAS thread, Apple M-series laptop under heavy concurrent
-load, so wall times are about twice the CPU times):
-- `certify.jl`: 14 min wall time (481 s CPU) for all five fields, 143–222 s per field;
-- `check.jl`: 27 s including compilation;
-- `check.jl --full`: 15 min wall time (488 s CPU), re-verifying the 8- and 16-site spectra of
-  all five certificates (122–241 s per field);
-- `test/runtests.jl`: 34 tests, 56 s wall time (28 s CPU).
+Measured run times (Julia 1.12, `OPENBLAS_NUM_THREADS=1`, 2-core ARM server, peak RSS 2.75 GB):
+- `certify.jl --ritz` (or `scripts/ritz_scan.jl --compute`): 21 min wall time for all six
+  24-site fields (188–281 s per field); `--reuse-partial` runs in 16 s;
+- `check.jl` (fast): 35 s wall time for all 11 certificates (recomputes 12-site spectra and
+  8-/10-site finite bridges against the SHA-256-pinned 24-site Ritz bounds);
+- `check.jl --full`: 29.8 min (1789 s) wall time, re-verifying all five 8-/16-site complete
+  spectra (103–139 s per field) and recomputing all six 24-site Rayleigh–Ritz partial spectra
+  from scratch (188–242 s per field);
+- `test/runtests.jl`: 48 tests, 41 s wall time.
 
 ## What is rigorous
 
@@ -117,48 +151,67 @@ load, so wall times are about twice the CPU times):
   even ring), the lattice reflection of the site model, the RP identity, the conservation of
   the cell charge, the exact cell model, the exact rational chain, and the comparison with the
   Lean seed constants.
-- **IEEE binary64 + BLAS rounding model:** every block of the 8- and 16-site rings is enclosed
-  by `CertifiedGaps.VerifiedSpectra.verified_eigen`. It bounds the residual and orthogonality
-  defect of the LAPACK eigenvectors with a priori $\gamma_{N+8}$ (real blocks) or
-  $\gamma_{2N+8}$ (complex blocks, four real GEMMs) dot-product bounds on Frobenius norms. The
-  bounds hold for any summation order and with FMA, assume round-to-nearest, and cover
-  gradual underflow. A Weyl, Ostrowski or polar-factor bound and the exact block-entry error
-  then give the radius. The block entries (phases, orbit norms) are enclosed in
-  `IntervalArithmetic`. $\log Z$ is summed in interval arithmetic
-  (`log_partition_enclosure`) with exact block multiplicities summing to $2^L$. The trusted
-  base is the core (`code/julia/src`), IntervalArithmetic and LAPACK/BLAS used as untrusted
+- **IEEE binary64 + BLAS rounding model:** every block of the 8-, 10-, 12- and 16-site rings is
+  enclosed by `CertifiedGaps.VerifiedSpectra.verified_eigen`. It bounds the residual and
+  orthogonality defect of the LAPACK eigenvectors with a priori $\gamma_{N+8}$ (real blocks) or
+  $\gamma_{2N+8}$ (complex blocks, four real GEMMs) dot-product bounds on Frobenius norms. For
+  the 24-site coupled seeds, `CertifiedGaps.RitzBounds.partial_ring_spectrum` turns untrusted
+  KrylovKit Lanczos vectors into rigorous Rayleigh–Ritz upper bounds (`ritz_upper_bounds`, four
+  real sparse/dense products for complex Hermitian blocks, Courant–Fischer + Ostrowski + Weyl)
+  under the same rounding model. The bounds hold for any summation order and with FMA, assume
+  round-to-nearest, and cover gradual underflow. The block entries (phases, orbit norms) are
+  enclosed in `IntervalArithmetic`. $\log Z$ is summed in interval arithmetic
+  (`log_partition_enclosure` and `log_partition_lower`). The trusted base is the core
+  (`code/julia/src`), `IntervalArithmetic`, and LAPACK/BLAS/KrylovKit used as untrusted
   proposers under that model.
 - **Fast vs. full:** `check.jl` checks the exact parts with `GapCertificates.check_point`
-  (model-local source hashes, model, RP data, seed, blocking and params against `src/common.jl`,
-  the Lean seed constants, the chain and the interval bound) and the summary. `check.jl --full`
-  also rebuilds every spectrum from the stored model and requires the fresh defects to be at
-  most the stored $\varepsilon$.
-- **Floating point only:** `scripts/scan.jl`, the 16-site reference gaps and the 20-site
-  candidate seeds in `METHOD.md`.
+  (model-local source hashes, model, RP data, seed, blocking and params against `src/common.jl`
+  and `src/RitzSeeds.jl`, the Lean seed constants for $n_0 = 8$, the chain and the interval
+  bound), recomputes the 12-site spectra and 8-/10-site finite bridges of the coupled seeds
+  against the SHA-256-pinned 24-site Ritz bounds, and checks both summaries. `check.jl --full`
+  also rebuilds every 8-/16-site spectrum and every 24-site Rayleigh–Ritz partial spectrum from
+  scratch and requires the fresh defects to be at most the stored $\varepsilon$.
+- **Floating point only:** `scripts/scan.jl`, `scripts/ritz_scan.jl` gap diagnostics, the
+  16-site and 24-site reference gaps, and the 20-site candidate seeds in `METHOD.md`.
 
 ## Layout
 
 Stored results live in [`data/models/heisenberg_staggered_field/`](../../../data/models/heisenberg_staggered_field/);
 this directory's `results/` is a relative symlink to that canonical location.
 
-- `certify.jl`: runs `certify_point` for every point in `SEEDS` and writes the certificates and
-  `results/summary.json` (`certificate_row`).
-- `check.jl`: `check_point` for every point (`--full`: with the spectra) and the summary.
-- `src/common.jl`: the frame (`U`, physical and rotated bonds), `site_model`, `site_rp`, the
-  blocking `BLOCKING`, the points `SEEDS` and their arguments `point(h)`.
-- `scripts/scan.jl`: floating-point seed scan (`float_ring_spectrum` of the certificate's blocks
-  up to 16 sites, the core Lanczos exact diagonalization beyond).
-- `test/runtests.jl`: exact frame, RP, reflection and blocking tests, and verified spectra
-  against an independent physical-frame exact diagonalization.
-- `results/certificate_<h>.json`: core-format gap certificates (one per field), with
-  `metadata` from `Results.model_metadata`: `source_sha256` (model-local, enforced by
-  `verify_model_metadata`) and `core_sha256` (provenance only).
-- `results/summary.json`: compact table of seeds and bounds, checked against the certificates.
+- `certify.jl`: certifies `SEEDS` ($n_0 = 8$, `--complete`) and `RITZ_POINTS` ($n_0 = 12$,
+  `--ritz`, optional `--reuse-partial`), writing certificates and summaries.
+- `check.jl`: checks all 11 certificates, frame identities, finite bridges, and both summaries
+  (`--full` replays all spectra and 24-site Ritz bounds from scratch).
+- `src/common.jl`: the frame (`U`, physical and rotated bonds), `site_model`, `site_rp`,
+  `BLOCKING`, `SOURCES`, `SEEDS`, and `point(h)`.
+- `src/RitzSeeds.jl`, `src/ritz_points.jl`: coupled $n_0 = 12$ Ritz seed configuration,
+  24-site partial spectrum builder, and verified $L \in \{8, 10\}$ finite bridge.
+- `scripts/scan.jl`: floating-point seed scan (`float_ring_spectrum` up to 16 sites, Lanczos
+  beyond).
+- `scripts/ritz_scan.jl`: scans $\beta_0$ on the $1/8$ grid from 24-site Ritz bounds.
+- `scripts/refresh_metadata.jl`: refreshes only `metadata` of the five $n_0 = 8$ certificates
+  while verifying exact equality of every non-metadata field.
+- `test/runtests.jl`: exact frame, RP, reflection, blocking, verified spectra, coupled-seed,
+  finite-bridge, and tampering tests.
+- `results/certificate_<h>.json`, `results/summary.json`: complete-spectrum $n_0 = 8$
+  certificates (backing the Lean 4 theorems) and summary.
+- `results/certificate_<h>_n12.json`, `results/partial_<h>_L24.json`,
+  `results/ritz_summary.json`: coupled $n_0 = 12$ certificates, SHA-256-pinned 24-site
+  Rayleigh–Ritz upper bounds, and summary.
 - `METHOD.md`, `IDEAS.md`: method details and the route memo.
 
-No file is hash-pinned by its working-tree path.
+No file is hash-pinned by its working-tree path; `src/ritz_points.jl` is deliberately outside
+`SOURCES` so adding new coupled points does not invalidate earlier certificates.
 
 ## History
+
+- Added coupled $n_0 = 12$ seeds (`src/RitzSeeds.jl`, core complex Hermitian `RitzBounds` and
+  blocked `coupled_seed_bounds`) tightening all five existing fields ($h = 1 \to 1.302128$,
+  $3/4 \to 1.025472$, $1/2 \to 0.709312$, $7/20 \to 0.484757$, $1/4 \to 0.308366$) and
+  certifying $h = 3/20$ ($\Delta_L \ge 0.079405$), all covering every even $L \ge 8$ via
+  verified 8- and 10-site finite bridges. The five $n_0 = 8$ certificates kept every certified
+  number identical to before (metadata refreshed via `scripts/refresh_metadata.jl`).
 
 - The certificates were first produced by a model-local pipeline: two-site translation momentum
   and $S^z$ blocks in the physical frame, a local residual/polar enclosure with $\gamma_{32d+32}$

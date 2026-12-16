@@ -207,6 +207,28 @@ gives a decay scale of $2.72$ sites and predicts a first admissible seed near
 $(n_0, \beta_0) \approx (14, 17.0)$ (requiring a 28-site doubled ring).
 
 
+## Coupled $n_0 = 12$ seeds with Rayleigh–Ritz bounds
+
+At $n_0 = 12$ ($2n_0 = 24$ sites, 12 two-site cells), complete diagonalization is out of reach,
+so we use the coupling identity (`GapCertificates.coupled_seed_bounds` with `blocking = BLOCKING`):
+```math
+1 - P_{\mathrm{s}}(12, \beta_0) \le 1 - \frac{Z_{24}(\beta_0)^-}{Z_{12}(\beta_0)^2}, \qquad
+1 - P_\tau(24, \beta_0) \le 1 - \frac{Z_{24}(2\beta_0)^-}{Z_{12}(\beta_0)^4}.
+```
+The 12-site ring (6 two-site cells, 4,096 states) gets a complete verified spectrum, while
+$Z_{24}^-$ comes from `RitzBounds.partial_ring_spectrum` on the blocked cell model (`BLOCKING`,
+complex Hermitian momentum blocks at $0 < k < \pi$ via four real sparse/dense multiplications)
+in the three charge sectors $q \in \{-1, 0, 1\}$ (21 blocks, max dimension $225{,}440$ in $q = 0$
+and $208{,}012$ in $q = \pm 1$), bounding 8 levels per block in $q = 0$ and 4 in $q = \pm 1$
+(`tol = 1e-8`, `krylovdim = 32`).
+
+At the weakest certified field $h = 3/20$ ($\beta_0 = 9$), increasing to 12/8 levels in $|q| \le 1$
+shifts the interval bound by $3.7 \times 10^{-7}$ ($0.07940506 \to 0.07940543$), and adding
+$q = \pm 2$ (4 levels per block) shifts it by $1.6 \times 10^{-5}$ ($0.07942185$). Stored defects
+include a $10^{-8}$ upward padding on the $10^{-15}$ grid so cross-platform replays stay below
+them. Verified 8- and 10-site gaps (`finite_bridge`) exceed every certified bound, keeping
+$L_0 = 8$ sites for all six fields. At $h = 1/8$, the coupled $n_0 = 12$ seed fails to close.
+
 ## History of the certificates
 
 The five certificates were first produced by a model-local pipeline in the physical frame. It
