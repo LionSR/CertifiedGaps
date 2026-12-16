@@ -8,9 +8,10 @@ using CertifiedGaps.ExactDiagonalization: Chain, sector_hamiltonian
 using CertifiedGaps.RingModels: RPCertificate, verify_rp, rp_certificate, encode_rp, decode_rp,
     exact_matrix
 using CertifiedGaps.VerifiedSpectra: verified_ring_spectrum
-using CertifiedGaps.Results: parse_exact_json, verify_model_metadata
-using CertifiedGaps.GapCertificates: check_point
+using CertifiedGaps.Results: parse_exact_json, verify_model_metadata, read_result
+using CertifiedGaps.GapCertificates: check_point, check_certificate
 using CertifiedGaps.Exclusions: exclude_all_beta, check_exclusion
+using CertifiedGaps.RitzBounds: read_partial_spectrum
 using CertifiedGaps: to_interval
 
 levels(spec) = sort(reduce(vcat, [repeat(s.centers, s.multiplicity) for s in spec]))
@@ -110,4 +111,27 @@ end
     @test_throws ErrorException check_point(HL.certificate_path(4 // 1), model; n0 = 4, β0 = 2,
         params = HL.point_params(4 // 1), model_dir = HL.BASE, rp = HL.ladder_rp(model),
         lean = (s = big(1) // 100, t = big(1) // 100))
+end
+
+@testset "Coupled seeds at n0 = 6 rungs" begin
+    @test HL.check_ritz()
+    summary = read_result(HL.RITZ_SUMMARY)
+    row = summary["rows"][end]
+    corrupt(f) = (bad = deepcopy(row); f(bad); bad)
+    for f in (r -> r["eps_t"] = "0//1", r -> r["beta0"] = "1",
+        r -> r["sha256"] = "0"^64, r -> r["partial_spectrum_sha256"] = "0"^64,
+        r -> r["gap_4_rungs_interval"][1] = "0//1")
+        @test_throws ErrorException HL.check_ritz_row(corrupt(f))
+    end
+    # Dropping blocks from the stored 12-rung Ritz bounds makes defects exceed stored εₛ, εₜ.
+    J = HL.q(row["J"])
+    model = HL.ladder_model(J)
+    large = read_partial_spectrum(joinpath(HL.BASE, row["partial_spectrum_file"]))
+    small = verified_ring_spectrum(model, HL.RITZ_N0)
+    cert = read_result(joinpath(HL.BASE, row["file"]))
+    @test check_certificate(cert; spectra = Dict(6 => small, 12 => large)) isa Dict
+    @test_throws ErrorException check_certificate(cert;
+        spectra = Dict(6 => small, 12 => large[2:end]))
+    @test_throws ErrorException check_certificate(cert)       # no spectra: refused
+    @test HL.RITZ_N0 == 6 && iseven(HL.RITZ_N0)
 end
