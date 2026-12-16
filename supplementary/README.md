@@ -1,7 +1,11 @@
 # Supplementary material
 
-[`explainer/`](explainer/) contains the interactive ring and open-chain explanations,
-animation code, and instructions for the narrated films. It provides intuition and context;
-certificate data and formal proofs live under `data/` and `code/`.
+- [`explainer/`](explainer/): interactive ring and open-chain explanations, animation code, and
+  instructions for the narrated films (served at `/explainer/` on the project website).
+- [`validation-report.md`](validation-report.md): Agentic Publication Protocol (APP 1.1.0) full
+  validation report for release `v1.0.1`.
+- [`paper-agent-test.md`](paper-agent-test.md): fresh-session reader-agent smoke test verifying
+  ground-truth identification, certificate inspection, and reproduction commands.
 
-The website still serves this material at `/explainer/`.
+These files provide context and protocol records; the authoritative manuscript, code, and
+certificate data live under `paper/`, `code/`, and `data/`.
