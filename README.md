@@ -27,10 +27,10 @@ See the [website](https://sirui-lu.com/CertifiedGaps/) and
 ## Paper
 
 **Bridging Gaps with Tensor Networks: From the Haldane Gap and Beyond**, Sirui Lu (2026).
+[arXiv:2611.11049](https://arxiv.org/abs/2611.11049) ·
 [PDF](paper/certified-gap.pdf) · [LaTeX source](paper/certified-gap.tex) ·
-[PDF on the website](https://sirui-lu.com/CertifiedGaps/notes/certified-gap.pdf). The arXiv link
-goes here once the listing appears. [`paper/README.md`](paper/README.md) has the build command
-and the earlier companion notes.
+[PDF on the website](https://sirui-lu.com/CertifiedGaps/notes/certified-gap.pdf).
+[`paper/README.md`](paper/README.md) has the build command and the earlier companion notes.
 
 ### Talk to this paper
 
@@ -76,8 +76,12 @@ Pilot studies without a gap certificate: [`code/models/blbq_haldane`](code/model
 
 The folders follow the
 [Agentic Publication Protocol](https://github.com/LionSR/AgenticPublicationProtocol/blob/main/PROTOCOL.md)
-layout. [`AGENTS.md`](AGENTS.md) has the APP frontmatter and the paper-agent sections. There is no
-validated release yet; a tagged release with an `APP_PUBLICATION.json` manifest will follow.
+(v1.1.0) layout. [`AGENTS.md`](AGENTS.md) holds the APP frontmatter and paper-agent instructions,
+[`code/figure-reproduction/README.md`](code/figure-reproduction/README.md) maps every table and
+diagram in the paper to its verification commands, and release `v1.0.1` includes the validation
+report ([`supplementary/validation-report.md`](supplementary/validation-report.md)), paper-agent
+smoke test ([`supplementary/paper-agent-test.md`](supplementary/paper-agent-test.md)), and an
+`APP_PUBLICATION.json` GitHub Release asset.
 
 | Directory | Content |
 |---|---|
@@ -126,10 +130,13 @@ julia --project=code/tools/leaderboard code/tools/leaderboard/check_records.jl \
 
 ```bibtex
 @article{Lu2026BridgingGaps,
-  title  = {Bridging Gaps with Tensor Networks: From the {Haldane} Gap and Beyond},
-  author = {Lu, Sirui},
-  year   = {2026},
-  note   = {Companion repository: \url{https://github.com/LionSR/CertifiedGaps}}
+  title         = {Bridging Gaps with Tensor Networks: From the {Haldane} Gap and Beyond},
+  author        = {Lu, Sirui},
+  year          = {2026},
+  eprint        = {2611.11049},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  note          = {Companion repository: \url{https://github.com/LionSR/CertifiedGaps}}
 }
 ```
 
