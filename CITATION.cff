@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "Bridging Gaps with Tensor Networks: From the Haldane Gap and Beyond"
+message: "If you use these gap certificates, Julia libraries, or Lean 4 formalizations, please cite the accompanying paper and repository."
+type: software
+authors:
+  - family-names: Lu
+    given-names: Sirui
+    affiliation: "Max-Planck-Institut für Quantenoptik and Munich Center for Quantum Science and Technology"
+repository-code: "https://github.com/LionSR/CertifiedGaps"
+url: "https://sirui-lu.com/CertifiedGaps/"
+license: MIT
+version: "1.0.1"
+date-released: "2026-12-17"
+keywords:
+  - spectral gap
+  - Haldane gap
+  - spin chains
+  - tensor networks
+  - reflection positivity
+  - Lean 4
+  - computer-assisted proof
+preferred-citation:
+  type: article
+  title: "Bridging Gaps with Tensor Networks: From the Haldane Gap and Beyond"
+  authors:
+    - family-names: Lu
+      given-names: Sirui
+      affiliation: "Max-Planck-Institut für Quantenoptik and Munich Center for Quantum Science and Technology"
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2611.11049"
+      description: "arXiv preprint"
+  url: "https://arxiv.org/abs/2611.11049"
