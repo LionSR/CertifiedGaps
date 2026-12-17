@@ -19,5 +19,6 @@ import Leaderboard.Records.HeisenbergLadder
 import Leaderboard.Records.TwoLegIsing
 import Leaderboard.Records.IsingLongitudinal
 import Leaderboard.Records.XYField
+import Leaderboard.Records.ClusterChain
 
 /-! # The spectral-gap leaderboard: record statements and records (see `leaderboard/README.md`) -/
