@@ -20,5 +20,6 @@ import Leaderboard.Records.TwoLegIsing
 import Leaderboard.Records.IsingLongitudinal
 import Leaderboard.Records.XYField
 import Leaderboard.Records.ClusterChain
+import Leaderboard.Records.BilinearBiquadratic
 
 /-! # The spectral-gap leaderboard: record statements and records (see `leaderboard/README.md`) -/
