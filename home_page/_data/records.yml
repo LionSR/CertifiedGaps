@@ -307,6 +307,111 @@ families:
     gap_source: '8-spin ring (4 cells), exact diagonalization'
     grid: {rows: Delta, cols: delta}
 
+  - key: frustrated-ladder
+    name: 'Frustrated two-leg spin-1/2 Heisenberg ladder'
+    hamiltonian: >-
+      $H_L = \sum_j [(\boldsymbol{S}_{1,j} \cdot \boldsymbol{S}_{1,j+1} + \boldsymbol{S}_{2,j}
+      \cdot \boldsymbol{S}_{2,j+1}) + J_\times (\boldsymbol{S}_{1,j} \cdot \boldsymbol{S}_{2,j+1}
+      + \boldsymbol{S}_{2,j} \cdot \boldsymbol{S}_{1,j+1}) + J_\perp\, \boldsymbol{S}_{1,j} \cdot
+      \boldsymbol{S}_{2,j}]$
+    slug: frustrated_ladder
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, exact diagonalization'
+    grid: {rows: Jx, cols: Jperp}
+
+  - key: dimerized-xxz
+    name: 'Dimerized spin-1/2 XXZ chain'
+    hamiltonian: >-
+      $H_L = \sum_{j=1}^{2L} [1 + (-1)^j \delta]\, (S_j^x S_{j+1}^x + S_j^y S_{j+1}^y + \Delta\,
+      S_j^z S_{j+1}^z)$
+    slug: dimerized_xxz
+    cells: 'two-spin cells ($N = 2L$ spins)'
+    gap_source: '16-spin ring, exact diagonalization'
+    grid: {rows: Delta, cols: delta}
+
+  - key: potts3-longitudinal
+    name: '3-state Potts chain in transverse and longitudinal fields'
+    hamiltonian: >-
+      $H_L = -\sum_j (Z_j Z_{j+1}^\dagger + Z_j^\dagger Z_{j+1}) - g \sum_j (X_j + X_j^\dagger)
+      - h \sum_j (Z_j + Z_j^\dagger)$
+    slug: potts3_longitudinal
+    cells: 'sites'
+    gap_source: '8-site ring, exact diagonalization'
+    grid: {rows: g, cols: h}
+
+  - key: xxz-ladder
+    name: 'Two-leg spin-1/2 XXZ ladder'
+    hamiltonian: >-
+      $H_L = \sum_j \sum_{a=1,2} (S_{a,j}^x S_{a,j+1}^x + S_{a,j}^y S_{a,j+1}^y + \Delta\,
+      S_{a,j}^z S_{a,j+1}^z) + J_\perp \sum_j (S_{1,j}^x S_{2,j}^x + S_{1,j}^y S_{2,j}^y +
+      \Delta\, S_{1,j}^z S_{2,j}^z)$
+    slug: xxz_ladder
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, exact diagonalization'
+    grid: {rows: Delta, cols: Jperp}
+
+  - key: xyz-field
+    name: 'Quantum XYZ chain in a magnetic field'
+    hamiltonian: >-
+      $H_L = \sum_j (J_x X_j X_{j+1} + J_y Y_j Y_{j+1} + J_z Z_j Z_{j+1}) - h \sum_j Z_j$
+      ($J_x = -1$, $J_y = 1/2$)
+    slug: xyz_field
+    cells: 'sites'
+    gap_source: '16-site ring, exact diagonalization'
+    grid: {rows: Jz, cols: h}
+
+  - key: xyz-ladder
+    name: 'Two-leg spin-1/2 XYZ ladder'
+    hamiltonian: >-
+      $H_L = \sum_j \sum_{\ell=1,2} (J_x S_{\ell,j}^x S_{\ell,j+1}^x + J_y S_{\ell,j}^y
+      S_{\ell,j+1}^y + J_z S_{\ell,j}^z S_{\ell,j+1}^z) + J_\perp \sum_j
+      \boldsymbol{S}_{1,j} \cdot \boldsymbol{S}_{2,j}$
+    slug: xyz_ladder
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, exact diagonalization'
+    grid: {rows: Jz, cols: Jperp}
+
+  - key: dimerized-heisenberg-staggered
+    name: 'Dimerized spin-1/2 Heisenberg chain in a staggered field'
+    hamiltonian: >-
+      $H_L = \sum_{j=1}^L [(1 + \delta)\, \boldsymbol{S}_{2j-1} \cdot \boldsymbol{S}_{2j}
+      + (1 - \delta)\, \boldsymbol{S}_{2j} \cdot \boldsymbol{S}_{2j+1}
+      - h\,(S_{2j-1}^z - S_{2j}^z)]$
+    slug: dimerized_heisenberg_staggered
+    cells: 'two-spin cells ($N = 2L$ spins)'
+    gap_source: '16-spin ring, exact diagonalization'
+    grid: {rows: delta, cols: h}
+
+  - key: frustrated-two-leg-tfim
+    name: 'Frustrated two-leg transverse-field Ising ladder'
+    hamiltonian: >-
+      $H_L = -\sum_j [Z_{1,j} Z_{1,j+1} + Z_{2,j} Z_{2,j+1} + J_\times (Z_{1,j} Z_{2,j+1} +
+      Z_{2,j} Z_{1,j+1}) + Z_{1,j} Z_{2,j}] - g \sum_j (X_{1,j} + X_{2,j})$
+    slug: frustrated_two_leg_tfim
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, exact diagonalization'
+    grid: {rows: Jx, cols: g}
+
+  - key: frustrated-xxz-ladder
+    name: 'Frustrated two-leg spin-1/2 XXZ ladder'
+    hamiltonian: >-
+      $H_L = \sum_j [h^{\mathrm{XXZ}}_{(1,j),(1,j+1)}(\Delta) +
+      h^{\mathrm{XXZ}}_{(2,j),(2,j+1)}(\Delta) + J_\times(h^{\mathrm{XXZ}}_{(1,j),(2,j+1)}(\Delta) +
+      h^{\mathrm{XXZ}}_{(2,j),(1,j+1)}(\Delta)) + J_\perp h^{\mathrm{XXZ}}_{(1,j),(2,j)}(\Delta)]$
+    slug: frustrated_xxz_ladder
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, exact diagonalization'
+
+  - key: xyz-staggered-field
+    name: 'Spin-1/2 XYZ chain in a staggered field'
+    hamiltonian: >-
+      $H_L = \sum_j (J_x S_j^x S_{j+1}^x + J_y S_j^y S_{j+1}^y + J_z S_j^z S_{j+1}^z)
+      - h \sum_j (-1)^j S_j^z$
+    slug: xyz_staggered_field
+    cells: 'sites'
+    gap_source: '12-site ring, exact diagonalization'
+    grid: {rows: Jz, cols: h}
+
 challenges:
   - id: open-chain-boundary-field
     family: spin1-open
@@ -4764,6 +4869,2462 @@ records:
     date: "2026-12-12"
     pr: null
     contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-1-4-Jperp-3
+    family: frustrated-ladder
+    parameter: '$J_\times = 1/4,\ J_\perp = 3$'
+    params: {Jx: "1/4", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "6889007017409767/9007199254740992", decimal: "0.764833"}
+    seed: {n0: 4, beta0: "5/2", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "2.3553"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_4_Jperp_3, r: "4229247/625000", beta: "5/2", decimal: "0.764811"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_4_Jp3_1.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-1-4-Jperp-5-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 1/4,\ J_\perp = 5/2$'
+    params: {Jx: "1/4", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "7763449079108875/18014398509481984", decimal: "0.430957"}
+    seed: {n0: 4, beta0: "3", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.8774"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_4_Jperp_5_2, r: "18215191/5000000", beta: "3", decimal: "0.430939"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_4_Jp5_2.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-1-2-Jperp-3
+    family: frustrated-ladder
+    parameter: '$J_\times = 1/2,\ J_\perp = 3$'
+    params: {Jx: "1/2", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "4999322749747017/4503599627370496", decimal: "1.110072"}
+    seed: {n0: 4, beta0: "3", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "2.5457"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_2_Jperp_3, r: "13971433/500000", beta: "3", decimal: "1.110053"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_2_Jp3_1.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-1-2-Jperp-5-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 1/2,\ J_\perp = 5/2$'
+    params: {Jx: "1/2", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "1725695601310167/2251799813685248", decimal: "0.766362"}
+    seed: {n0: 4, beta0: "13/4", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "2.0540"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_2_Jperp_5_2, r: "6034397/500000", beta: "13/4", decimal: "0.766345"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_2_Jp5_2.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-1-2-Jperp-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 1/2,\ J_\perp = 2$'
+    params: {Jx: "1/2", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "7108024987428487/18014398509481984", decimal: "0.394574"}
+    seed: {n0: 4, beta0: "15/4", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.5636"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_2_Jperp_2, r: "43911843/10000000", beta: "15/4", decimal: "0.394559"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_2_Jp2_1.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-1-2-Jperp-7-4
+    family: frustrated-ladder
+    parameter: '$J_\times = 1/2,\ J_\perp = 7/4$'
+    params: {Jx: "1/2", Jperp: "7/4"}
+    lengths: {L0: 4}
+    bound: {value: "387373560472441/2251799813685248", decimal: "0.172028"}
+    seed: {n0: 4, beta0: "17/4", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.3170"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_2_Jperp_7_4, r: "1298307/625000", beta: "17/4", decimal: "0.172015"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_2_Jp7_4.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-3-4-Jperp-3
+    family: frustrated-ladder
+    parameter: '$J_\times = 3/4,\ J_\perp = 3$'
+    params: {Jx: "3/4", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "3480116283769219/2251799813685248", decimal: "1.545482"}
+    seed: {n0: 4, beta0: "7/2", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "2.7606"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_3_4_Jperp_3, r: "1117187/5000", beta: "7/2", decimal: "1.545466"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx3_4_Jp3_1.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-3-4-Jperp-5-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 3/4,\ J_\perp = 5/2$'
+    params: {Jx: "3/4", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "658607014353189/562949953421312", decimal: "1.169921"}
+    seed: {n0: 4, beta0: "4", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "2.2614"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_3_4_Jperp_5_2, r: "5386501/50000", beta: "4", decimal: "1.169907"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx3_4_Jp5_2.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-3-4-Jperp-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 3/4,\ J_\perp = 2$'
+    params: {Jx: "3/4", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "3487734895018791/4503599627370496", decimal: "0.774432"}
+    seed: {n0: 4, beta0: "9/2", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.7587"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_3_4_Jperp_2, r: "32618879/1000000", beta: "9/2", decimal: "0.774420"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx3_4_Jp2_1.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-3-4-Jperp-7-4
+    family: frustrated-ladder
+    parameter: '$J_\times = 3/4,\ J_\perp = 7/4$'
+    params: {Jx: "3/4", Jperp: "7/4"}
+    lengths: {L0: 4}
+    bound: {value: "4879185610781529/9007199254740992", decimal: "0.541698"}
+    seed: {n0: 4, beta0: "19/4", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.5003"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_3_4_Jperp_7_4, r: "13105231/1000000", beta: "19/4", decimal: "0.541686"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx3_4_Jp7_4.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-3-4-Jperp-3-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 3/4,\ J_\perp = 3/2$'
+    params: {Jx: "3/4", Jperp: "3/2"}
+    lengths: {L0: 4}
+    bound: {value: "811546582557697/4503599627370496", decimal: "0.180199"}
+    seed: {n0: 4, beta0: "11/2", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.2185"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_3_4_Jperp_3_2, r: "6735097/2500000", beta: "11/2", decimal: "0.180189"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx3_4_Jp3_2.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+  - id: frustrated-ladder-Jx-1-Jperp-3
+    family: frustrated-ladder
+    parameter: '$J_\times = 1,\ J_\perp = 3$'
+    params: {Jx: "1", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "1278042626510057/562949953421312", decimal: "2.270259"}
+    seed: {n0: 4, beta0: "27/4", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "3.0000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_Jperp_3, r: "99999999/100", beta: "27/4", decimal: "2.046742"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_1_Jp3_1.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+    notes: 'Composite-spin line ($J_\times = 1$): exact rung-singlet ground state above $J_{\perp,c} \approx 1.4015$'
+  - id: frustrated-ladder-Jx-1-Jperp-5-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 1,\ J_\perp = 5/2$'
+    params: {Jx: "1", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "4257187537229945/2251799813685248", decimal: "1.890571"}
+    seed: {n0: 4, beta0: "8", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "2.5000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_Jperp_5_2, r: "99999999/100", beta: "8", decimal: "1.726938"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_1_Jp5_2.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+    notes: 'Composite-spin line ($J_\times = 1$): exact rung-singlet ground state above $J_{\perp,c} \approx 1.4015$'
+  - id: frustrated-ladder-Jx-1-Jperp-2
+    family: frustrated-ladder
+    parameter: '$J_\times = 1,\ J_\perp = 2$'
+    params: {Jx: "1", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "6714753192490845/4503599627370496", decimal: "1.490974"}
+    seed: {n0: 4, beta0: "41/4", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "2.0000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_Jperp_2, r: "99999999/100", beta: "41/4", decimal: "1.347854"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_1_Jp2_1.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+    notes: 'Composite-spin line ($J_\times = 1$): exact rung-singlet ground state above $J_{\perp,c} \approx 1.4015$'
+  - id: frustrated-ladder-Jx-1-Jperp-7-4
+    family: frustrated-ladder
+    parameter: '$J_\times = 1,\ J_\perp = 7/4$'
+    params: {Jx: "1", Jperp: "7/4"}
+    lengths: {L0: 4}
+    bound: {value: "1019690183053495/1125899906842624", decimal: "0.905666"}
+    seed: {n0: 4, beta0: "31/2", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.5000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_Jperp_7_4, r: "99999999/100", beta: "31/2", decimal: "0.891323"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_1_Jp7_4.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+    notes: 'Composite-spin line ($J_\times = 1$): exact rung-singlet ground state above $J_{\perp,c} \approx 1.4015$'
+  - id: frustrated-ladder-Jx-1-Jperp-13-8
+    family: frustrated-ladder
+    parameter: '$J_\times = 1,\ J_\perp = 13/8$'
+    params: {Jx: "1", Jperp: "13/8"}
+    lengths: {L0: 4}
+    bound: {value: "8124624255373033/18014398509481984", decimal: "0.451007"}
+    seed: {n0: 4, beta0: "30", text: 'Complete verified 4- and 8-rung spectra in the physical $S^z$ basis with reflected RP $F = (2i S^y) \otimes (2i S^y)$'}
+    numerical_gap: "1.2500"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedLadder.Jx_1_Jperp_13_8, r: "37587587/50", beta: "30", decimal: "0.451005"}
+    method: 'verified spectra ($n_0 = 4$)'
+    certificate: data/models/frustrated_ladder/certificate_Jx1_1_Jp13_8.json
+    check: code/models/frustrated_ladder/check.jl
+    date: "2026-12-06"
+    pr: 141
+    contributors: ['lm1909']
+    notes: 'Composite-spin line ($J_\times = 1$): exact rung-singlet ground state above $J_{\perp,c} \approx 1.4015$'
+
+  - id: dimerized-xxz-Delta-1-2-delta-4-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 1/2,\ \delta = 4/5$'
+    params: {Delta: "1/2", delta: "4/5"}
+    lengths: {L0: 4}
+    bound: {value: "3608482781242909/4503599627370496", decimal: "0.801244"}
+    seed: {n0: 4, beta0: "17/2"}
+    numerical_gap: "1.2460"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_1_2_delta_4_5, r: "3629367/4000", beta: "17/2", decimal: "0.801237"}
+    certificate: data/models/dimerized_xxz/certificate_Delta1_2_delta4_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-1-2-delta-3-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 1/2,\ \delta = 3/5$'
+    params: {Delta: "1/2", delta: "3/5"}
+    lengths: {L0: 4}
+    bound: {value: "4605642140199899/9007199254740992", decimal: "0.511328"}
+    seed: {n0: 4, beta0: "15/2"}
+    numerical_gap: "0.9819"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_1_2_delta_3_5, r: "4628933/100000", beta: "15/2", decimal: "0.511321"}
+    certificate: data/models/dimerized_xxz/certificate_Delta1_2_delta3_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-1-2-delta-1-2
+    family: dimerized-xxz
+    parameter: '$\Delta = 1/2,\ \delta = 1/2$'
+    params: {Delta: "1/2", delta: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "6723643192350059/18014398509481984", decimal: "0.373237"}
+    seed: {n0: 4, beta0: "15/2"}
+    numerical_gap: "0.8448"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_1_2_delta_1_2, r: "16431871/1000000", beta: "15/2", decimal: "0.373229"}
+    certificate: data/models/dimerized_xxz/certificate_Delta1_2_delta1_2.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-1-2-delta-2-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 1/2,\ \delta = 2/5$'
+    params: {Delta: "1/2", delta: "2/5"}
+    lengths: {L0: 4}
+    bound: {value: "4206779255063433/18014398509481984", decimal: "0.233523"}
+    seed: {n0: 4, beta0: "31/4"}
+    numerical_gap: "0.7032"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_1_2_delta_2_5, r: "15272277/2500000", beta: "31/4", decimal: "0.233515"}
+    certificate: data/models/dimerized_xxz/certificate_Delta1_2_delta2_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-1-2-delta-3-10
+    family: dimerized-xxz
+    parameter: '$\Delta = 1/2,\ \delta = 3/10$'
+    params: {Delta: "1/2", delta: "3/10"}
+    lengths: {L0: 4}
+    bound: {value: "182061753042281/2251799813685248", decimal: "0.080851"}
+    seed: {n0: 4, beta0: "17/2"}
+    numerical_gap: "0.5560"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_1_2_delta_3_10, r: "9940537/5000000", beta: "17/2", decimal: "0.080845"}
+    certificate: data/models/dimerized_xxz/certificate_Delta1_2_delta3_10.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-2-delta-4-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 2,\ \delta = 4/5$'
+    params: {Delta: "2", delta: "4/5"}
+    lengths: {L0: 4}
+    bound: {value: "1207834748236493/1125899906842624", decimal: "1.072772"}
+    seed: {n0: 4, beta0: "23/4"}
+    numerical_gap: "1.5963"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_2_delta_4_5, r: "1193539/2500", beta: "23/4", decimal: "1.072763"}
+    certificate: data/models/dimerized_xxz/certificate_Delta2_delta4_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-2-delta-3-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 2,\ \delta = 3/5$'
+    params: {Delta: "2", delta: "3/5"}
+    lengths: {L0: 4}
+    bound: {value: "357677150926623/562949953421312", decimal: "0.635362"}
+    seed: {n0: 4, beta0: "5"}
+    numerical_gap: "1.1834"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_2_delta_3_5, r: "11984427/500000", beta: "5", decimal: "0.635351"}
+    certificate: data/models/dimerized_xxz/certificate_Delta2_delta3_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-2-delta-1-2
+    family: dimerized-xxz
+    parameter: '$\Delta = 2,\ \delta = 1/2$'
+    params: {Delta: "2", delta: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "7607699722689199/18014398509481984", decimal: "0.422312"}
+    seed: {n0: 4, beta0: "5"}
+    numerical_gap: "0.9723"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_2_delta_1_2, r: "10325829/1250000", beta: "5", decimal: "0.422300"}
+    certificate: data/models/dimerized_xxz/certificate_Delta2_delta1_2.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-2-delta-2-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 2,\ \delta = 2/5$'
+    params: {Delta: "2", delta: "2/5"}
+    lengths: {L0: 4}
+    bound: {value: "3653924250034865/18014398509481984", decimal: "0.202833"}
+    seed: {n0: 4, beta0: "21/4"}
+    numerical_gap: "0.7575"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_2_delta_2_5, r: "29003173/10000000", beta: "21/4", decimal: "0.202822"}
+    certificate: data/models/dimerized_xxz/certificate_Delta2_delta2_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-3-delta-4-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 3,\ \delta = 4/5$'
+    params: {Delta: "3", delta: "4/5"}
+    lengths: {L0: 4}
+    bound: {value: "528522309110363/562949953421312", decimal: "0.938844"}
+    seed: {n0: 4, beta0: "5"}
+    numerical_gap: "1.4977"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_3_delta_4_5, r: "10930751/100000", beta: "5", decimal: "0.938833"}
+    certificate: data/models/dimerized_xxz/certificate_Delta3_delta4_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-3-delta-3-5
+    family: dimerized-xxz
+    parameter: '$\Delta = 3,\ \delta = 3/5$'
+    params: {Delta: "3", delta: "3/5"}
+    lengths: {L0: 4}
+    bound: {value: "7206054736251245/18014398509481984", decimal: "0.400016"}
+    seed: {n0: 4, beta0: "9/2"}
+    numerical_gap: "0.9897"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_3_delta_3_5, r: "3781097/625000", beta: "9/2", decimal: "0.400003"}
+    certificate: data/models/dimerized_xxz/certificate_Delta3_delta3_5.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+  - id: dimerized-xxz-Delta-3-delta-1-2
+    family: dimerized-xxz
+    parameter: '$\Delta = 3,\ \delta = 1/2$'
+    params: {Delta: "3", delta: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "4406396163848345/36028797018963968", decimal: "0.122302"}
+    seed: {n0: 4, beta0: "21/4"}
+    numerical_gap: "0.7339"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.DimerizedXXZ.Delta_3_delta_1_2, r: "9501671/5000000", beta: "21/4", decimal: "0.122291"}
+    certificate: data/models/dimerized_xxz/certificate_Delta3_delta1_2.json
+    check: code/models/dimerized_xxz/check.jl
+    date: "2026-12-12"
+    pr: 144
+    contributors: ['lm1909']
+
+  - id: potts3-longitudinal-g-1-2-h-1
+    family: potts3-longitudinal
+    parameter: '$g = 1/2,\ h = 1$'
+    params: {g: "1/2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "1839044980988481/281474976710656", decimal: "6.533600"}
+    seed: {n0: 4, beta0: "17/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "8.3221"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_2_h_1, r: "10707229/10", beta: "17/8", decimal: "6.533573"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_2_h1_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-1-2-h-1-2
+    family: potts3-longitudinal
+    parameter: '$g = 1/2,\ h = 1/2$'
+    params: {g: "1/2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "651007224708325/140737488355328", decimal: "4.625684"}
+    seed: {n0: 4, beta0: "9/4", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "6.5479"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_2_h_1_2, r: "6622951/200", beta: "9/4", decimal: "4.625659"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_2_h1_2_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-1-2-h-1-4
+    family: potts3-longitudinal
+    parameter: '$g = 1/2,\ h = 1/4$'
+    params: {g: "1/2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "5013964301610119/2251799813685248", decimal: "2.226647"}
+    seed: {n0: 4, beta0: "27/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "5.4486"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_2_h_1_4, r: "18351457/10000", beta: "27/8", decimal: "2.226630"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_2_h1_4_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-1-2-h-1-8
+    family: potts3-longitudinal
+    parameter: '$g = 1/2,\ h = 1/8$'
+    params: {g: "1/2", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "4606401399474349/4503599627370496", decimal: "1.022826"}
+    seed: {n0: 4, beta0: "11/2", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "2.9213"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_2_h_1_8, r: "3467603/12500", beta: "11/2", decimal: "1.022816"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_2_h1_8_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-3-4-h-1
+    family: potts3-longitudinal
+    parameter: '$g = 3/4,\ h = 1$'
+    params: {g: "3/4", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "3359382220519139/562949953421312", decimal: "5.967461"}
+    seed: {n0: 4, beta0: "7/4", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "7.8608"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_3_4_h_1, r: "34303469/1000", beta: "7/4", decimal: "5.967429"}
+    certificate: data/models/potts3_longitudinal/certificate_g3_4_h1_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-3-4-h-1-2
+    family: potts3-longitudinal
+    parameter: '$g = 3/4,\ h = 1/2$'
+    params: {g: "3/4", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "4385732297029061/1125899906842624", decimal: "3.895312"}
+    seed: {n0: 4, beta0: "15/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "5.8346"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_3_4_h_1_2, r: "1485721/1000", beta: "15/8", decimal: "3.895282"}
+    certificate: data/models/potts3_longitudinal/certificate_g3_4_h1_2_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-3-4-h-1-4
+    family: potts3-longitudinal
+    parameter: '$g = 3/4,\ h = 1/4$'
+    params: {g: "3/4", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "8118482231791457/4503599627370496", decimal: "1.802665"}
+    seed: {n0: 4, beta0: "5/2", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "4.4899"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_3_4_h_1_4, r: "90613843/1000000", beta: "5/2", decimal: "1.802642"}
+    certificate: data/models/potts3_longitudinal/certificate_g3_4_h1_4_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-3-4-h-1-8
+    family: potts3-longitudinal
+    parameter: '$g = 3/4,\ h = 1/8$'
+    params: {g: "3/4", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "6368751321031811/9007199254740992", decimal: "0.707073"}
+    seed: {n0: 4, beta0: "31/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "2.7592"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_3_4_h_1_8, r: "7742359/500000", beta: "31/8", decimal: "0.707058"}
+    certificate: data/models/potts3_longitudinal/certificate_g3_4_h1_8_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-1-h-1
+    family: potts3-longitudinal
+    parameter: '$g = 1,\ h = 1$'
+    params: {g: "1", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "2989127182165379/562949953421312", decimal: "5.309756"}
+    seed: {n0: 4, beta0: "3/2", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "7.3535"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_h_1, r: "28772169/10000", beta: "3/2", decimal: "5.309719"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_h1_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-1-h-1-2
+    family: potts3-longitudinal
+    parameter: '$g = 1,\ h = 1/2$'
+    params: {g: "1", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "1734290808245521/562949953421312", decimal: "3.080719"}
+    seed: {n0: 4, beta0: "13/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "5.0745"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_h_1_2, r: "7466159/50000", beta: "13/8", decimal: "3.080684"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_h1_2_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-1-h-1-4
+    family: potts3-longitudinal
+    parameter: '$g = 1,\ h = 1/4$'
+    params: {g: "1", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "5542227040197347/4503599627370496", decimal: "1.230621"}
+    seed: {n0: 4, beta0: "17/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "3.4811"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_h_1_4, r: "13667421/1000000", beta: "17/8", decimal: "1.230595"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_h1_4_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-1-h-1-8
+    family: potts3-longitudinal
+    parameter: '$g = 1,\ h = 1/8$'
+    params: {g: "1", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "7367914176453719/36028797018963968", decimal: "0.204500"}
+    seed: {n0: 4, beta0: "27/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "2.1158"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_1_h_1_8, r: "19939823/10000000", beta: "27/8", decimal: "0.204484"}
+    certificate: data/models/potts3_longitudinal/certificate_g1_h1_8_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-3-2-h-1
+    family: potts3-longitudinal
+    parameter: '$g = 3/2,\ h = 1$'
+    params: {g: "3/2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "2317604379126849/562949953421312", decimal: "4.116892"}
+    seed: {n0: 4, beta0: "5/4", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "6.3749"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_3_2_h_1, r: "3435067/20000", beta: "5/4", decimal: "4.116847"}
+    certificate: data/models/potts3_longitudinal/certificate_g3_2_h1_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-3-2-h-1-2
+    family: potts3-longitudinal
+    parameter: '$g = 3/2,\ h = 1/2$'
+    params: {g: "3/2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "975289291121995/562949953421312", decimal: "1.732461"}
+    seed: {n0: 4, beta0: "11/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "3.8176"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_3_2_h_1_2, r: "10827389/1000000", beta: "11/8", decimal: "1.732421"}
+    certificate: data/models/potts3_longitudinal/certificate_g3_2_h1_2_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-3-2-h-1-4
+    family: potts3-longitudinal
+    parameter: '$g = 3/2,\ h = 1/4$'
+    params: {g: "3/2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "2539701306482717/9007199254740992", decimal: "0.281963"}
+    seed: {n0: 4, beta0: "15/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "2.2776"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_3_2_h_1_4, r: "4241497/2500000", beta: "15/8", decimal: "0.281933"}
+    certificate: data/models/potts3_longitudinal/certificate_g3_2_h1_4_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-2-h-1
+    family: potts3-longitudinal
+    parameter: '$g = 2,\ h = 1$'
+    params: {g: "2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "7477960394152567/2251799813685248", decimal: "3.320881"}
+    seed: {n0: 4, beta0: "9/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "5.7748"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_2_h_1, r: "41927241/1000000", beta: "9/8", decimal: "3.320831"}
+    certificate: data/models/potts3_longitudinal/certificate_g2_h1_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-2-h-1-2
+    family: potts3-longitudinal
+    parameter: '$g = 2,\ h = 1/2$'
+    params: {g: "2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "3239929379334029/2251799813685248", decimal: "1.438817"}
+    seed: {n0: 4, beta0: "5/4", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "3.7164"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_2_h_1_2, r: "60403753/10000000", beta: "5/4", decimal: "1.438772"}
+    certificate: data/models/potts3_longitudinal/certificate_g2_h1_2_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-2-h-1-4
+    family: potts3-longitudinal
+    parameter: '$g = 2,\ h = 1/4$'
+    params: {g: "2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "7818209406743681/9007199254740992", decimal: "0.867995"}
+    seed: {n0: 4, beta0: "11/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "3.2087"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_2_h_1_4, r: "2061501/625000", beta: "11/8", decimal: "0.867954"}
+    certificate: data/models/potts3_longitudinal/certificate_g2_h1_4_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+  - id: potts3-longitudinal-g-2-h-1-8
+    family: potts3-longitudinal
+    parameter: '$g = 2,\ h = 1/8$'
+    params: {g: "2", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "7059611891592933/9007199254740992", decimal: "0.783774"}
+    seed: {n0: 4, beta0: "11/8", text: 'Complete spectra of the 4- and 8-site rings'}
+    numerical_gap: "3.2843"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.Potts3Longitudinal.g_2_h_1_8, r: "29377199/10000000", beta: "11/8", decimal: "0.783733"}
+    certificate: data/models/potts3_longitudinal/certificate_g2_h1_8_n4.json
+    check: code/models/potts3_longitudinal/check.jl
+    date: "2026-12-12"
+    pr: 146
+    contributors: ['lm1909']
+
+  - id: xxz-ladder-Delta-0-Jperp-8
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 8$'
+    params: {Delta: "0", Jperp: "8"}
+    lengths: {L0: 4}
+    bound: {value: "6064349596252847/4503599627370496", decimal: "1.346556"}
+    seed: {n0: 4, beta0: "2"}
+    numerical_gap: "3.0657"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_8, r: "230887/15625", beta: "2", decimal: "1.346528"}
+    certificate: data/models/xxz_ladder/certificate_D0_J8_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-0-Jperp-6
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 6$'
+    params: {Delta: "0", Jperp: "6"}
+    lengths: {L0: 4}
+    bound: {value: "6201567376293703/9007199254740992", decimal: "0.688512"}
+    seed: {n0: 4, beta0: "5/2"}
+    numerical_gap: "2.0887"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_6, r: "13978431/2500000", beta: "5/2", decimal: "0.688489"}
+    certificate: data/models/xxz_ladder/certificate_D0_J6_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-0-Jperp-5
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 5$'
+    params: {Delta: "0", Jperp: "5"}
+    lengths: {L0: 4}
+    bound: {value: "3256056488517627/9007199254740992", decimal: "0.361494"}
+    seed: {n0: 4, beta0: "3"}
+    numerical_gap: "1.6076"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_5, r: "3697187/1250000", beta: "3", decimal: "0.361476"}
+    certificate: data/models/xxz_ladder/certificate_D0_J5_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-0-Jperp-17-4
+    family: xxz-ladder
+    parameter: '$\Delta = 0,\ J_\perp = 17/4$'
+    params: {Delta: "0", Jperp: "17/4"}
+    lengths: {L0: 4}
+    bound: {value: "5687444554880499/72057594037927936", decimal: "0.078929"}
+    seed: {n0: 4, beta0: "15/4"}
+    numerical_gap: "1.2531"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_0_Jperp_17_4, r: "6721869/5000000", beta: "15/4", decimal: "0.078914"}
+    certificate: data/models/xxz_ladder/certificate_D0_J17_4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-5
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 5$'
+    params: {Delta: "1/2", Jperp: "5"}
+    lengths: {L0: 4}
+    bound: {value: "5169951588761167/4503599627370496", decimal: "1.147959"}
+    seed: {n0: 4, beta0: "17/8"}
+    numerical_gap: "2.8367"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_5, r: "2293137/200000", beta: "17/8", decimal: "1.147933"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J5_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-4
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 4$'
+    params: {Delta: "1/2", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "5863227186882847/9007199254740992", decimal: "0.650948"}
+    seed: {n0: 4, beta0: "5/2"}
+    numerical_gap: "2.1103"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_4, r: "50901967/10000000", beta: "5/2", decimal: "0.650926"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-7-2
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 7/2$'
+    params: {Delta: "1/2", Jperp: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "7178577637866569/18014398509481984", decimal: "0.398491"}
+    seed: {n0: 4, beta0: "23/8"}
+    numerical_gap: "1.7525"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_7_2, r: "15721731/5000000", beta: "23/8", decimal: "0.398471"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J7_2_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-1-2-Jperp-3
+    family: xxz-ladder
+    parameter: '$\Delta = 1/2,\ J_\perp = 3$'
+    params: {Delta: "1/2", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "8323412186179481/72057594037927936", decimal: "0.115510"}
+    seed: {n0: 4, beta0: "27/8"}
+    numerical_gap: "1.4011"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_1_2_Jperp_3, r: "14766737/10000000", beta: "27/8", decimal: "0.115493"}
+    certificate: data/models/xxz_ladder/certificate_D1_2_J3_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-6
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 6$'
+    params: {Delta: "2", Jperp: "6"}
+    lengths: {L0: 4}
+    bound: {value: "2073076399852293/1125899906842624", decimal: "1.841261"}
+    seed: {n0: 4, beta0: "5/4"}
+    numerical_gap: "4.0610"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_6, r: "19978733/2000000", beta: "5/4", decimal: "1.841216"}
+    certificate: data/models/xxz_ladder/certificate_D2_J6_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-5
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 5$'
+    params: {Delta: "2", Jperp: "5"}
+    lengths: {L0: 4}
+    bound: {value: "5050987436187447/4503599627370496", decimal: "1.121544"}
+    seed: {n0: 4, beta0: "11/8"}
+    numerical_gap: "3.0746"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_5, r: "23371227/5000000", beta: "11/8", decimal: "1.121503"}
+    certificate: data/models/xxz_ladder/certificate_D2_J5_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-4
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 4$'
+    params: {Delta: "2", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "3444154807293511/9007199254740992", decimal: "0.382377"}
+    seed: {n0: 4, beta0: "15/8"}
+    numerical_gap: "2.0970"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_4, r: "20480799/10000000", beta: "15/8", decimal: "0.382348"}
+    certificate: data/models/xxz_ladder/certificate_D2_J4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-2-Jperp-15-4
+    family: xxz-ladder
+    parameter: '$\Delta = 2,\ J_\perp = 15/4$'
+    params: {Delta: "2", Jperp: "15/4"}
+    lengths: {L0: 4}
+    bound: {value: "2731457830656051/18014398509481984", decimal: "0.151626"}
+    seed: {n0: 4, beta0: "2"}
+    numerical_gap: "1.8553"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_2_Jperp_15_4, r: "846363/625000", beta: "2", decimal: "0.151598"}
+    certificate: data/models/xxz_ladder/certificate_D2_J15_4_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-8
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 8$'
+    params: {Delta: "3", Jperp: "8"}
+    lengths: {L0: 4}
+    bound: {value: "4640769829682171/2251799813685248", decimal: "2.060915"}
+    seed: {n0: 4, beta0: "7/8"}
+    numerical_gap: "5.0342"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_8, r: "97109/16000", beta: "7/8", decimal: "2.060851"}
+    certificate: data/models/xxz_ladder/certificate_D3_J8_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-7
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 7$'
+    params: {Delta: "3", Jperp: "7"}
+    lengths: {L0: 4}
+    bound: {value: "3021913038638727/2251799813685248", decimal: "1.341998"}
+    seed: {n0: 4, beta0: "1"}
+    numerical_gap: "4.0402"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_7, r: "38264711/10000000", beta: "1", decimal: "1.341942"}
+    certificate: data/models/xxz_ladder/certificate_D3_J7_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-6
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 6$'
+    params: {Delta: "3", Jperp: "6"}
+    lengths: {L0: 4}
+    bound: {value: "5375193917058161/9007199254740992", decimal: "0.596766"}
+    seed: {n0: 4, beta0: "5/4"}
+    numerical_gap: "3.0498"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_6, r: "21083423/10000000", beta: "5/4", decimal: "0.596721"}
+    certificate: data/models/xxz_ladder/certificate_D3_J6_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+  - id: xxz-ladder-Delta-3-Jperp-11-2
+    family: xxz-ladder
+    parameter: '$\Delta = 3,\ J_\perp = 11/2$'
+    params: {Delta: "3", Jperp: "11/2"}
+    lengths: {L0: 4}
+    bound: {value: "3862317610949581/36028797018963968", decimal: "0.107200"}
+    seed: {n0: 4, beta0: "3/2"}
+    numerical_gap: "2.5576"
+    tier: certified
+    lean: {name: Leaderboard.Records.XXZLadder.Delta_3_Jperp_11_2, r: "733991/625000", beta: "3/2", decimal: "0.107163"}
+    certificate: data/models/xxz_ladder/certificate_D3_J11_2_n4.json
+    check: code/models/xxz_ladder/check.jl
+    date: "2026-12-12"
+    pr: 153
+    contributors: ['lm1909']
+
+  - id: xyz-Jz-m1-4-h-3-2
+    family: xyz-field
+    parameter: '$J_z = -1/4,\ h = 3/2$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1/4", h: "3/2"}
+    lengths: {L0: 8}
+    bound: {value: "3631919757303901/2251799813685248", decimal: "1.612896"}
+    seed: {n0: 8, beta0: "17/8"}
+    numerical_gap: "2.8650"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_4_h_3_2, r: "30794891/1000000", beta: "17/8", decimal: "1.612870"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_4_h3_2.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-4-h-1
+    family: xyz-field
+    parameter: '$J_z = -1/4,\ h = 1$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1/4", h: "1"}
+    lengths: {L0: 8}
+    bound: {value: "6282254329355829/9007199254740992", decimal: "0.697470"}
+    seed: {n0: 8, beta0: "5/2"}
+    numerical_gap: "1.7859"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_4_h_1, r: "14295011/2500000", beta: "5/2", decimal: "0.697447"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_4_h1.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-4-h-3-4
+    family: xyz-field
+    parameter: '$J_z = -1/4,\ h = 3/4$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1/4", h: "3/4"}
+    lengths: {L0: 8}
+    bound: {value: "798383279706065/4503599627370496", decimal: "0.177276"}
+    seed: {n0: 8, beta0: "25/8"}
+    numerical_gap: "1.2245"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_4_h_3_4, r: "4350211/2500000", beta: "25/8", decimal: "0.177258"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_4_h3_4.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-2-h-3-2
+    family: xyz-field
+    parameter: '$J_z = -1/2,\ h = 3/2$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1/2", h: "3/2"}
+    lengths: {L0: 8}
+    bound: {value: "320824341427241/140737488355328", decimal: "2.279594"}
+    seed: {n0: 8, beta0: "15/8"}
+    numerical_gap: "3.7537"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_2_h_3_2, r: "71821429/1000000", beta: "15/8", decimal: "2.279564"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_2_h3_2.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-2-h-1
+    family: xyz-field
+    parameter: '$J_z = -1/2,\ h = 1$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1/2", h: "1"}
+    lengths: {L0: 8}
+    bound: {value: "2922308504043781/2251799813685248", decimal: "1.297765"}
+    seed: {n0: 8, beta0: "2"}
+    numerical_gap: "2.6112"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_2_h_1, r: "13402957/1000000", beta: "2", decimal: "1.297737"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_2_h1.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-2-h-3-4
+    family: xyz-field
+    parameter: '$J_z = -1/2,\ h = 3/4$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1/2", h: "3/4"}
+    lengths: {L0: 8}
+    bound: {value: "6852788893544287/9007199254740992", decimal: "0.760812"}
+    seed: {n0: 8, beta0: "9/4"}
+    numerical_gap: "1.9954"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_2_h_3_4, r: "5538767/1000000", beta: "9/4", decimal: "0.760787"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_2_h3_4.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-2-h-1-2
+    family: xyz-field
+    parameter: '$J_z = -1/2,\ h = 1/2$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1/2", h: "1/2"}
+    lengths: {L0: 8}
+    bound: {value: "1449848608442615/18014398509481984", decimal: "0.080482"}
+    seed: {n0: 8, beta0: "23/8"}
+    numerical_gap: "1.3290"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_2_h_1_2, r: "12602773/10000000", beta: "23/8", decimal: "0.080463"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_2_h1_2.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-h-3-2
+    family: xyz-field
+    parameter: '$J_z = -1,\ h = 3/2$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1", h: "3/2"}
+    lengths: {L0: 8}
+    bound: {value: "8266711329708303/2251799813685248", decimal: "3.671157"}
+    seed: {n0: 8, beta0: "3/2"}
+    numerical_gap: "5.5834"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_h_3_2, r: "24633193/100000", beta: "3/2", decimal: "3.671119"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_h3_2.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-h-1
+    family: xyz-field
+    parameter: '$J_z = -1,\ h = 1$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1", h: "1"}
+    lengths: {L0: 8}
+    bound: {value: "5833169622324665/2251799813685248", decimal: "2.590447"}
+    seed: {n0: 8, beta0: "13/8"}
+    numerical_gap: "4.3535"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_h_1, r: "16829397/250000", beta: "13/8", decimal: "2.590413"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_h1.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-h-3-4
+    family: xyz-field
+    parameter: '$J_z = -1,\ h = 3/4$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1", h: "3/4"}
+    lengths: {L0: 8}
+    bound: {value: "1110128590026121/562949953421312", decimal: "1.971984"}
+    seed: {n0: 8, beta0: "13/8"}
+    numerical_gap: "3.6643"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_h_3_4, r: "985647/40000", beta: "13/8", decimal: "1.971950"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_h3_4.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-h-1-2
+    family: xyz-field
+    parameter: '$J_z = -1,\ h = 1/2$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1", h: "1/2"}
+    lengths: {L0: 8}
+    bound: {value: "5615997267762105/4503599627370496", decimal: "1.247001"}
+    seed: {n0: 8, beta0: "7/4"}
+    numerical_gap: "2.8808"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_h_1_2, r: "4432883/500000", beta: "7/4", decimal: "1.246969"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_h1_2.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+  - id: xyz-Jz-m1-h-1-4
+    family: xyz-field
+    parameter: '$J_z = -1,\ h = 1/4$'
+    params: {Jx: "-1", Jy: "1/2", Jz: "-1", h: "1/4"}
+    lengths: {L0: 8}
+    bound: {value: "3730760745355123/18014398509481984", decimal: "0.207098"}
+    seed: {n0: 8, beta0: "17/8"}
+    numerical_gap: "1.9115"
+    tier: certified
+    method: 'complete verified spectra'
+    lean: {name: Leaderboard.Records.XYZField.Jz_m1_h_1_4, r: "7763761/5000000", beta: "17/8", decimal: "0.207072"}
+    certificate: data/models/xyz_field/certificate_Jxm1_Jy1_2_Jzm1_h1_4.json
+    check: code/models/xyz_field/check.jl
+    date: "2026-12-12"
+    pr: 154
+    contributors: ['lm1909']
+
+  - id: xyz-ladder-Jz-0-Jperp-4
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 0,\ J_\perp = 4$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "1679051963976265/1125899906842624", decimal: "1.491297"}
+    seed: {n0: 4, beta0: "9/4"}
+    numerical_gap: "3.0163"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_0_Jperp_4, r: "2865603/100000", beta: "9/4", decimal: "1.491272"}
+    certificate: data/models/xyz_ladder/certificate_Jz0_1_Jp4_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-0-Jperp-7-2
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 0,\ J_\perp = 7/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", Jperp: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "2626414351101013/2251799813685248", decimal: "1.166362"}
+    seed: {n0: 4, beta0: "19/8"}
+    numerical_gap: "2.5188"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_0_Jperp_7_2, r: "7979751/500000", beta: "19/8", decimal: "1.166338"}
+    certificate: data/models/xyz_ladder/certificate_Jz0_1_Jp7_2.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-0-Jperp-3
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 0,\ J_\perp = 3$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "3791653420533503/4503599627370496", decimal: "0.841916"}
+    seed: {n0: 4, beta0: "11/4"}
+    numerical_gap: "2.0220"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_0_Jperp_3, r: "2025417/200000", beta: "11/4", decimal: "0.841895"}
+    certificate: data/models/xyz_ladder/certificate_Jz0_1_Jp3_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-0-Jperp-5-2
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 0,\ J_\perp = 5/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "2339124454970481/4503599627370496", decimal: "0.519389"}
+    seed: {n0: 4, beta0: "25/8"}
+    numerical_gap: "1.5268"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_0_Jperp_5_2, r: "6335579/1250000", beta: "25/8", decimal: "0.519372"}
+    certificate: data/models/xyz_ladder/certificate_Jz0_1_Jp5_2.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-0-Jperp-2
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 0,\ J_\perp = 2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "6574968111759779/36028797018963968", decimal: "0.182492"}
+    seed: {n0: 4, beta0: "4"}
+    numerical_gap: "1.0346"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_0_Jperp_2, r: "20748981/10000000", beta: "4", decimal: "0.182478"}
+    certificate: data/models/xyz_ladder/certificate_Jz0_1_Jp2_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-0-Jperp-15-8
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 0,\ J_\perp = 15/8$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", Jperp: "15/8"}
+    lengths: {L0: 4}
+    bound: {value: "1415245495827949/18014398509481984", decimal: "0.078561"}
+    seed: {n0: 4, beta0: "35/8"}
+    numerical_gap: "0.9125"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_0_Jperp_15_8, r: "7050441/5000000", beta: "35/8", decimal: "0.078549"}
+    certificate: data/models/xyz_ladder/certificate_Jz0_1_Jp15_8.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-1-4-Jperp-4
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 1/4,\ J_\perp = 4$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/4", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "6660089627772975/4503599627370496", decimal: "1.478836"}
+    seed: {n0: 4, beta0: "9/4"}
+    numerical_gap: "3.0216"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_1_4_Jperp_4, r: "3482971/125000", beta: "9/4", decimal: "1.478812"}
+    certificate: data/models/xyz_ladder/certificate_Jz1_4_Jp4_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-1-4-Jperp-7-2
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 1/4,\ J_\perp = 7/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/4", Jperp: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "2602796150182859/2251799813685248", decimal: "1.155873"}
+    seed: {n0: 4, beta0: "19/8"}
+    numerical_gap: "2.5250"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_1_4_Jperp_7_2, r: "3113371/200000", beta: "19/8", decimal: "1.155850"}
+    certificate: data/models/xyz_ladder/certificate_Jz1_4_Jp7_2.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-1-4-Jperp-3
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 1/4,\ J_\perp = 3$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/4", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "3736684599977327/4503599627370496", decimal: "0.829710"}
+    seed: {n0: 4, beta0: "11/4"}
+    numerical_gap: "2.0297"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_1_4_Jperp_3, r: "97928089/10000000", beta: "11/4", decimal: "0.829690"}
+    certificate: data/models/xyz_ladder/certificate_Jz1_4_Jp3_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-1-4-Jperp-5-2
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 1/4,\ J_\perp = 5/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/4", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "1143218285532197/2251799813685248", decimal: "0.507690"}
+    seed: {n0: 4, beta0: "25/8"}
+    numerical_gap: "1.5367"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_1_4_Jperp_5_2, r: "48865089/10000000", beta: "25/8", decimal: "0.507672"}
+    certificate: data/models/xyz_ladder/certificate_Jz1_4_Jp5_2.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-1-4-Jperp-2
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 1/4,\ J_\perp = 2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/4", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "1506445665741481/9007199254740992", decimal: "0.167249"}
+    seed: {n0: 4, beta0: "31/8"}
+    numerical_gap: "1.0481"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_1_4_Jperp_2, r: "19117787/10000000", beta: "31/8", decimal: "0.167234"}
+    certificate: data/models/xyz_ladder/certificate_Jz1_4_Jp2_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-1-4-Jperp-15-8
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 1/4,\ J_\perp = 15/8$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/4", Jperp: "15/8"}
+    lengths: {L0: 4}
+    bound: {value: "3872145198946091/72057594037927936", decimal: "0.053736"}
+    seed: {n0: 4, beta0: "35/8"}
+    numerical_gap: "0.9274"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_1_4_Jperp_15_8, r: "1581203/1250000", beta: "35/8", decimal: "0.053723"}
+    certificate: data/models/xyz_ladder/certificate_Jz1_4_Jp15_8.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-3-2-Jperp-4
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 3/2,\ J_\perp = 4$'
+    params: {Jx: "1", Jy: "1/2", Jz: "3/2", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "483956847112015/562949953421312", decimal: "0.859680"}
+    seed: {n0: 4, beta0: "2"}
+    numerical_gap: "2.5902"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_3_2_Jperp_4, r: "27903219/5000000", beta: "2", decimal: "0.859652"}
+    certificate: data/models/xyz_ladder/certificate_Jz3_2_Jp4_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-3-2-Jperp-7-2
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 3/2,\ J_\perp = 7/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "3/2", Jperp: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "2408410204219965/4503599627370496", decimal: "0.534774"}
+    seed: {n0: 4, beta0: "9/4"}
+    numerical_gap: "2.1050"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_3_2_Jperp_7_2, r: "16653569/5000000", beta: "9/4", decimal: "0.534749"}
+    certificate: data/models/xyz_ladder/certificate_Jz3_2_Jp7_2.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+  - id: xyz-ladder-Jz-3-2-Jperp-3
+    family: xyz-ladder
+    parameter: '$J_x = 1,\ J_y = 1/2,\ J_z = 3/2,\ J_\perp = 3$'
+    params: {Jx: "1", Jy: "1/2", Jz: "3/2", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "6335947474326273/36028797018963968", decimal: "0.175857"}
+    seed: {n0: 4, beta0: "21/8"}
+    numerical_gap: "1.6257"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 rungs)'
+    lean: {name: Leaderboard.Records.XYZLadder.Jz_3_2_Jperp_3, r: "15865643/10000000", beta: "21/8", decimal: "0.175836"}
+    certificate: data/models/xyz_ladder/certificate_Jz3_2_Jp3_1.json
+    check: code/models/xyz_ladder/check.jl
+    date: "2026-12-14"
+    pr: 155
+    contributors: ['lm1909']
+
+  - id: dimerized-staggered-d-1-10-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/10,\ h = 1/2$'
+    params: {delta: "1/10", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "5464057597392341/9007199254740992", decimal: "0.606632"}
+    seed: {n0: 4, beta0: "11/2"}
+    numerical_gap: "1.2441"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_10_h_1_2, r: "28118323/1000000", beta: "11/2", decimal: "0.606622"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_10_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-10-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/10,\ h = 1/4$'
+    params: {delta: "1/10", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "2136583746194725/9007199254740992", decimal: "0.237208"}
+    seed: {n0: 4, beta0: "49/8"}
+    numerical_gap: "0.8383"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_10_h_1_4, r: "10688159/2500000", beta: "49/8", decimal: "0.237199"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_10_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 1/2$'
+    params: {delta: "1/5", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "1444503371263487/2251799813685248", decimal: "0.641488"}
+    seed: {n0: 4, beta0: "11/2"}
+    numerical_gap: "1.2817"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_1_2, r: "4257527/125000", beta: "11/2", decimal: "0.641478"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 1/4$'
+    params: {delta: "1/5", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "5423305741612367/18014398509481984", decimal: "0.301053"}
+    seed: {n0: 4, beta0: "6"}
+    numerical_gap: "0.9121"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_1_4, r: "30438419/5000000", beta: "6", decimal: "0.301044"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-3-20
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 3/20$'
+    params: {delta: "1/5", h: "3/20"}
+    lengths: {L0: 4}
+    bound: {value: "1234259416643009/9007199254740992", decimal: "0.137030"}
+    seed: {n0: 4, beta0: "53/8"}
+    numerical_gap: "0.7538"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_3_20, r: "24787883/10000000", beta: "53/8", decimal: "0.137021"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h3_20.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-5-h-1-10
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/5,\ h = 1/10$'
+    params: {delta: "1/5", h: "1/10"}
+    lengths: {L0: 4}
+    bound: {value: "4786020522419777/144115188075855872", decimal: "0.033209"}
+    seed: {n0: 4, beta0: "29/4"}
+    numerical_gap: "0.6814"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_5_h_1_10, r: "6360787/5000000", beta: "29/4", decimal: "0.033201"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_5_h1_10.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-3-10-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 3/10,\ h = 1/2$'
+    params: {delta: "3/10", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "6291660749079913/9007199254740992", decimal: "0.698514"}
+    seed: {n0: 4, beta0: "45/8"}
+    numerical_gap: "1.3419"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_3_10_h_1_2, r: "50860623/1000000", beta: "45/8", decimal: "0.698504"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d3_10_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-3-10-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 3/10,\ h = 1/4$'
+    params: {delta: "3/10", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "1786430590397909/4503599627370496", decimal: "0.396667"}
+    seed: {n0: 4, beta0: "6"}
+    numerical_gap: "1.0212"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_3_10_h_1_4, r: "10804337/1000000", beta: "6", decimal: "0.396657"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d3_10_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-3-10-h-1-10
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 3/10,\ h = 1/10$'
+    params: {delta: "3/10", h: "1/10"}
+    lengths: {L0: 4}
+    bound: {value: "8066748352602919/36028797018963968", decimal: "0.223897"}
+    seed: {n0: 4, beta0: "51/8"}
+    numerical_gap: "0.8552"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_3_10_h_1_10, r: "41673859/10000000", beta: "51/8", decimal: "0.223888"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d3_10_h1_10.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-2-h-1-2
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/2,\ h = 1/2$'
+    params: {delta: "1/2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "7833604455676299/9007199254740992", decimal: "0.869704"}
+    seed: {n0: 4, beta0: "23/4"}
+    numerical_gap: "1.5172"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_2_h_1_2, r: "14852401/100000", beta: "23/4", decimal: "0.869695"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_2_h1_2.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-2-h-1-4
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/2,\ h = 1/4$'
+    params: {delta: "1/2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "2925658093757129/4503599627370496", decimal: "0.649626"}
+    seed: {n0: 4, beta0: "6"}
+    numerical_gap: "1.2942"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_2_h_1_4, r: "49289131/1000000", beta: "6", decimal: "0.649617"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_2_h1_4.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+  - id: dimerized-staggered-d-1-2-h-1-10
+    family: dimerized-heisenberg-staggered
+    parameter: '$\delta = 1/2,\ h = 1/10$'
+    params: {delta: "1/2", h: "1/10"}
+    lengths: {L0: 4}
+    bound: {value: "2504292232135401/4503599627370496", decimal: "0.556064"}
+    seed: {n0: 4, beta0: "49/8"}
+    numerical_gap: "1.2074"
+    tier: certified
+    method: 'complete verified spectra (n₀ = 4 cells)'
+    lean: {name: Leaderboard.Records.DimerizedHeisenbergStaggered.delta_1_2_h_1_10, r: "7534897/250000", beta: "49/8", decimal: "0.556055"}
+    certificate: data/models/dimerized_heisenberg_staggered/certificate_d1_2_h1_10.json
+    check: code/models/dimerized_heisenberg_staggered/check.jl
+    date: "2026-12-14"
+    pr: 158
+    contributors: ['lm1909']
+
+  - id: frustrated-two-leg-tfim-Jx-m1-g-5
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 5$'
+    params: {Jx: "-1", g: "5"}
+    lengths: {L0: 4}
+    bound: {value: "385912794866583/140737488355328", decimal: "2.742075330"}
+    seed: {n0: 4, beta0: "3/4"}
+    numerical_gap: "6.9391"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_5, r: "78185611/10000000", beta: "3/4", decimal: "2.742000713"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g5_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 4$'
+    params: {Jx: "-1", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "6507345535931621/4503599627370496", decimal: "1.444920968"}
+    seed: {n0: 4, beta0: "15/16"}
+    numerical_gap: "4.8901"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_4, r: "38750457/10000000", beta: "15/16", decimal: "1.444861286"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g4_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-g-7-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 7/2$'
+    params: {Jx: "-1", g: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "6700211098945881/9007199254740992", decimal: "0.743872863"}
+    seed: {n0: 4, beta0: "9/8"}
+    numerical_gap: "3.8467"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_7_2, r: "23089687/10000000", beta: "9/8", decimal: "0.743823088"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g7_2.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-g-13-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1,\; g = 13/4$'
+    params: {Jx: "-1", g: "13/4"}
+    lengths: {L0: 4}
+    bound: {value: "2985563493644033/9007199254740992", decimal: "0.331464133"}
+    seed: {n0: 4, beta0: "5/4"}
+    numerical_gap: "3.3166"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_g_13_4, r: "15132719/10000000", beta: "5/4", decimal: "0.331419302"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_1_g13_4.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 4$'
+    params: {Jx: "-1/2", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "697439682922665/281474976710656", decimal: "2.477803501"}
+    seed: {n0: 4, beta0: "1"}
+    numerical_gap: "6.1281"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_4, r: "11914397/1000000", beta: "1", decimal: "2.477747500"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g4_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-3
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 3$'
+    params: {Jx: "-1/2", g: "3"}
+    lengths: {L0: 4}
+    bound: {value: "5648756242480833/4503599627370496", decimal: "1.254275848"}
+    seed: {n0: 4, beta0: "21/16"}
+    numerical_gap: "4.1531"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_3, r: "1620979/312500", beta: "21/16", decimal: "1.254233217"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g3_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-5-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 5/2$'
+    params: {Jx: "-1/2", g: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "5831590031460279/9007199254740992", decimal: "0.647436552"}
+    seed: {n0: 4, beta0: "25/16"}
+    numerical_gap: "3.1692"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_5_2, r: "1099959/400000", beta: "25/16", decimal: "0.647400728"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g5_2.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-2-g-9-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/2,\; g = 9/4$'
+    params: {Jx: "-1/2", g: "9/4"}
+    lengths: {L0: 4}
+    bound: {value: "5770639126924123/18014398509481984", decimal: "0.320334821"}
+    seed: {n0: 4, beta0: "29/16"}
+    numerical_gap: "2.6783"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_2_g_9_4, r: "714809/400000", beta: "29/16", decimal: "0.320303904"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_2_g9_4.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 4$'
+    params: {Jx: "-1/4", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "5840282008736905/2251799813685248", decimal: "2.593606222"}
+    seed: {n0: 4, beta0: "17/16"}
+    numerical_gap: "5.4516"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_4, r: "1966409/125000", beta: "17/16", decimal: "2.593553485"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g4_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-3
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 3$'
+    params: {Jx: "-1/4", g: "3"}
+    lengths: {L0: 4}
+    bound: {value: "44278779116827/35184372088832", decimal: "1.258478593"}
+    seed: {n0: 4, beta0: "11/8"}
+    numerical_gap: "3.4157"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_3, r: "56426403/10000000", beta: "11/8", decimal: "1.258437886"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g3_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-5-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 5/2$'
+    params: {Jx: "-1/4", g: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "5043742690989667/9007199254740992", decimal: "0.559967926"}
+    seed: {n0: 4, beta0: "7/4"}
+    numerical_gap: "2.3800"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_5_2, r: "13320787/5000000", beta: "7/4", decimal: "0.559935905"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g5_2.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-m1-4-g-9-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = -1/4,\; g = 9/4$'
+    params: {Jx: "-1/4", g: "9/4"}
+    lengths: {L0: 4}
+    bound: {value: "4628550549679415/36028797018963968", decimal: "0.128468084"}
+    seed: {n0: 4, beta0: "17/8"}
+    numerical_gap: "1.8533"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_m1_4_g_9_4, r: "3284549/2500000", beta: "17/8", decimal: "0.128441703"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jxm1_4_g9_4.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-2-g-5
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1/2,\; g = 5$'
+    params: {Jx: "1/2", g: "5"}
+    lengths: {L0: 4}
+    bound: {value: "1239639775186315/562949953421312", decimal: "2.202042593"}
+    seed: {n0: 4, beta0: "13/16"}
+    numerical_gap: "5.4903"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_2_g_5, r: "29920431/5000000", beta: "13/16", decimal: "2.201973717"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_2_g5_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-2-g-9-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1/2,\; g = 9/2$'
+    params: {Jx: "1/2", g: "9/2"}
+    lengths: {L0: 4}
+    bound: {value: "6405334022544405/4503599627370496", decimal: "1.422269862"}
+    seed: {n0: 4, beta0: "15/16"}
+    numerical_gap: "4.4260"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_2_g_9_2, r: "30349/8000", beta: "15/16", decimal: "1.422210161"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_2_g9_2.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-2-g-4
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1/2,\; g = 4$'
+    params: {Jx: "1/2", g: "4"}
+    lengths: {L0: 4}
+    bound: {value: "5113812456897181/9007199254740992", decimal: "0.567747233"}
+    seed: {n0: 4, beta0: "9/8"}
+    numerical_gap: "3.3451"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_2_g_4, r: "3787881/2000000", beta: "9/8", decimal: "0.567697403"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_2_g4_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-g-6
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1,\; g = 6$'
+    params: {Jx: "1", g: "6"}
+    lengths: {L0: 4}
+    bound: {value: "5004910845275701/2251799813685248", decimal: "2.222626902"}
+    seed: {n0: 4, beta0: "11/16"}
+    numerical_gap: "6.2810"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_g_6, r: "46089497/10000000", beta: "11/16", decimal: "2.222545454"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_1_g6_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-g-11-2
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1,\; g = 11/2$'
+    params: {Jx: "1", g: "11/2"}
+    lengths: {L0: 4}
+    bound: {value: "6359707177674113/4503599627370496", decimal: "1.412138667"}
+    seed: {n0: 4, beta0: "3/4"}
+    numerical_gap: "5.2063"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_g_11_2, r: "14418123/5000000", beta: "3/4", decimal: "1.412064059"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_1_g11_2.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+  - id: frustrated-two-leg-tfim-Jx-1-g-5
+    family: frustrated-two-leg-tfim
+    parameter: '$J_\times = 1,\; g = 5$'
+    params: {Jx: "1", g: "5"}
+    lengths: {L0: 4}
+    bound: {value: "4561997046294257/9007199254740992", decimal: "0.506483415"}
+    seed: {n0: 4, beta0: "15/16"}
+    numerical_gap: "4.1167"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedTwoLegIsing.Jx_1_g_5, r: "16076477/10000000", beta: "15/16", decimal: "0.506423525"}
+    certificate: data/models/frustrated_two_leg_tfim/certificate_Jx1_1_g5_1.json
+    date: "2026-12-14"
+    pr: 159
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in Hadamard frame'
+
+  - id: frustrated-xxz-ladder-Jx-1-2-D-0-Jp-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 0,\; J_\perp = 4$'
+    params: {Jx: "1/2", Delta: "0", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "5984199594364809/9007199254740992", decimal: "0.664379617"}
+    seed: {n0: 4, beta0: "4"}
+    numerical_gap: "1.5326"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_0_Jp_4, r: "7130029/500000", beta: "4", decimal: "0.664365620"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D0_1_Jp4_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-0-Jp-3
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 0,\; J_\perp = 3$'
+    params: {Jx: "1/2", Delta: "0", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "5904971783371203/18014398509481984", decimal: "0.327791781"}
+    seed: {n0: 4, beta0: "5"}
+    numerical_gap: "1.0438"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_0_Jp_3, r: "51495171/10000000", beta: "5", decimal: "0.327780588"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D0_1_Jp3_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-0-Jp-5-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 0,\; J_\perp = 5/2$'
+    params: {Jx: "1/2", Delta: "0", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "5518426988754379/36028797018963968", decimal: "0.153167117"}
+    seed: {n0: 4, beta0: "6"}
+    numerical_gap: "0.8029"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_0_Jp_5_2, r: "25066487/10000000", beta: "6", decimal: "0.153157780"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D0_1_Jp5_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-0-Jp-9-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 0,\; J_\perp = 9/4$'
+    params: {Jx: "1/2", Delta: "0", Jperp: "9/4"}
+    lengths: {L0: 4}
+    bound: {value: "3289933693779123/72057594037927936", decimal: "0.045657001"}
+    seed: {n0: 4, beta0: "55/8"}
+    numerical_gap: "0.6840"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_0_Jp_9_4, r: "273733/200000", beta: "55/8", decimal: "0.045648845"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D0_1_Jp9_4.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-1-2-Jp-3
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 1/2,\; J_\perp = 3$'
+    params: {Jx: "1/2", Delta: "1/2", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "3487064091126235/4503599627370496", decimal: "0.774283768"}
+    seed: {n0: 4, beta0: "29/8"}
+    numerical_gap: "1.7867"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_1_2_Jp_3, r: "1655557/100000", beta: "29/8", decimal: "0.774268303"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D1_2_Jp3_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-1-2-Jp-5-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 1/2,\; J_\perp = 5/2$'
+    params: {Jx: "1/2", Delta: "1/2", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "4580242169346849/9007199254740992", decimal: "0.508509031"}
+    seed: {n0: 4, beta0: "4"}
+    numerical_gap: "1.4191"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_1_2_Jp_5_2, r: "76444521/10000000", beta: "4", decimal: "0.508495042"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D1_2_Jp5_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-1-2-Jp-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 1/2,\; J_\perp = 2$'
+    params: {Jx: "1/2", Delta: "1/2", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "2012922623758401/9007199254740992", decimal: "0.223479304"}
+    seed: {n0: 4, beta0: "19/4"}
+    numerical_gap: "1.0540"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_1_2_Jp_2, r: "28906189/10000000", beta: "19/4", decimal: "0.223467501"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D1_2_Jp2_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-2-Jp-3
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 2,\; J_\perp = 3$'
+    params: {Jx: "1/2", Delta: "2", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "3926680849365631/4503599627370496", decimal: "0.871898297"}
+    seed: {n0: 4, beta0: "19/8"}
+    numerical_gap: "2.0319"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_2_Jp_3, r: "79303921/10000000", beta: "19/8", decimal: "0.871874728"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D2_1_Jp3_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-2-Jp-5-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 2,\; J_\perp = 5/2$'
+    params: {Jx: "1/2", Delta: "2", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "8896485594369957/18014398509481984", decimal: "0.493854157"}
+    seed: {n0: 4, beta0: "11/4"}
+    numerical_gap: "1.5387"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_2_Jp_5_2, r: "19442879/5000000", beta: "11/4", decimal: "0.493833808"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D2_1_Jp5_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-2-Jp-9-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 2,\; J_\perp = 9/4$'
+    params: {Jx: "1/2", Delta: "2", Jperp: "9/4"}
+    lengths: {L0: 4}
+    bound: {value: "1312739804484799/4503599627370496", decimal: "0.291486791"}
+    seed: {n0: 4, beta0: "25/8"}
+    numerical_gap: "1.2934"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_2_Jp_9_4, r: "6216027/2500000", beta: "25/8", decimal: "0.291468871"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D2_1_Jp9_4.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-3-Jp-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 3,\; J_\perp = 4$'
+    params: {Jx: "1/2", Delta: "3", Jperp: "4"}
+    lengths: {L0: 4}
+    bound: {value: "4545273497431383/4503599627370496", decimal: "1.009253458"}
+    seed: {n0: 4, beta0: "7/4"}
+    numerical_gap: "2.5175"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_3_Jp_4, r: "58482213/10000000", beta: "7/4", decimal: "1.009221464"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D3_1_Jp4_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-3-Jp-7-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 3,\; J_\perp = 7/2$'
+    params: {Jx: "1/2", Delta: "3", Jperp: "7/2"}
+    lengths: {L0: 4}
+    bound: {value: "5790910737377533/9007199254740992", decimal: "0.642920243"}
+    seed: {n0: 4, beta0: "2"}
+    numerical_gap: "2.0205"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_3_Jp_7_2, r: "36175049/10000000", beta: "2", decimal: "0.642892267"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D3_1_Jp7_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-2-D-3-Jp-3
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1/2,\; \Delta = 3,\; J_\perp = 3$'
+    params: {Jx: "1/2", Delta: "3", Jperp: "3"}
+    lengths: {L0: 4}
+    bound: {value: "2278593274798777/9007199254740992", decimal: "0.252974671"}
+    seed: {n0: 4, beta0: "5/2"}
+    numerical_gap: "1.5255"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_2_D_3_Jp_3, r: "941043/500000", beta: "5/2", decimal: "0.252952294"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_2_D3_1_Jp3_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-0-Jp-5-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 0,\; J_\perp = 5/2$'
+    params: {Jx: "1", Delta: "0", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "3722783560080629/4503599627370496", decimal: "0.826624004"}
+    seed: {n0: 4, beta0: "10"}
+    numerical_gap: "1.2500"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_0_Jp_5_2, r: "9725191/2500", beta: "10", decimal: "0.826618407"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D0_1_Jp5_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-0-Jp-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 0,\; J_\perp = 2$'
+    params: {Jx: "1", Delta: "0", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "5812849005125833/9007199254740992", decimal: "0.645355880"}
+    seed: {n0: 4, beta0: "12"}
+    numerical_gap: "1.0000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_0_Jp_2, r: "115409/50", beta: "12", decimal: "0.645351217"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D0_1_Jp2_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-0-Jp-7-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 0,\; J_\perp = 7/4$'
+    params: {Jx: "1", Delta: "0", Jperp: "7/4"}
+    lengths: {L0: 4}
+    bound: {value: "5416500746177077/18014398509481984", decimal: "0.300676192"}
+    seed: {n0: 4, beta0: "12"}
+    numerical_gap: "0.8750"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_0_Jp_7_4, r: "18447173/500000", beta: "12", decimal: "0.300671526"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D0_1_Jp7_4.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-1-2-Jp-5-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 1/2,\; J_\perp = 5/2$'
+    params: {Jx: "1", Delta: "1/2", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "1578872393661161/1125899906842624", decimal: "1.402320387"}
+    seed: {n0: 4, beta0: "9"}
+    numerical_gap: "1.8750"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_1_2_Jp_5_2, r: "3027999/10", beta: "9", decimal: "1.402314163"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D1_2_Jp5_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-1-2-Jp-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 1/2,\; J_\perp = 2$'
+    params: {Jx: "1", Delta: "1/2", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "2398647299168599/2251799813685248", decimal: "1.065213383"}
+    seed: {n0: 4, beta0: "10"}
+    numerical_gap: "1.5000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_1_2_Jp_2, r: "42280353/1000", beta: "10", decimal: "1.065207778"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D1_2_Jp2_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-1-2-Jp-7-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 1/2,\; J_\perp = 7/4$'
+    params: {Jx: "1", Delta: "1/2", Jperp: "7/4"}
+    lengths: {L0: 4}
+    bound: {value: "2971539593463771/4503599627370496", decimal: "0.659814335"}
+    seed: {n0: 4, beta0: "12"}
+    numerical_gap: "1.2400"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_1_2_Jp_7_4, r: "27454933/10000", beta: "12", decimal: "0.659809670"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D1_2_Jp7_4.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-2-Jp-5-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 2,\; J_\perp = 5/2$'
+    params: {Jx: "1", Delta: "2", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "4467495885249427/2251799813685248", decimal: "1.983966717"}
+    seed: {n0: 4, beta0: "7"}
+    numerical_gap: "2.5000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_2_Jp_5_2, r: "5374354/5", beta: "7", decimal: "1.983958718"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D2_1_Jp5_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-2-Jp-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 2,\; J_\perp = 2$'
+    params: {Jx: "1", Delta: "2", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "448185303089651/281474976710656", decimal: "1.592274056"}
+    seed: {n0: 4, beta0: "9"}
+    numerical_gap: "2.0000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_2_Jp_2, r: "1673471", beta: "9", decimal: "1.592267830"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D2_1_Jp2_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-2-Jp-7-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 2,\; J_\perp = 7/4$'
+    params: {Jx: "1", Delta: "2", Jperp: "7/4"}
+    lengths: {L0: 4}
+    bound: {value: "4655481895111393/4503599627370496", decimal: "1.033724638"}
+    seed: {n0: 4, beta0: "12"}
+    numerical_gap: "1.7500"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_2_Jp_7_4, r: "975723/4", beta: "12", decimal: "1.033719971"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D2_1_Jp7_4.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-3-Jp-5-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 3,\; J_\perp = 5/2$'
+    params: {Jx: "1", Delta: "3", Jperp: "5/2"}
+    lengths: {L0: 4}
+    bound: {value: "2229751693874297/1125899906842624", decimal: "1.980417335"}
+    seed: {n0: 4, beta0: "7"}
+    numerical_gap: "2.5000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_3_Jp_5_2, r: "10484939/10", beta: "7", decimal: "1.980409330"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D3_1_Jp5_2.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-3-Jp-2
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 3,\; J_\perp = 2$'
+    params: {Jx: "1", Delta: "3", Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "7147392216028157/4503599627370496", decimal: "1.587039880"}
+    seed: {n0: 4, beta0: "9"}
+    numerical_gap: "2.0000"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_3_Jp_2, r: "15964659/10", beta: "9", decimal: "1.587033659"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D3_1_Jp2_1.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+  - id: frustrated-xxz-ladder-Jx-1-D-3-Jp-7-4
+    family: frustrated-xxz-ladder
+    parameter: '$J_\times = 1,\; \Delta = 3,\; J_\perp = 7/4$'
+    params: {Jx: "1", Delta: "3", Jperp: "7/4"}
+    lengths: {L0: 4}
+    bound: {value: "8228103501924431/9007199254740992", decimal: "0.913502995"}
+    seed: {n0: 4, beta0: "12"}
+    numerical_gap: "1.7500"
+    tier: certified
+    lean: {name: Leaderboard.Records.FrustratedXXZLadder.Jx_1_D_3_Jp_7_4, r: "57640459/1000", beta: "12", decimal: "0.913498334"}
+    certificate: data/models/frustrated_xxz_ladder/certificate_Jx1_1_D3_1_Jp7_4.json
+    date: "2026-12-14"
+    pr: 160
+    contributors: ['lm1909']
+    method: 'complete verified 4- and 8-rung spectra in physical S^z basis'
+
+  - id: xyz-staggered-Jz-0-h-1
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 0,\; h = 1$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", h: "1"}
+    lengths: {L0: 6}
+    bound: {value: "3281481524418831/9007199254740992", decimal: "0.364317634"}
+    seed: {n0: 6, beta0: "29/4"}
+    numerical_gap: "0.7500"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_0_h_1, r: "14030687/1000000", beta: "29/4", decimal: "0.364309911"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz0_1_h1_1.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-0-h-3-4
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 0,\; h = 3/4$'
+    params: {Jx: "1", Jy: "1/2", Jz: "0", h: "3/4"}
+    lengths: {L0: 6}
+    bound: {value: "6000415657119175/36028797018963968", decimal: "0.166544990"}
+    seed: {n0: 6, beta0: "17/2"}
+    numerical_gap: "0.5002"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_0_h_3_4, r: "41188601/10000000", beta: "17/2", decimal: "0.166538405"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz0_1_h3_4.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-1-2-h-1
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 1/2,\; h = 1$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/2", h: "1"}
+    lengths: {L0: 6}
+    bound: {value: "6118228961264223/9007199254740992", decimal: "0.679259866"}
+    seed: {n0: 6, beta0: "11/2"}
+    numerical_gap: "1.2081"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_1_2_h_1, r: "20962311/500000", beta: "11/2", decimal: "0.679249689"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz1_2_h1_1.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-1-2-h-3-4
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 1/2,\; h = 3/4$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/2", h: "3/4"}
+    lengths: {L0: 6}
+    bound: {value: "8291949389662067/18014398509481984", decimal: "0.460295656"}
+    seed: {n0: 6, beta0: "6"}
+    numerical_gap: "0.9384"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_1_2_h_3_4, r: "1582701/100000", beta: "6", decimal: "0.460286329"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz1_2_h3_4.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-1-2-h-1-2
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 1/2,\; h = 1/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/2", h: "1/2"}
+    lengths: {L0: 6}
+    bound: {value: "1997946978628353/9007199254740992", decimal: "0.221816673"}
+    seed: {n0: 6, beta0: "27/4"}
+    numerical_gap: "0.6529"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_1_2_h_1_2, r: "1396621/312500", beta: "27/4", decimal: "0.221808378"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz1_2_h1_2.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-1-2-h-3-8
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 1/2,\; h = 3/8$'
+    params: {Jx: "1", Jy: "1/2", Jz: "1/2", h: "3/8"}
+    lengths: {L0: 6}
+    bound: {value: "3910750004514683/144115188075855872", decimal: "0.027136279"}
+    seed: {n0: 6, beta0: "13/2"}
+    numerical_gap: "0.4994"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_1_2_h_3_8, r: "11928311/10000000", beta: "13/2", decimal: "0.027127624"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz1_2_h3_8.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-2-h-1-2
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 2,\; h = 1/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "2", h: "1/2"}
+    lengths: {L0: 6}
+    bound: {value: "5057050765293363/4503599627370496", decimal: "1.122890839"}
+    seed: {n0: 6, beta0: "15/4"}
+    numerical_gap: "2.0138"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_2_h_1_2, r: "33704707/500000", beta: "15/4", decimal: "1.122875915"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz2_1_h1_2.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-2-h-1-4
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 2,\; h = 1/4$'
+    params: {Jx: "1", Jy: "1/2", Jz: "2", h: "1/4"}
+    lengths: {L0: 6}
+    bound: {value: "5705026782331719/9007199254740992", decimal: "0.633385208"}
+    seed: {n0: 6, beta0: "4"}
+    numerical_gap: "1.6040"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_2_h_1_4, r: "12597329/1000000", beta: "4", decimal: "0.633371201"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz2_1_h1_4.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-2-h-1-8
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 2,\; h = 1/8$'
+    params: {Jx: "1", Jy: "1/2", Jz: "2", h: "1/8"}
+    lengths: {L0: 6}
+    bound: {value: "6629940223473289/36028797018963968", decimal: "0.184017807"}
+    seed: {n0: 6, beta0: "6"}
+    numerical_gap: "1.2635"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_2_h_1_8, r: "15081801/5000000", beta: "6", decimal: "0.184008478"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz2_1_h1_8.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-3-h-1-2
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 3,\; h = 1/2$'
+    params: {Jx: "1", Jy: "1/2", Jz: "3", h: "1/2"}
+    lengths: {L0: 6}
+    bound: {value: "488326584313027/281474976710656", decimal: "1.734884535"}
+    seed: {n0: 6, beta0: "3"}
+    numerical_gap: "2.9740"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_3_h_1_2, r: "9105379/50000", beta: "3", decimal: "1.734865870"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz3_1_h1_2.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-3-h-1-4
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 3,\; h = 1/4$'
+    params: {Jx: "1", Jy: "1/2", Jz: "3", h: "1/4"}
+    lengths: {L0: 6}
+    bound: {value: "8043054693771421/9007199254740992", decimal: "0.892958450"}
+    seed: {n0: 6, beta0: "7/2"}
+    numerical_gap: "2.5503"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_3_h_1_4, r: "5691673/250000", beta: "7/2", decimal: "0.892942454"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz3_1_h1_4.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+  - id: xyz-staggered-Jz-3-h-1-8
+    family: xyz-staggered-field
+    parameter: '$J_x = 1,\; J_y = 1/2,\; J_z = 3,\; h = 1/8$'
+    params: {Jx: "1", Jy: "1/2", Jz: "3", h: "1/8"}
+    lengths: {L0: 6}
+    bound: {value: "3065726076958465/9007199254740992", decimal: "0.340363967"}
+    seed: {n0: 6, beta0: "11/2"}
+    numerical_gap: "1.4023"
+    tier: certified
+    lean: {name: Leaderboard.Records.XYZStaggeredField.Jz_3_h_1_8, r: "65009339/10000000", beta: "11/2", decimal: "0.340353789"}
+    certificate: data/models/xyz_staggered_field/certificate_Jx1_1_Jy1_2_Jz3_1_h1_8.json
+    date: "2026-12-14"
+    pr: 163
+    contributors: ['lm1909']
+    method: 'complete verified 6- and 12-site spectra (sublattice-rotated 1-site RP)'
+
   # ---------------------------------------------------------------- open targets (estimates only)
   - id: target-spin2
     family: spin2-heisenberg

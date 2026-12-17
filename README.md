@@ -77,6 +77,16 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Spin-1 XXZ chain in a staggered field | 19 | $3.7667$, at $\Delta = 3, h = 1$ | even $L \ge 6$ | [`code/models/spin1_xxz_staggered_field`](code/models/spin1_xxz_staggered_field/) |
 | Spin-1 dimerized bilinear–biquadratic chain | 15 | $5.9878$, at $\lambda = 2, \delta = 9/10$ | even $L \ge 2$ cells | [`code/models/blbq_dimerized`](code/models/blbq_dimerized/) |
 | Spin-1 dimerized XXZ chain | 12 | $0.7286$, at $\Delta = 3/2, \delta = 19/20$ | even $L \ge 2$ cells | [`code/models/spin1_dimerized_xxz`](code/models/spin1_dimerized_xxz/) |
+| Frustrated two-leg spin-½ Heisenberg ladder | 16 | $2.2702$, at $J_\times = 1, J_\perp = 3$ | even $L \ge 4$ | [`code/models/frustrated_ladder`](code/models/frustrated_ladder/) |
+| Spin-½ dimerized XXZ chain | 12 | $1.0727$, at $\Delta = 2, \delta = 4/5$ | even $L \ge 4$ cells | [`code/models/dimerized_xxz`](code/models/dimerized_xxz/) |
+| 3-state Potts chain in transverse and longitudinal fields | 19 | $6.5336$, at $g = 1/2, h = 1$ | even $L \ge 4$ | [`code/models/potts3_longitudinal`](code/models/potts3_longitudinal/) |
+| Two-leg spin-½ XXZ ladder | 16 | $2.0609$, at $\Delta = 3, J_\perp = 8$ | even $L \ge 4$ rungs | [`code/models/xxz_ladder`](code/models/xxz_ladder/) |
+| Quantum XYZ chain in a magnetic field | 12 | $3.6711$, at $J_x = -1, J_y = 1/2, J_z = -1, h = 3/2$ | even $L \ge 8$ | [`code/models/xyz_field`](code/models/xyz_field/) |
+| Two-leg spin-½ XYZ ladder | 15 | $1.4912$, at $J_z = 0, J_\perp = 4$ | even $L \ge 4$ | [`code/models/xyz_ladder`](code/models/xyz_ladder/) |
+| Spin-½ dimerized Heisenberg chain in a staggered field | 12 | $0.8697$, at $\delta = 1/2, h = 1/2$ | even $L \ge 4$ | [`code/models/dimerized_heisenberg_staggered`](code/models/dimerized_heisenberg_staggered/) |
+| Frustrated two-leg transverse-field Ising ladder | 18 | $2.7420$, at $J_\times = -1, g = 5$ | even $L \ge 4$ rungs | [`code/models/frustrated_two_leg_tfim`](code/models/frustrated_two_leg_tfim/) |
+| Frustrated two-leg spin-½ XXZ ladder | 25 | $1.9839$, at $J_\times = 1, \Delta = 2, J_\perp = 5/2$ | even $L \ge 4$ rungs | [`code/models/frustrated_xxz_ladder`](code/models/frustrated_xxz_ladder/) |
+| Spin-½ XYZ chain in a staggered field | 12 | $1.7348$, at $J_x = 1, J_y = 1/2, J_z = 3, h = 1/2$ | even $L \ge 6$ | [`code/models/xyz_staggered_field`](code/models/xyz_staggered_field/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
