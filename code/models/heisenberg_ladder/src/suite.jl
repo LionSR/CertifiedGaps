@@ -300,7 +300,9 @@ function check(; full = false)
     all(p -> length(p.params) == 2 && p.params[1] in certified, lean_points(LEAN_FILE)) ||
         error("a Lean point is not a certified coupling")
     on_disk = filter(f -> startswith(f, "certificate"), readdir(joinpath(BASE, "results")))
-    Set(on_disk) == Set(basename.(certificate_path.(certified))) ||
+    expected_certs = vcat(basename.(certificate_path.(certified)),
+        [basename(ritz_certificate_path(J, β0)) for (J, β0) in RITZ_SEEDS])
+    Set(on_disk) == Set(expected_certs) ||
         error("unexpected or missing certificate files")
     for record in suite["parameters"]
         J = Rational{Int}(q(record["J"]))

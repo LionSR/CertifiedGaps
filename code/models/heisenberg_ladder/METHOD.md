@@ -73,12 +73,24 @@ At a certified coupling $`J_*`$, write $`H_L(J_\perp) - H_L(J_*) = (J_\perp - J_
 
 Evaluating these bounds with outward rounding and running the doubling recurrence certifies the full interval $[J_* - \delta, J_* + \delta]$ without assuming monotonicity in $J_\perp$. Both `check.jl` modes verify this continuation for $\delta = 10^{-4}$.
 
-## Smaller-seed identity
+## Smaller-seed identity and coupled $n_0 = 6$ seeds (`src/RitzSeeds.jl`)
 
 Directly from the definition of the purities,
 
 ```math
-P_\tau(2n, \beta) = \frac{P_{\mathrm{s}}(n, 2\beta)\, P_\tau(n, \beta)^2}{P_{\mathrm{s}}(n, \beta)^2}.
+P_\tau(2n, \beta) = \frac{P_{\mathrm{s}}(n, 2\beta)\, P_\tau(n, \beta)^2}{P_{\mathrm{s}}(n, \beta)^2}
+  = \frac{Z_{2n}(2\beta)}{Z_n(\beta)^4\, P_{\mathrm{s}}(n, \beta)^2}.
 ```
 
-Because reflection positivity implies $P_{\mathrm{s}}(n, \beta) \le 1$ for even $n$, the numerator $P_{\mathrm{s}}(n, 2\beta) P_\tau(n, \beta)^2$ is a valid lower bound on $P_\tau(2n, \beta)$. However, evaluating $P_{\mathrm{s}}(n, 2\beta)$ still requires $Z_{2n}(2\beta)$ unless an independent lower bound on $P_{\mathrm{s}}(n, 2\beta)$ is available. We therefore compute $Z_{2n}(2\beta)$ directly from the complete 8-rung spectrum.
+Because reflection positivity implies $P_{\mathrm{s}}(n, \beta) \le 1$ for even $n$,
+
+```math
+P_{\mathrm{s}}(n, \beta) = \frac{Z_{2n}(\beta)}{Z_n(\beta)^2}, \qquad
+P_\tau(2n, \beta) \ge \frac{Z_{2n}(2\beta)}{Z_n(\beta)^4}.
+```
+
+At $n_0 = 6$ rungs (12 spins), the doubled ring has $2n_0 = 12$ rungs ($2^{24}$ states), too large for a complete dense spectrum. The inequalities above need only an upper bound on $Z_6(\beta_0)$ (from the complete verified 6-rung spectrum, 57 blocks, $4{,}096$ states) and *lower* bounds on $Z_{12}(\beta_0)$ and $Z_{12}(2\beta_0)$. The core `RitzBounds.partial_ring_spectrum` provides those lower bounds by enclosing the $16, 16, 10$ lowest eigenvalues of all 56 sparse real symmetry blocks with $|S^z| = 0, 1, 2$ (largest block dimension $104{,}006$; charge, momentum $0 \le k \le \pi$, leg exchange, and flip parity at $S^z = 0$) via Courant–Fischer and a priori binary64 rounding bounds on $V^\top M V$ and $V^\top V$. Omitted blocks or excited states only lower the bound on $Z_{12}$.
+
+Defects from `coupled_seed_bounds` are raised by $10^{-9}$ and rounded up to the $10^{-9}$ grid (`padded_seed`) so fresh LAPACK and Lanczos vectors during replay stay below the stored defects. The seed theorem covers every even $L \ge 6$ rungs, and the verified 4-rung gap enclosure (`spectral_gap_enclosure`, 256 states) exceeds every coupled bound, extending coverage to every even $L \ge 4$ rungs.
+
+Because the coupled thermal bound pays $\varepsilon_\tau^{\mathrm{coupled}} \approx \varepsilon_\tau + 2\varepsilon_{\mathrm{s}}$, the doubling recurrence admits a coupled seed only when $\varepsilon_{\mathrm{s}} \lesssim 0.084$ (even if $\varepsilon_\tau = 0$). This closes all four previously certified round couplings with substantially sharper bounds ($J_\perp = 4, 7/2, 3, 5/2$) and breaks past the $n_0 = 4$ threshold ($2.4882$) to certify $J_\perp = 9/4$ and $17/8$. At $J_\perp = 2$, however, the actual 12-rung ground-energy mismatch $\delta(6) = E_0(12) - 2E_0(6) \approx 0.02126$ exceeds the two-point extrapolation ($0.01285$), yielding $\varepsilon_{\mathrm{s}} \approx 0.0938$ and $\varepsilon_\tau^{\mathrm{coupled}} \approx 0.2039$ near $\beta = 9/2$, outside the coupled admissibility region.
