@@ -72,13 +72,18 @@ rp(model) = rp_certificate(model; factors = [exact_pauli().z])
 tag(g, h) = "g$(numerator(g))_$(denominator(g))_h$(numerator(h))_$(denominator(h))"
 "Path of the certificate of a grid point (the leaderboard links these names)."
 certificate_path(g, h) = joinpath(ROOT, "results", "certificate_" * tag(g, h) * ".json.gz")
-"Paths of the stored per-point certificates (gzip-compressed JSON)."
+"Paths of the stored per-point n₀ = 6 certificates (gzip-compressed JSON)."
 result_paths() = sort(filter(p -> startswith(basename(p), "certificate_g") &&
-    endswith(p, ".json.gz"), readdir(joinpath(ROOT, "results"); join = true)))
+    endswith(p, ".json.gz") && !contains(basename(p), "_n10"),
+    readdir(joinpath(ROOT, "results"); join = true)))
+
+"Model-local sources pinned by every certificate (src/ritz_points.jl is deliberately unpinned)."
+const SOURCES = (dirs = (), files = ("src/LongitudinalCertificate.jl", "src/RitzSeeds.jl",
+    "certify.jl", "check.jl"))
 
 "The keywords that define a grid point for both `certify_point` and `check_point`."
 point_definition(g, h) = (; n0 = N0, β0 = BETA0[(g, h)], params = Dict("g" => g, "h" => h),
-    model_dir = ROOT)
+    model_dir = ROOT, sources = SOURCES)
 
 """
     certify(g, h; progress = false) -> Dict
