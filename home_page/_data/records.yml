@@ -103,6 +103,15 @@ families:
     slug: spin1_largeD
     cells: 'sites'
     gap_source: '12-site ring, exact diagonalization'
+  - key: spin1-xxz-largeD
+    name: 'Spin-1 XXZ chain with single-ion anisotropy'
+    hamiltonian: >-
+      $H_L = \sum_j (S_j^x S_{j+1}^x + S_j^y S_{j+1}^y + \Delta\, S_j^z S_{j+1}^z) + D \sum_j
+      (S_j^z)^2$
+    slug: spin1_xxz_largeD
+    cells: 'sites'
+    gap_source: '12-site ring, sparse Rayleigh–Ritz'
+    grid: {rows: Delta, cols: D}
   - key: heisenberg-ladder
     name: 'Two-leg spin-1/2 Heisenberg ladder'
     hamiltonian: >-
@@ -685,6 +694,263 @@ records:
     history:
       - {date: "2026-10-15", decimal: "0.001442884", lengths: 'even L ≥ 6', tier: certified, pr: 12,
          method: 'an earlier computation from the same seed'}
+  # ---------------------------------------------------------------- spin1-xxz-largeD
+  - id: spin1-xxz-largeD-Delta-0-D-6
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 0,\ D = 6$'
+    params: {Delta: "0", D: "6"}
+    lengths: {L0: 6}
+    bound: {value: "31798371037775/17592186044416", decimal: "1.807528"}
+    seed: {n0: 6, beta0: "13/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "4.1773"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_0_D_6, r: "9431263/500000", beta: "13/8", decimal: "1.807493"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta0_D6_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-0-D-5
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 0,\ D = 5$'
+    params: {Delta: "0", D: "5"}
+    lengths: {L0: 6}
+    bound: {value: "2454667643423503/2251799813685248", decimal: "1.090091"}
+    seed: {n0: 6, beta0: "15/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "3.2144"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_0_D_5, r: "9650493/1250000", beta: "15/8", decimal: "1.090061"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta0_D5_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-0-D-4
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 0,\ D = 4$'
+    params: {Delta: "0", D: "4"}
+    lengths: {L0: 6}
+    bound: {value: "3213665673619543/9007199254740992", decimal: "0.356788"}
+    seed: {n0: 6, beta0: "19/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.2706"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_0_D_4, r: "933351/400000", beta: "19/8", decimal: "0.356764"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta0_D4_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-0-D-15-4
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 0,\ D = 15/4$'
+    params: {Delta: "0", D: "15/4"}
+    lengths: {L0: 6}
+    bound: {value: "8801401169762361/72057594037927936", decimal: "0.122143"}
+    seed: {n0: 6, beta0: "21/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.0395"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_0_D_15_4, r: "2755831/2000000", beta: "21/8", decimal: "0.122122"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta0_D15_4_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-1-2-D-6
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 1/2,\ D = 6$'
+    params: {Delta: "1/2", D: "6"}
+    lengths: {L0: 6}
+    bound: {value: "7952237081571705/4503599627370496", decimal: "1.765751"}
+    seed: {n0: 6, beta0: "13/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "4.1781"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_1_2_D_6, r: "35249/2000", beta: "13/8", decimal: "1.765716"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta1_2_D6_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-1-2-D-5
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 1/2,\ D = 5$'
+    params: {Delta: "1/2", D: "5"}
+    lengths: {L0: 6}
+    bound: {value: "4683370153816515/4503599627370496", decimal: "1.039917"}
+    seed: {n0: 6, beta0: "15/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "3.2158"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_1_2_D_5, r: "14054403/2000000", beta: "15/8", decimal: "1.039887"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta1_2_D5_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-1-2-D-9-2
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 1/2,\ D = 9/2$'
+    params: {Delta: "1/2", D: "9/2"}
+    lengths: {L0: 6}
+    bound: {value: "378514480312215/562949953421312", decimal: "0.672376"}
+    seed: {n0: 6, beta0: "2", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.7412"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_1_2_D_9_2, r: "1918513/500000", beta: "2", decimal: "0.672348"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta1_2_D9_2_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-1-2-D-4
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 1/2,\ D = 4$'
+    params: {Delta: "1/2", D: "4"}
+    lengths: {L0: 6}
+    bound: {value: "2424535664681/8796093022208", decimal: "0.275637"}
+    seed: {n0: 6, beta0: "19/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.2731"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_1_2_D_4, r: "19243413/10000000", beta: "19/8", decimal: "0.275614"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta1_2_D4_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-2-D-6
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 2,\ D = 6$'
+    params: {Delta: "2", D: "6"}
+    lengths: {L0: 6}
+    bound: {value: "3610349254005177/2251799813685248", decimal: "1.603317"}
+    seed: {n0: 6, beta0: "3/2", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "4.1649"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_2_D_6, r: "11077541/1000000", beta: "3/2", decimal: "1.603279"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta2_D6_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-2-D-5
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 2,\ D = 5$'
+    params: {Delta: "2", D: "5"}
+    lengths: {L0: 6}
+    bound: {value: "7461436667898797/9007199254740992", decimal: "0.828385"}
+    seed: {n0: 6, beta0: "7/4", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "3.1925"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_2_D_5, r: "42614919/10000000", beta: "7/4", decimal: "0.828353"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta2_D5_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-2-D-9-2
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 2,\ D = 9/2$'
+    params: {Delta: "2", D: "9/2"}
+    lengths: {L0: 6}
+    bound: {value: "3609412338518065/9007199254740992", decimal: "0.400725"}
+    seed: {n0: 6, beta0: "2", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.7091"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_2_D_9_2, r: "11143233/5000000", beta: "2", decimal: "0.400697"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta2_D9_2_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-2-D-17-4
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 2,\ D = 17/4$'
+    params: {Delta: "2", D: "17/4"}
+    lengths: {L0: 6}
+    bound: {value: "7425172130461163/72057594037927936", decimal: "0.103044"}
+    seed: {n0: 6, beta0: "9/4", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.4682"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_2_D_17_4, r: "6304307/5000000", beta: "9/4", decimal: "0.103020"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta2_D17_4_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-3-D-7
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 3,\ D = 7$'
+    params: {Delta: "3", D: "7"}
+    lengths: {L0: 6}
+    bound: {value: "2528269222056849/1125899906842624", decimal: "2.245554"}
+    seed: {n0: 6, beta0: "11/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "5.1225"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_3_D_7, r: "21923979/1000000", beta: "11/8", decimal: "2.245513"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta3_D7_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-3-D-6
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 3,\ D = 6$'
+    params: {Delta: "3", D: "6"}
+    lengths: {L0: 6}
+    bound: {value: "816043854121903/562949953421312", decimal: "1.449585"}
+    seed: {n0: 6, beta0: "3/2", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "4.1290"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_3_D_6, r: "87962163/10000000", beta: "3/2", decimal: "1.449547"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta3_D6_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-3-D-5
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 3,\ D = 5$'
+    params: {Delta: "3", D: "5"}
+    lengths: {L0: 6}
+    bound: {value: "5251155485221669/9007199254740992", decimal: "0.582995"}
+    seed: {n0: 6, beta0: "7/4", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "3.1241"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_3_D_5, r: "27737103/10000000", beta: "7/4", decimal: "0.582963"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta3_D5_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: spin1-xxz-largeD-Delta-3-D-19-4
+    family: spin1-xxz-largeD
+    parameter: '$\Delta = 3,\ D = 19/4$'
+    params: {Delta: "3", D: "19/4"}
+    lengths: {L0: 6}
+    bound: {value: "5661951582516731/18014398509481984", decimal: "0.314301"}
+    seed: {n0: 6, beta0: "15/8", text: 'Coupled half-length seed: complete 6-site spectrum and 12-site Ritz bounds'}
+    numerical_gap: "2.8685"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.SpinOneXXZLargeD.Delta_3_D_19_4, r: "4506631/2500000", beta: "15/8", decimal: "0.314271"}
+    certificate: data/models/spin1_xxz_largeD/certificate_Delta3_D19_4_n6.json
+    check: code/models/spin1_xxz_largeD/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
   # ---------------------------------------------------------------- heisenberg-ladder
   - id: ladder-Jperp-4
     family: heisenberg-ladder

@@ -22,5 +22,6 @@ import Leaderboard.Records.XYField
 import Leaderboard.Records.ClusterChain
 import Leaderboard.Records.BilinearBiquadratic
 import Leaderboard.Records.SpinOneLadder
+import Leaderboard.Records.SpinOneXXZLargeD
 
 /-! # The spectral-gap leaderboard: record statements and records (see `leaderboard/README.md`) -/
