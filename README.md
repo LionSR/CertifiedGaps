@@ -58,7 +58,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Dimerized $\mathrm{SU}(3)$ (purely biquadratic spin-1) chain | 7 | $2.4196$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/su3_dimerized`](code/models/su3_dimerized/) |
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
 | Two-leg spin-½ Heisenberg ladder | 7 | $1.4601$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
-| Spin-1 bilinear–biquadratic chain | 1 | $0.0495$, at $\theta = -1/10$ | even $L \ge 84$ | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/) |
+| Spin-1 bilinear–biquadratic chain | 2 | $0.1032$, at $\theta = -1/20$ | even $L \ge 84$ | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/) |
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
 | Quantum Ashkin–Teller chain (incl. 4-state Potts) | 10 | $4.2599$, at $\lambda = 1, g = 3$ | even $L \ge 2$ | [`code/models/ashkin_teller`](code/models/ashkin_teller/) |
 | 3-state quantum Potts chain | 6 | $5.9678$, at $g = 4$ | even $L \ge 2$ | [`code/models/potts3`](code/models/potts3/) |
