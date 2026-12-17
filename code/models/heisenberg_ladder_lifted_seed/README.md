@@ -1,11 +1,12 @@
 # Two-leg spin-1/2 Heisenberg ladder from twisted traces
 
 This model certifies uniform spectral gaps of the two-leg spin-1/2 Heisenberg ladder at the isotropic
-point $J_\perp = 1$ and at $J_\perp = 2$, where the seeds from complete spectra of
-[`code/models/heisenberg_ladder`](../heisenberg_ladder/README.md) fail. The seeds come from temperature
-lifting of twisted traces, the method of [`code/models/blbq_lifted_seed`](../blbq_lifted_seed/README.md):
-complete spectra of the rings of 4, 6, 8 rungs, a few verified low levels per symmetry block on 10 and 12 rungs, and one
-matrix-product trial state. A trace bound from reflection positivity covers every level that is not listed.
+point $J_\perp = 1$ and at $J_\perp = 2$, below the range $J_\perp \ge 17/8$ that the seeds from complete
+spectra of [`code/models/heisenberg_ladder`](../heisenberg_ladder/README.md) reach. The seeds come from
+temperature lifting of twisted traces, the method of
+[`code/models/blbq_lifted_seed`](../blbq_lifted_seed/README.md): complete spectra of the rings of 4, 6, 8
+rungs, a few verified low levels per symmetry block on 10 and 12 rungs, and one matrix-product trial state.
+A trace bound from reflection positivity covers every level that is not listed.
 
 | parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
 |---|---|---:|---|
@@ -73,7 +74,8 @@ The results, with the defects rounded up, are:
 | $2$ | 20 | 45/4 | 0.000015956368 | 0.000033885501 | 0.831341 | 0.830215 |
 
 The interval bound is `certified_gap_bound`, the rational chain is `rational_gap_chain`. Both hold for every
-even $L \ge n_0$. The column $\beta$ is the inverse temperature of the seed, $\beta_0$ in the first table.
+even $L \ge n_0$. The column $\beta$ is the inverse temperature of the seed (the $\beta_0$ of the headline table); the
+$\beta_0$ of the table of caps is the inverse temperature of the traces.
 
 ## Reproduce
 
@@ -87,11 +89,20 @@ julia --project=code/julia code/models/heisenberg_ladder_lifted_seed/certify.jl
 ```
 
 Measured on a shared two-core aarch64 machine under heavy load, so the processor times are the
-meaningful ones: `certify.jl` from the stored levels 122 s (8 min 34 s wall), `check.jl` 117 s
-(8 min 30 s wall), both for the two points; the tests 204 s (17 min 31 s wall); XX_FULL. Most of the time of the first two is the
-trial energy on 96 rungs, which multiplies $4096 \times 4096$ matrices and needs 2.7 GB of memory. The
-levels of the rings of 12 rungs (97 blocks of dimension up to $2.3 \times 10^5$) took about 70 minutes on two
-threads.
+meaningful ones:
+
+| command | processor time | wall time |
+|---|---:|---:|
+| `certify.jl`, both points, from the stored levels | 122 s | 8 min 34 s |
+| `check.jl`, both points | 117 s | 8 min 30 s |
+| `check.jl --full Jperp_2` | 462 s | 31 min |
+| `julia -t 2 check.jl --full Jperp_1` | 1652 s | 1 h 18 min |
+| `test/runtests.jl` | 204 s | 17 min 31 s |
+
+Most of the time of `certify.jl` and `check.jl` is the trial energy on 96 rungs, which multiplies
+$4096 \times 4096$ matrices and needs 2.7 GB of memory; the full replay at $J_\perp = 1$ needs 3.3 GB.
+`check.jl` accepts the names of points. The levels of the rings of 12 rungs (97 blocks of dimension up to
+$2.3 \times 10^5$) took about 70 minutes on two threads when they were first computed.
 
 ## What is rigorous
 
@@ -124,7 +135,7 @@ The stored table is widened by $10^{-7}$, so that a replay with another BLAS lib
 | `src/TraceTable.jl`, `src/LiftedSeed.jl` | trace bounds, filters, tail bound; the two defects (copies of the files of `blbq_lifted_seed`) |
 | `src/TrialEnergy.jl` | upper bound on the energy of the matrix-product state |
 | `scripts/trial_state.jl`, `scripts/scan_seed.jl` | floating-point searches for the trial tensor and the seed |
-| `test/runtests.jl` | unit tests, a dense comparison of the twisted rings, and perturbed certificates |
+| `test/runtests.jl` | unit tests, a dense comparison of the twisted rings, the partition functions of `code/models/heisenberg_ladder` at $J_\perp = 5/2$, and perturbed certificates |
 | `results/certificate_<id>.json` | certificates; `<id>` is `Jperp_1` or `Jperp_2` |
 | `results/levels_<id>_n*_g*.json.gz` | enclosed levels per ring and twist ($g = 1, 2, 3$ for $1, P, C$); complete for 8 rungs |
 | `results/trial_<id>.json` | trial tensor, integers in units of $2^{-30}$ |
