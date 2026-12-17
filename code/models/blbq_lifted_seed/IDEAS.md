@@ -1,4 +1,4 @@
-# Routes to a certificate for the bilinear–biquadratic ring at $\theta = -1/10$
+# Routes to a certificate for the bilinear–biquadratic ring near $\theta = 0$
 
 The survey in [`code/models/blbq_haldane`](../blbq_haldane/README.md) proves reflection positivity and
 shows that seeds from complete spectra ($n_0 \le 6$) fail. It estimates the first unshifted seed near
@@ -31,8 +31,8 @@ $n_0 = 24$–$34$. The correlation length is about 4.2 sites, and the gap is abo
 ## Choice
 
 Route 4 with the trace bound. The cost is one Lanczos run per block (largest dimension 41,835 at 14
-sites, 324,862 at 16 sites) and no spectrum beyond 8 sites. The scaling with $\beta_0$ is favorable, because a lower temperature
-needs fewer levels. The scaling with the ring is $3^n/n$ per block, with a small prefactor.
+sites, 324,862 at 16 sites) and no spectrum beyond 8 sites. The scaling with
+$\beta_0$ is favorable, because a lower temperature needs fewer levels. The scaling with the ring is $3^n/n$ per block, with a small prefactor.
 
 ## Outcome
 
@@ -48,3 +48,8 @@ $(0.04731, 0.07365)$ gives $\Delta_L \ge 0.049541$ for even $L \ge 84$ (`README.
   about 3 from 12 to 14 sites.
 - The trial energy does not limit the bound: bond dimension 40 gives $-1.6348764$ per site on 168
   sites, against $\kappa = 1.634876$.
+- **$\theta = 0$:** the same calculation at the Heisenberg point gives $\Delta_L \ge 0.150148$ for even
+  $L \ge 56$, twice the bound from 12-site traces (0.0729, for $L \ge 36$). In our scan the best seed at 48 sites
+  gives 0.1288.
+- **$\theta = -1/20$:** $\Delta_L \ge 0.103210$ for even $L \ge 84$. The bound falls by about 0.05 per step of
+  $1/20$, so 14 sites probably do not reach much beyond $\theta = -1/10$ (not computed).

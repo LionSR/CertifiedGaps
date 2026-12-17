@@ -1,17 +1,20 @@
 # Spin-1 bilinear–biquadratic chain from twisted traces
 
-This model certifies a uniform spectral gap of the spin-1 bilinear–biquadratic ring at
-$\theta = -1/10$, inside the Haldane phase between the Heisenberg point $\theta = 0$ and the critical point
-$\theta = -\pi/4$. The seed is at 84 sites and needs no spectrum beyond 14 sites: complete spectra of the
-rings of 4, 6, 8 sites, a few verified low levels on 10, 12, 14 sites, and one matrix-product trial state.
+This model certifies uniform spectral gaps of the spin-1 bilinear–biquadratic ring at three points of the
+Haldane phase: the Heisenberg chain $\theta = 0$, $\theta = -1/20$, and $\theta = -1/10$. The seeds are at 56 and 84 sites
+and need no spectrum beyond 14 sites: complete spectra of the rings of 4, 6, 8 sites, a few verified low
+levels on 10, 12, 14 sites, and one matrix-product trial state.
 A trace bound from reflection positivity covers every level that is not listed.
 
 | parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
 |---|---|---:|---|
+| $\theta = 0$ | $(56, 667/32)$ | $0.150148$ | even $L \ge 56$ |
+| $\theta = -1/20$ | $(84, 30)$ | $0.103210$ | even $L \ge 84$ |
 | $\theta = -1/10$ | $(84, 28)$ | $0.049541$ | even $L \ge 84$ |
 
-The numerical value of the gap is about 0.338
-([`code/models/blbq_haldane`](../blbq_haldane/README.md)).
+The numerical values of the gaps at $\theta = 0$ and $-1/10$ are 0.41048 (Todo and Kato) and about 0.338
+([`code/models/blbq_haldane`](../blbq_haldane/README.md)). At $\theta = 0$, the certificate of
+[`code/models/spin1`](../spin1/README.md) gives 0.0729 and also covers $36 \le L \le 54$.
 
 ## Model
 
@@ -22,8 +25,8 @@ H_L = \sum_{j=1}^{L} \bigl(\cos\theta\, X_{j,j+1} + \sin\theta\, X_{j,j+1}^2\big
 X_{j,j+1} = \mathbf{S}_j \cdot \mathbf{S}_{j+1}, \qquad \mathbf{S}_{L+1} = \mathbf{S}_1 .
 ```
 
-The unit cell is one site, lengths count sites, and there is no on-site term. The angle is the rational
-number $-1/10$ in radians; its sine and cosine are enclosed in interval arithmetic.
+The unit cell is one site, lengths count sites, and there is no on-site term. The angle is a rational
+number of radians; its sine and cosine are enclosed in interval arithmetic.
 
 ## Reflection positivity
 
@@ -35,8 +38,8 @@ $Q_{\alpha\beta} = -\frac12 (G_\alpha G_\beta + G_\beta G_\alpha)$. Then
      - \sin\theta \sum_{\alpha\beta} Q_{\alpha\beta} \otimes Q_{\alpha\beta}, \qquad o = 0,
 ```
 
-with nonnegative weights at this angle. `verify_rp` in [`src/BLBQLiftedSeed.jl`](src/BLBQLiftedSeed.jl)
-checks the operator identity $`X^2 = \frac12 \sum G \otimes G + \sum Q \otimes Q`$ over the rationals, the sign of
+with nonnegative weights at these angles (the second one vanishes at $\theta = 0$). `verify_rp` in
+[`src/BLBQLiftedSeed.jl`](src/BLBQLiftedSeed.jl) checks the operator identity $`X^2 = \frac12 \sum G \otimes G + \sum Q \otimes Q`$ over the rationals, the sign of
 both weights in interval arithmetic, and the unitary equivalence of this bond with the $S^z$-basis matrix
 of the spectra. The factors are real with $o = 0$, so each bond has the form
 $`-h = \sum_a C_a \otimes \overline{C_a}`$.
@@ -46,27 +49,35 @@ $`-h = \sum_a C_a \otimes \overline{C_a}`$.
 [`METHOD.md`](METHOD.md) contains the derivation. The steps are:
 
 1. **Traces.** For the twists $g = 1$, $P = R_z(\pi)$, $C = R_z(2\pi/3)$ and even $n \le 14$, enclose
-   $`Z(n, g; \beta_0) = e^{-\beta_0 \kappa n}\,\mathrm{Tr}\,e^{-\beta_0 H_n(g)}`$ at $\beta_0 = 14$ with the shift
-   $\kappa = 1.634876$ per site. On 10, 12, 14 sites the weight of the missed levels is bounded at
+   $`Z(n, g; \beta_0) = e^{-\beta_0 \kappa n}\,\mathrm{Tr}\,e^{-\beta_0 H_n(g)}`$ at one $\beta_0$ with a shift
+   $\kappa$ per site. On 10, 12, 14 sites the weight of the missed levels is bounded at
    $\beta' = 2, 3, 4$ from the traces of the shorter rings, and then raised to the power $\beta_0/\beta'$.
 2. **Caps.** Polynomial filters bound the shifted transfer eigenvalues in the three symmetry sectors by
-   1.00107319 ($I$), 0.77624226 ($O$), and 0.91225501 ($N$).
-3. **Lift.** Powers of these caps bound the traces at length $k = 42$, which are lifted from $\beta_0 = 14$ to
-   $\beta = 28$.
+   $v_I, v_O, v_N$.
+3. **Lift.** Powers of these caps bound the traces at length $k = n_0/2$, which are lifted from $\beta_0$ to
+   $\beta$.
 4. **Trial state.** A matrix-product state of bond dimension 40 proves
-   $E_0(H_{168}) < -168\,\kappa$.
+   $E_0(H_{2n_0}) < -2 n_0 \kappa$.
 
-The result, rounded up, is:
+| $\theta$ | $\kappa$ | $\beta_0$ | $v_I$ | $v_O$ | $v_N$ | $k$ |
+|---|---:|---:|---:|---:|---:|---:|
+| $0$ | 1.401483 | 29/2 | 1.00030956 | 0.70425524 | 0.86509060 | 28 |
+| $-1/20$ | 1.519173 | 15 | 1.00052496 | 0.74775062 | 0.89326483 | 42 |
+| $-1/10$ | 1.634876 | 14 | 1.00107319 | 0.77624226 | 0.91225501 | 42 |
+
+The results, with the defects rounded up, are:
 
 | $\theta$ | $n_0$ | $\beta$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound | rational chain |
 |---|---:|---:|---:|---:|---:|---:|
+| $0$ | 56 | 667/32 | 0.008382363290 | 0.016132176178 | 0.150148 | 0.149996 |
+| $-1/20$ | 84 | 30 | 0.008484995187 | 0.016777951754 | 0.103210 | 0.103104 |
 | $-1/10$ | 84 | 28 | 0.047310140947 | 0.073643753913 | 0.049541 | 0.049485 |
 
 The interval bound is `certified_gap_bound`, the rational chain is `rational_gap_chain`. Both hold for every
-even $L \ge 84$.
+even $L \ge n_0$. The column $\beta$ is the inverse temperature of the seed, $\beta_0$ in the first table.
 
-Rings of at most 12 sites admit no seed in our scan. Two more sites make the difference, because the cap
-of the $I$ sector must exceed 1 only slightly.
+At $\theta = -1/10$, rings of at most 12 sites admit no seed in our scan. Two more
+sites make the difference, because the cap of the $I$ sector must exceed 1 only slightly.
 
 ## Reproduce
 
@@ -79,10 +90,10 @@ julia --project=code/julia code/models/blbq_lifted_seed/test/runtests.jl
 julia --project=code/julia code/models/blbq_lifted_seed/certify.jl
 ```
 
-Measured on a shared two-core aarch64 machine: `check.jl` 2 min 13 s, `julia -t 2 check.jl --full` 20 min
-37 s, the tests 6 min 36 s, and `certify.jl` from the stored levels 3 min. Most of this is waiting for the
-processor; the processor times are 38 s, 7 min 37 s, 58 s, and 44 s. Computing the levels for a new
-point takes about 10 minutes.
+Measured on a shared two-core aarch64 machine: `certify.jl` from the stored levels 4 min 55 s and `check.jl`
+2 min 29 s for the three points; `julia -t 2 check.jl --full theta_m1_20` 15 min 33 s for one point; the tests
+58 s. Much of this is waiting for the processor; the processor times are 67 s, 55 s, 7 min 50 s, and 50 s.
+`check.jl` accepts the names of points, for example `check.jl --full theta_0`.
 
 ## What is rigorous
 
@@ -95,9 +106,12 @@ point takes about 10 minutes.
   `CertifiedGaps.VerifiedSpectra`: round to nearest, gradual underflow, and the bound $\gamma_n$ for sums and dot
   products in any order.
 - **Proved in Lean 4:** the implication from the trace table and the trial state to the two purities
-  (`CertifiedGaps.LiftedSeed.purities`) and the doubling argument. No Lean theorem instantiates
-  them for this model; the trace table, the tail bound of `METHOD.md`, Section 3, and the gap bound rest
-  on this directory.
+  (`CertifiedGaps.LiftedSeed.purities`) and the doubling argument. The records
+  `Leaderboard.Records.SpinOneHeisenberg.partial_spectra`,
+  `Leaderboard.Records.BilinearBiquadratic.theta_m1_20`, and
+  `Leaderboard.Records.BilinearBiquadratic.theta_m1_10` prove the gap from the two seed inequalities,
+  which they take as hypotheses. The sector decomposition of the traces, the trace table and the tail
+  bound (`METHOD.md`, Sections 1 to 3) are not formalized for these points.
 - **Not trusted:** the Lanczos vectors, the trial tensor, and the search for the seed parameters
   (`scripts/`). Their output enters only as data that the checker verifies.
 
@@ -114,7 +128,7 @@ The stored table is widened by $10^{-7}$, so that a replay with another BLAS lib
 | `src/TrialEnergy.jl` | upper bound on the energy of the matrix-product state |
 | `src/LiftedSeed.jl` | the two defects from the trace table |
 | `scripts/trial_state.jl`, `scripts/scan_seed.jl` | floating-point searches for the trial tensor and the seed |
-| `test/runtests.jl` | unit tests and perturbed certificates |
-| `results/certificate_theta_m1_10.json` | certificate |
-| `results/levels_theta_m1_10_n*_g*.json.gz` | enclosed levels per ring and twist ($g = 1, 2, 3$ for $1, P, C$) |
-| `results/trial_theta_m1_10.json` | trial tensor, integers in units of $2^{-30}$ |
+| `test/runtests.jl` | unit tests, perturbed certificates, and a comparison with the exact traces of `code/models/spin1` |
+| `results/certificate_<id>.json` | certificates; `<id>` is `theta_0`, `theta_m1_20`, or `theta_m1_10` |
+| `results/levels_<id>_n*_g*.json.gz` | enclosed levels per ring and twist ($g = 1, 2, 3$ for $1, P, C$) |
+| `results/trial_<id>.json` | trial tensor, integers in units of $2^{-30}$ |
