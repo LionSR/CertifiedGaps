@@ -97,7 +97,7 @@ meaningful ones:
 | `check.jl`, both points | 117 s | 8 min 30 s |
 | `check.jl --full Jperp_2` | 462 s | 31 min |
 | `julia -t 2 check.jl --full Jperp_1` | 1652 s | 1 h 18 min |
-| `test/runtests.jl` | 204 s | 17 min 31 s |
+| `test/runtests.jl` | 197 s | 17 min 32 s |
 
 Most of the time of `certify.jl` and `check.jl` is the trial energy on 96 rungs, which multiplies
 $4096 \times 4096$ matrices and needs 2.7 GB of memory; the full replay at $J_\perp = 1$ needs 3.3 GB.

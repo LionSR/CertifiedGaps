@@ -155,6 +155,12 @@ end
     εs, εt = B.parse_rational.((cert["seed"]["eps_s"], cert["seed"]["eps_t"]))
     S = B.decode_seed(cert["lifted_seed"], εs, εt)
     @test isempty(LiftedSeed.check_seed(table, S))
+    # Consequence of the sector decomposition at the certified parameters: the stored sector
+    # moments S_n = Σ λⁿ (λ ≥ 0, even n) are positive and log-convex in n, S_n S_{n+4} ≥ S_{n+2}².
+    ns = sort!(collect(keys(table)))
+    @test all(table[n][s][1] > 0 for n in ns, s in 1:3)
+    @test all(table[ns[i]][s][2] * table[ns[i+2]][s][2] >= table[ns[i+1]][s][1]^2
+              for i in 1:(length(ns)-2), s in 1:3)
     worse = (εs = εs - 1 // 1000, εt = εt - 1 // 1000, D = S.D * 99 // 100, Rq = S.Rq * 9 // 10,
         cap = (S.cap[1] - 1 // 1000, S.cap[2], S.cap[3]), τ = S.τ * 99 // 100)
     for key in keys(worse)
