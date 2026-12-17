@@ -97,9 +97,9 @@ usemathjax: true
     {%- unless gcs contains ys %}{% assign gc = gc | append: y | append: "|" %}{% endunless -%}
   {%- endfor -%}
   {%- assign gr = gr | split: "|" -%}{%- assign gc = gc | split: "|" %}
-<p>The table gives the certified gap bound for each ${{ f.grid.rows }}$ (rows) and
-  ${{ f.grid.cols }}$ (columns), for all even $L \ge {{ rows[0].lengths.L0 }}$. Lean 4 proves all
-  points. At the starred point, Lean 4 also checks the seed.</p>
+<p>The grid gives the certified gap bound at each parameter pair. The point table below
+  lists the minimum length and any Lean 4 bound for each entry. A star marks a bound whose seed
+  Lean 4 also checks.</p>
 <div class="table-wrap"><table class="grid">
   <thead><tr><th>${{ f.grid.rows }} \backslash {{ f.grid.cols }}$</th>{% for y in gc %}<th class="num">${{ y }}$</th>{% endfor %}</tr></thead>
   <tbody>
