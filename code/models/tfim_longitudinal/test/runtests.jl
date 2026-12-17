@@ -2,8 +2,12 @@
 # checks of all 30 certificates, tamper detection, one full replay and the seed table.
 using Test, LinearAlgebra
 include(joinpath(@__DIR__, "..", "src", "LongitudinalCertificate.jl"))
-using .LongitudinalCertificate, CertifiedGaps, CertifiedGaps.Results, CertifiedGaps.RingModels
+include(joinpath(@__DIR__, "..", "src", "RitzSeeds.jl"))
+using .LongitudinalCertificate, .RitzSeeds, CertifiedGaps, CertifiedGaps.Results
+using CertifiedGaps.RingModels, CertifiedGaps.GapCertificates
 using CertifiedGaps.VerifiedSpectra: verified_ring_spectrum, log_partition_enclosure
+using CertifiedGaps.RitzBounds: PartialBlock, read_partial_spectrum
+using CertifiedGaps.ExactArithmetic: RationalBig, parse_rational
 using CertifiedGaps.ExactDiagonalization: Chain, ring_bonds, spectrum
 using CertifiedGaps.Models: tfim_logZ
 using IntervalArithmetic: in_interval
@@ -86,4 +90,36 @@ end
     @test C.check_seed_table()
     @test length(read_result(joinpath(C.ROOT, "results", "seeds.json"))["points"]) == 30
     @test length(lean) == 30
+end
+
+@testset "Coupled n0 = 10 Ritz seeds and finite bridge" begin
+    # Verify exact frame, reflection, and RP at new smaller-h points.
+    for p in RITZ_POINTS
+        m = C.longitudinal(p.g, p.h)
+        @test is_frame_change(RingModel(2, -kron(PZ, PZ), -p.g * PX - p.h * PZ), m, I(2))
+        @test verify_rp(m, C.rp(m))
+    end
+    # Check the E8-line new point (1, 3/100) and unbridged (1/4, 1/40).
+    for (g, h, expected_bridge) in ((1 // 1, 3 // 100, [6, 8]), (1 // 4, 1 // 40, Int[]))
+        p = only(filter(q -> (q.g, q.h) == (g, h), RITZ_POINTS))
+        path = ritz_certificate_path(g, h)
+        cert = read_result(path)
+        @test cert["seed"]["route"] == "coupled"
+        @test cert["partial_spectrum"]["sha256"] == sha256_file(partial_spectrum_path(g, h))
+        large = read_partial_spectrum(partial_spectrum_path(g, h))
+        @test length(large) == 11
+        small = verified_ring_spectrum(C.longitudinal(g, h), p.n0)
+        rechecked = check_point(path, C.longitudinal(g, h); n0 = p.n0, β0 = p.β0,
+            params = Dict("g" => g, "h" => h), model_dir = C.ROOT, sources = C.SOURCES,
+            rp = C.rp(C.longitudinal(g, h)), spectra = Dict(p.n0 => small, 2p.n0 => large))
+        @test rechecked["interval_bound_decimal"] == cert["interval_bound_decimal"]
+        bridge = finite_bridge(g, h, p.L0)
+        @test [b["L"] for b in bridge] == expected_bridge
+        bound = RationalBig(cert["interval_bound_decimal"])
+        @test all(parse_rational(b["gap_lower"]) >= bound for b in bridge)
+        # Tampering: raising the partial-spectrum upper bounds must fail.
+        weaker = [PartialBlock(b.upper .+ 1e-4, b.multiplicity, b.label) for b in large]
+        @test_throws ErrorException check_certificate(cert;
+            spectra = Dict(p.n0 => small, 2p.n0 => weaker))
+    end
 end

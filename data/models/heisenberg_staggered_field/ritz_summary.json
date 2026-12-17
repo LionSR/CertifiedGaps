@@ -1,0 +1,65 @@
+{
+    "points": [
+        {
+            "beta0": "7//1",
+            "eps_t": "615031551//12500000000000",
+            "eps_s": "7377120679//1000000000000000",
+            "gap_lower_bound": "65061159//50000000",
+            "interval_bound_decimal": 1.302128241584084,
+            "gap_lower_bound_decimal": 1.30122318,
+            "h": "1",
+            "n0": 12
+        },
+        {
+            "beta0": "57//8",
+            "eps_t": "298836162271//1000000000000000",
+            "eps_s": "48564810529//1000000000000000",
+            "gap_lower_bound": "1024583597//1000000000",
+            "interval_bound_decimal": 1.0254727757915156,
+            "gap_lower_bound_decimal": 1.024583597,
+            "h": "3//4",
+            "n0": 12
+        },
+        {
+            "beta0": "29//4",
+            "eps_t": "20076854567//7812500000000",
+            "eps_s": "481093429673//1000000000000000",
+            "gap_lower_bound": "708438573//1000000000",
+            "interval_bound_decimal": 0.7093124217050079,
+            "gap_lower_bound_decimal": 0.708438573,
+            "h": "1//2",
+            "n0": 12
+        },
+        {
+            "beta0": "15//2",
+            "eps_t": "11223185230053//1000000000000000",
+            "eps_s": "2621182612051//1000000000000000",
+            "gap_lower_bound": "96866943//200000000",
+            "interval_bound_decimal": 0.48475707579436467,
+            "gap_lower_bound_decimal": 0.484334715,
+            "h": "7//20",
+            "n0": 12
+        },
+        {
+            "beta0": "63//8",
+            "eps_t": "8752530618153//250000000000000",
+            "eps_s": "502606944401//50000000000000",
+            "gap_lower_bound": "307964149//1000000000",
+            "interval_bound_decimal": 0.30836639768799046,
+            "gap_lower_bound_decimal": 0.307964149,
+            "h": "1//4",
+            "n0": 12
+        },
+        {
+            "beta0": "9//1",
+            "eps_t": "26655962368533//200000000000000",
+            "eps_s": "52223012975661//1000000000000000",
+            "gap_lower_bound": "79317147//1000000000",
+            "interval_bound_decimal": 0.07940513957053344,
+            "gap_lower_bound_decimal": 0.079317147,
+            "h": "3//20",
+            "n0": 12
+        }
+    ],
+    "description": "Coupled n0 = 12 seeds and gap bounds of results/certificate_<h>_n12.json; every even L >= 8 sites via verified L = 8, 10 finite bridge"
+}

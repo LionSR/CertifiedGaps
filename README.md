@@ -27,10 +27,10 @@ See the [website](https://sirui-lu.com/CertifiedGaps/) and
 ## Paper
 
 **Bridging Gaps with Tensor Networks: From the Haldane Gap and Beyond**, Sirui Lu (2026).
+[arXiv:2611.11049](https://arxiv.org/abs/2611.11049) ·
 [PDF](paper/certified-gap.pdf) · [LaTeX source](paper/certified-gap.tex) ·
-[PDF on the website](https://sirui-lu.com/CertifiedGaps/notes/certified-gap.pdf). The arXiv link
-goes here once the listing appears. [`paper/README.md`](paper/README.md) has the build command
-and the earlier companion notes.
+[PDF on the website](https://sirui-lu.com/CertifiedGaps/notes/certified-gap.pdf).
+[`paper/README.md`](paper/README.md) has the build command and the earlier companion notes.
 
 ### Talk to this paper
 
@@ -48,16 +48,21 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 |---|---:|---|---|---|
 | Spin-1 Heisenberg chain | 3 | $0.0729$ | even $L \ge 36$ | [`code/models/spin1`](code/models/spin1/) |
 | Spin-1 Heisenberg open chain | 1 | $0.0058$, at $h = 3/5$ | odd $n \ge 1921$ | [`code/lean/.../OpenChain.lean`](code/lean/CertifiedGaps/Heisenberg/OpenChain.lean) |
-| Transverse- and longitudinal-field Ising chain | 30 | $4.5202$, at $g = 3/4, h = 1$ | even $L \ge 6$ | [`code/models/tfim_longitudinal`](code/models/tfim_longitudinal/) |
+| Transverse- and longitudinal-field Ising chain | 36 | $4.5202$, at $g = 3/4, h = 1$ | even $L \ge 6$ | [`code/models/tfim_longitudinal`](code/models/tfim_longitudinal/) |
 | Transverse-field Ising chain (free fermions, $h = 0$) | 3 | $1.9189$, at $g = 2$ | even $L \ge 128$ (at $g = 2$) | [`code/models/tfim_free_fermions`](code/models/tfim_free_fermions/) |
 | XY chain in a field ($J_x J_y < 0$, free fermions) | 3 | $1.8649$, at $J_x = -1, J_y = 1, h = 1$ | even $L \ge 128$ | [`code/models/xy_field`](code/models/xy_field/) |
 | Cluster chain in a transverse field (free fermions) | 1 | $0.9515$, at $g = 1/2$ | even $L \ge 128$ cells | [`code/models/cluster_chain`](code/models/cluster_chain/) |
-| Spin-½ Heisenberg chain in a staggered field | 5 | $1.1489$, at $h = 1$ | even $L \ge 8$ | [`code/models/heisenberg_staggered_field`](code/models/heisenberg_staggered_field/) |
+| Spin-½ Heisenberg chain in a staggered field | 6 | $1.3021$, at $h = 1$ | even $L \ge 8$ | [`code/models/heisenberg_staggered_field`](code/models/heisenberg_staggered_field/) |
 | Spin-½ dimerized Heisenberg chain | 4 | $0.6572$, at $\delta = 1/2$ | even $L \ge 4$ | [`code/models/dimerized_heisenberg`](code/models/dimerized_heisenberg/) |
-| Spin-1 dimerized Heisenberg chain | 2 | $0.5288$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/) |
+| Spin-1 dimerized Heisenberg chain | 3 | $0.7474$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/) |
+| Dimerized $\mathrm{SU}(3)$ (purely biquadratic spin-1) chain | 7 | $2.4196$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/su3_dimerized`](code/models/su3_dimerized/) |
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
-| Two-leg spin-½ Heisenberg ladder | 5 | $1.1024$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
+| Two-leg spin-½ Heisenberg ladder | 7 | $1.4601$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
+| Quantum Ashkin–Teller chain (incl. 4-state Potts) | 10 | $4.2599$, at $\lambda = 1, g = 3$ | even $L \ge 2$ | [`code/models/ashkin_teller`](code/models/ashkin_teller/) |
+| 3-state quantum Potts chain | 6 | $5.9678$, at $g = 4$ | even $L \ge 2$ | [`code/models/potts3`](code/models/potts3/) |
+| Spin-1 quantum Blume–Capel chain | 12 | $1.3127$, at $D = 3/2, g = 2$ | even $L \ge 4$ | [`code/models/blume_capel`](code/models/blume_capel/) |
+| $\mathbb{Z}_6$ quantum clock chain | 6 | $4.4534$, at $g = 12$ | even $L \ge 2$ | [`code/models/clock6`](code/models/clock6/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
@@ -77,8 +82,12 @@ chain](code/models/blbq_haldane/) and [honeycomb AKLT](code/models/aklt/).
 
 The folders follow the
 [Agentic Publication Protocol](https://github.com/LionSR/AgenticPublicationProtocol/blob/main/PROTOCOL.md)
-layout. [`AGENTS.md`](AGENTS.md) has the APP frontmatter and the paper-agent sections. There is no
-validated release yet; a tagged release with an `APP_PUBLICATION.json` manifest will follow.
+(v1.1.0) layout. [`AGENTS.md`](AGENTS.md) holds the APP frontmatter and paper-agent instructions,
+[`code/figure-reproduction/README.md`](code/figure-reproduction/README.md) maps every table and
+diagram in the paper to its verification commands, and release `v1.0.1` includes the validation
+report ([`supplementary/validation-report.md`](supplementary/validation-report.md)), paper-agent
+smoke test ([`supplementary/paper-agent-test.md`](supplementary/paper-agent-test.md)), and an
+`APP_PUBLICATION.json` GitHub Release asset.
 
 | Directory | Content |
 |---|---|
@@ -127,10 +136,13 @@ julia --project=code/tools/leaderboard code/tools/leaderboard/check_records.jl \
 
 ```bibtex
 @article{Lu2026BridgingGaps,
-  title  = {Bridging Gaps with Tensor Networks: From the {Haldane} Gap and Beyond},
-  author = {Lu, Sirui},
-  year   = {2026},
-  note   = {Companion repository: \url{https://github.com/LionSR/CertifiedGaps}}
+  title         = {Bridging Gaps with Tensor Networks: From the {Haldane} Gap and Beyond},
+  author        = {Lu, Sirui},
+  year          = {2026},
+  eprint        = {2611.11049},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  note          = {Companion repository: \url{https://github.com/LionSR/CertifiedGaps}}
 }
 ```
 

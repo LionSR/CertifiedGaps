@@ -11,12 +11,15 @@ coupling `J`, one rung per cell), built on the shared core pipeline of `Certifie
 - `suite.jl`: per coupling, core verified spectra and seed defects on the (n₀, β₀) grid, a core
   certificate (`certify_point`) at the best seed, core all-β exclusions (`Exclusions`), and the
   model-specific grid classification, coupling continuation, `produce` and `check`.
+- `RitzSeeds.jl`: coupled seeds at n₀ = 6 rungs from complete 12-spin verified spectra and
+  rigorous 24-spin Rayleigh–Ritz lower bounds (`CertifiedGaps.RitzBounds`), plus the 4-rung
+  verified gap bridge covering every even L ≥ 4 rungs.
 """
 module HeisenbergLadder
 
-using CertifiedGaps, LinearAlgebra, JSON3, IntervalArithmetic
+using CertifiedGaps, LinearAlgebra, JSON3, IntervalArithmetic, KrylovKit
 using CertifiedGaps.Results, CertifiedGaps.RingModels, CertifiedGaps.VerifiedSpectra
-using CertifiedGaps.GapCertificates, CertifiedGaps.Exclusions
+using CertifiedGaps.GapCertificates, CertifiedGaps.Exclusions, CertifiedGaps.RitzBounds
 using CertifiedGaps.ExactArithmetic: round_up, round_down
 using CertifiedGaps.Spins: exact_spin_half
 
@@ -32,5 +35,6 @@ __init__() = BLAS.set_num_threads(1)
 
 include("model.jl")
 include("suite.jl")
+include("RitzSeeds.jl")
 
 end
