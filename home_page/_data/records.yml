@@ -208,6 +208,34 @@ families:
     gap_source: '8-spin torus, exact diagonalization (not a bulk value)'
 
 # Open problems shown on the leaderboard.
+  - key: xxz-staggered-field
+    name: 'Spin-1/2 XXZ chain in a staggered field'
+    hamiltonian: >-
+      $H_L = \sum_j (S_j^x S_{j+1}^x + S_j^y S_{j+1}^y + \Delta S_j^z S_{j+1}^z) - h \sum_j
+      (-1)^j S_j^z$
+    slug: xxz_staggered_field
+    cells: 'sites'
+    gap_source: '16-site ring, exact diagonalization'
+    grid: {rows: Delta, cols: h}
+  - key: heisenberg-ladder-staggered-field
+    name: 'Two-leg spin-1/2 Heisenberg ladder in a staggered field'
+    hamiltonian: >-
+      $H_L = \sum_j \sum_{a=1,2} \boldsymbol{S}_{a,j} \cdot \boldsymbol{S}_{a,j+1} + J_\perp \sum_j
+      \boldsymbol{S}_{1,j} \cdot \boldsymbol{S}_{2,j} + h \sum_j (-1)^j (S_{1,j}^z - S_{2,j}^z)$
+    slug: heisenberg_ladder_staggered_field
+    cells: 'rungs ($N = 2L$ spins)'
+    gap_source: '8-rung ring, sparse Rayleigh–Ritz'
+    grid: {rows: Jperp, cols: h}
+  - key: two-leg-potts3
+    name: 'Two-leg 3-state quantum Potts ladder'
+    hamiltonian: >-
+      $H_L = -\sum_j \sum_{m=1,2} (Z_{j,m} Z_{j+1,m}^\dagger + \text{h.c.}) - \sum_j
+      (Z_{j,1} Z_{j,2}^\dagger + \text{h.c.}) - g \sum_j (X_{j,1} + X_{j,1}^\dagger + X_{j,2}
+      + X_{j,2}^\dagger)$
+    slug: two_leg_potts3
+    cells: 'rungs ($N = 2L$ sites)'
+    gap_source: '6-rung ring, Lanczos Rayleigh–Ritz'
+
 challenges:
   - id: open-chain-boundary-field
     family: spin1-open
@@ -2694,6 +2722,417 @@ records:
     certificate: data/models/spin1_ladder/certificate_Jp9_1_n4.json
     check: code/models/spin1_ladder/check.jl
     date: "2026-12-06"
+    pr: null
+    contributors: ['lm1909']
+  # ---------------------------------------------------------------- xxz-staggered-field
+  - id: xxz-staggered-D-1-2-h-1
+    family: xxz-staggered-field
+    parameter: '$\Delta = 1/2,\ h = 1$'
+    params: {Delta: "1/2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "7470153289575495/9007199254740992", decimal: "0.829353"}
+    seed: {n0: 8, beta0: "49/8", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "1.4281"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D1_2_h1_1.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-staggered-D-1-2-h-1-2
+    family: xxz-staggered-field
+    parameter: '$\Delta = 1/2,\ h = 1/2$'
+    params: {Delta: "1/2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "1511916932730195/4503599627370496", decimal: "0.335712"}
+    seed: {n0: 8, beta0: "55/8", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "0.8451"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D1_2_h1_2.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-staggered-D-2-h-1
+    family: xxz-staggered-field
+    parameter: '$\Delta = 2,\ h = 1$'
+    params: {Delta: "2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "8293980782248699/4503599627370496", decimal: "1.841633"}
+    seed: {n0: 8, beta0: "4", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "2.7983"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D2_1_h1_1.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-staggered-D-2-h-1-2
+    family: xxz-staggered-field
+    parameter: '$\Delta = 2,\ h = 1/2$'
+    params: {Delta: "2", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "5404325905094865/4503599627370496", decimal: "1.200001"}
+    seed: {n0: 8, beta0: "33/8", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "2.0875"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D2_1_h1_2.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-staggered-D-2-h-1-4
+    family: xxz-staggered-field
+    parameter: '$\Delta = 2,\ h = 1/4$'
+    params: {Delta: "2", h: "1/4"}
+    lengths: {L0: 4}
+    bound: {value: "3181162344433509/4503599627370496", decimal: "0.706359"}
+    seed: {n0: 8, beta0: "35/8", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "1.5850"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D2_1_h1_4.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-staggered-D-2-h-1-8
+    family: xxz-staggered-field
+    parameter: '$\Delta = 2,\ h = 1/8$'
+    params: {Delta: "2", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "4995200347864647/18014398509481984", decimal: "0.277289"}
+    seed: {n0: 8, beta0: "5", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "1.2240"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D2_1_h1_8.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-staggered-D-3-h-1-2
+    family: xxz-staggered-field
+    parameter: '$\Delta = 3,\ h = 1/2$'
+    params: {Delta: "3", h: "1/2"}
+    lengths: {L0: 4}
+    bound: {value: "4213293163850787/2251799813685248", decimal: "1.871078"}
+    seed: {n0: 8, beta0: "27/8", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "3.0061"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D3_1_h1_2.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  - id: xxz-staggered-D-3-h-1-8
+    family: xxz-staggered-field
+    parameter: '$\Delta = 3,\ h = 1/8$'
+    params: {Delta: "3", h: "1/8"}
+    lengths: {L0: 4}
+    bound: {value: "2258339326033409/4503599627370496", decimal: "0.501452"}
+    seed: {n0: 8, beta0: "39/8", text: 'Complete verified 8- and 16-site spectra with two-site U(1) blocking, plus verified 4- and 6-site gaps'}
+    numerical_gap: "1.7636"
+    tier: certified
+    method: 'verified spectra ($n_0 = 8$)'
+    certificate: data/models/xxz_staggered_field/certificate_D3_1_h1_8.json
+    check: code/models/xxz_staggered_field/check.jl
+    date: "2026-12-02"
+    pr: null
+    contributors: ['lm1909']
+  # ---------------------------------------------------------------- heisenberg-ladder-staggered-field
+  - id: heisenberg-ladder-staggered-Jperp-1-2-h-3
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1/2,\ h = 3$'
+    params: {Jperp: "1/2", h: "3"}
+    lengths: {L0: 4}
+    bound: {value: "7224819549419825/4503599627370496", decimal: "1.604232"}
+    seed: {n0: 4, beta0: "2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.1619"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_2_h_3, r: "154623/6250", beta: "2", decimal: "1.604204"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_2_h3_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-2-h-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1/2,\ h = 2$'
+    params: {Jperp: "1/2", h: "2"}
+    lengths: {L0: 4}
+    bound: {value: "8165377302590133/9007199254740992", decimal: "0.906538"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.1156"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_2_h_2, r: "768797/100000", beta: "9/4", decimal: "0.906514"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_2_h2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-2-h-3-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1/2,\ h = 3/2$'
+    params: {Jperp: "1/2", h: "3/2"}
+    lengths: {L0: 4}
+    bound: {value: "580730313642221/1125899906842624", decimal: "0.515792"}
+    seed: {n0: 4, beta0: "5/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.5717"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_2_h_3_2, r: "453837/125000", beta: "5/2", decimal: "0.515769"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_2_h3_2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-3
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 3$'
+    params: {Jperp: "1", h: "3"}
+    lengths: {L0: 4}
+    bound: {value: "2004821462163107/1125899906842624", decimal: "1.780639"}
+    seed: {n0: 4, beta0: "7/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.3594"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_3, r: "4511477/200000", beta: "7/4", decimal: "1.780607"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h3_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 2$'
+    params: {Jperp: "1", h: "2"}
+    lengths: {L0: 4}
+    bound: {value: "2374323826045283/2251799813685248", decimal: "1.054411"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.2931"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_2, r: "1340347/125000", beta: "9/4", decimal: "1.054386"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-3-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 3/2$'
+    params: {Jperp: "1", h: "3/2"}
+    lengths: {L0: 4}
+    bound: {value: "3032837057112397/4503599627370496", decimal: "0.673425"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.7339"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_3_2, r: "2275053/500000", beta: "9/4", decimal: "0.673400"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h3_2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-1-h-1
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 1,\ h = 1$'
+    params: {Jperp: "1", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "7088004653891485/36028797018963968", decimal: "0.196731"}
+    seed: {n0: 4, beta0: "11/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.1359"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_1_h_1, r: "17176481/10000000", beta: "11/4", decimal: "0.196711"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J1_h1_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-3
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 3$'
+    params: {Jperp: "2", h: "3"}
+    lengths: {L0: 4}
+    bound: {value: "2373103484199135/1125899906842624", decimal: "2.107739"}
+    seed: {n0: 4, beta0: "7/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "4.7967"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_3, r: "2499021/62500", beta: "7/4", decimal: "2.107707"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h3_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 2$'
+    params: {Jperp: "2", h: "2"}
+    lengths: {L0: 4}
+    bound: {value: "6161676986084025/4503599627370496", decimal: "1.368167"}
+    seed: {n0: 4, beta0: "2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.7065"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_2, r: "7714727/500000", beta: "2", decimal: "1.368139"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-3-2
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 3/2$'
+    params: {Jperp: "2", h: "3/2"}
+    lengths: {L0: 4}
+    bound: {value: "8746948483953645/9007199254740992", decimal: "0.971106"}
+    seed: {n0: 4, beta0: "2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "3.1317"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_3_2, r: "34868877/5000000", beta: "2", decimal: "0.971078"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h3_2_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-1
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 1$'
+    params: {Jperp: "2", h: "1"}
+    lengths: {L0: 4}
+    bound: {value: "4619522186680141/9007199254740992", decimal: "0.512869"}
+    seed: {n0: 4, beta0: "9/4", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.5194"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_1, r: "6341077/2000000", beta: "9/4", decimal: "0.512845"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h1_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: heisenberg-ladder-staggered-Jperp-2-h-3-4
+    family: heisenberg-ladder-staggered-field
+    parameter: '$J_\perp = 2,\ h = 3/4$'
+    params: {Jperp: "2", h: "3/4"}
+    lengths: {L0: 4}
+    bound: {value: "238682741560589/1125899906842624", decimal: "0.211992"}
+    seed: {n0: 4, beta0: "5/2", text: 'Coupled half-length seed: complete 4-rung spectrum and 8-rung Ritz bounds'}
+    numerical_gap: "2.1917"
+    tier: certified
+    method: 'coupled half-length seed, Ritz bounds'
+    lean: {name: Leaderboard.Records.HeisenbergLadderStaggeredField.Jperp_2_h_3_4, r: "16988067/10000000", beta: "5/2", decimal: "0.211970"}
+    certificate: data/models/heisenberg_ladder_staggered_field/certificate_J2_h3_4_n4.json
+    check: code/models/heisenberg_ladder_staggered_field/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  # ---------------------------------------------------------------- two-leg-potts3
+  - id: two-leg-potts3-g-8
+    family: two-leg-potts3
+    parameter: '$g = 8$'
+    params: {g: "8"}
+    lengths: {L0: 4}
+    bound: {value: "1981840862202193/281474976710656", decimal: "7.040913"}
+    seed: {n0: 3, beta0: "5/16", text: 'Coupled odd seed: complete 3-rung spectrum and 6-rung Ritz bounds'}
+    numerical_gap: "20.7468"
+    tier: certified
+    method: 'coupled odd-seed Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegPotts3.g_8, r: "90270841/10000000", beta: "5/16", decimal: "7.040734"}
+    certificate: data/models/two_leg_potts3/certificate_g8_n3.json
+    check: code/models/two_leg_potts3/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-potts3-g-7
+    family: two-leg-potts3
+    parameter: '$g = 7$'
+    params: {g: "7"}
+    lengths: {L0: 4}
+    bound: {value: "6439927695561275/1125899906842624", decimal: "5.719804"}
+    seed: {n0: 3, beta0: "3/8", text: 'Coupled odd seed: complete 3-rung spectrum and 6-rung Ritz bounds'}
+    numerical_gap: "17.7086"
+    tier: certified
+    method: 'coupled odd-seed Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegPotts3.g_7, r: "4270469/500000", beta: "3/8", decimal: "5.719655"}
+    certificate: data/models/two_leg_potts3/certificate_g7_n3.json
+    check: code/models/two_leg_potts3/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-potts3-g-6
+    family: two-leg-potts3
+    parameter: '$g = 6$'
+    params: {g: "6"}
+    lengths: {L0: 4}
+    bound: {value: "4566595162809401/1125899906842624", decimal: "4.055951"}
+    seed: {n0: 3, beta0: "7/16", text: 'Coupled odd seed: complete 3-rung spectrum and 6-rung Ritz bounds'}
+    numerical_gap: "14.6562"
+    tier: certified
+    method: 'coupled odd-seed Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegPotts3.g_6, r: "29484379/5000000", beta: "7/16", decimal: "4.055823"}
+    certificate: data/models/two_leg_potts3/certificate_g6_n3.json
+    check: code/models/two_leg_potts3/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-potts3-g-5
+    family: two-leg-potts3
+    parameter: '$g = 5$'
+    params: {g: "5"}
+    lengths: {L0: 4}
+    bound: {value: "2568609723531577/1125899906842624", decimal: "2.281383"}
+    seed: {n0: 3, beta0: "9/16", text: 'Coupled odd seed: complete 3-rung spectrum and 6-rung Ritz bounds'}
+    numerical_gap: "11.5794"
+    tier: certified
+    method: 'coupled odd-seed Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegPotts3.g_5, r: "36082481/10000000", beta: "9/16", decimal: "2.281284"}
+    certificate: data/models/two_leg_potts3/certificate_g5_n3.json
+    check: code/models/two_leg_potts3/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-potts3-g-9-2
+    family: two-leg-potts3
+    parameter: '$g = 9/2$'
+    params: {g: "9/2"}
+    lengths: {L0: 4}
+    bound: {value: "6151426440071449/4503599627370496", decimal: "1.365891"}
+    seed: {n0: 3, beta0: "5/8", text: 'Coupled odd seed: complete 3-rung spectrum and 6-rung Ritz bounds'}
+    numerical_gap: "10.0254"
+    tier: certified
+    method: 'coupled odd-seed Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegPotts3.g_9_2, r: "23481457/10000000", beta: "5/8", decimal: "1.365801"}
+    certificate: data/models/two_leg_potts3/certificate_g9_2_n3.json
+    check: code/models/two_leg_potts3/check.jl
+    date: "2026-12-12"
+    pr: null
+    contributors: ['lm1909']
+  - id: two-leg-potts3-g-17-4
+    family: two-leg-potts3
+    parameter: '$g = 17/4$'
+    params: {g: "17/4"}
+    lengths: {L0: 4}
+    bound: {value: "3854479814599251/4503599627370496", decimal: "0.855866"}
+    seed: {n0: 3, beta0: "5/8", text: 'Coupled odd seed: complete 3-rung spectrum and 6-rung Ritz bounds'}
+    numerical_gap: "9.2424"
+    tier: certified
+    method: 'coupled odd-seed Ritz bounds'
+    lean: {name: Leaderboard.Records.TwoLegPotts3.g_17_4, r: "8536051/5000000", beta: "5/8", decimal: "0.855776"}
+    certificate: data/models/two_leg_potts3/certificate_g17_4_n3.json
+    check: code/models/two_leg_potts3/check.jl
+    date: "2026-12-12"
     pr: null
     contributors: ['lm1909']
   # ---------------------------------------------------------------- open targets (estimates only)

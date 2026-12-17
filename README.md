@@ -66,6 +66,9 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | 3-state quantum Potts chain | 6 | $5.9678$, at $g = 4$ | even $L \ge 2$ | [`code/models/potts3`](code/models/potts3/) |
 | Spin-1 quantum Blume–Capel chain | 12 | $1.3127$, at $D = 3/2, g = 2$ | even $L \ge 4$ | [`code/models/blume_capel`](code/models/blume_capel/) |
 | $\mathbb{Z}_6$ quantum clock chain | 6 | $4.4534$, at $g = 12$ | even $L \ge 2$ | [`code/models/clock6`](code/models/clock6/) |
+| Spin-½ XXZ chain in a staggered field ($\Delta \ne 1$) | 8 | $1.8710$, at $\Delta = 3, h = 1/2$ | even $L \ge 4$ | [`code/models/xxz_staggered_field`](code/models/xxz_staggered_field/) |
+| Two-leg spin-½ Heisenberg ladder in a staggered field | 12 | $2.1077$, at $J_\perp = 2, h = 3$ | even $L \ge 4$ rungs | [`code/models/heisenberg_ladder_staggered_field`](code/models/heisenberg_ladder_staggered_field/) |
+| Two-leg 3-state quantum Potts ladder | 6 | $7.0409$, at $g = 8$ | even $L \ge 4$ rungs | [`code/models/two_leg_potts3`](code/models/two_leg_potts3/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
