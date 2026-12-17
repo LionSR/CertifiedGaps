@@ -15,6 +15,7 @@ certificate contents or recompute numerical results.
 | `models/spin2/` | Stored trial certificates and local numerical studies; no uniform spin-2 gap certificate |
 | `models/blbq_haldane/` | Negative-result scan summaries and diagnostic data; no gap certificate |
 | `models/blbq_lifted_seed/` | Gap certificates at $\theta = 0$ (spin-1 Heisenberg), $-1/20$ and $-1/10$, enclosed low levels of the twisted rings, and the trial tensor |
+| `models/heisenberg_ladder_lifted_seed/` | Gap certificates of the two-leg Heisenberg ladder at $J_\perp = 1$ and $2$, enclosed low levels of the twisted rings (complete for 8 rungs), and the trial tensors |
 | `models/aklt/` | Local, regenerable pilot outputs; no gap certificate and no shipped numerical dataset |
 | `references/` | External evidence and paper sources; see below |
 

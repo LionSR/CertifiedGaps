@@ -88,7 +88,7 @@ julia --project=code/julia code/models/heisenberg_ladder_lifted_seed/certify.jl
 
 Measured on a shared two-core aarch64 machine under heavy load, so the processor times are the
 meaningful ones: `certify.jl` from the stored levels 122 s (8 min 34 s wall), `check.jl` 117 s
-(8 min 30 s wall), both for the two points; XX_TESTS; XX_FULL. Most of the time of the first two is the
+(8 min 30 s wall), both for the two points; the tests 204 s (17 min 31 s wall); XX_FULL. Most of the time of the first two is the
 trial energy on 96 rungs, which multiplies $4096 \times 4096$ matrices and needs 2.7 GB of memory. The
 levels of the rings of 12 rungs (97 blocks of dimension up to $2.3 \times 10^5$) took about 70 minutes on two
 threads.
