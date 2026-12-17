@@ -25,5 +25,11 @@ import Leaderboard.Records.SpinOneLadder
 import Leaderboard.Records.SpinOneXXZLargeD
 import Leaderboard.Records.HeisenbergLadderStaggeredField
 import Leaderboard.Records.TwoLegPotts3
+import Leaderboard.Records.SpinOneStaggeredField
+import Leaderboard.Records.ThreeLegIsing
+import Leaderboard.Records.TwoLegIsingLongitudinal
+import Leaderboard.Records.SpinOneBLBQLargeD
+import Leaderboard.Records.Potts5
+import Leaderboard.Records.SpinOneXXZStaggeredField
 
 /-! # The spectral-gap leaderboard: record statements and records (see `leaderboard/README.md`) -/
