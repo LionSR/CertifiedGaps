@@ -1,16 +1,10 @@
 # Spin-2 Heisenberg chain
 
-This directory (`Spin2Gap`) investigates the periodic spin-2 antiferromagnetic Heisenberg chain with
-the thermal-MPO and variational tools of the spin-1 certificate. **No uniform spin-2 gap is
-certified.** The reflection-positivity input and the scalar bootstrap carry over unchanged, and
-exact finite variational energies are certified up to 1024 sites; the missing ingredient is a
-rigorous thermal upper bound (one certified trace or two purities) at a useful seed scale, which no
-route here has reached. [`METHOD.md`](METHOD.md) is the dated lab notebook of every experiment;
-[`IDEAS.md`](IDEAS.md) is the route memo and its audit.
+[Lean proves](../../lean/CertifiedGaps/SpinTwoHeisenberg/Gap.lean) $E_1(L)-E_0(L)>1/100$
+for every even $L\ge512$ under the [hypotheses below](#result). The energies are the two lowest
+eigenvalues of the periodic spin-2 Hamiltonian, counted with multiplicity.
 
-| parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
-|---|---|---|---|
-| $J = 1$, $S = 2$ | none; the conditional target $n_0 = 256$, $\beta_0 = 64$ needs a certified $\widehat{Z}_{256}(64) \le 1.08$ | no certificate ($0.003019921$ if that trace bound were proved) | — |
+**No gap certificate.** The stored certificates bound finite-ring ground energies.
 
 ## Model
 
@@ -21,10 +15,8 @@ site; one site per cell, so lengths $L$ count sites; no on-site term) is
 H_L = \sum_{j=1}^L \mathbf{S}_j \cdot \mathbf{S}_{j+1}, \qquad \mathbf{S}_j^2 = 6I, \qquad J = 1, \qquad \mathbf{S}_{L+1} = \mathbf{S}_1.
 ```
 
-The thermal and variational codes shift energies by a rational per-bond constant (e.g.
-$a = 238061/50000$); the shift cancels in both purities. Numerical references: gap
-$\Delta \approx 0.0892$ and correlation length $\xi \approx 49.5$ (Todo–Kato), so sharp seeds need
-rings of order $10^3$ sites.
+A constant energy shift cancels in both purities. Todo and Kato estimate a gap of
+$\Delta \approx 0.0892$ and a correlation length of $\xi \approx 49.5$ sites.
 
 ## Reflection positivity
 
@@ -36,18 +28,41 @@ carrying the spin-2 representation, with $S^\alpha = -i G_\alpha$ for real antis
 -\mathbf{S}_j \cdot \mathbf{S}_{j+1} = \sum_\alpha G_\alpha \otimes G_\alpha = \sum_\alpha G_\alpha \otimes \overline{G_\alpha}, \qquad \|G_\alpha\| = 2,
 ```
 
-with on-site term $o = 0$. `real_generators()` (= `CertifiedGaps.Spins.cartesian_generators(2)`)
-builds the $G_\alpha$ independently of the magnetic basis; `test/runtests.jl` checks the identity
-and the generator relations in `Float64` (an exact-rational RP certificate is not stored here). The
-transfer-operator argument behind the criterion is spelled out in [`METHOD.md`](METHOD.md), "Why the
-exact transfer argument extends".
+with on-site term $o = 0$. Lean verifies the
+[change of basis](../../lean/CertifiedGaps/Local/SpinTwoRotation.lean) and the
+[bond identities](../../lean/CertifiedGaps/SpinTwoHeisenberg/SzBridge.lean) exactly.
+The Julia tests check `real_generators()` and the generator relations in `Float64`. See
+[the transfer argument](METHOD.md#why-the-exact-transfer-argument-extends).
 
 ## Result
 
-- **No gap certificate.** No admissible seed has been certified or numerically located at accessible
-  sizes. DMRG at $L = 4, 8, 16$ and thermal MPOs at $n = 4$ (all floating point) show that small
-  seeds are hopeless: the necessary-condition $\beta$-window screen is empty at $n = 4$
-  ($\beta \ge 8.42$ for thermal purity, $\beta \le 0.0136$ for spatial purity).
+### Hypotheses of the projected trace theorem
+
+The [projected trace](METHOD.md#paper-v-projected-trace) $F_c$ uses an energy shift $c$
+per site. For $\kappa=4.761248$, the
+[gap theorem](../../lean/CertifiedGaps/SpinTwoHeisenberg/Gap.lean) requires three inputs.
+
+1. **Numerical bounds.** $a\ge4.76124820$, $F_\kappa(256,32)\le1.3588458$ and
+   $F_\kappa(256,72)\le1.0717603$. The intended $a$ is the limiting negative ground
+   energy per site.
+2. **[Trace representations](../../lean/CertifiedGaps/ProjectedCriterion/Criterion.lean).**
+   At each positive inverse temperature one nonnegative power sum gives $F_a$ at all
+   positive even lengths. Each grid row also has a thermal power sum. Adjacent normalized
+   log traces have nonpositive limit superior.
+3. **[Spectral weights](../../lean/CertifiedGaps/SpinTwoHeisenberg/TwistBound.lean).**
+   For every even $L\ge512$, $E_0(L)+aL\le0$. At all positive inverse temperatures
+   the trace counts the ground state and either the first excitation or six weights
+   at a common energy at most $E_1(L)+L(1-\cos(\pi/L))\sqrt{22}$.
+
+Lean proves the [shift identity](../../lean/CertifiedGaps/Seed/Limits.lean) and derives
+$F_a(256,32)\le1.36$, $F_a(256,72)\le1.068$ and a twist cost of at most $24/L$.
+The [Julia replay](METHOD.md#julia-replay) checks the finite calculations using archived
+enclosures. The ordinary trace bound at $t=64$ below belongs to a separate argument.
+
+### Ordinary trace and variational bounds
+
+- **Small rings.** At $n=4$ the floating-point estimates require $\beta\ge8.42$ for
+  thermal purity and $\beta\le0.0136$ for spatial purity. These ranges do not overlap.
 - **Certified finite variational energies** (exact integer or Arb arithmetic, tracked certificates):
   $\mathrm{SU}(2)$-structured periodic MPS trials give a trial energy per bond $< -4.7595$ at
   $D = 24$ ($N = 128, 256, 512$; `results/trial-certificate.json`), $< -4.76122$ at $D = 137$
@@ -66,6 +81,35 @@ exact transfer argument extends".
   ([`IDEAS.md`](IDEAS.md)) recommends local gates with final-trace certification next.
 
 ## Reproduce
+
+From the repository root, use Julia 1.12 and the pinned Lean toolchain. The Lean build
+and scalar regression tests run without the numerical supplement.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+lake exe cache get
+lake build CertifiedGaps.SpinTwoHeisenberg.Gap CertifiedGaps.SpinTwoHeisenberg.Seed16
+julia --project=code/julia -e 'using Pkg; Pkg.instantiate()'
+julia --project=code/julia code/models/spin2/test/paper_v.jl
+```
+
+For the archive checks, set `D` to the extracted, unmodified `Spin2Proof` directory
+containing `SHA256SUMS`. Use the same Julia environment.
+
+```sh
+D="$HOME/Downloads/GapProofs/Spin2Proof"
+P=code/models/spin2/scripts/paper_v
+julia --project=code/julia "$P/run.jl" "$D" bounds
+julia --project=code/julia code/models/spin2/test/paper_v.jl "$D"
+# Optional full numerical replay, potentially hours
+julia --project=code/julia "$P/run.jl" "$D" --full
+```
+
+On Apple Silicon the `bounds` run took 4.2 seconds using the archived enclosures.
+See [replay coverage](METHOD.md#julia-replay) for the matrix
+calculations and compiler requirements.
+
+### Earlier thermal and variational experiments
 
 From the repository root, with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`; the environment pins
 ITensors 0.9.32, ITensorMPS 0.4.2, and Nemo 0.57.0. `check.jl` runs in seconds (`--full` in under a
@@ -118,6 +162,9 @@ minutes to hours.
 
 ## What is rigorous
 
+- **Paper V.** The conditional Lean proof uses standard Lean axioms only. Julia uses exact
+  integer and rational scalar checks. Matrix checks also depend on floating-point error
+  bounds and two native kernels. The complete matrix replay has not been validated.
 - **Exact or interval (trusted base: integer/rational arithmetic and Nemo/FLINT Arb balls with
   outward rounding):**
   - *Variational MPS energy bounds (`src/trial_certificate.jl`, `src/Certificate.jl`):* integer
@@ -132,8 +179,7 @@ minutes to hours.
 - **Floating point only:** DMRG energies and gaps, thermal-MPO purities, the $\beta$-window screens,
   all optimization and gauge searches (used only to propose rational candidates that the verifiers
   then check from scratch), and the RP identity check in `test/runtests.jl`.
-- **Not established:** any thermal upper bound at a seed scale, any seed, any gap. Every stored
-  result says `uniform_gap_certified = false` or `certified = false`.
+- The ordinary trace bound at $(256,64)$ remains open.
 - Several results record SHA-256 hashes of the sources that produced them; format only the files you
   change (`.JuliaFormatter.toml`: margin 100, `for … in`).
 
@@ -144,6 +190,8 @@ this directory's `results/` is a relative symlink to that canonical location.
 
 | path | content |
 |---|---|
+| [SpinTwoHeisenberg](../../lean/CertifiedGaps/SpinTwoHeisenberg/) | Hamiltonians, seed and conditional gap theorem |
+| `scripts/paper_v/`, `test/paper_v.jl` | Julia replay and tests |
 | `src/Spin2Gap.jl`, `model.jl`, `exact.jl`, `dmrg.jl`, `thermal.jl` | module `Spin2Gap`: $S = 2$ site type, bonds, Hamiltonian MPO, exact sector spectra, DMRG, thermal curves, provenance |
 | `src/Trials.jl`, `src/trial_certificate.jl` | `Spin2Gap.Trials`: $\mathrm{SU}(2)$ trial templates and exact integer energy certificates |
 | `src/Variational.jl` | `Spin2Gap.Variational`: reduced variational energies, analytic gradients, optimizers |

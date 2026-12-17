@@ -113,7 +113,23 @@ OPENBLAS_NUM_THREADS=1 julia --startup-file=no --project=models/spin2 \
 Omitting the output path prints the audit summary to stdout without writing a file. All checks use exact
 integer/rational arithmetic and 384-bit Nemo/Arb ball enclosures.
 
+## Projected trace (Paper V, December 13, 2026)
+
+The spin-2 proof in `Spin2Proof/note/Spin2Gap.tex` combines a symmetry projection with a
+twisted trace. A trial energy controls one Boltzmann weight. The projection reduces the
+number of other weights that need bounds, and the twist accounts for the missing triplets.
+Full diagonalization would require a space of dimension $5^L$. The comparison argument
+uses seven fixed inequalities and a doubling step that applies at every larger scale.
+
+The comparison uses only power sums. It can therefore be proved independently of the
+spin matrices. The spin-2 application uses the shared ring Hamiltonian, energy shift and
+sector inverse.
+
 ## Outcome
+
+Lean proves the comparison and gap bound under the [trace hypotheses](README.md#result).
+Julia reproduces all 13 scalar steps. The [matrix checks](METHOD.md#julia-replay)
+remain incomplete.
 
 The thermal starting-point audit (`scripts/polynomial/audit_thermal_start.jl`, 0.43 s runtime on
 Julia 1.12) established two conclusions that guide further spin-2 work:
@@ -126,5 +142,5 @@ Julia 1.12) established two conclusions that guide further spin-2 work:
 
 A certified finite-size variational bound ($E_0(L)/L < -4.7612463$ at $`L \in \{128, 256, 512, 1024\}`$)
 and the certified MPO compression toolkit (`CertifiedGaps.CertifiedMPO`) are in place, while a
-low-temperature thermal trace upper bound at $L = 256, \beta = 64$—and therefore a uniform spin-2 gap
-certificate—remains open.
+low-temperature thermal trace upper bound at $L = 256, \beta = 64$ and a fully verified uniform
+spin-2 gap certificate remain open.

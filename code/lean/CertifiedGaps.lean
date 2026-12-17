@@ -7,12 +7,14 @@ import CertifiedGaps.ChainCheck
 -- Transfer-matrix tools
 import CertifiedGaps.Transfer.PiTensor
 import CertifiedGaps.Transfer.MomentForm
+import CertifiedGaps.Transfer.ProjectedMoments
 import CertifiedGaps.Transfer.ProductLimit
 -- Continuous-time history prerequisites
 import CertifiedGaps.Transfer.TimeOrdering
 import CertifiedGaps.Transfer.PoissonHistory
 import CertifiedGaps.Transfer.HistoryShuffle
 import CertifiedGaps.Transfer.ProductPoissonHistory
+import CertifiedGaps.Transfer.BoltzmannMoments
 import CertifiedGaps.Transfer.SpinOneKernel
 import CertifiedGaps.Transfer.PolynomialFilter
 import CertifiedGaps.Transfer.RatioMonotone
@@ -37,8 +39,12 @@ import CertifiedGaps.Spectral.Inertia
 import CertifiedGaps.Spectral.Schur
 import CertifiedGaps.Spectral.TraceBounds
 -- Seeds from short-ring trace tables and trial states
+import CertifiedGaps.Seed.FractionalCappedMass
+import CertifiedGaps.Seed.VarianceCap
+import CertifiedGaps.Seed.ProjectedLift
 import CertifiedGaps.Seed.CappedMass
 import CertifiedGaps.Seed.Scheme
+import CertifiedGaps.Seed.SectorMoment
 import CertifiedGaps.Seed.Limits
 import CertifiedGaps.Seed.Dominant
 import CertifiedGaps.Seed.Certificate
@@ -87,6 +93,25 @@ import CertifiedGaps.Heisenberg.ThermalPacked
 import CertifiedGaps.Heisenberg.ThermalPacked60
 import CertifiedGaps.Heisenberg.ThermalTable60
 import CertifiedGaps.Heisenberg.Reseed120
+-- Comparison of projected traces on successive length and temperature scales
+import CertifiedGaps.ProjectedCriterion.Bounds
+import CertifiedGaps.ProjectedCriterion.Table
+import CertifiedGaps.ProjectedCriterion.Tail
+import CertifiedGaps.ProjectedCriterion.Scales
+import CertifiedGaps.ProjectedCriterion.Comparison
+import CertifiedGaps.ProjectedCriterion.PowerSums
+import CertifiedGaps.ProjectedCriterion.Window
+import CertifiedGaps.ProjectedCriterion.Gap
+import CertifiedGaps.ProjectedCriterion.Criterion
+-- The spin-two Heisenberg ring
+import CertifiedGaps.SpinTwoHeisenberg.Hamiltonian
+import CertifiedGaps.SpinTwoHeisenberg.Symmetry
+import CertifiedGaps.SpinTwoHeisenberg.SzBridge
+import CertifiedGaps.SpinTwoHeisenberg.SectorTransfer
+import CertifiedGaps.SpinTwoHeisenberg.TrialBound
+import CertifiedGaps.SpinTwoHeisenberg.TwistBound
+import CertifiedGaps.SpinTwoHeisenberg.Seed16
+import CertifiedGaps.SpinTwoHeisenberg.Gap
 -- Open chains with boundary fields (Appendices A–C of the note)
 import CertifiedGaps.Open.MomentBounds
 import CertifiedGaps.Open.Criterion
@@ -112,6 +137,9 @@ import CertifiedGaps.Local.SpinHalf
 import CertifiedGaps.Local.SpinHalfRotation
 import CertifiedGaps.Local.SpinOne
 import CertifiedGaps.Local.SpinOneRotation
+import CertifiedGaps.Local.SpinTwo
+import CertifiedGaps.Local.SpinTwoCartesian
+import CertifiedGaps.Local.SpinTwoRotation
 import CertifiedGaps.Local.CellSwap
 -- Models (one file per directory `models/<slug>`; `*Physical` for rotated frames)
 import CertifiedGaps.Models.SpinOneLargeD

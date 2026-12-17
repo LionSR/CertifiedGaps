@@ -58,6 +58,13 @@ theorem seed_limit {Z₁ Z₂ B p δ₀ : ℝ} (hp : p ≤ 1) (hZ₁ : 0 < Z₁)
 /-- The shifted trace `e^{-βκn} z`. -/
 noncomputable def shiftedTrace (β κ : ℝ) (n : ℕ) (z : ℝ) : ℝ := exp (-(β * κ * n)) * z
 
+/-- Convert between two shifts of the same trace, including signed sums of twisted traces. -/
+theorem shiftedTrace_change (β κ a : ℝ) (n : ℕ) (z : ℝ) :
+    shiftedTrace β κ n z = shiftedTrace β a n z * exp ((a - κ) * n * β) := by
+  unfold shiftedTrace
+  rw [mul_right_comm _ z, ← exp_add]
+  ring_nf
+
 theorem shiftedTrace_eq_pow (β κ : ℝ) (n : ℕ) (z : ℝ) :
     shiftedTrace β κ n z = exp (-(β * κ)) ^ n * z := by
   rw [shiftedTrace, ← exp_nat_mul]; ring_nf

@@ -44,6 +44,18 @@ It uses OpenAI's general criterion (their Proposition 4.3, `gapGT_of_coefficient
 `seed60_thermal : P_τ(120, 105/4) ≥ 7/8` (their Proposition 5.4). All four periodic seeds are
 reproduced in exact integer and rational arithmetic in [`../models/spin1/`](../models/spin1/).
 
+### The spin-2 projected trace
+
+[The spin-2 theorem](CertifiedGaps/SpinTwoHeisenberg/Gap.lean) proves `GapGT (spectrum L) (1 / 100)`
+under explicit hypotheses for even $L\ge512$. It uses the
+[projected trace comparison](CertifiedGaps/ProjectedCriterion/)
+and the [periodic and twisted Hamiltonians](CertifiedGaps/SpinTwoHeisenberg/Hamiltonian.lean).
+Its [hypotheses](../models/spin2/README.md#result) include the power sums, the bulk limit,
+the spectral weights and three numerical bounds.
+The [length-16 seed](CertifiedGaps/SpinTwoHeisenberg/Seed16.lean) uses the same
+[`A4Symmetry` theorem](CertifiedGaps/Transfer/SingleSiteA4.lean) as spin 1.
+It still needs a power-sum approximation for the odd moment and three length-eight bounds.
+
 ### The open chain with boundary fields
 
 ```lean

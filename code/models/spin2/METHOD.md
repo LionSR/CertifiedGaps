@@ -1324,3 +1324,89 @@ is certified by these benchmarks.
 - [Schollwöck and Jolicoeur, spin-2 gap and hidden order](https://arxiv.org/abs/cond-mat/9501115)
   (numerical physical context, not an input certificate)
 - [Todo and Kato, Cluster Algorithms for General-S Quantum Spin Systems](https://arxiv.org/abs/cond-mat/9911047), Table I: spin-1 gap 0.41048(6), spin-2 gap 0.08917(4), and spin-2 correlation length 49.49(1). These are numerical benchmarks, not certificate inputs.
+
+## Paper V projected trace
+
+Paper V, *A uniform gap for the periodic spin-2 Heisenberg chain* (December 13, 2026),
+uses a projection onto states invariant under the three coordinate half turns. Denote the
+projection by $P_D$, the total magnetization by $M$, and the Hamiltonian with a half turn
+on the closing bond by $H_L(z)$. The trace at shift $c$ per site is
+
+```math
+F_c(L,t)= e^{-cLt}
+\left(\mathrm{Tr}\,P_D e^{-tH_L}
+ + \frac32\mathrm{Tr}_{M\ \mathrm{odd}} e^{-tH_L(z)}\right).
+```
+
+The projection keeps singlets and removes triplets. The twisted term detects excitations of
+nonzero spin. Four equal twisted weights contribute with multiplicity $4\times3/2=6$.
+
+### Lean proof
+
+The [Hamiltonians](../../lean/CertifiedGaps/SpinTwoHeisenberg/Hamiltonian.lean) use
+the magnetic basis and a half turn on the closing bond. Lean defines the trace directly by
+
+```math
+4F_c(L,t)=Z_c(1,1)+3Z_c(1,z)+3Z_c(z,1)-3Z_c(z,z),
+\qquad Z_c(g,h)=e^{-ctL}\mathrm{Re}\,\mathrm{Tr}(U_h e^{-tH_L(g)}).
+```
+
+Here $U_z$ applies the half turn at every site. Identifying the resulting weights and
+constructing the two spectra are among the [open hypotheses](README.md#result).
+The [comparison chapter](../../../blueprint/src/chapter/projected.tex) gives the grid
+and the argument for arbitrary even lengths. The
+[spin-2 chapter](../../../blueprint/src/chapter/spin-two.tex) gives the application.
+
+The [ordinary sectors](../../lean/CertifiedGaps/SpinTwoHeisenberg/SectorTransfer.lean)
+follow from the same $A_4$ transfer theorem as for spin 1. The third twist cycles the
+Cartesian axes. Identifying its trace with the distributed magnetic twist used in the
+numerical calculation remains open in Lean.
+The [length-16 estimate](../../lean/CertifiedGaps/SpinTwoHeisenberg/Seed16.lean)
+still assumes a common power-sum approximation for the odd moment at lengths 8 and 16
+and three length-eight ceilings. The [variance](../../lean/CertifiedGaps/Seed/VarianceCap.lean)
+and [residual](../../lean/CertifiedGaps/Seed/ProjectedLift.lean) lemmas give the scalar
+inequalities for a propagation step. Connecting them to the trial spectra and verifying
+all 13 steps in Lean remain open.
+
+### Julia replay
+
+The [runner](scripts/paper_v/run.jl) checks the SHA-256 manifest of the external
+`GapProofs/Spin2Proof` supplement. The default `bounds` stage uses the stored spectra.
+`--full` runs all nine stages and uses regenerated long-ring spectra. Neither run invokes
+Python. Lean and the scalar regression tests run without the supplement.
+
+| Stage | What was checked on Apple Silicon with Julia 1.12.4 |
+|---|---|
+| `seed` | Full three-angle checks at lengths 2 through 7. At length 8, all block dimensions and the largest block at each angle. The complete length-eight trace remains unchecked. |
+| `quintets`, `small_twists` | All five quintets and ten twisted trials matched the reference ceilings. |
+| `short`, `medium` | All seven moments and filters at lengths 16, 24, 36, 54 and 80 matched. |
+| `twists` | Both momenta at lengths 160 and 256 passed. |
+| `long` | Regenerated both parities for $q=0,8,9,10,11,12$. Retained intervals overlapped the originals. The 14 sectors at $1\le q\le7$ still need regeneration. |
+| `spatial` | Full check at inverse temperature 5 and individual blocks at 10 and 15. Full checks at 7, 10, 15, 22 and 32 remain outstanding. |
+| `bounds` | Used all 26 archived sectors. Both scalar propagation methods and both continuation tests passed. |
+
+After adding input and phase checks, we reran the regression tests and five stored filters.
+The full replay and the optional tighter seed remain unverified.
+
+The rational calculation matches all 13 steps in the supplement. With the archived inputs,
+
+```math
+F_a(256,72)\le\frac{26695411161771}{25000000000000}=1.06781644647084.
+```
+
+The independent Appendix A calculation uses the printed displacement at each step and
+restarts from the printed ceiling. Its final upper bound is below $1.06781664$. The
+smallest verified crossing slack in the refined comparison is at least $1.472099\times10^{-8}$.
+
+The seed verifier uses the core's verified eigensolver on small blocks. On large blocks
+it checks candidate residuals, orthogonality and a Cholesky witness for the complement
+under the IEEE binary64 model with round-to-nearest and gradual underflow. The Julia
+implementation uses pairwise sums for Gram entries. The trial contractions use integer
+centers with explicit radii. Floating-point trial proposals require independent checks.
+
+The spatial and long stages use the supplement's two hash-checked C++ kernels. They
+require a C++17 compiler and extended arithmetic. On Apple arm64 the runner uses
+`g++-16` and binary128 in temporary source copies because native `long double` has only
+53 significand bits. On x86-64 it expects extended precision with a 64-bit significand.
+Set `CXX` to select the compiler. The x86-64 path and the error analysis of these ports
+have not been independently validated.
