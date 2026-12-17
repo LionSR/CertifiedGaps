@@ -69,6 +69,12 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Spin-½ XXZ chain in a staggered field ($\Delta \ne 1$) | 8 | $1.8710$, at $\Delta = 3, h = 1/2$ | even $L \ge 4$ | [`code/models/xxz_staggered_field`](code/models/xxz_staggered_field/) |
 | Two-leg spin-½ Heisenberg ladder in a staggered field | 12 | $2.1077$, at $J_\perp = 2, h = 3$ | even $L \ge 4$ rungs | [`code/models/heisenberg_ladder_staggered_field`](code/models/heisenberg_ladder_staggered_field/) |
 | Two-leg 3-state quantum Potts ladder | 6 | $7.0409$, at $g = 8$ | even $L \ge 4$ rungs | [`code/models/two_leg_potts3`](code/models/two_leg_potts3/) |
+| Spin-1 Heisenberg chain in a staggered field | 7 | $3.3314$, at $h = 4$ | even $L \ge 6$ | [`code/models/spin1_staggered_field`](code/models/spin1_staggered_field/) |
+| Three-leg transverse-field Ising ladder | 6 | $6.1797$, at $g = 10$ | even $L \ge 4$ rungs | [`code/models/three_leg_tfim`](code/models/three_leg_tfim/) |
+| Two-leg Ising ladder in transverse and longitudinal fields | 18 | $6.0674$, at $g = 1/2, h = 1$ | even $L \ge 4$ rungs | [`code/models/two_leg_tfim_longitudinal`](code/models/two_leg_tfim_longitudinal/) |
+| Spin-1 bilinear–biquadratic chain with single-ion anisotropy | 16 | $3.2187$, at $\lambda = 2, D = 8$ | even $L \ge 6$ | [`code/models/blbq_largeD`](code/models/blbq_largeD/) |
+| 5-state quantum Potts chain | 6 | $7.8710$, at $g = 4$ | even $L \ge 4$ | [`code/models/potts5`](code/models/potts5/) |
+| Spin-1 XXZ chain in a staggered field | 19 | $3.7667$, at $\Delta = 3, h = 1$ | even $L \ge 6$ | [`code/models/spin1_xxz_staggered_field`](code/models/spin1_xxz_staggered_field/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
