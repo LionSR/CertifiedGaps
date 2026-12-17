@@ -3,8 +3,8 @@
 Certified uniform spectral gaps for the periodic two-leg spin-1/2 Heisenberg ladder in a
 checkerboard staggered Néel field across $J_\perp \in \{1/2, 1, 2\}$ (including the isotropic
 ladder $J_\perp = 1$), using coupled half-length $n_0 = 4$ rung seeds ($L = 4$ complete verified
-spectra plus $L = 8$ sparse Rayleigh–Ritz lower bounds). Every point is formalized end-to-end in
-Lean 4 directly for the physical staggered-field ladder spectrum, covering every even ring of
+spectra plus $L = 8$ sparse Rayleigh–Ritz lower bounds). At each point, Lean 4 proves a bound for the physical staggered-field ladder spectrum from
+the seed inequalities, covering every even ring of
 $L \ge 4$ rungs ($N = 2L \ge 8$ spins).
 
 | $(J_\perp, h)$ | seed $(n_0, \beta_0)$ | certified gap $\ge$ | lengths covered |

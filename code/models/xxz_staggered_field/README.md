@@ -30,10 +30,8 @@ H_L = \sum_{j=1}^L \bigl(S_j^x S_{j+1}^x + S_j^y S_{j+1}^y + \Delta\, S_j^z S_{j
 ```
 
 with anisotropy $\Delta > 0$ and staggered field $h > 0$. The isotropic point $\Delta = 1$ is
-certified in [`code/models/heisenberg_staggered_field/`](../heisenberg_staggered_field/). For
-$0 < \Delta < 1$ the $h = 0$ chain is a gapless Luttinger liquid and $h > 0$ opens a gap; for
-$\Delta > 1$ the $h = 0$ chain has a twofold-degenerate Néel ground state and any $h > 0$ selects
-a unique gapped Néel ground state.
+certified in [`code/models/heisenberg_staggered_field/`](../heisenberg_staggered_field/). The zero-field model provides context for the easy-plane and easy-axis regimes.
+The certificates here establish uniqueness and a uniform gap at the eight positive-field points listed above.
 
 **Sublattice-rotated frame.** Applying the $\pi$ rotation $U = e^{i\pi S^y} = 2i S^y$ to every
 odd site on an even ring reverses $S^x$ and $S^z$ while fixing $J = iS^y$ (real antisymmetric).
