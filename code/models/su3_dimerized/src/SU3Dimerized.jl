@@ -12,7 +12,8 @@ using LinearAlgebra
 using CertifiedGaps
 using CertifiedGaps.Results
 using CertifiedGaps.RingModels
-using CertifiedGaps.GapCertificates: certify_point, check_point
+using CertifiedGaps.GapCertificates: certify_point, check_point, seed_bounds
+using CertifiedGaps.ExactArithmetic: round_up
 
 BLAS.set_num_threads(1)
 get_zero_subnormals() && error("flush-to-zero is enabled; the enclosures assume gradual underflow")
@@ -188,7 +189,12 @@ function certify(δ::Rational{Int}; progress::Bool = false)
     record = Dict{String,Any}(
         "frame" => "Cartesian spin-1 basis (no rotation); Q = (S_1 . S_2)^2 - I",
     )
-    return certify_point(certificate_path(δ), model; kw..., record, progress)
+    seed = seed_bounds(model, kw.n0, kw.β0; progress)
+    # Leave room for changes in the verified eigenvalue enclosures across BLAS builds.
+    replay_margin = 1 // 10^10
+    rounded_seed = merge(seed, (; eps_s = round_up(seed.eps_s + replay_margin, big(10)^12),
+        eps_t = round_up(seed.eps_t + replay_margin, big(10)^12)))
+    return certify_point(certificate_path(δ), model; kw..., seed = rounded_seed, record, progress)
 end
 
 """

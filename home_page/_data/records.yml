@@ -2191,7 +2191,7 @@ records:
     parameter: '$\delta = 9/10$'
     params: {delta: "9/10"}
     lengths: {L0: 2}
-    bound: {value: "5448661602352179/2251799813685248", decimal: "2.419691"}
+    bound: {value: "2724330789375321/1125899906842624", decimal: "2.419691"}
     seed: {n0: 2, beta0: "13/8"}
     numerical_gap: "5.6291"
     tier: certified
@@ -2205,7 +2205,7 @@ records:
     parameter: '$\delta = 4/5$'
     params: {delta: "4/5"}
     lengths: {L0: 2}
-    bound: {value: "7792996318437471/4503599627370496", decimal: "1.730392"}
+    bound: {value: "1948249075722413/1125899906842624", decimal: "1.730392"}
     seed: {n0: 2, beta0: "3/2"}
     numerical_gap: "5.2482"
     tier: certified
@@ -2219,7 +2219,7 @@ records:
     parameter: '$\delta = 3/4$'
     params: {delta: "3/4"}
     lengths: {L0: 2}
-    bound: {value: "6513232413748163/4503599627370496", decimal: "1.446228"}
+    bound: {value: "6513232403498311/4503599627370496", decimal: "1.446228"}
     seed: {n0: 2, beta0: "3/2"}
     numerical_gap: "5.0531"
     tier: certified
@@ -2233,7 +2233,7 @@ records:
     parameter: '$\delta = 7/10$'
     params: {delta: "7/10"}
     lengths: {L0: 2}
-    bound: {value: "1323464968807731/1125899906842624", decimal: "1.175473"}
+    bound: {value: "661732483474907/562949953421312", decimal: "1.175473"}
     seed: {n0: 2, beta0: "3/2"}
     numerical_gap: "4.8542"
     tier: certified
@@ -2247,7 +2247,7 @@ records:
     parameter: '$\delta = 3/5$'
     params: {delta: "3/5"}
     lengths: {L0: 2}
-    bound: {value: "361043267678785/562949953421312", decimal: "0.641341"}
+    bound: {value: "5776692273384547/9007199254740992", decimal: "0.641341"}
     seed: {n0: 2, beta0: "3/2"}
     numerical_gap: "4.4432"
     tier: certified
@@ -2261,7 +2261,7 @@ records:
     parameter: '$\delta = 11/20$'
     params: {delta: "11/20"}
     lengths: {L0: 2}
-    bound: {value: "6157402369150689/18014398509481984", decimal: "0.341804"}
+    bound: {value: "1539350587597723/4503599627370496", decimal: "0.341804"}
     seed: {n0: 2, beta0: "25/16"}
     tier: certified
     certificate: data/models/su3_dimerized/certificate_d11_20.json
@@ -2274,7 +2274,7 @@ records:
     parameter: '$\delta = 21/40$'
     params: {delta: "21/40"}
     lengths: {L0: 2}
-    bound: {value: "4765833066063259/36028797018963968", decimal: "0.132278"}
+    bound: {value: "595729126341117/4503599627370496", decimal: "0.132278"}
     seed: {n0: 2, beta0: "13/8"}
     tier: certified
     certificate: data/models/su3_dimerized/certificate_d21_40.json
