@@ -16,7 +16,7 @@ Z(n, g; \beta) = e^{-\beta\kappa n}\,\mathrm{Tr}\,e^{-\beta H_n(g)}, \qquad
 g \in \{1,\ P = R_z(\pi),\ C = R_z(2\pi/3)\}.
 ```
 
-**Proposition 1.** *For every $\beta \ge 0$, every finite set $\mathcal N$ of even lengths, and every
+**Proposition 1.** *For every $\beta \ge 0$, every finite set $\mathcal N$ of positive even lengths, and every
 $\delta > 0$ there are finitely many numbers $\lambda \ge 0$, each in one of three classes $I, O, N$, such
 that for all $n \in \mathcal N$, with $S_n = \sum_{\lambda \in S} \lambda^n$,*
 
@@ -26,10 +26,14 @@ that for all $n \in \mathcal N$, with $S_n = \sum_{\lambda \in S} \lambda^n$,*
 \bigl|Z(n,C) - (I_n - O_n)\bigr| \le \delta .
 ```
 
-This is the hypothesis `SectorApprox SectorScheme.ion` of the Lean theorem
-`CertifiedGaps.LiftedSeed.purities` at the even lengths that the seed uses. The Lean library proves
-it for rings without an internal reflection and with real label symmetries
-(`A4Symmetry.sectorApprox_ion`); the ladder needs the internal reflection $F$, so we give the proof.
+This is the statement that the Lean theorem `CertifiedGaps.LiftedSeed.purities` assumes as
+`SectorApprox SectorScheme.ion`, at the two inverse temperatures $\beta_0$ and $\beta$ of the seed and at the
+even lengths that the seed uses. The Lean hypothesis is stated for the traces without the factor
+$e^{-\beta\kappa n}$; the two forms are equivalent (`SectorApprox.scale`, the numbers $\lambda$ are rescaled by
+$e^{\beta\kappa}$). The Lean library proves the hypothesis for rings without an internal reflection and with
+real label symmetries (`A4Symmetry.sectorApprox_ion`); the ladder needs the internal reflection $F$, so we
+give the proof. The theorem `purities` is not instantiated for the ladder in Lean: the Lean records of this
+model take the two seed defects as hypotheses.
 
 *Proof.* **Frame.** Rotate the leg-2 spin of every rung by $u = e^{i\pi S^y}$ as in `verify_rp`, and
 then conjugate every odd rung by $F = \sigma^y \otimes \sigma^y$. For even $n$ this is a unitary map of the
@@ -38,8 +42,9 @@ every bond becomes $-h' = \sum_\alpha C_\alpha \otimes C_\alpha$, and the on-sit
 unchanged, real, and symmetric. In this frame the rotation $g$ acts on even rungs as $W_g$ (the rotated
 $U_g$) and on odd rungs as $F W_g F$. Now $-F$ is the rotation $y = R_y(\pi)$ in the rotated frame, so
 $F W_g F = W_{g'}$ with $g' = y g y^{-1}$. The six matrices $C_\alpha$ span the two spin vectors of the
-rung: $W_g C_\alpha W_g^\dagger = \sum_\beta m_{\alpha\beta}(g)\, C_\beta$ with a unitary matrix $m(g)$, a
-representation of $\mathrm{SO}(3)$ (two copies of spin 1). The bond is invariant under $W_g \otimes W_{g'}$,
+rung: $W_g C_\alpha W_g^\dagger = \sum_\beta m_{\alpha\beta}(g)\, C_\beta$ with a unitary matrix $m(g)$. With
+this convention $m(gh) = m(h)\,m(g)$, so $g \mapsto m(g^{-1})$ is a representation of $\mathrm{SO}(3)$ (two
+copies of spin 1). The bond is invariant under $W_g \otimes W_{g'}$,
 that is $m(g)^{\mathsf T} m(g') = 1$, so $m(g') = \overline{m(g)}$.
 
 **Trotter kernel.** Let $\nu$ be the number of time slices. Put $\tau = \beta/\nu$, $E = e^{-\tau o}$, $C_0 = 1$, and the weights $w_0 = 1$,
@@ -67,11 +72,12 @@ $\mathrm{Tr}\,T_\nu^\nu = \mathrm{Tr}\,(K^{\mathsf T} K)^{n/2}$ with the positiv
 $\Pi = K^{\mathsf T} K$.
 
 **Symmetry.** Let $M(g)$ act on bond words by $m(g) \oplus 1$ in every slice (the label 0 is fixed). It is
-a unitary representation of $\mathrm{SO}(3)$ on $\mathbb C^{7^\nu}$, and it leaves the weights invariant.
+unitary, $\rho(g) = M(g^{-1})$ is a representation of $\mathrm{SO}(3)$ on $\mathbb C^{7^\nu}$, and $M(g)$
+leaves the weights invariant.
 Because $W_g$ commutes with $E$, inserting $W_g^\dagger W_g$ between all factors of the trace gives
 $K = M(g)\, K\, M(g)^{\mathsf T}$, that is $K\,\overline{M(g)} = M(g)\,K$, and $\overline{M(g)} = M(g')$.
 Taking adjoints, $K^{\mathsf T} M(g) = M(g') K^{\mathsf T}$. Hence $\Pi$ commutes with $M(g')$ for all $g$,
-that is with the whole representation.
+that is with the whole representation $\rho$.
 
 **Twist.** The twist replaces the closing bond by $\sum_{\alpha\beta} m_{\alpha\beta}(\tilde g)\,
 C_\alpha \otimes C_\beta$ with $\tilde g \in \{g, g'\}$, which inserts $M(\tilde g)$ or its transpose once
@@ -79,10 +85,10 @@ into the cyclic product. So the Trotter approximation of the twisted trace is
 $\mathrm{Tr}\bigl(\Pi^{n/2} M(\hat g)\bigr)$ with $\hat g$ conjugate to $g$ or $g^{-1}$, and it converges
 to $\mathrm{Tr}\,e^{-\beta H_n(g)}$ for the same reason as before.
 
-**Sectors.** Decompose $\mathbb C^{7^\nu}$ into isotypic components of $\mathrm{SO}(3)$, and let $\mu \ge 0$ run
+**Sectors.** Decompose $\mathbb C^{7^\nu}$ into isotypic components of $\rho$, and let $\mu \ge 0$ run
 over the eigenvalues of $\Pi$ on the multiplicity space of spin $J$. Then
-$\mathrm{Tr}(\Pi^{n/2} M(\hat g)) = \sum_J \chi_J(g) \sum_\mu \mu^{n/2}$, because characters are class
-functions and $\chi_J(g^{-1}) = \chi_J(g)$. Restricted to the tetrahedral group generated by $P$ and a
+$\mathrm{Tr}(\Pi^{n/2} M(\hat g)) = \sum_J \chi_J(g) \sum_\mu \mu^{n/2}$, because $M(\hat g) = \rho(\hat g^{-1})$, characters
+are class functions, and $\chi_J(g^{-1}) = \chi_J(g)$. Restricted to the tetrahedral group generated by $P$ and a
 conjugate of $C$, spin $J$ splits into the irreducible representations of dimensions $1, 1, 1, 3$. The
 two complex one-dimensional ones occur equally often and are counted together as $O$. Take
 $\lambda = e^{-\beta\kappa} \sqrt\mu$ once for every copy of the trivial representation ($I$), of the
@@ -90,7 +96,8 @@ complex pair ($O$), and of the three-dimensional one ($N$) in spin $J$. The char
 classes at $1, P, C$ are $(1, 1, 1)$, $(2, 2, -1)$, $(3, -1, 0)$, which gives the three formulas at finite $\nu$ exactly. Choosing $\nu$ large enough for the
 finitely many lengths in $\mathcal N$ proves the claim. $\square$
 
-Only even lengths occur in the seed: the table lengths $4, 6, \dots, 12$, the half length $k = qr$ with
+On the ring of two rungs the two bonds between the rungs are distinct (one even, one odd, and the even
+one carries the twist); the certificates do not use this ring. Only even lengths occur in the seed: the table lengths $4, 6, \dots, 12$, the half length $k = qr$ with
 $q$ even, and $2k$, $4k$. The traces depend on the twist only through its conjugacy class, so the choice
 of the $z$ axis for the spectra is immaterial. The test set "sector moments are nonnegative" checks the
 signs of $I_n, O_n, N_n$ on the complete rings.
