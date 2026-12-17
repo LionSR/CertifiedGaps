@@ -60,6 +60,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
 | Quantum Ashkin–Teller chain (incl. 4-state Potts) | 10 | $4.2599$, at $\lambda = 1, g = 3$ | even $L \ge 2$ | [`code/models/ashkin_teller`](code/models/ashkin_teller/) |
 | 3-state quantum Potts chain | 6 | $5.9678$, at $g = 4$ | even $L \ge 2$ | [`code/models/potts3`](code/models/potts3/) |
+| Spin-1 quantum Blume–Capel chain | 12 | $1.3127$, at $D = 3/2, g = 2$ | even $L \ge 4$ | [`code/models/blume_capel`](code/models/blume_capel/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
