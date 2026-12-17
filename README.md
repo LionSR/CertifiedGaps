@@ -46,7 +46,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 
 | Model | Points | Largest certified gap | Lengths | Directory |
 |---|---:|---|---|---|
-| Spin-1 Heisenberg chain | 3 | $0.0729$ | even $L \ge 36$ | [`code/models/spin1`](code/models/spin1/) |
+| Spin-1 Heisenberg chain | 4 | $0.1501$ | even $L \ge 56$ ($0.0729$ for $L \ge 36$) | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/), [`code/models/spin1`](code/models/spin1/) |
 | Spin-1 Heisenberg open chain | 1 | $0.0058$, at $h = 3/5$ | odd $n \ge 1921$ | [`code/lean/.../OpenChain.lean`](code/lean/CertifiedGaps/Heisenberg/OpenChain.lean) |
 | Transverse- and longitudinal-field Ising chain | 36 | $4.5202$, at $g = 3/4, h = 1$ | even $L \ge 6$ | [`code/models/tfim_longitudinal`](code/models/tfim_longitudinal/) |
 | Transverse-field Ising chain (free fermions, $h = 0$) | 3 | $1.9189$, at $g = 2$ | even $L \ge 128$ (at $g = 2$) | [`code/models/tfim_free_fermions`](code/models/tfim_free_fermions/) |
@@ -57,12 +57,26 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Spin-1 dimerized Heisenberg chain | 3 | $0.7474$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/) |
 | Dimerized $\mathrm{SU}(3)$ (purely biquadratic spin-1) chain | 7 | $2.4196$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/su3_dimerized`](code/models/su3_dimerized/) |
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
+| Spin-1 XXZ chain with single-ion anisotropy | 16 | $2.2455$, at $\Delta = 3, D = 7$ | even $L \ge 6$ | [`code/models/spin1_xxz_largeD`](code/models/spin1_xxz_largeD/) |
 | Two-leg spin-½ Heisenberg ladder | 7 | $1.4601$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
+| Spin-1 bilinear–biquadratic chain | 2 | $0.1032$, at $\theta = -1/20$ | even $L \ge 84$ | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/) |
+| Two-leg spin-1 Heisenberg ladder | 5 | $5.0624$, at $J_\perp = 16$ | even $L \ge 4$ | [`code/models/spin1_ladder`](code/models/spin1_ladder/) |
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |
 | Quantum Ashkin–Teller chain (incl. 4-state Potts) | 10 | $4.2599$, at $\lambda = 1, g = 3$ | even $L \ge 2$ | [`code/models/ashkin_teller`](code/models/ashkin_teller/) |
 | 3-state quantum Potts chain | 6 | $5.9678$, at $g = 4$ | even $L \ge 2$ | [`code/models/potts3`](code/models/potts3/) |
 | Spin-1 quantum Blume–Capel chain | 12 | $1.3127$, at $D = 3/2, g = 2$ | even $L \ge 4$ | [`code/models/blume_capel`](code/models/blume_capel/) |
 | $\mathbb{Z}_6$ quantum clock chain | 6 | $4.4534$, at $g = 12$ | even $L \ge 2$ | [`code/models/clock6`](code/models/clock6/) |
+| Spin-½ XXZ chain in a staggered field ($\Delta \ne 1$) | 8 | $1.8710$, at $\Delta = 3, h = 1/2$ | even $L \ge 4$ | [`code/models/xxz_staggered_field`](code/models/xxz_staggered_field/) |
+| Two-leg spin-½ Heisenberg ladder in a staggered field | 12 | $2.1077$, at $J_\perp = 2, h = 3$ | even $L \ge 4$ rungs | [`code/models/heisenberg_ladder_staggered_field`](code/models/heisenberg_ladder_staggered_field/) |
+| Two-leg 3-state quantum Potts ladder | 6 | $7.0409$, at $g = 8$ | even $L \ge 4$ rungs | [`code/models/two_leg_potts3`](code/models/two_leg_potts3/) |
+| Spin-1 Heisenberg chain in a staggered field | 7 | $3.3314$, at $h = 4$ | even $L \ge 6$ | [`code/models/spin1_staggered_field`](code/models/spin1_staggered_field/) |
+| Three-leg transverse-field Ising ladder | 6 | $6.1797$, at $g = 10$ | even $L \ge 4$ rungs | [`code/models/three_leg_tfim`](code/models/three_leg_tfim/) |
+| Two-leg Ising ladder in transverse and longitudinal fields | 18 | $6.0674$, at $g = 1/2, h = 1$ | even $L \ge 4$ rungs | [`code/models/two_leg_tfim_longitudinal`](code/models/two_leg_tfim_longitudinal/) |
+| Spin-1 bilinear–biquadratic chain with single-ion anisotropy | 16 | $3.2187$, at $\lambda = 2, D = 8$ | even $L \ge 6$ | [`code/models/blbq_largeD`](code/models/blbq_largeD/) |
+| 5-state quantum Potts chain | 6 | $7.8710$, at $g = 4$ | even $L \ge 4$ | [`code/models/potts5`](code/models/potts5/) |
+| Spin-1 XXZ chain in a staggered field | 19 | $3.7667$, at $\Delta = 3, h = 1$ | even $L \ge 6$ | [`code/models/spin1_xxz_staggered_field`](code/models/spin1_xxz_staggered_field/) |
+| Spin-1 dimerized bilinear–biquadratic chain | 15 | $5.9878$, at $\lambda = 2, \delta = 9/10$ | even $L \ge 2$ cells | [`code/models/blbq_dimerized`](code/models/blbq_dimerized/) |
+| Spin-1 dimerized XXZ chain | 12 | $0.7286$, at $\Delta = 3/2, \delta = 19/20$ | even $L \ge 2$ cells | [`code/models/spin1_dimerized_xxz`](code/models/spin1_dimerized_xxz/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
@@ -75,8 +89,9 @@ in Lean and is not included in the Lean leaderboard.
 
 The [spin-2 Heisenberg chain](code/models/spin2/#result) has a conditional Lean bound
 of $E_1(L)-E_0(L)>1/100$ for even $L\ge512$. The numerical and spectral hypotheses remain open.
-Other studies without a gap certificate include the [bilinear–biquadratic
-chain](code/models/blbq_haldane/) and [honeycomb AKLT](code/models/aklt/).
+Other pilot studies without a gap certificate include the
+[bilinear–biquadratic chain with complete spectra](code/models/blbq_haldane/) and
+[honeycomb AKLT](code/models/aklt/).
 
 ## Layout
 

@@ -1,0 +1,65 @@
+{
+    "points": [
+        {
+            "beta0": "13//32",
+            "eps_t": "16149172333773//500000000000000",
+            "g": "10",
+            "eps_s": "1917605578977//200000000000000",
+            "gap_lower_bound": "6171956697//1000000000",
+            "interval_bound_decimal": 6.1797541043408275,
+            "gap_lower_bound_decimal": 6.171956697,
+            "n0": 3
+        },
+        {
+            "beta0": "1//2",
+            "eps_t": "6721682031997//125000000000000",
+            "g": "8",
+            "eps_s": "15008272001//800000000000",
+            "gap_lower_bound": "240736389//62500000",
+            "interval_bound_decimal": 3.8549499218575636,
+            "gap_lower_bound_decimal": 3.851782224,
+            "n0": 3
+        },
+        {
+            "beta0": "17//32",
+            "eps_t": "20599659812993//250000000000000",
+            "g": "7",
+            "eps_s": "83381686749//3125000000000",
+            "gap_lower_bound": "270092551//100000000",
+            "interval_bound_decimal": 2.7039068726549313,
+            "gap_lower_bound_decimal": 2.70092551,
+            "n0": 3
+        },
+        {
+            "beta0": "5//8",
+            "eps_t": "5828122683807//50000000000000",
+            "g": "6",
+            "eps_s": "8685472195647//200000000000000",
+            "gap_lower_bound": "150579529//100000000",
+            "interval_bound_decimal": 1.5070623698572352,
+            "gap_lower_bound_decimal": 1.50579529,
+            "n0": 3
+        },
+        {
+            "beta0": "23//32",
+            "eps_t": "70028327078379//500000000000000",
+            "g": "11//2",
+            "eps_s": "59488159515477//1000000000000000",
+            "gap_lower_bound": "12979501//15625000",
+            "interval_bound_decimal": 0.83178987291848,
+            "gap_lower_bound_decimal": 0.830688064,
+            "n0": 3
+        },
+        {
+            "beta0": "3//4",
+            "eps_t": "19886548686031//125000000000000",
+            "g": "21//4",
+            "eps_s": "68596892547473//1000000000000000",
+            "gap_lower_bound": "49760333//125000000",
+            "interval_bound_decimal": 0.3986106150325167,
+            "gap_lower_bound_decimal": 0.398082664,
+            "n0": 3
+        }
+    ],
+    "description": "Coupled odd n0 = 3 rung seeds and gap bounds of results/certificate_g*_n3.json; every even L >= 4 rungs (N >= 12 spins)"
+}
