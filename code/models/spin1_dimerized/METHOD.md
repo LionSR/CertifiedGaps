@@ -119,6 +119,44 @@ $U = \prod_{\text{cells}} (1 \otimes V)$, $V = e^{-i\pi S^y}$, described in `REA
   `check_point` compares the stored model, RP data, seed and `params` with the point, and
   `check_certificate` reruns the exact parts (fast) and the spectra (`--full`).
 
+## Coupled odd seeds ($\delta = 9/10$, $4/5$)
+
+`results/certificate_d9_n3.json` and `results/certificate_d8_n3.json` use the seed $n_0 = 3$
+without the complete spectrum of the 6-cell ring (`certify_ritz` in
+`src/DimerizedCertificate.jl`, core `coupled_seed_bounds`).
+
+- **Coupling.** With $Z_n = Z_n(\beta_0)$, the exact identity
+  $P_\tau(2n, \beta) = Z_{2n}(2\beta)/Z_{2n}(\beta)^2 = [Z_{2n}(2\beta)/Z_n^4] / P_{\mathrm{s}}(n,
+  \beta)^2$ and $P_{\mathrm{s}}(3, \beta_0) \le 1$ give
+  $1 - P_\tau(6, \beta_0) \le 1 - Z_6(2\beta_0)/Z_3^4$, and directly
+  $1 - P_{\mathrm{s}}(3, \beta_0) = 1 - Z_6(\beta_0)/Z_3^2$. Only lower bounds on $Z_6$ enter.
+  $P_{\mathrm{s}}(3, \beta_0) \le 1$ is $\mathrm{Tr}\, X^6 \le (\mathrm{Tr}\, X^3)^2$, true for the
+  positive cell transfer operator $X_\beta = K K^* \ge 0$ (section above); for a merely
+  self-adjoint $X$ and odd $n$ it can fail, which is why the core requires the
+  `positive_transfer` reference here as for $\delta = 7/10$.
+- **Lower bounds on $Z_6$.** `RitzBounds.partial_ring_spectrum` builds the 53 sparse real blocks
+  of the 6-cell ring (charge, momentum, flip parity; exact multiplicities summing to $9^6$) and
+  bounds the lowest 6 levels of every block with physical $|S^z| \le 1$ (ground state and
+  one-triplet band), 3 levels at $|S^z| = 2$ and the lowest level elsewhere from above:
+  Lanczos (KrylovKit) gives a trial basis, and `ritz_upper_bounds` turns its Rayleigh–Ritz
+  values into rigorous upper bounds with a priori binary64 bounds on the Gram and projected
+  matrices and the exact block error; by Cauchy interlacing the $i$-th upper bound bounds the
+  $i$-th eigenvalue. Omitted levels only lower $Z_6^-$.
+- **Result.** At $\delta = 9/10$, $\beta_0 = 9/2$: $\varepsilon_{\mathrm{s}} = 0.003549167$,
+  $\varepsilon_\tau = 0.014585245$ (direct values from the complete floating-point 6-cell
+  spectrum of `scripts/scan.jl`: $0.003549$ and $\approx 0.0146$ for the coupled form, so the
+  Ritz bounds lose nothing visible), interval bound $0.747441721$. At $\delta = 4/5$,
+  $\beta_0 = 33/8$: $0.030420755$, $0.086189655$, bound $0.330780087$. The direct seed
+  $(3, 19/4)$ at $\delta = 9/10$ would give $\approx 0.891$; the coupling replaces
+  $\varepsilon_\tau$ by about $\varepsilon_\tau + 2\varepsilon_{\mathrm{s}}$.
+- **Bridge.** The seed covers even $L \ge 4$; `finite_bridge` encloses the gap of the 2-cell
+  ring from its complete verified spectrum ($\ge 1.7771$ and $\ge 1.5784$), above the bound, so
+  the certificates cover every even $L \ge 2$.
+- **Reproducibility.** The 3-cell enclosure radii vary between runs, so the stored defects are
+  raised by $10^{-8}$; the checker recomputes the coupling from a fresh 3-cell spectrum and the
+  stored (fast) or recomputed (`--full`) Ritz bounds and requires the fresh defects to be at
+  most the stored ones.
+
 ## Former local pipeline
 
 Until 2026-10 both certificates came from a local pipeline (removed; in the git history of this
