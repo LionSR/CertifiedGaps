@@ -4,15 +4,19 @@ This model certifies uniform spectral gaps of the two-leg spin-1/2 Heisenberg la
 point $J_\perp = 1$ and at $J_\perp = 2$, where the seeds from complete spectra of
 [`code/models/heisenberg_ladder`](../heisenberg_ladder/README.md) fail. The seeds come from temperature
 lifting of twisted traces, the method of [`code/models/blbq_lifted_seed`](../blbq_lifted_seed/README.md):
-complete spectra of the rings of 4, 6, 8 rungs, a few verified low levels on TBD_RINGS rungs, and one
+complete spectra of the rings of 4, 6, 8 rungs, a few verified low levels per symmetry block on 10 and 12 rungs, and one
 matrix-product trial state. A trace bound from reflection positivity covers every level that is not listed.
 
 | parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
 |---|---|---:|---|
-TBD_HEADLINE
+| $J_\perp = 1$ | (48, 30) | 0.243783 | even $L \ge 48$ |
+| $J_\perp = 2$ | (20, 45/4) | 0.831341 | even $L \ge 20$ |
 
-Lengths count rungs. The gaps of the rings of 10 rungs are TBD_GAP10 (enclosed levels of this model);
-the gap of the infinite isotropic ladder is about $0.50$ in the numerical literature.
+Lengths count rungs, and every bound holds for periodic ladders with an even number of rungs. For
+comparison, the lowest enclosed levels of this model give the gaps 0.51478 of the 12-rung ring at
+$J_\perp = 1$ and 1.28197 of the 10-rung ring at $J_\perp = 2$ (floating-point Lanczos vectors; the
+enclosures do not prove that no level was missed). $J_\perp = 2$ was an open target of the leaderboard,
+which records that seeds of 2 and 4 rungs and the coupled seed of 6 rungs fail there.
 
 ## Model
 
@@ -47,7 +51,7 @@ bond plus half of the rung term on either rung. This is the factorization of `co
 the other steps, which are those of `blbq_lifted_seed`:
 
 1. **Traces.** For the twists $g = 1$, $P = R_z(\pi)$, $C = R_z(2\pi/3)$ of both spins of a rung and even
-   $n \le$ TBD_NMAX, enclose $`Z(n, g; \beta_0) = e^{-\beta_0 \kappa n}\,\mathrm{Tr}\,e^{-\beta_0 H_n(g)}`$ at one
+   $n \le 12$ ($n \le 10$ at $J_\perp = 2$), enclose $`Z(n, g; \beta_0) = e^{-\beta_0 \kappa n}\,\mathrm{Tr}\,e^{-\beta_0 H_n(g)}`$ at one
    $\beta_0$ with a shift $\kappa$ per rung. On the rings with partial spectra the weight of the missed levels is
    bounded at a smaller $\beta'$ from the traces of the shorter rings, and then raised to the power $\beta_0/\beta'$.
 2. **Caps.** Polynomial filters bound the shifted transfer eigenvalues in the three symmetry sectors by
@@ -56,7 +60,17 @@ the other steps, which are those of `blbq_lifted_seed`:
    $\beta$.
 4. **Trial state.** A matrix-product state proves $E_0(H_{2n_0}) < -2 n_0 \kappa$.
 
-TBD_TABLES
+| $J_\perp$ | $\kappa$ | $\beta_0$ | $\beta'$ (10, 12 rungs) | $v_I$ | $v_O$ | $v_N$ | $k$ | trial state |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| $1$ | 1.1560862 | 16 | 4, 5 | 1.00012175 | 0.52333473 | 0.74944103 | 24 | $\chi = 64$, 96 rungs |
+| $2$ | 1.7186916 | 9 | 3 | 1.00911849 | 0.23976350 | 0.49593549 | 10 | $\chi = 32$, 40 rungs |
+
+The results, with the defects rounded up, are:
+
+| $J_\perp$ | $n_0$ | $\beta$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound | rational chain |
+|---|---:|---:|---:|---:|---:|---:|
+| $1$ | 48 | 30 | 0.000076039230 | 0.000285777274 | 0.243783 | 0.243572 |
+| $2$ | 20 | 45/4 | 0.000015956368 | 0.000033885501 | 0.831341 | 0.830215 |
 
 The interval bound is `certified_gap_bound`, the rational chain is `rational_gap_chain`. Both hold for every
 even $L \ge n_0$. The column $\beta$ is the inverse temperature of the seed, $\beta_0$ in the first table.
@@ -72,7 +86,12 @@ julia --project=code/julia code/models/heisenberg_ladder_lifted_seed/test/runtes
 julia --project=code/julia code/models/heisenberg_ladder_lifted_seed/certify.jl
 ```
 
-TBD_TIMES
+Measured on a shared two-core aarch64 machine under heavy load, so the processor times are the
+meaningful ones: `certify.jl` from the stored levels 122 s (8 min 34 s wall), `check.jl` 117 s
+(8 min 30 s wall), both for the two points; XX_TESTS; XX_FULL. Most of the time of the first two is the
+trial energy on 96 rungs, which multiplies $4096 \times 4096$ matrices and needs 2.7 GB of memory. The
+levels of the rings of 12 rungs (97 blocks of dimension up to $2.3 \times 10^5$) took about 70 minutes on two
+threads.
 
 ## What is rigorous
 
@@ -85,7 +104,8 @@ TBD_TIMES
   products in any order.
 - **Proved in Lean 4:** the implication from the trace table and the trial state to the two purities
   (`CertifiedGaps.LiftedSeed.purities`, for any traces with the three sectors) and the doubling argument.
-  TBD_LEAN
+  The records `Leaderboard.Records.HeisenbergLadder.Jperp_1` and `Jperp_2` take the two seed defects as
+  hypotheses and prove the gap bounds $0.243781$ and $0.831336$ for the physical ladder Hamiltonian.
 - **Proved on paper only:** the sector decomposition of the twisted traces of the ladder (`METHOD.md`,
   Section 1), the trace table, and the tail bound. The Lean library has the sector decomposition for rings
   without an internal reflection; the ladder needs the reflection $F$.

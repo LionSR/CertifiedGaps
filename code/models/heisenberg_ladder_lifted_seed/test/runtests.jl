@@ -100,6 +100,12 @@ end
         # The enclosures of the three traces have relative width below 1e-9.
         @test all(s -> s[2] > 0 && s[1] > -Q(1, 10^8) * z[1][2], sector_bounds(z))
     end
+    # The moments S_n = Tr_s X^n of a self-adjoint X are log-convex in n: S_2 S_6 ≥ S_4².
+    for β in Q.((1 // 2, 2, 5))
+        S = Dict(n => sector_bounds(trace_bounds(RingData(n, FULL[n]), β, Q(5, 4)))
+                 for n in (2, 4, 6))
+        @test all(s -> S[2][s][2] * S[6][s][2] >= S[4][s][1]^2, 1:3)
+    end
 end
 
 @testset "enclosed levels of a random matrix" begin
@@ -170,7 +176,8 @@ end
         (eight, 6, "logZ_2n0_2beta0"))
         lo, hi = log.(Float64.(trace_bounds(ring, Q(β), Q(0))[1]))
         a, b = Float64.(B.parse_rational.(ref[key]))
-        @test lo <= b + 1e-9 && a <= hi + 1e-9 && abs(lo - a) < 1e-8 && abs(hi - b) < 1e-8
+        # The two enclosures overlap and are narrow (the level radii here are about 1e-8).
+        @test lo <= b && a <= hi && hi - lo < 1e-6 && b - a < 1e-6
     end
 end
 

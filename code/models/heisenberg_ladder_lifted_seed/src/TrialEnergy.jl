@@ -107,11 +107,11 @@ function energy_upper(A::Array{Float64,3}, c::Couplings, L::Integer)
     Eh = Ball(K.center, K.radius + extra)
     half = power(E, L ÷ 2 - 1)
     middle = half * half                                            # E^{L−2}
-    norm_lo, _ = trace_product(half * E, half * E)
+    whole = half * E                                                # E^{L/2}
+    norm_lo, norm_hi = trace_product(whole, whole)
     norm_lo > 0 || error("the norm of the trial state is not certified positive")
     _, energy_hi = trace_product(Eh, middle)
     energy_hi < 0 || error("the trial energy is not certified negative")
-    _, norm_hi = trace_product(half * E, half * E)
     # ‖h − c.h‖ ≤ bond_error on each of the L bonds.
     return L * (energy_hi / norm_hi + c.bond_error)
 end

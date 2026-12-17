@@ -58,7 +58,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | Dimerized $\mathrm{SU}(3)$ (purely biquadratic spin-1) chain | 7 | $2.4196$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/su3_dimerized`](code/models/su3_dimerized/) |
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
 | Spin-1 XXZ chain with single-ion anisotropy | 16 | $2.2455$, at $\Delta = 3, D = 7$ | even $L \ge 6$ | [`code/models/spin1_xxz_largeD`](code/models/spin1_xxz_largeD/) |
-| Two-leg spin-½ Heisenberg ladder | 7 | $1.4601$, at $J_\perp = 4$ | even $L \ge 4$ | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/) |
+| Two-leg spin-½ Heisenberg ladder | 9 | $1.4601$, at $J_\perp = 4$ | even $L \ge 4$ ($0.2437$ at $J_\perp = 1$ for $L \ge 48$) | [`code/models/heisenberg_ladder`](code/models/heisenberg_ladder/), [`code/models/heisenberg_ladder_lifted_seed`](code/models/heisenberg_ladder_lifted_seed/) |
 | Spin-1 bilinear–biquadratic chain | 2 | $0.1032$, at $\theta = -1/20$ | even $L \ge 84$ | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/) |
 | Two-leg spin-1 Heisenberg ladder | 5 | $5.0624$, at $J_\perp = 16$ | even $L \ge 4$ | [`code/models/spin1_ladder`](code/models/spin1_ladder/) |
 | Two-leg transverse-field Ising ladder | 3 | $2.5466$, at $g = 4$ | even $L \ge 4$ | [`code/models/two_leg_tfim`](code/models/two_leg_tfim/) |

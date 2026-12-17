@@ -54,7 +54,7 @@ T_\nu = \Bigl(\prod_j E_j^{1/2}\Bigr) \Bigl(\prod_{j\ \mathrm{odd}} B_j\Bigr)
 The factors in each product commute, $T_\nu = 1 - \tau H' + O(\tau^2)$, and so
 $\mathrm{Tr}\,T_\nu^\nu \to \mathrm{Tr}\,e^{-\beta H'}$ as $\nu \to \infty$. Expanding every $B_j$ in every time slice
 labels each bond by a word $a \in \{0, \dots, 6\}^\nu$. The trace factorizes over the rungs. At an even rung
-the bond to its left acts first, at an odd rung the bond to its right, so with
+the bond to its right acts first (it is an even bond), at an odd rung the bond to its left, so with
 
 ```math
 K(a, b) = \prod_{t} \sqrt{w_{a_t} w_{b_t}}\;\,

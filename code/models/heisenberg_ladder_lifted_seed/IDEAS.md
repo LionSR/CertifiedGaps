@@ -41,4 +41,17 @@ floating-point scan of the seed formulas from the rings of at most 10 rungs.
 
 ## Outcome
 
-(to be completed)
+Route 4 works at both couplings.
+
+- $J_\perp = 1$: with rings of at most 10 rungs the scan gives a seed at $(n_0, \beta) = (40, 49/2)$ and a
+  bound near 0.236; the rings of 12 rungs raise it to the certified $\Delta_L \ge 0.243783$ for even
+  $L \ge 48$, from the seed $(48, 30)$. The gap of the 12-rung ring is 0.5148, so the bound is about half
+  of the gap. As for the spin-1 chain, the cap $v_I$ of the leading sector limits the bound: it exceeds 1
+  by $1.2 \times 10^{-4}$ because the traces of rings of at most 12 rungs still contain the excited
+  states of those rings, and longer rings would be needed to lower it.
+- $J_\perp = 2$: rings of at most 10 rungs give $\Delta_L \ge 0.831341$ for even $L \ge 20$ (the gap of the
+  10-rung ring is 1.2820). Rings of 12 rungs were not computed at this coupling.
+- The sector decomposition of the twisted traces had to be proved for a cell with an internal
+  reflection (`METHOD.md`, Section 1); the Lean library has it only without one.
+- Not tried: $J_\perp < 1$, where the correlation length grows and rings of 14 rungs or more would be
+  needed.
