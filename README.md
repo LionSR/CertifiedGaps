@@ -76,6 +76,7 @@ and each model's `README.md` list every parameter point, seed, and Lean 4 theore
 | 5-state quantum Potts chain | 6 | $7.8710$, at $g = 4$ | even $L \ge 4$ | [`code/models/potts5`](code/models/potts5/) |
 | Spin-1 XXZ chain in a staggered field | 19 | $3.7667$, at $\Delta = 3, h = 1$ | even $L \ge 6$ | [`code/models/spin1_xxz_staggered_field`](code/models/spin1_xxz_staggered_field/) |
 | Spin-1 dimerized bilinear–biquadratic chain | 15 | $5.9878$, at $\lambda = 2, \delta = 9/10$ | even $L \ge 2$ cells | [`code/models/blbq_dimerized`](code/models/blbq_dimerized/) |
+| Spin-1 dimerized XXZ chain | 12 | $0.7286$, at $\Delta = 3/2, \delta = 19/20$ | even $L \ge 2$ cells | [`code/models/spin1_dimerized_xxz`](code/models/spin1_dimerized_xxz/) |
 
 The following genuinely two-dimensional result uses verified Julia seed arithmetic and the
 three-direction theorem in the [2+1 dimensional note](paper/thermal-mpo-gap-2plus1d.tex).
