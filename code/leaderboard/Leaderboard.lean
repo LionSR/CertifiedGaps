@@ -31,5 +31,6 @@ import Leaderboard.Records.TwoLegIsingLongitudinal
 import Leaderboard.Records.SpinOneBLBQLargeD
 import Leaderboard.Records.Potts5
 import Leaderboard.Records.SpinOneXXZStaggeredField
+import Leaderboard.Records.SpinOneBLBQDimerized
 
 /-! # The spectral-gap leaderboard: record statements and records (see `leaderboard/README.md`) -/
