@@ -1,20 +1,21 @@
 # Dimerized spin-1/2 Heisenberg chain from twisted traces
 
 This model certifies uniform spectral gaps of the dimerized spin-1/2 Heisenberg chain at small
-dimerization, @POINTS_PROSE@, below the range $\delta \ge 1/5$ that the seeds of
+dimerization, $\delta = 1/10$ and $\delta = 1/20$, below the range $\delta \ge 1/5$ that the seeds of
 [`code/models/dimerized_heisenberg`](../dimerized_heisenberg/README.md) reach. The seeds come from
 temperature lifting of twisted traces, the method of
 [`code/models/blbq_lifted_seed`](../blbq_lifted_seed/README.md): complete spectra of the rings of 4, 6, 8
-cells, a few verified low levels per symmetry block on @PARTIAL_PROSE@, and one matrix-product trial
+cells, a few verified low levels per symmetry block on 10 cells (20 spins), and one matrix-product trial
 state. A trace bound from reflection positivity covers every level that is not listed.
 
 | parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
 |---|---|---:|---|
-@HEADLINE_ROWS@
+| $\delta = 1/10$ | (20, 99/4) | 0.180296 | even $L \ge 20$ |
+| $\delta = 1/20$ | (40, 105/2) | 0.078908 | even $L \ge 40$ |
 
 Lengths count two-spin cells, and every bound holds for periodic chains with an even number of cells
 (a number of spins divisible by 4). For comparison, the lowest enclosed levels of this model give the gaps
-@GAPS_PROSE@ (floating-point Lanczos vectors; the enclosures do not prove that no level was missed).
+0.37428 of the 10-cell ring at $\delta = 1/10$ and 0.26972 at $\delta = 1/20$ (floating-point Lanczos vectors; the enclosures do not prove that no level was missed).
 `code/models/dimerized_heisenberg` proves that seeds of 2 and 4 cells fail at $\delta = 1/5, 3/20, 1/10$ for
 every $\beta_0$, and its coupled seed of 6 cells fails at $\delta = 3/20$.
 
@@ -65,13 +66,15 @@ the other steps, which are those of `blbq_lifted_seed`:
 
 | $\delta$ | $\kappa$ | $\beta_0$ | $\beta'$ | longest ring | $v_I$ | $v_O$ | $v_N$ | $k$ | trial state |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-@CAPS_ROWS@
+| $1/10$ | 0.9144905 | 22 | 4 | 10 cells | 1.00013978 | 0.35461001 | 0.64694493 | 10 | $\chi = 32$, 40 cells |
+| $1/20$ | 0.8967517 | 28 | 4 | 10 cells | 1.00055748 | 0.50800018 | 0.78128976 | 20 | $\chi = 32$, 80 cells |
 
 The results, with the defects rounded up, are:
 
 | $\delta$ | $n_0$ | $\beta$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound | rational chain |
 |---|---:|---:|---:|---:|---:|---:|
-@RESULT_ROWS@
+| $1/10$ | 20 | 99/4 | 0.002277825748 | 0.004350526265 | 0.180296 | 0.180168 |
+| $1/20$ | 40 | 105/2 | 0.002951327063 | 0.006088479291 | 0.078908 | 0.078847 |
 
 The interval bound is `certified_gap_bound`, the rational chain is `rational_gap_chain`. Both hold for every
 even $L \ge n_0$. The column $\beta$ is the inverse temperature of the seed (the $\beta_0$ of the headline table); the
@@ -93,7 +96,11 @@ meaningful ones:
 
 | command | processor time | wall time |
 |---|---:|---:|
-@TIMING_ROWS@
+| `check.jl` (both points) | 39 s | 2 min 18 s |
+| `check.jl --full delta_1_10` | 494 s | 32 min 24 s |
+| `check.jl --full delta_1_20` | 520 s | 31 min 46 s |
+| `test/runtests.jl` | 272 s | 16 min 29 s |
+| `certify.jl` (both points, stored levels and trial tensors) | 41 s | 2 min 49 s |
 
 `check.jl` accepts the names of points. The trial tensors come from `scripts/trial_state.jl` and the seed
 parameters from `scripts/scan_seed.jl`; both are floating-point searches whose output the checker verifies.
@@ -109,7 +116,8 @@ parameters from `scripts/scan_seed.jl`; both are floating-point searches whose o
   products in any order.
 - **Proved in Lean 4:** the implication from the trace table and the trial state to the two purities
   (`CertifiedGaps.LiftedSeed.purities`, for any traces with the three sectors) and the doubling argument.
-  @LEAN_PROSE@
+  The records `Leaderboard.Records.DimerizedHeisenberg.delta_1_10` and `delta_1_20` take the two seed defects
+  as hypotheses and prove the gap bounds $0.180293$ and $0.078907$ for the physical chain Hamiltonian.
 - **Proved on paper only:** the sector decomposition of the twisted traces of the dimerized chain
   (`METHOD.md`, Section 1), the trace table, and the tail bound (`METHOD.md` of `blbq_lifted_seed`). The Lean
   library has the sector decomposition for rings without an internal reflection; this chain needs the
@@ -130,6 +138,6 @@ The stored table is widened by $10^{-7}$, so that a replay with another BLAS lib
 | `src/TrialEnergy.jl` | upper bound on the energy of the matrix-product state |
 | `scripts/trial_state.jl`, `scripts/scan_seed.jl` | floating-point searches for the trial tensor and the seed |
 | `test/runtests.jl` | unit tests, a dense comparison of the twisted rings, the partition functions of `code/models/dimerized_heisenberg` at $\delta = 1/2$, and perturbed certificates |
-| `results/certificate_<id>.json` | certificates; `<id>` is @IDS_PROSE@ |
+| `results/certificate_<id>.json` | certificates; `<id>` is `delta_1_10` or `delta_1_20` |
 | `results/levels_<id>_n*_g*.json.gz` | enclosed levels per ring and twist ($g = 1, 2, 3$ for $1, P, C$); complete for 8 cells |
 | `results/trial_<id>.json` | trial tensor, integers in units of $2^{-30}$ |
