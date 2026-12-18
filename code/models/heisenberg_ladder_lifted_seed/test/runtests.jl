@@ -199,3 +199,14 @@ end
         @test_throws ErrorException B.write_levels(joinpath(dir, "y.json.gz"), J, 8, 1, levels)
     end
 end
+
+@testset "points with shared data" begin
+    # A point of `SHARED_DATA` has the levels, the trial tensor, and hence the trace table of the
+    # point it names, so the full replay of that point covers it.
+    for (id, other) in B.SHARED_DATA
+        a = B.read_exact_json(B.certificate_path(id))
+        b = B.read_exact_json(B.certificate_path(other))
+        @test all(a[k] == b[k] for k in ("traces", "tails", "shift", "table_beta", "input_sha256"))
+        @test B.POINTS[id].coupling == B.POINTS[other].coupling
+    end
+end

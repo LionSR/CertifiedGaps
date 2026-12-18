@@ -1309,6 +1309,29 @@ records:
     family: heisenberg-ladder
     parameter: '$J_\perp = 1$'
     params: {Jperp: "1"}
+    lengths: {L0: 24}
+    bound: {value: "206677//1000000", decimal: "0.206677"}
+    seed: {n0: 24, beta0: "16", text: 'Twisted traces on even rings of $n \le 12$ rungs at $\beta_0 = 16$, without a temperature lift; a matrix-product state on 48 rungs'}
+    numerical_gap: "0.51478"
+    gap_source: '12-rung ring, Lanczos'
+    tier: certified
+    method: 'temperature lifting, partial spectra with a reflection-positivity tail bound'
+    lean: {name: Leaderboard.Records.HeisenbergLadder.Jperp_1_L24, r: "27297083/1000000", beta: "16", decimal: "0.206673"}
+    certificate: data/models/heisenberg_ladder_lifted_seed/certificate_Jperp_1_L24.json
+    check: code/models/heisenberg_ladder_lifted_seed/check.jl
+    date: "2026-12-18"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      The isotropic ladder from 24 rungs on. The seed uses the trace table of the row
+      `ladder-Jperp-1-L48` (the same levels and trial tensor) at the half length 12; that row has
+      the larger bound for $L \ge 48$. The sector decomposition of the twisted traces is proved on
+      paper (`METHOD.md` of the model), not in Lean; the Lean theorem takes the two seed defects as
+      hypotheses.
+  - id: ladder-Jperp-1-L48
+    family: heisenberg-ladder
+    parameter: '$J_\perp = 1$'
+    params: {Jperp: "1"}
     lengths: {L0: 48}
     bound: {value: "243783//1000000", decimal: "0.243783"}
     seed: {n0: 48, beta0: "30", text: 'Twisted traces on even rings of $n \le 12$ rungs at $\beta = 16$, lifted to $\beta_0 = 30$; a matrix-product state on 96 rungs'}
@@ -1316,18 +1339,18 @@ records:
     gap_source: '12-rung ring, Lanczos'
     tier: certified
     method: 'temperature lifting, partial spectra with a reflection-positivity tail bound'
-    lean: {name: Leaderboard.Records.HeisenbergLadder.Jperp_1, r: "7501739/5000", beta: "30", decimal: "0.243781"}
+    lean: {name: Leaderboard.Records.HeisenbergLadder.Jperp_1_L48, r: "7501739/5000", beta: "30", decimal: "0.243781"}
     certificate: data/models/heisenberg_ladder_lifted_seed/certificate_Jperp_1.json
     check: code/models/heisenberg_ladder_lifted_seed/check.jl
     date: "2026-12-17"
     pr: null
     contributors: ['lm1909']
     notes: >-
-      The isotropic ladder. The rings of 4, 6, 8 rungs have complete verified spectra; on 10 and 12
-      rungs only a few low levels per symmetry block are enclosed, and reflection positivity bounds
-      the weight of the others. The sector decomposition of the twisted traces for the rung cell
-      with its internal reflection is proved on paper (`METHOD.md` of the model), not in Lean; the
-      Lean theorem takes the two seed defects as hypotheses.
+      The isotropic ladder from 48 rungs on. The rings of 4, 6, 8 rungs have complete verified
+      spectra; on 10 and 12 rungs only a few low levels per symmetry block are enclosed, and
+      reflection positivity bounds the weight of the others. The sector decomposition of the
+      twisted traces for the rung cell with its internal reflection is proved on paper (`METHOD.md`
+      of the model), not in Lean; the Lean theorem takes the two seed defects as hypotheses.
   - id: ladder-Jperp-2
     family: heisenberg-ladder
     parameter: '$J_\perp = 2$'

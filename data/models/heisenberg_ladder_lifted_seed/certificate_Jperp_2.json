@@ -298,9 +298,9 @@
             "models/heisenberg_ladder_lifted_seed/certify.jl": "10f142b13606b9d5e2d67bfd24aa0e00cdad09da93adc2a9de8b775b7dfe438c",
             "models/heisenberg_ladder_lifted_seed/src/TrialEnergy.jl": "141497d59fbef5bf3ac9dc51eb3e6897de790f425117246c613828c9d771d0d6",
             "models/heisenberg_ladder_lifted_seed/src/LiftedSeed.jl": "2c6785c051afa8c8e4f284beee31e3093fa881e792e78fc6691410e72eb784b0",
-            "models/heisenberg_ladder_lifted_seed/src/points.jl": "7e87ceeaa1012dc2787cae25ba01cd5d2b95ba81e7c14c3f77d7e840345cd230",
+            "models/heisenberg_ladder_lifted_seed/src/points.jl": "33c619773a6a607e53ab5988a97d608fc9163a1706a0948fce5891e442cb8e08",
             "models/heisenberg_ladder_lifted_seed/check.jl": "39065881a2923d7f189db5c8b5f36c25a1ab18614691f7d4a3045e5eafedfa5a",
-            "models/heisenberg_ladder_lifted_seed/src/LadderLiftedSeed.jl": "d9a5517f6ee7efdf196d0a3f8767be894e5a644ff92a93e3849985246e934550",
+            "models/heisenberg_ladder_lifted_seed/src/LadderLiftedSeed.jl": "d91c9c280183b23b6c70adb03f0f3760e05149f2033d130c2bccbd3bd6856d6c",
             "models/heisenberg_ladder_lifted_seed/src/TraceTable.jl": "aa29d003b67eadcc1b083e82e50e1af2d60ca320d4901c0eaa6048655d594bd4",
             "models/heisenberg_ladder_lifted_seed/src/TwistedRings.jl": "6b0ea2907970102b6d2937a7097da680bf6fc0637823f8566ae763241d7b3e70"
         },
@@ -343,7 +343,7 @@
         "certified": true,
         "blas_threads": 1,
         "config": "point Jperp_2",
-        "created_utc": "2026-12-17T19:59:30.810",
+        "created_utc": "2026-12-18T00:27:42.144",
         "julia_threads": 1,
         "julia": "1.12.7",
         "IntervalArithmetic": "1.0.12"

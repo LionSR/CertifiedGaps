@@ -11,6 +11,7 @@ A trace bound from reflection positivity covers every level that is not listed.
 | parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
 |---|---|---:|---|
 | $J_\perp = 1$ | (48, 30) | 0.243783 | even $L \ge 48$ |
+| $J_\perp = 1$ | (24, 16) | 0.206677 | even $L \ge 24$ |
 | $J_\perp = 2$ | (20, 45/4) | 0.831341 | even $L \ge 20$ |
 
 Lengths count rungs, and every bound holds for periodic ladders with an even number of rungs. For
@@ -64,6 +65,7 @@ the other steps, which are those of `blbq_lifted_seed`:
 | $J_\perp$ | $\kappa$ | $\beta_0$ | $\beta'$ (10, 12 rungs) | $v_I$ | $v_O$ | $v_N$ | $k$ | trial state |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | $1$ | 1.1560862 | 16 | 4, 5 | 1.00012175 | 0.52333473 | 0.74944103 | 24 | $\chi = 64$, 96 rungs |
+| $1$ | 1.1560862 | 16 | 4, 5 | 1.00012175 | 0.52333473 | 0.74944103 | 12 | the same tensor, 48 rungs |
 | $2$ | 1.7186916 | 9 | 3 | 1.00911849 | 0.23976350 | 0.49593549 | 10 | $\chi = 32$, 40 rungs |
 
 The results, with the defects rounded up, are:
@@ -71,11 +73,17 @@ The results, with the defects rounded up, are:
 | $J_\perp$ | $n_0$ | $\beta$ | $\varepsilon_{\mathrm{s}}$ | $\varepsilon_\tau$ | interval bound | rational chain |
 |---|---:|---:|---:|---:|---:|---:|
 | $1$ | 48 | 30 | 0.000076039230 | 0.000285777274 | 0.243783 | 0.243572 |
+| $1$ | 24 | 16 | 0.012147665668 | 0.008827243205 | 0.206677 | 0.206479 |
 | $2$ | 20 | 45/4 | 0.000015956368 | 0.000033885501 | 0.831341 | 0.830215 |
 
 The interval bound is `certified_gap_bound`, the rational chain is `rational_gap_chain`. Both hold for every
 even $L \ge n_0$. The column $\beta$ is the inverse temperature of the seed (the $\beta_0$ of the headline table); the
 $\beta_0$ of the table of caps is the inverse temperature of the traces.
+
+The two seeds at $J_\perp = 1$ use the same levels, the same trial tensor, and the same trace table at
+$\beta_0 = 16$ (`SHARED_DATA` in `src/points.jl`). The seed at 24 rungs takes the half length $k = 12$, the
+longest ring of the table, and no temperature lift ($\beta = \beta_0$); its bound is smaller, and it holds from
+24 rungs on.
 
 ## Reproduce
 
@@ -93,15 +101,16 @@ meaningful ones:
 
 | command | processor time | wall time |
 |---|---:|---:|
-| `certify.jl`, both points, from the stored levels | 122 s | 8 min 34 s |
-| `check.jl`, both points | 117 s | 8 min 30 s |
+| `certify.jl`, three points, from the stored levels | 192 s | 9 min 21 s |
+| `check.jl`, three points | 186 s | 10 min 48 s |
 | `check.jl --full Jperp_2` | 462 s | 31 min |
 | `julia -t 2 check.jl --full Jperp_1` | 1652 s | 1 h 18 min |
 | `test/runtests.jl` | 197 s | 17 min 32 s |
 
 Most of the time of `certify.jl` and `check.jl` is the trial energy on 96 rungs, which multiplies
 $4096 \times 4096$ matrices and needs 2.7 GB of memory; the full replay at $J_\perp = 1$ needs 3.3 GB.
-`check.jl` accepts the names of points. The levels of the rings of 12 rungs (97 blocks of dimension up to
+`check.jl` accepts the names of points. The full replay of `Jperp_1` also covers `Jperp_1_L24`, which has the
+same levels and the same trace table. The levels of the rings of 12 rungs (97 blocks of dimension up to
 $2.3 \times 10^5$) took about 70 minutes on two threads when they were first computed.
 
 ## What is rigorous
@@ -115,8 +124,9 @@ $2.3 \times 10^5$) took about 70 minutes on two threads when they were first com
   products in any order.
 - **Proved in Lean 4:** the implication from the trace table and the trial state to the two purities
   (`CertifiedGaps.LiftedSeed.purities`, for any traces with the three sectors) and the doubling argument.
-  The records `Leaderboard.Records.HeisenbergLadder.Jperp_1` and `Jperp_2` take the two seed defects as
-  hypotheses and prove the gap bounds $0.243781$ and $0.831336$ for the physical ladder Hamiltonian.
+  The records `Leaderboard.Records.HeisenbergLadder.Jperp_1_L48`, `Jperp_1_L24`, and `Jperp_2` take the two
+  seed defects as hypotheses and prove the gap bounds $0.243781$, $0.206673$, and $0.831336$ for the physical
+  ladder Hamiltonian.
 - **Proved on paper only:** the sector decomposition of the twisted traces of the ladder (`METHOD.md`,
   Section 1), the trace table, and the tail bound. The Lean library has the sector decomposition for rings
   without an internal reflection; the ladder needs the reflection $F$.
@@ -136,6 +146,6 @@ The stored table is widened by $10^{-7}$, so that a replay with another BLAS lib
 | `src/TrialEnergy.jl` | upper bound on the energy of the matrix-product state |
 | `scripts/trial_state.jl`, `scripts/scan_seed.jl` | floating-point searches for the trial tensor and the seed |
 | `test/runtests.jl` | unit tests, a dense comparison of the twisted rings, the partition functions of `code/models/heisenberg_ladder` at $J_\perp = 5/2$, and perturbed certificates |
-| `results/certificate_<id>.json` | certificates; `<id>` is `Jperp_1` or `Jperp_2` |
-| `results/levels_<id>_n*_g*.json.gz` | enclosed levels per ring and twist ($g = 1, 2, 3$ for $1, P, C$); complete for 8 rungs |
+| `results/certificate_<id>.json` | certificates; `<id>` is `Jperp_1` (seed at 48 rungs), `Jperp_1_L24`, or `Jperp_2` |
+| `results/levels_<id>_n*_g*.json.gz` | enclosed levels per ring and twist ($g = 1, 2, 3$ for $1, P, C$); complete for 8 rungs; `Jperp_1_L24` uses the files of `Jperp_1` |
 | `results/trial_<id>.json` | trial tensor, integers in units of $2^{-30}$ |

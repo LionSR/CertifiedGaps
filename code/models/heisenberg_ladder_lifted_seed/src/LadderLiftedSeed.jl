@@ -52,7 +52,10 @@ function compute_levels(J, n, g; progress = true)
         progress)
 end
 
-level_path(id, n, g; dir = RESULTS) = joinpath(dir, "levels_$(id)_n$(n)_g$(g).json.gz")
+"The point whose stored levels and trial tensor the point `id` uses (`SHARED_DATA` of points.jl)."
+data_id(id) = get(SHARED_DATA, id, id)
+level_path(id, n, g; dir = RESULTS) =
+    joinpath(dir, "levels_$(data_id(id))_n$(n)_g$(g).json.gz")
 const LEVEL_FORMAT = "enclosed low levels of one twisted ring v1"
 
 "Store enclosed levels losslessly (shortest round-trip decimals and exact rational radii)."
@@ -155,7 +158,7 @@ partial_rings(p::Point) = PARTIAL_RINGS[1:length(p.tails)]
 include("points.jl")
 
 certificate_path(id; dir = RESULTS) = joinpath(dir, "certificate_$id.json")
-trial_path(id; dir = RESULTS) = joinpath(dir, "trial_$id.json")
+trial_path(id; dir = RESULTS) = joinpath(dir, "trial_$(data_id(id)).json")
 
 "The rings 4, 6 (recomputed), 8 (stored) and 10, 12 with their tail bounds, and the tail records."
 function rings(p::Point, partial)

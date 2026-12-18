@@ -87,9 +87,23 @@ def Jperp_163069_65536 : ChainCertificate where
 
 theorem Jperp_163069_65536_valid : Jperp_163069_65536.Valid := by decide +kernel
 
-/-- `ladder-Jperp-1`: seed `(n₀, β₀) = (48, 30)` from
+/-- `ladder-Jperp-1`: seed `(n₀, β₀) = (24, 16)` from
+`data/models/heisenberg_ladder_lifted_seed/certificate_Jperp_1_L24.json`; `log r / β₀ ≥ 0.206673`. -/
+def Jperp_1_L24 : ChainCertificate where
+  s := [12147666e-9, 57364081e-11, 87009482e-14, 16177947e-19, 5256752e-30, 55267874e-54,
+      61090758e-100, 74641615e-192, 11142742e-375, 2483214e-742, 12332704e-1478, 30419118e-2949,
+      18506455e-5890, 68497776e-11773, 93838907e-23538]
+  t := [88272433e-10, 17066777e-11, 58582364e-15, 68639775e-22, 94228375e-36, 17757974e-63,
+      63069129e-119, 79554301e-230, 12657774e-451, 32043849e-895, 20536166e-1782, 84346823e-3557,
+      14228774e-7105, 40491602e-14203, 32791397e-28398]
+  r := 27297083e-6
+  ε := 93838907e-23538
+
+theorem Jperp_1_L24_valid : Jperp_1_L24.Valid := by decide +kernel
+
+/-- `ladder-Jperp-1-L48`: seed `(n₀, β₀) = (48, 30)` from
 `data/models/heisenberg_ladder_lifted_seed/certificate_Jperp_1.json`; `log r / β₀ ≥ 0.243781`. -/
-def Jperp_1 : ChainCertificate where
+def Jperp_1_L48 : ChainCertificate where
   s := [7603923e-11, 95921237e-15, 6314565e-20, 16159882e-33, 72356645e-59, 11439833e-109,
       26370461e-211, 139088e-412, 38690944e-821, 29939783e-1634, 17927813e-3260, 64281296e-6513,
       82641701e-13018, 13659302e-26027, 37315307e-52047]
@@ -99,7 +113,7 @@ def Jperp_1 : ChainCertificate where
   r := 15003478e-4
   ε := 37315307e-52047
 
-theorem Jperp_1_valid : Jperp_1.Valid := by decide +kernel
+theorem Jperp_1_L48_valid : Jperp_1_L48.Valid := by decide +kernel
 
 /-- `ladder-Jperp-2`: seed `(n₀, β₀) = (20, 45/4)` from
 `data/models/heisenberg_ladder_lifted_seed/certificate_Jperp_2.json`; `log r / β₀ ≥ 0.831336`. -/

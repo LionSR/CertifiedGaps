@@ -43,12 +43,20 @@ theorem Jperp_163069_65536 :
   RPRing.seeded (model (163069 / 65536)) _ Chains.HeisenbergLadder.Jperp_163069_65536_valid
     |>.congr (by decide) fun _ _ hLe ↦ (physicalSpectrum_eq _ hLe).symm
 
+/-- The two-leg spin-½ Heisenberg ladder at the isotropic point `J⊥ = 1`, from the seed at 24 rungs
+that `code/models/heisenberg_ladder_lifted_seed` bounds from twisted traces on rings of at most 12
+rungs. -/
+theorem Jperp_1_L24 :
+    Record.Seeded (physicalSpectrum 1) 24 27297083e-6 16 24 12147666e-9 88272433e-10 :=
+  RPRing.seeded (model 1) _ Chains.HeisenbergLadder.Jperp_1_L24_valid
+    |>.congr (by decide) fun _ _ hLe ↦ (physicalSpectrum_eq _ hLe).symm
+
 /-- The two-leg spin-½ Heisenberg ladder at the isotropic point `J⊥ = 1`, from the seed at 48 rungs
 that `code/models/heisenberg_ladder_lifted_seed` bounds from twisted traces on rings of at most 12
 rungs. -/
-theorem Jperp_1 :
+theorem Jperp_1_L48 :
     Record.Seeded (physicalSpectrum 1) 48 15003478e-4 30 48 7603923e-11 28577728e-11 :=
-  RPRing.seeded (model 1) _ Chains.HeisenbergLadder.Jperp_1_valid
+  RPRing.seeded (model 1) _ Chains.HeisenbergLadder.Jperp_1_L48_valid
     |>.congr (by decide) fun _ _ hLe ↦ (physicalSpectrum_eq _ hLe).symm
 
 /-- The two-leg spin-½ Heisenberg ladder, `J⊥ = 2`, from the seed at 20 rungs that

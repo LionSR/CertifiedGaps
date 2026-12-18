@@ -48,7 +48,8 @@ Route 4 works at both couplings.
   $L \ge 48$, from the seed $(48, 30)$. The gap of the 12-rung ring is 0.5148, so the bound is about half
   of the gap. As for the spin-1 chain, the cap $v_I$ of the leading sector limits the bound: it exceeds 1
   by $1.2 \times 10^{-4}$ because the traces of rings of at most 12 rungs still contain the excited
-  states of those rings, and longer rings would be needed to lower it.
+  states of those rings, and longer rings would be needed to lower it. The same trace table without the
+  temperature lift gives a seed at $(24, 16)$ and $\Delta_L \ge 0.206677$ for even $L \ge 24$.
 - $J_\perp = 2$: rings of at most 10 rungs give $\Delta_L \ge 0.831341$ for even $L \ge 20$ (the gap of the
   10-rung ring is 1.2820). Rings of 12 rungs were not computed at this coupling.
 - The sector decomposition of the twisted traces had to be proved for a cell with an internal
