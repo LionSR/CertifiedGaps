@@ -8,6 +8,7 @@ skill: AGENTS.md
 leaderboard_file: home_page/_data/records.yml
 queue_url: https://sirui-lu.com/CertifiedGaps/leaderboard.html#challenges
 contribute_url: https://sirui-lu.com/CertifiedGaps/contribute.html
+forum_topic: 4
 prompt: |-
   Work on an open spectral-gap certification challenge or tighter bound in https://github.com/LionSR/CertifiedGaps (app/APP-261217-0000).
   Read AGENTS.md and CONTRIBUTING.md first. Check existing certified points in home_page/_data/records.yml
