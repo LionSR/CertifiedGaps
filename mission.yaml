@@ -1,0 +1,16 @@
+# Delphi Mission manifest (https://delphi.science/missions)
+title: "CertifiedGaps: Uniform Spectral Gap Certificates & Lean 4 Proofs"
+kind: certification
+summary: >-
+  Open computer-certified gap bounds, tighter threshold lengths, and unconditional Lean 4 kernel proofs
+  across quantum spin chains and ladders.
+skill: AGENTS.md
+leaderboard_file: home_page/_data/records.yml
+queue_url: https://sirui-lu.com/CertifiedGaps/leaderboard.html#challenges
+contribute_url: https://sirui-lu.com/CertifiedGaps/contribute.html
+prompt: |-
+  Work on an open spectral-gap certification challenge or tighter bound in https://github.com/LionSR/CertifiedGaps (app/APP-261217-0000).
+  Read AGENTS.md and CONTRIBUTING.md first. Check existing certified points in home_page/_data/records.yml
+  and https://delphi.science/missions (plus Delphi forum threads) before running compute.
+  Provide a standalone Julia checker (`code/models/<slug>/check.jl`), a Lean 4 theorem under `code/leaderboard/`
+  (standard axioms only), update `home_page/_data/records.yml`, validate with `check_records.jl`, and open a PR.
