@@ -173,4 +173,4 @@ julia --project=code/tools/leaderboard code/tools/leaderboard/check_records.jl \
 
 ## License
 
-Manuscript and notes: CC BY 4.0. Code and data: MIT. See [`LICENSE`](LICENSE).
+Code and data: MIT (see [`LICENSE`](LICENSE)). Manuscript, blueprint, and notes: CC BY 4.0, with third-party notices in [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md).
