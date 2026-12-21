@@ -225,7 +225,7 @@ that makes the seed purities computable or boundable beyond raw dense diagonaliz
 - **Asymmetric and half-length seeds:** The criterion needs only $P_{\mathrm{s}}(n_0, \beta_0)$ and
   $P_\tau(2n_0, \beta_0)$. By the exact coupling identity
   $`P_\tau(2n_0, \beta_0) = P_{\mathrm{s}}(n_0, 2\beta_0)\,P_\tau(n_0, \beta_0)^2 / P_{\mathrm{s}}(n_0, \beta_0)^2 \ge P_{\mathrm{s}}(n_0, 2\beta_0)\,P_\tau(n_0, \beta_0)^2`$
-  (`paper/thermal-mpo-gap-scope.tex`, Appendix E), $P_\tau(2n_0, \beta_0)$ can be
+  (`paper/thermal-mpo-gap-scope.tex`, Appendix F), $P_\tau(2n_0, \beta_0)$ can be
   bounded in terms of $P_\tau(n_0, \beta_0)$ and $P_{\mathrm{s}}(n_0, 2\beta_0)$, halving the largest required
   ring length. Moreover, the asymmetric recurrence is much more tolerant of the spatial defect
   $\varepsilon_{\mathrm{s}}$ than the thermal defect $\varepsilon_\tau$; allocate computational effort accordingly.
@@ -235,7 +235,7 @@ that makes the seed purities computable or boundable beyond raw dense diagonaliz
   lower bounds on $E_0(n)$ (such as Anderson cluster bounds) bound the ground-energy doubling mismatch
   $\delta(n) = E_0(2n) - 2E_0(n)$.
 
-Start every task by writing `code/models/<slug>/IDEAS.md`: explain the candidate routes, why each might or
+Start every new model by writing `code/models/<slug>/IDEAS.md`: explain the candidate routes, why each might or
 might not work for the model, how its cost scales with $n_0$ and $\beta_0$, and which route was chosen.
 Commit that memo even if the implementation fails; a clear negative result ("route X fails because ...")
 is valuable documentation.
@@ -251,7 +251,8 @@ is valuable documentation.
   a relative symlink to this directory, preserving checker paths and certificate contents.
 - `data/references/`: ignored external evidence fetched by `code/tools/fetch_upstream.jl`;
   `code/references` is a compatibility symlink for hash-pinned source code.
-- `paper/`: LaTeX notes (main proof, scope, certificate method, and $`2+1`$D extension). Do not edit unless asked.
+- `paper/`: the canonical manuscript `certified-gap.tex` and the earlier companion notes (main proof, scope,
+  certificate method, and $`2+1`$D extension); see `paper/README.md`. Do not edit unless asked.
 - `supplementary/explainer/`: illustrated HTML exposition of the ring and open-chain proofs.
 - `code/julia/`: shared core package `CertifiedGaps` (recurrence and certified bounds, exact arithmetic,
   results I/O, spin operators, RP tests and exact RP certificates, exact diagonalization, verified ring
@@ -262,9 +263,9 @@ is valuable documentation.
   contractions). Serves as the reference template for large-$`n`$ exact certificates.
 - `code/models/<model-slug>/`: **where new model certificates live** (one directory per model). Update the
   summary table in the root `README.md` whenever you add or update a model.
-- `code/lean/`: Lean 4 formalization of the criterion and of each certified model's gap theorem (library
-  `CertifiedGaps`, with the two seeds as hypotheses), plus the opt-in library `SeedKernel` for
-  kernel-checked seed arithmetic (`lake build SeedKernel`).
+- `code/lean/`: Lean 4 formalization of the criterion and of the models' gap theorems (library
+  `CertifiedGaps`; the two seeds enter as hypotheses or as named `sorry` lemmas, see
+  `code/lean/README.md`), plus the library `SeedKernel` for kernel-checked seed arithmetic.
 - `code/models/lean_seeds/`: generators and studies for seeds checked inside the Lean kernel (`decide +kernel`
   only; Julia generates witness files and Lean verifies them); its generators write the witness files
   under `code/lean/SeedKernel`.
@@ -330,8 +331,9 @@ julia --project=code/julia -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
 See `environment/README.md` for the complete setup and dependency locations. Keep package
 manifests beside their packages: the model manifests contain relative paths to the shared core.
 
-Models share one environment, the core's: run every model script from the repository root with
-`--project=code/julia` (for example `julia --project=code/julia code/models/<slug>/check.jl`). A model does not
+Models share one environment, the core's: run model scripts from the repository root with
+`--project=code/julia` (for example `julia --project=code/julia code/models/<slug>/check.jl`), except the models
+listed under "Directory format" that have their own (`--project=code/models/<slug>`). A new model does not
 get its own `Project.toml`/`Manifest.toml`; if it needs a package the core lacks, add the
 dependency to the core in a separate commit, or explain in its `README.md` why it cannot share the
 core environment. Set `OPENBLAS_NUM_THREADS=1` unless multi-threaded BLAS is specifically needed.
@@ -361,7 +363,9 @@ enclosures (`spectral_gap_enclosure`) are core features; do not reimplement them
   only: the checker reruns the core arithmetic instead of pinning its bytes. Do not hash
   `paper/` or `METHOD.md`. Editing or adding core files, notes, or a `METHOD.md` therefore does
   not invalidate a certificate, but checkers rerun the core arithmetic, so any change to
-  `code/julia/src` must keep every model checker and test passing; run them all. Use
+  `code/julia/src` must keep every model checker and test passing. CI (`certificates.yml`) runs the core
+  tests and the recorded models' `check.jl` on such a pull request; locally, run the core tests and the
+  checkers and tests of the models that use the changed code. Use
   `Results.model_metadata` to record both hash sets and `Results.verify_model_metadata` (same
   `dirs` and `files`) to check the model-local set.
 - Historical certificate source keys such as `models/<slug>/src/...` are relative to `code/`.
@@ -374,8 +378,6 @@ enclosures (`spectral_gap_enclosure`) are core features; do not reimplement them
 - Store every exact rational or integer in certificate JSON files as a string (`"num//den"` or `"int"`)
   using `CertifiedGaps.Results.write_result` and `parse_exact_json`. Record source file SHA-256 hashes
   (`source_hashes`, split as in "Source hashes" above) and Julia/package versions (`run_metadata`).
-- Every model directory follows "Directory format" above (files, `check.jl` modes, and `README.md`
-  headings).
 - Report negative results clearly: if no admissible seed exists at accessible system sizes, commit the
   scan scripts and summary data (clearly labeled as floating-point diagnostics) together with the
   estimated seed scale $(n_0, \beta_0)$ in `README.md` and `IDEAS.md`.
