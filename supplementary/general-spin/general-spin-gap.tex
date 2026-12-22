@@ -1,0 +1,453 @@
+% Working note on spectral gaps for arbitrary spin. Build from the repository root with
+%   latexmk -pdf -outdir=work/latex-build supplementary/general-spin/general-spin-gap.tex
+% and copy the PDF next to this file. The numerical checks are in checks.jl.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Jr}{J_\perp}
+\newcommand{\Jl}{J_\parallel}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Spectral gaps for arbitrary spin:\\ a reduction, an obstruction, and a ladder theorem}
+\author{Working note drafted by Claude (Anthropic); not independently checked}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\section*{Status}
+This note does \emph{not} prove the Haldane gap of the Heisenberg chain for general integer $S$.
+It contains the following results, none of them tied to a particular spin.
+\begin{enumerate}[nosep]
+\item Theorem~\ref{thm:order} and Corollary~\ref{cor:rate}: on every even ring the full gap equals
+the imaginary-time decay rate of one local triplet correlation.
+\item Theorem~\ref{thm:nogo}: for the chain no $SO(3)$-invariant cell-local positivity exists, for
+any cell size.
+\item Theorem~\ref{thm:ladder}, conditional: the two-leg spin-$s$ Heisenberg ladder with
+$\Jr>2\Jl>0$ has a gap that is uniform in the length.
+\item Lemma~\ref{lem:tb}: the gapless Takhtajan--Babujian chains are reflection positive for every
+integer $S$, so symmetry and reflection positivity alone cannot give a gap.
+\end{enumerate}
+Theorem~\ref{thm:ladder} takes Theorem 6.1 and Section 7 of D.~Z.~Liu's manuscript \cite{liu} as
+input. That manuscript is unrefereed, relies in places on an OpenAI manuscript on the $O(4)$ model,
+and was not re-derived here. Its adaptation in Steps 5 and 6 below is written concisely and needs an
+independent check. Nothing in this note is formalized.
+
+\section{Reduction to one triplet rate}
+
+\begin{theorem}[Triplet first]\label{thm:order}
+Let $G$ be a finite connected bipartite graph with at least one edge, spins $s_x\ge\frac12$ on its
+vertices and couplings $J_{xy}>0$ on its edges, and let $H=\sum_{xy}J_{xy}\mathbf S_x\cdot\mathbf S_y$.
+Let $\epsilon_m\le\epsilon_{m,2}$ be the two lowest eigenvalues in the sector $S^z_{\rm tot}=m$. Then
+\begin{equation}\label{eq:order}
+ \epsilon_{m,2}\ge\tfrac12(\epsilon_{m-1}+\epsilon_{m+1})\qquad(|m|<\textstyle\sum_x s_x).
+\end{equation}
+If the spins of the two sublattices have equal sums, the ground state is a unique singlet, and the
+gap above it is $\epsilon_1-\epsilon_0$, attained by a triplet.
+\end{theorem}
+\begin{proof}
+This is the argument of \cite[Prop.~2.1]{spintwo} for the spin-2 ring; it uses only the hypotheses
+above. Realize $s_x$ as the symmetric subspace of $2s_x$ spin-$\frac12$ strands and change the sign
+of odd occupation on one sublattice. For a strand pair across an edge the heat gate is, up to a
+positive scalar, $I+cC$ with $c=(e^{\tau J_{xy}}-1)/2>0$ and $C=|\psi\rangle\langle\psi|$,
+$\psi=|10\rangle+|01\rangle$. Its symbol $(x+u)(y+v)+c(x+y)(u+v)$ and the symbol of the pair average
+$(I+\mathrm{Swap})/2$ inside a site have Hessians with exactly one positive eigenvalue, so they are
+stable. Stability survives products, coefficient extraction and limits, so the signed heat kernel
+$D_r=We^{-rH'}W^{\mathsf T}$ in the strand basis, where $W$ embeds the spins into the strands and $H'$
+is $H$ after the sign change, is entrywise nonnegative, positive semidefinite and has a stable symbol
+for every $r$. For $k$-sets $A=I\cup\{i\}$, $A'=I\cup\{j\}$ and $B=A\cup A'$, stability of the
+remaining quadratic gives
+\[
+ 0\le D_r(A,A)D_r(A',A')-D_r(A,A')^2\le
+ 2\sqrt{D_r(I,I)D_r(B,B)D_r(A,A)D_r(A',A')}.
+\]
+Let $\lambda=e^{-\epsilon}$, indexed by the number $k$ of up strands. Particle hops connect all
+configurations of a sector because $G$ is connected, so Perron--Frobenius gives a simple, strictly
+positive lowest vector in each sector. By Cauchy--Binet the left side is therefore at least
+$\eta(\lambda_k\lambda_{k,2})^r$ for one pair $A,A'$ and some $\eta>0$, while the right side is at most
+$2\lambda_k^r(\lambda_{k-1}\lambda_{k+1})^{r/2}$. Taking $r$th roots gives
+$\lambda_{k,2}\le\sqrt{\lambda_{k-1}\lambda_{k+1}}$, which is \eqref{eq:order}.
+
+Now let the sublattice sums agree. Pairing the strands of one sublattice with those of the other into
+singlets, and symmetrizing, gives a nonzero singlet with positive overlap in sector $0$; replacing one
+singlet by $|11\rangle$ gives a triplet with nonzero overlap in sector $1$. So the sector minima at
+$m=0,1$ have spin $0$ and $1$, and \eqref{eq:order} at $m=0$ reads $\epsilon_{0,2}\ge\epsilon_1$.
+\end{proof}
+
+\begin{corollary}\label{cor:rate}
+Let $H_L$ be the spin-$S$ Heisenberg ring of even length $L\ge4$, for any $S\ge\frac12$, with ground
+state $\psi_0$ and gap $\Delta_L$. Then
+\[
+ \Delta_L=-\lim_{t\to\infty}\tfrac1t\log\,\langle\psi_0|S_0^-e^{-t(H_L-E_0)}S_0^+|\psi_0\rangle .
+\]
+Hence the chain is uniformly gapped if and only if this correlation decays at a rate bounded below
+uniformly in $L$. Its prefactor may depend on $L$.
+\end{corollary}
+\begin{proof}
+In the signed basis the lowest vectors of the sectors $m=0,1$ are strictly positive and $S_0^+$ has
+matrix elements of one sign, so the lowest triplet has nonzero weight in the spectral expansion.
+\end{proof}
+
+\section{Why a positivity proof cannot start on the lattice}
+
+For integer $S$ use the real basis, in which $G_\alpha=iS^\alpha$ is real and antisymmetric and
+$-\mathbf S\cdot\mathbf S'=\sum_\alpha G_\alpha\otimes G_\alpha$. For half-odd-integer $S$ take cells
+with an even number of sites; these have a real structure that commutes with every one-site
+$G_\alpha$. A proper cone is a closed convex cone that is pointed and has nonempty interior.
+
+\begin{theorem}[No invariant local cone]\label{thm:nogo}
+Let $S>0$ and divide the ring into at least three cells of consecutive sites. There are no proper
+cones $\mathcal C_c$ in the real cell spaces, invariant under the global rotations, such that
+$e^{-tH}$ maps the cone generated by the product vectors $\bigotimes_c v_c$, $v_c\in\mathcal C_c$,
+into itself for all small $t>0$.
+\end{theorem}
+\begin{proof}
+Suppose there are. Choose $v\in\mathcal C_c$, $f\in\mathcal C_c^*$ with $f(v)=0$, and
+$w\in\mathcal C_{c+1}$, $g\in\mathcal C_{c+1}^*$ with $g(w)=0$; in the other cells take vectors and
+functionals with pairing $1$. The product functional vanishes on the product vector, so its
+pairing with $-H$ applied to that vector is nonnegative. Every term contains a factor $f(v)$ or
+$g(w)$ except the bond between $c$ and $c+1$. Therefore $x\cdot y\ge0$, where
+$x_\alpha=f(G_\alpha^{\rm last}v)$ and $y_\alpha=g(G_\alpha^{\rm first}w)$. Replacing $(w,g)$ by
+$(Rw,gR^{-1})$ rotates $y$, so either every such $x$ vanishes or every such $y$ does. Say every $x$
+does; the other case is the same with the first site of cell $c+1$. Then $\pm G_\alpha^{\rm last}$ are
+cross-positive on $\mathcal C_c$, so $\mathcal C_c$ is invariant under rotations of its last site
+alone. The average of an interior vector over these rotations is a nonzero vector invariant under
+them. The last site carries an irreducible spin $S>0$, so no such vector exists.
+\end{proof}
+
+This excludes an exact $SO(3)$-manifest probabilistic representation with cell-local labels. It does
+not exclude positivity of an effective weight after coarse graining.
+
+\paragraph{Position of the chain.}
+Let $V=V_S$, and identify a cell (sites $2c$, $2c+1$, spins $A_c,B_c$) with $\End(V)$ by
+$A^a\rho=S^a\rho$, $B^a\rho=-\rho S^a$. Then $-A_c\cdot B_{c'}$ acts as
+$\rho\mapsto\sum_aS^a_c\rho S^a_{c'}$ and
+\begin{equation}\label{eq:split}
+ H_{\rm chain}=\sum_c\bigl[A_c\cdot B_c+\tfrac12(A_c\cdot B_{c+1}+A_{c+1}\cdot B_c)\bigr]
+ +\tfrac12\sum_c\bigl(A_{c+1}\cdot B_c-A_c\cdot B_{c+1}\bigr).
+\end{equation}
+The first sum is the two-leg ladder at $\Jr=2\Jl=1$, the end point of the class treated next. The
+second sum is odd under reflection and plays the role of the $\theta=2\pi S$ term. It is not a small
+perturbation: in momentum space the two couplings are $1+\cos k$ and $i\sin k$ up to orientation, and
+their ratio $|\tan(k/2)|$ is unbounded near $k=\pi$. Let $dg=dz^aS^ag$, where $z_c$ is complex white
+noise with $\E\,dz\,dz=0$ and $\E\,dz\,d\bar z=v\,dt$. Then
+\begin{align*}
+ Z_{\rm ladder}&=\E\prod_c\bigl|\chi_S(g[z_{c-1}+z_c])\bigr|^2 &&(v=\tfrac12),\\
+ Z_{\rm chain}&=\E\prod_c\chi_S(g[z_{c-1}+z_c])\,\overline{\chi_S(g[z_c])} &&(v=1).
+\end{align*}
+The ladder weight is nonnegative. The chain weight is complex.
+
+\section{The two-leg ladder for every spin}
+
+\begin{theorem}[Ladder gap, conditional on \cite{liu}]\label{thm:ladder}
+Let $s\in\{\frac12,1,\frac32,\dots\}$ and $\Jr>2\Jl>0$. There is $m=m(s,\Jr,\Jl)>0$ such that for
+every even $L\ge4$ the ladder with $L$ rungs, periodic along the legs, has a unique ground state and
+a spectral gap at least $m$.
+\end{theorem}
+
+For large $s$ and $\Jr$ close to $2\Jl$ this is not a strong-rung statement. The bound $m$ is not
+explicit, and the end point $\Jr=2\Jl$ is not covered.
+
+\subsection*{Step 0. Positive form}
+Let $A_c,B_c$ be the spins of rung $c$ on the two sublattices, $V=V_s$, $d=2s+1$, $K=SO(3)$, and
+$\kappa=\Jr-2\Jl>0$. In the notation above
+\begin{equation}\label{eq:cp}
+ -H=\kappa\sum_cD_c+\Jl\sum_c\Phi_{c+\frac12},\quad
+ D_c(\rho)=\sum_aS_c^a\rho S_c^a,\quad
+ \Phi_{c+\frac12}(\rho)=\sum_aT^a\rho T^a,\ T=S_c+S_{c+1}.
+\end{equation}
+So $e^{-tH}$ is completely positive (CP). This is the full range of positivity: the coefficient matrix
+$\Jr\delta_{cc'}+\Jl(\delta_{c',c+1}+\delta_{c',c-1})$ of $S_c^a\rho S_{c'}^a$ in $-H$ has lowest
+eigenvalue $\Jr-2\Jl$ for even $L$, and by the Lindblad form of CP semigroups it must be positive
+semidefinite.
+
+For maps of $\End(V)$ write $\Phi\le\Psi$ if $\Psi-\Phi$ is CP. Let $R(\rho)=\Tr(\rho)\,1$; its Choi
+matrix is the identity, so a Hermiticity-preserving map with Choi matrix $C$ satisfies
+$\lambda_{\min}(C)R\le\Phi\le\norm CR$.
+
+\subsection*{Step 1. Noise and orientations}
+For each column $\beta=c+\frac12$ and unit time step $i$ let $\zeta_{\beta,i}$ be a complex Brownian
+path on $[0,1]$ in $\mathbb C^3$ with $\E\zeta^a\bar\zeta^b=\Jl t\delta_{ab}$, $\E\zeta\zeta=0$, and let
+$y$ be noise of variance $\kappa$ that is private to the cell and the step. Put
+\[
+ E_{c,i}[U,U'](\rho)=\E_y\bigl[g\rho g^\dagger\bigr],\qquad
+ g=g\bigl[U\zeta_{c-\frac12,i}+U'\zeta_{c+\frac12,i}+y\bigr],\qquad U,U'\in K .
+\]
+It\^o's formula and \eqref{eq:cp} give $e^{-H}=\E_\zeta\bigotimes_cE_{c,i}[1,1]$. The law of $\zeta$ is
+rotation invariant, so independent Haar variables $U_{\beta,i}\in K$ may be inserted. For positive
+semidefinite products $\rho_0,F_0$,
+\begin{equation}\label{eq:rep}
+ \langle F_0,e^{-TH}\rho_0\rangle=\E_\zeta\!\int\!dU\prod_c
+ \Tr\Bigl[F_{0,c}\prod_{i}E_{c,i}[U_{c-\frac12,i},U_{c+\frac12,i}]\,\rho_{0,c}\Bigr],
+\end{equation}
+and every factor is nonnegative. The paths $\zeta$ are the environment, on which $K$ acts trivially;
+the $U_{\beta,i}$ are the spins, on which $K$ acts by left multiplication. By covariance
+$E[VU,VU']=\Ad_VE[U,U']\Ad_V^{-1}$ the weight is $K$-invariant.
+
+\subsection*{Step 2. One cell, one step}
+Let $\theta_{c,i}=\frac12\min_{U,U'}\lambda_{\min}(C(E_{c,i}[U,U']))$ and
+$\lambda_{c,i}=2+\theta_{c,i}^{-1}\max_{j\le4}\sup_{U,U'}\norm{C(\partial^jE_{c,i})}$, with derivatives
+along $K$ in either argument. Both depend only on $\zeta$ and are invariant under separate rotations of
+the two paths.
+
+\begin{lemma}\label{lem:step}
+Under the free law $\E_0$ of the paths, $\theta>0$ almost surely and $\E_0\lambda^p<\infty$ for
+all $p$.
+\end{lemma}
+\begin{proof}
+Upper bounds are moments of a linear stochastic equation depending smoothly on $(U,U')\in K^2$; take
+suprema with Kolmogorov's criterion. For $\theta$, let $G_t$ be the solution driven by
+$U\zeta+U'\zeta'$ and $\tau$ the first time at which $\sup_{U,U'}\norm{G_t-1}=\eta$, capped at $1$. In
+the interaction picture the evolution up to $\tau$ has Kraus operators
+$X_{a_n}(t_n)\cdots X_{a_1}(t_1)$ with weights $\kappa^n$, where
+$X_a(t)=G_t^{-1}S^aG_t=S^a+O(\eta)$. The products of at most $2s$ matrices $S^a$ span $\End(V)$, and the
+$n$-fold term is CP and carries weight at least $c(\kappa\tau\wedge1)^{2s}$ for each $n\le2s$, so for
+small $\eta$ the evolution is at least $c(\kappa\tau\wedge1)^{2s}R$. For the remaining time,
+$\E_y[gg^\dagger]\ge(\E_y\norm{g^{-1}}^2)^{-1}1$ by Jensen's inequality. Moments of
+$\tau^{-1}$ are finite because $\PP(\tau<x)\le C_p x^{p}$ for every $p$.
+\end{proof}
+
+Write $E=\theta R+E'$, so $\theta R\le E'\le\lambda\theta R$. Expanding every factor gives a second
+$K$-trivial variable: each cell and step is either \emph{refreshed} (term $\theta R$) or not (term $E'$).
+
+\subsection*{Step 3. Law of the environment}
+Let $\E$ be the expectation in the stationary measure $\PP$ of \eqref{eq:rep} on the infinite cylinder.
+
+\begin{lemma}\label{lem:env}
+(a) For nonnegative functions $h_{c,i}$ and finite $\Sigma$,
+\[
+ \E\prod_{\Sigma}h_{c,i}(\lambda_{c,i})\le\prod_{\Sigma}\bigl(\E_0[h_{c,i}(\lambda)^2\norm E^2]\bigr)^{1/2}.
+\]
+(b) Given all paths and spins, the probability that no site of $\Sigma$ is refreshed is at most
+$\prod_\Sigma(1-\frac1{1+\lambda_{c,i}})$.
+\end{lemma}
+\begin{proof}
+(a) The measure is reflection positive in time, because $e^{-H}$ is self-adjoint and the adjoint of a
+step is the step with reversed conjugate noise, and in space for reflections through noise columns,
+because the two sides are independent given the noise on the columns. The torus has even side $L$ and
+we take an even number of steps, so the chessboard estimate bounds the left side by
+$\prod_\Sigma[Z(h\text{ everywhere})/Z]^{1/LT}$. Here $Z\ge1$ because the product of rung singlets has
+negative energy, and $Z(h\text{ everywhere})\le d^{2L}\E_0\prod h(\lambda)\norm{E}$. Cauchy--Schwarz
+over even and odd cells makes the factors independent; let $T\to\infty$.
+(b) $\theta R\ge\lambda^{-1}E'$, so switching any subset of $\Sigma$ to refreshed costs at most
+$\prod\lambda^{-1}$, and all weights are nonnegative.
+\end{proof}
+Consequently products of single-site functions that are increasing in $\lambda$ and in the
+indicator of no refresh have expectation at most that under an i.i.d.\ field $(\lambda^*,\epsilon^*)$
+with all moments finite and refresh probability $1/(1+\lambda^*)$.
+
+\subsection*{Step 4. Cutting a world line}
+Call the product of the maps $E'_{c,i}$ between two refreshes a segment; its weight is
+$w=\Tr[\prod E'(1)]$.
+
+\begin{lemma}\label{lem:cut}
+Divide the spins of a segment into two classes and multiply those of class 2 by $V\in K$. Suppose the
+spins before a set $I$ of consecutive steps lie in one class, and so do those after $I$. Let $I^+$ be
+$I$ with one more step on each side. Then
+$|\partial_V^j\log w|\le C\bigl(\sum_{i\in I^+}\lambda_{c,i}\bigr)^j$ for $1\le j\le4$. The same holds with
+any positive initial state and final effect if a step $E'$ separates $I$ from each of them.
+\end{lemma}
+\begin{proof}
+By covariance the steps outside $I$ depend on $V$ only through $\Ad_V^{\pm1}$ at the ends of $I$.
+A derivative on a step gives $\Delta$ with $\pm\Delta\le\lambda E'$, since $\theta$ does not depend on
+the spins. A derivative on $\Ad_V$ next to a state $\rho=E'(\rho')$ gives a Hermitian commutator
+bounded by $C\lambda\rho$, because $\theta\Tr(\rho')\le\rho\le\norm{C(E')}\Tr(\rho')$; effects are
+treated in the same way. Split each $\Delta$ into $\frac12(\lambda E'\pm\Delta)\ge0$ to bound products, and
+use Leibniz' rule.
+\end{proof}
+
+\begin{lemma}[Labels]\label{lem:label}
+There is $\delta_d>0$ such that if $\mathcal E=\prod_{i\in W}E'_{c,i}$ has projective diameter at most
+$\delta_d$ on the positive cone, then
+$\mathcal E(\rho)=\int dm\,dn\,Q(m,n)\,|\tilde n\rangle\langle\tilde n|\,\langle\tilde m|\rho|\tilde m\rangle$
+with $m,n$ uniform on the pure states of $V$, $Q\ge0$, and $Q,\tilde m,\tilde n$ covariant functions of
+$m,n$ and the spins in $W$. The diameter is at most
+$2\log\lambda_{i_1}\prod_{i\in W\setminus i_1}\bigl(1-\frac2{1+\lambda_i}\bigr)$ for the first step $i_1$
+of $W$.
+\end{lemma}
+\begin{proof}
+Let $r=\mathcal E(1)$, $\ell=\mathcal E^*(1)$. The cross-ratio bound with the identity as second state
+and second effect shows that $\Tr(F\mathcal E(\rho))$ and $\Tr(Fr)\Tr(\ell\rho)/\Tr r$ agree up to a
+factor $e^{\pm\delta_d}$. After filtering by $r^{-1/2}\otimes\ell^{-1/2}$ and normalizing, the Choi
+matrix is therefore $1+\Delta$ with $\norm\Delta\le C_d\delta_d$, by polarization over product vectors.
+Product projectors with uniform measure form a frame, so $1+\Delta=\int q\,P_n\otimes P_m$ with
+$q=d^2(1+O(\norm\Delta))\ge0$ given by an explicit covariant linear formula. The last statement is
+Birkhoff's contraction theorem with $\theta R\le E'\le\lambda\theta R$.
+\end{proof}
+
+\subsection*{Step 5. Blocks of side $b$}
+Space the vertical corridors and the horizontal corridors by lengths in $[b,2b]$, each of width $b/10$.
+\begin{itemize}[nosep]
+\item \emph{Corners.} Choose a cell $x$ in the vertical and a step $y$ in the horizontal corridor such
+that $(x,y)$ is refreshed, the vertical cut through cell $x$ within distance $2b$ of $y$ costs at most
+$K_0b$, and the horizontal cut at $y$ within distance $2b$ of $x$ costs at most $K_0b$. The cost of a
+vertical cut is $\sum(\sum_{i}\lambda_{x,i})^4$ over the segments it meets, the inner sum running over
+steps in the window; that of a horizontal cut is $\sum_c(\lambda_{c,y}^4+\lambda_{c,y+1}^4)$.
+\item \emph{Edges.} Join neighboring corners by the cuts through them, shifting from one to the other
+along a cut of cost at most $K_0b$ in the middle third.
+\item \emph{Labels.} In each cell, between consecutive horizontal cuts, either there is a refresh or
+Lemma~\ref{lem:label} applies to a window that keeps two steps away from the cuts. In a cell that
+carries a vertical cut the window is taken beyond the shift, where the cell lies inside one block.
+Labels belong to the block that contains their window.
+\end{itemize}
+
+At a corner the refresh separates the upper from the lower world line of cell $x$. The upper one couples
+the two upper blocks, the lower one the two lower blocks, and every other cell couples vertical
+neighbors only. So there is no diagonal coupling, and the blocks form a nearest-neighbor pair model on
+a square lattice with compact spins and $K$-invariant interactions. By Lemma~\ref{lem:cut} the
+derivatives of the interactions along $K$ up to order four are at most $CK_0b$. Put $B=1+CK_0b$.
+
+\begin{lemma}\label{lem:rare}
+For a suitable $K_0$, the construction fails in a given block region with probability at most
+$e^{-b\,\omega(b)}$, $\omega(b)\to\infty$, and the bound is multiplicative over disjoint regions.
+\end{lemma}
+\begin{proof}
+The cost of a cut is a sum of products of single-site increasing functions, by expanding the fourth
+power. Its $k$th moment is therefore at most the i.i.d.\ one, which is $(\mu b)^k(1+o(1))$. With
+$K_0=e\mu$ a single cut is too expensive with probability $p(b)\to0$, and the bound multiplies over
+different cells, or over every other step. So at least half of the available candidates fail with
+probability at most $2^{b/10}p(b)^{b/40}$. Given $b/40$ good cells and $b/40$ good steps, no crossing is
+refreshed with probability at most $4^{b/10}q^{b^2/1600}$ with $q<1$.
+Lemma~\ref{lem:label} fails on $b/3$ steps only if
+$\sum_{i\ne i_1}(1+\lambda_i)^{-1}\le C(1+\log\log\lambda_{i_1})$. Then either $\lambda_{i_1}>e^b$, which
+has probability at most $C_pe^{-pb}$ for every $p$, or the sum is at most $C(1+\log b)$, which for large
+$b$ forces at least half of the $\lambda_i$ to exceed $b^{1/2}$; this has probability at most
+$2^{b/3}(\E\lambda^{*8}\,b^{-4})^{b/6}$.
+\end{proof}
+The rate $\omega(b)\to\infty$ is what makes the argument close: the next step costs a factor $e^{Cb}$.
+
+\subsection*{Step 6. Input from \cite{liu}, with rare defects}
+Theorem 6.1 of \cite{liu} applies to every square of good blocks, for any boundary data, with
+constants depending only on $K$. Section 7 of \cite{liu} then uses a coarse mesh whose side, measured in
+blocks, is $\sigma\le e^{C'b}$. Call a coarse vertex defective if a failure of Step 5 occurs within three
+mesh cells of it. By Lemma~\ref{lem:rare} all vertices of a finite set $\mathcal X$ are defective with
+probability at most $\zeta_0^{|\mathcal X|/C}$, $\zeta_0\le C\sigma^2e^{-b\omega(b)}\to0$.
+
+Lemmas 7.1--7.4 of \cite{liu} are uniform under conditioning outside a bounded neighborhood of a
+vertex, so they hold at non-defective vertices. Integrate out each connected cluster of defective
+mesh cells as one cell; its weight is still invariant under a common rotation. In the disagreement
+exploration of \cite[Prop.~7.5]{liu} let every defective vertex fail. A disagreement that crosses a
+cluster passes through defective vertices, so paths remain nearest-neighbor paths, and the expected
+weight of a path of $r$ vertices is at most $(q_\epsilon+\zeta^{1/C}+\zeta_0^{1/C})^r$, with
+$q_\epsilon=1-e^{-\epsilon}$ and $\zeta=\zeta(B)\to0$ as in \cite{liu}. Choose $\epsilon$ small and then
+$b$ large. For a function $F$ of the spins that depends on finitely many coarse vertices $\mathcal A$ and
+averages to zero under global rotations,
+\begin{equation}\label{eq:decay}
+ |\langle F\rangle_{\rm env}|\le2\norm F_\infty\,\Pi,\qquad 0\le\Pi\le1,\qquad
+ \E\,\Pi\le C|\mathcal A|e^{-c\,\mathrm{dist}/(\sigma b)},
+\end{equation}
+where $\langle\cdot\rangle_{\rm env}$ is the average over the spins at fixed environment and the distance
+is to the time boundaries. On a cylinder of circumference at least a fixed multiple of $\sigma b$ all
+local arguments take place in planar regions, so the constants do not depend on $L$.
+
+\subsection*{Step 7. Gap}
+Let $L\ge L_0$. For products of pure states $\rho_0,F_0$ let
+$\mathcal Z(V)=\langle F_0,e^{-TH}\Ad_V\rho_0\rangle$. Moving $V$ to time $T/2$ by a change of variables
+gives $\partial_V\log\mathcal Z=\sum_c\langle j_c\rangle$, where $j_c$ is the derivative of the logarithmic
+weight of the segment of cell $c$ that crosses $T/2$. It averages to zero under global rotations, because
+the adjoint representation has no invariant vector, and
+$|j_c|\le C(\lambda_{c,T/2}+\lambda_{c,T/2+1})$ by Lemma~\ref{lem:cut}. The measure with these boundary
+conditions is bounded by $C_L\PP$ at times in $[1,T-1]$, since $e^{-H}\rho_0\le C_L\Psi_0$ for the ground
+state $\Psi_0>0$. So \eqref{eq:decay} and the Cauchy--Schwarz inequality give
+$|\mathcal Z(V)/\mathcal Z(1)-1|\le C_Le^{-mT}$ with $m=c/(4\sigma b)$ independent of $L$.
+
+Let $\psi$ be an eigenvector of energy $E$ without singlet component. Products of pure states span
+$\End(V)^{\otimes L}$, so $\psi=\sum_k\alpha_k\int dV(\rho_k-\Ad_V\rho_k)$ and
+$|\langle F_0,e^{-TH}\psi\rangle|\le C_L'e^{-mT}e^{-TE_0}$. Choosing $F_0$ with
+$\langle F_0,\psi\rangle\ne0$ gives $E\ge E_0+m$. The ladder with even $L$ is connected and bipartite
+with equal sublattices, so Theorem~\ref{thm:order} says that the first excited level is a triplet. Hence
+the full gap is at least $m$. The finitely many $L<L_0$ have positive gaps by
+Theorem~\ref{thm:order}. \qed
+
+\section{What is missing for the chain}
+
+By Corollary~\ref{cor:rate} one needs a lower bound, uniform in $L$, on the decay rate of
+$\langle S_0^-(t)S_0^+\rangle$ for every integer $S$. The proof of Theorem~\ref{thm:ladder} uses
+positivity of the weight three times: for the law of the environment, for the Cauchy--Schwarz lower
+bound on the current variance that drives the stiffness iteration, and for the disagreement coupling. All
+three fail once the second sum in \eqref{eq:split} is added.
+
+Symmetry and reflection positivity do not suffice either, because of the integrable
+Takhtajan--Babujian chains.
+
+\begin{lemma}\label{lem:tb}
+Let $S$ be an integer, $N=2S+1$, let $P_j$ project two spins $S$ onto total spin $j$, and let
+$h=\sum_{j=0}^{2S}\bigl(\sum_{k=1}^j\frac1k\bigr)P_j$ be the Takhtajan--Babujian bond. For an orthonormal
+basis $T_{kq}$, $|q|\le k$, of the rank-$k$ tensors in $\End(V_S)$, in the real basis,
+\begin{equation}\label{eq:tb}
+ -h=\mathrm{const}+\frac N2\sum_{k=1}^{2S}\frac1{k(k+1)}\sum_qT_{kq}\otimes\overline{T_{kq}} .
+\end{equation}
+So the bond is reflection positive.
+\end{lemma}
+\begin{proof}
+The real structure identifies $V\otimes V$ with $\End(V)$, so that $C\otimes\overline C$ acts as
+$\rho\mapsto C\rho C^\dagger$ and total spin $j$ becomes tensor rank $j$. The map
+$\rho\mapsto\sum_{k\ge1}\frac1{k(k+1)}\sum_qT_{kq}\rho T_{kq}^\dagger$ commutes with rotations, so it is
+a number $\varphi(j)$ on rank $j$. We have
+$k(k+1)T_{kq}=\sum_a[S^a,[S^a,T_{kq}]]=2S(S+1)T_{kq}-2\sum_aS^aT_{kq}S^a$. Left multiplication by $S^a$
+maps rank $j$ to ranks $j+1$, $j$ and $j-1$, and the three contributions to $\sum_aS^aS^a=S(S+1)$ are
+\[
+ \alpha_j=\frac{(j+1)(N^2-(j+1)^2)}{4(2j+1)},\qquad \frac{j(j+1)}4,\qquad
+ \gamma_j=\frac{j(N^2-j^2)}{4(2j+1)} .
+\]
+Together with $\sum_{k\ge0,q}T_{kq}\rho T_{kq}^\dagger=\Tr(\rho)\,1$ this gives
+\[
+ 2\alpha_j[\varphi(j+1)-\varphi(j)]+2\gamma_j[\varphi(j-1)-\varphi(j)]=\tfrac1N-N\delta_{j0}
+ \qquad(0\le j\le2S).
+\]
+The function $-\frac2N\sum_{k\le j}\frac1k$ solves these equations, and $\alpha_j>0$ for $j<2S$ makes the
+solution unique up to a constant.
+\end{proof}
+
+These chains have $SO(3)$ symmetry, translation invariance, reflection positivity and integer $S$, and
+they are gapless by the Bethe ansatz \cite{takhtajan,babujian}. A proof of the Haldane gap therefore has
+to use a quantitative property of the Heisenberg point. Two routes remain open.
+\begin{itemize}[nosep]
+\item \emph{Large $S$.} Show that after coarse graining to some scale $\ell(S)$ the effective weight of
+the staggered field is positive up to errors smaller than $\xi(S)^{-2}$, where
+$\xi(S)\sim e^{\pi S}$. Heuristically, lattice defects have density $e^{-cS}$ with $c<2\pi$, so a union
+bound is not enough and the cancellation of their phases must be used at all scales up to $\ell(S)$. This
+renormalization-group problem is not solved here.
+\item \emph{Fixed $S$.} Certify seed purities for the two-purity doubling criterion \cite{lu}. This treats
+one spin at a time.
+\end{itemize}
+
+\section*{Numerical checks}
+The script \texttt{checks.jl} in this directory tests the following statements in floating-point
+arithmetic. These are diagnostics, not certificates.
+\begin{itemize}[nosep]
+\item Theorem~\ref{thm:order}: rings with $S\le3$, and \eqref{eq:order} on 200 random connected bipartite
+graphs with random spins and couplings.
+\item Theorem~\ref{thm:nogo}: the identity between the pairing with $-H$ and $x\cdot y$ for $S=1$.
+\item Equations \eqref{eq:cp} and \eqref{eq:split}: the spectra agree with those of the ladder and the
+chain.
+\item Step 0: on the four-rung spin-$\frac12$ ladder $e^{-H/20}$ is CP for $\Jr/\Jl=2,\,2.1,\,2.4$ and not
+for $1.6,\,1.9$.
+\item Lemma~\ref{lem:step}: without the paths $\zeta$, the lowest Choi eigenvalue of $e^{xD}$ is of order
+$x^{2s}$ for $s\le2$.
+\item Lemma~\ref{lem:tb}: the identity \eqref{eq:tb} for $S\le5$.
+\end{itemize}
+No later step of the proof of Theorem~\ref{thm:ladder} was tested numerically.
+
+\begin{thebibliography}{9}
+\bibitem{liu} D.~Z.~Liu, \emph{Exponential decay of charged correlations at all temperatures in
+two-dimensional lattice sigma models with non-Abelian symmetry}, preprint (2026),
+\url{https://zenodo.org/records/23849842}.
+\bibitem{spintwo} \emph{Computer-assisted proof of the spin-2 Haldane conjecture}, repository (2026),
+\url{https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture}.
+\bibitem{takhtajan} L.~A.~Takhtajan, \emph{The picture of low-lying excitations in the isotropic
+Heisenberg chain of arbitrary spins}, Phys.\ Lett.\ A \textbf{87}, 479 (1982).
+\bibitem{babujian} H.~M.~Babujian, \emph{Exact solution of the one-dimensional isotropic Heisenberg chain
+with arbitrary spins $S$}, Phys.\ Lett.\ A \textbf{90}, 479 (1982).
+\bibitem{lu} S.~Lu, \emph{Bridging gaps with tensor networks: from the Haldane gap and beyond},
+\href{https://arxiv.org/abs/2611.11049}{arXiv:2611.11049} (2026).
+\end{thebibliography}
+\end{document}
