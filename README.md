@@ -44,6 +44,10 @@ open it in an AI coding agent that reads [`AGENTS.md`](AGENTS.md); in Claude Cod
 All values are rounded down. The [leaderboard](https://sirui-lu.com/CertifiedGaps/leaderboard.html)
 and each model's `README.md` list every parameter point, seed, and Lean 4 theorem.
 
+In the dimerized chains, $\delta$ is the bond alternation: the couplings alternate between
+$1 + \delta$ and $1 - \delta$. Lengths count two-site cells. The cell is the strong pair, except in the
+spin-1 dimerized Heisenberg and XXZ chains, where it is the weak pair.
+
 | Model | Points | Largest certified gap | Lengths | Directory |
 |---|---:|---|---|---|
 | Spin-1 Heisenberg chain | 4 | $0.1501$ | even $L \ge 56$ ($0.0729$ for $L \ge 36$) | [`code/models/blbq_lifted_seed`](code/models/blbq_lifted_seed/), [`code/models/spin1`](code/models/spin1/) |

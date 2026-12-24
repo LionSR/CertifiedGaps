@@ -112,6 +112,22 @@ $\delta = 9/10$, $\ge 1.5784$ at $4/5$) covers $L = 2$. $\beta_0$ is the best po
 `scripts/ritz_scan.jl` on a $1/16$ grid (`results/ritz_scan_d<d>.json`). At $\delta = 9/10$ the
 direct seed $(3, 19/4)$ would give $\approx 0.891$; the coupling costs the difference.
 
+### Bounds proved in Lean
+
+The certified bounds above come from Julia certificates; the Lean 4 theorems prove the doubling
+step from the seeds $n_0 = 2$ (at $\delta = 9/10$) and $n_0 = 3$ (at $\delta = 7/10$), which they
+take as hypotheses, and give smaller numbers. The leaderboard records
+(`code/leaderboard/Leaderboard/Records/SpinOneDimerized.lean`) use the defects stored in the
+certificates; the model file (`code/lean/CertifiedGaps/Models/SpinOneDimerized.lean`) was written
+with coarser rounded defects and proves slightly less. All values are rounded down.
+
+| $\delta$ | leaderboard record | model file |
+|---|---:|---:|
+| $9/10$ | $0.528785953268$ | $0.5276$ |
+| $7/10$ | $0.218780210146$ | — |
+
+$\delta = 4/5$ has no Lean theorem.
+
 ## Reproduce
 
 From the repository root, with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`:

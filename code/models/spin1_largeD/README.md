@@ -139,6 +139,23 @@ $D$ needs larger $n_0$. A single $L = 14$, $S^z = 1$ momentum block has dimensio
 ($14.0$ GB as one dense real matrix, about eight times that for a verified enclosure; see
 `results/feasibility.json`).
 
+### Bounds proved in Lean
+
+The certified bounds above come from Julia certificates; the Lean 4 theorems prove the doubling
+step from the $n_0 = 6$ seeds, which they take as hypotheses, and give smaller numbers. The
+leaderboard records (`code/leaderboard/Leaderboard/Records/SpinOneLargeD.lean`) use the defects
+stored in the certificates; the model file (`code/lean/CertifiedGaps/Models/SpinOneLargeD.lean`)
+was written with coarser rounded defects and proves slightly less. All values are rounded down.
+
+| $D$ | leaderboard record | model file |
+|---|---:|---:|
+| $4$ | $0.694669325$ | $0.6929$ |
+| $1603/500$ | $0.002194677$ | $0.0021$ |
+| $[3.2059998, 3.206]$ | $0.000982058$ | — |
+| $[3.9979773, 4]$ | $0.001416559$ | — |
+
+The space-lifted bound $0.899422250$ at $D = 4$ has no Lean theorem.
+
 ## Reproduce
 
 From the repository root, in the shared environment (`OPENBLAS_NUM_THREADS=1`):

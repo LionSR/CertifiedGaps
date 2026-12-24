@@ -87,6 +87,24 @@ The best certified seed is passed to `certify_point`, which runs the exact ratio
 
 On the grid $`n_0 \in \{2, 4\}`$, $\beta_0 = k/4$ ($k = 1, \dots, 64$), every seed is rigorously rejected at $J_\perp = 326133/131072$ and a seed is certified at $J_\perp = 163069/65536$, locating the grid transition within $(2.48819732666015625, 2.4882354736328125)$. This brackets the threshold of the $(n_0 \le 4)$ seed grid rather than the physical gap-closing coupling (the Heisenberg ladder is gapped for all $J_\perp > 0$). Similarly, the all-$`\beta`$ rejections at $J_\perp = 2$ and $3/2$ show only that $`n_0 \in \{2, 4\}`$ is too small at those couplings; the heuristic fit in `results/scans/extrapolation.json` estimates that $n_0 = 6$ ($J_\perp = 2$) and $n_0 = 8$ ($J_\perp = 3/2$) would be required, corresponding to $24$- and $32$-spin rings.
 
+### Bounds proved in Lean
+
+The certified bounds above come from Julia certificates; the Lean 4 theorems prove the doubling
+step from the $n_0 = 4$ seeds, which they take as hypotheses, and give smaller numbers. The
+leaderboard records (`code/leaderboard/Leaderboard/Records/HeisenbergLadder.lean`) use the defects
+stored in the certificates; the model file (`code/lean/CertifiedGaps/Models/HeisenbergLadder.lean`)
+was written with coarser rounded defects and proves slightly less. All values are rounded down.
+
+| $J_\perp$ | leaderboard record | model file |
+|---|---:|---:|
+| $4$ | $1.102375116$ | $1.1004$ |
+| $7/2$ | $0.778623315$ | — |
+| $3$ | $0.454166944$ | — |
+| $5/2$ | $0.042415020$ | — |
+| $163069/65536$ | $0.001512231$ | — |
+
+$J_\perp = 9/4$ and $17/8$ have no Lean theorem.
+
 ## Reproduce
 
 From the repository root, in the core environment with one BLAS thread:

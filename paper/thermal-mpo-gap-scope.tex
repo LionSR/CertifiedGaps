@@ -686,8 +686,9 @@ $64$ chunks of $64$ configurations. The checker's integer sums are identified
 with the Lean Hamiltonian (\path{Ising/Bridge.lean},
 \path{Ising/Hamiltonian.lean}), without \texttt{native\_decide}. This point is the cheapest seed in
 Table~\ref{tab:certified} because only two states lie below $\rho$, whereas the
-other seven model families require resolving $195\text{--}2465$ low-lying
-states (\path{models/lean_seeds/}). The remaining $29$ points of row~9 keep
+other six additional families (rows 3--8) require resolving
+$195\text{--}2465$ low-lying states (\path{models/lean_seeds/}); this count
+leaves out the spin-1 Heisenberg chain. The remaining $29$ points of row~9 keep
 their seeds as hypotheses in
 \path{lean/CertifiedGaps/Models/IsingLongitudinal.lean}.
 
