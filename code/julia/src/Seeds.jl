@@ -8,7 +8,7 @@ seed defects.
 module Seeds
 
 using IntervalArithmetic
-using ..ExactArithmetic: RationalBig
+using ..ExactArithmetic: exact_rational
 using ..ExactDiagonalization: logZ_bounds
 using ..Recurrence: certified_gap_bound
 
@@ -37,6 +37,7 @@ of log Z_n(β), log Z_{2n}(β) and log Z_{2n}(2β):
     1 − Pₛ(n, β) = 1 − exp(log Z_{2n}(β) − 2 log Z_n(β)),
     1 − P_τ(2n, β) = 1 − exp(log Z_{2n}(2β) − 2 log Z_{2n}(β)).
 
+The inputs may carry any precision, also above the global `BigFloat` precision.
 `defect_s`, `defect_t` are interval enclosures, and `eps_s`, `eps_t` exact rationals (the
 binary upper endpoints, converted without rounding) with εₛ ≥ 1 − Pₛ and εₜ ≥ 1 − P_τ. Each
 is the smaller of the upper ends of `1 − exp(x)` and `−expm1(x)`, both valid enclosures, so it
@@ -82,10 +83,13 @@ function coupled_seed_defects(logZn::Interval, logZ2n_lower::Interval,
 end
 
 # Enclosure of 1 − eˣ, the intersection of the two enclosures 1 − exp(x) and −expm1(x), and
-# its exact rational upper bound.
+# its exact rational upper bound. The negation is written 0 − expm1(x): IntervalArithmetic's unary
+# minus negates the endpoints with Base's `-(::BigFloat)`, which rounds to nearest at the global
+# precision and so loses the enclosure when x carries more bits; binary minus rounds outward at the
+# precision of its operands (and is exact here).
 function _defect(x::Interval)
-    d = intersect_interval(1 - exp(x), -expm1(x))
-    return d, RationalBig(sup(d))
+    d = intersect_interval(1 - exp(x), 0 - expm1(x))
+    return d, exact_rational(sup(d))
 end
 
 "Seed defects as a function of (n, β), from ring spectra keyed by length."

@@ -13,7 +13,7 @@ Lean ring theorem.
 module GapCertificates
 
 using IntervalArithmetic
-using ..ExactArithmetic: RationalBig, round_up, parse_rational
+using ..ExactArithmetic: RationalBig, exact_rational, round_up, parse_rational
 using ..RingModels
 using ..RingModels: _int
 using ..VerifiedSpectra
@@ -28,8 +28,8 @@ export seed_bounds, coupled_seed_bounds, certify_gap, check_certificate, certify
 const FORMAT = "CertifiedGaps ring gap certificate v1"
 const GRID = big(10)^15                          # seed defects are rounded up to this grid
 
-_upper(x::Interval) = max(round_up(RationalBig(sup(x)), GRID), 1 // GRID)
-_endpoints(x::Interval) = [string(RationalBig(inf(x))), string(RationalBig(sup(x)))]
+_upper(x::Interval) = max(round_up(exact_rational(sup(x)), GRID), 1 // GRID)
+_endpoints(x::Interval) = [string(exact_rational(inf(x))), string(exact_rational(sup(x)))]
 
 # The model whose rings are diagonalized and its cell size: the model itself, or the exact cell
 # model of a `blocking = (; cell, charge, kwargs...)` (keywords of `cell_model`).
@@ -119,7 +119,7 @@ function coupled_seed_bounds(model::RingModel, n0::Integer, β0; blocking = noth
     zn = log_partition_enclosure(small, β)
     z2n, z2n2 = log_partition_lower(large, β), log_partition_lower(large, 2β)
     (; defect_s, defect_t) = coupled_seed_defects(zn, z2n, z2n2)
-    lower(x) = string(RationalBig(inf(x)))
+    lower(x) = string(exact_rational(inf(x)))
     return (; n0, β0 = β, blocking = _blocking_record(blocking, spectral, c), positive_transfer,
         route = "coupled", eps_s = _upper(defect_s), eps_t = _upper(defect_t), defect_s, defect_t,
         log_partition = Dict("logZ_n0_beta0" => _endpoints(zn),

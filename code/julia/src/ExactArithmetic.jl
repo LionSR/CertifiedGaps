@@ -9,7 +9,7 @@ Moved verbatim from spin1 (`optimize_bounds.jl`, `temperature_lift.jl`) and spin
 """
 module ExactArithmetic
 
-export RationalBig, frac, round_up, round_down, log_enclosure, first_true, integer_root,
+export RationalBig, exact_rational, frac, round_up, round_down, log_enclosure, first_true, integer_root,
     power_interval, power_upper, encode_fraction, parse_fraction, parse_rational
 
 "Exact rationals with arbitrary-precision numerator and denominator."
@@ -17,6 +17,16 @@ const RationalBig = Rational{BigInt}
 
 "The rational a/b with `BigInt` numerator and denominator."
 frac(a::Integer, b::Integer = 1) = BigInt(a) // BigInt(b)
+
+"""
+    exact_rational(x) -> Rational{BigInt}
+
+The exact value of `x`. For a `BigFloat`, `Rational{BigInt}(x)` alone rounds to the nearest value at
+the *global* precision, not at `precision(x)`, so it can move an interval endpoint inward; here the
+conversion runs at `precision(x)` bits. Use this for every endpoint that enters a certificate.
+"""
+exact_rational(x::Real) = RationalBig(x)
+exact_rational(x::BigFloat) = setprecision(() -> RationalBig(x), BigFloat, precision(x))
 
 "Smallest point of the grid (1/scale)ℤ that is ≥ x."
 round_up(x, scale) = frac(cld(numerator(x) * scale, denominator(x)), scale)

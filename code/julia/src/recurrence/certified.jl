@@ -92,9 +92,15 @@ function _certify_tail(lz, β, J, j_adm)
         log_rJ = sup(lr))
 end
 
-"Float64 interval enclosing `x` (exact for rationals, integers and floats)."
+"""
+    to_interval(x) -> Interval{Float64}
+
+Float64 interval enclosing the exact value of `x`; a point interval if `x` is a Float64.
+"""
 to_interval(x::Interval{Float64}) = x
 to_interval(x::Interval{BigFloat}) = interval(Float64(inf(x), RoundDown), Float64(sup(x), RoundUp))
 to_interval(x::Rational) = to_interval(interval(BigFloat, numerator(x)) / interval(BigFloat, denominator(x)))
 to_interval(x::BigFloat) = to_interval(interval(x))
-to_interval(x::Real) = interval(Float64(x))
+to_interval(x::Integer) = to_interval(interval(BigFloat, big(x)))
+to_interval(x::Union{Float16,Float32,Float64}) = interval(Float64(x))
+to_interval(x::AbstractIrrational) = interval(Float64, x)
