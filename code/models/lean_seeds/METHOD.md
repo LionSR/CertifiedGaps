@@ -1,7 +1,7 @@
 # Toward a Lean-checked seed: methods and findings
 
 This document provides the detailed mathematical derivations, search parameters, cost models, and
-benchmark tables for each of the five studies in `models/lean_seeds/` (summarized in
+benchmark tables for each of the studies in `models/lean_seeds/` (summarized in
 [`README.md`](README.md), with route memos in [`IDEAS.md`](IDEAS.md)):
 
 1. `seed_design`: finite seed redesign for the spin-1 gap proof.
@@ -9,6 +9,9 @@ benchmark tables for each of the five studies in `models/lean_seeds/` (summarize
 3. `anchor`: comparison anchors, homotopy continuation, and full tables.
 4. `spin1_kernel`: packed-`Nat` prototype, Mathlib audit, mathematical review, and budget.
 5. `ising`: the two-level route for the longitudinal Ising seed and the 43-target inventory.
+6. `variational`: one-sided seeds, which need no eigenvalue count on either ring, and
+   unconditional gaps for further Ising points.
+7. A plan for the fifteen `sorry`ed seed statements, and `sorry` compared with hypotheses.
 
 Note on notation: in `seed_design`, the spatial and thermal seed defects are denoted
 $(p, q) = (\varepsilon_{\mathrm{s}}, \varepsilon_\tau)$, and the per-site energy shift is denoted
@@ -1782,3 +1785,226 @@ cluster multiplicities, and scalar bounds (estimated at 8–15k lines total).
    decomposition; the most expensive Gram scenario among the spin-1/2 models).
 5. Large $D = 4$, then $D = 3.206$; the latter has only about $5.85 \times 10^{-10}$ slack against
    its stored enclosure, so redesigning its seed is more promising than a dense Gram plan.
+
+## 6. `variational`: one-sided seeds
+
+### The reduction
+
+The routes above enclose both rings: every level of the ring of $2n_0$ cells below a tail cutoff
+must be found, and an anchor must exclude further ones. Section 5 prices this at hours to about a
+thousand hours of kernel time for the models beyond the Ising chain. Reflection positivity removes
+that work. It gives $`Z_{2n}(\beta) \le Z_n(\beta)^2`$ for even $n \ge 2$, so
+
+```math
+P_{\mathrm{s}}(n,\beta) = \frac{Z_{2n}(\beta)}{Z_n(\beta)^2}, \qquad
+P_\tau(2n,\beta) = \frac{Z_{2n}(2\beta)}{Z_{2n}(\beta)^2} \ge \frac{Z_{2n}(2\beta)}{Z_n(\beta)^4}.
+```
+
+Both right-hand sides need only an **upper** bound on the **small** ring and **lower** bounds on
+the **large** ring. If $Z_n(\beta) \le U$ and one trial vector on the large ring has energy at most
+$E$, then $Z_{2n}(b) \ge e^{-bE}$ for every $b > 0$, and
+
+```math
+1 - \varepsilon_{\mathrm{s}} = e^{-\beta E}/U^2, \qquad
+1 - \varepsilon_\tau = (1 - \varepsilon_{\mathrm{s}})^2 .
+```
+
+* **Large ring:** one Rayleigh quotient of an untrusted integer vector. There is no residual, no
+  Gram matrix, no tail and no eigenvalue count.
+* **Small ring:** an upper bound on one full trace, in dimension 64 to 729.
+
+The price is $\varepsilon_\tau \approx 2\varepsilon_{\mathrm{s}}$ instead of the sharper
+thermal defect of the large ring. The seed temperature is therefore chosen again, and the gap
+bound is usually smaller than the certified one. This is a new seed with its own doubling chain.
+It does not prove the numbers in the existing `seeds` statements.
+
+### Numerical survey (floating point, not certified)
+
+`scripts/variational/survey.jl` evaluates the route for all 43 targets of section 5, with $k = 1$ to
+16 lowest states on the large ring (`results/variational/survey.json`). Gaps for $k = 1$:
+
+| Family | dim small → large | one-sided seed at the present $n_0$ | gap with one trial vector (gap of the Lean model file) |
+|---|---|---|---|
+| Longitudinal Ising | 64 → 4,096 | 27 of 30 points | proved below |
+| Spin-1 dimerized $\delta = 9/10$ | 81 → 6,561 | yes, $\beta = 29/8$ | 0.207 (0.528) |
+| Heisenberg ladder $J_\perp = 4$ | 256 → 65,536 | yes, $\beta = 2$ | 0.593 (1.100) |
+| Staggered field $h = 1, 3/4, 1/2, 7/20$ | 256 → 65,536 | yes, $\beta = 39/8$ to $47/8$ | 1.007, 0.743, 0.438, 0.212 (1.147, 0.890, 0.594, 0.383) |
+| Staggered field $h = 1/4$ | 256 → 65,536 | no; yes at $n_0 = 10$ (1,024 → 1,048,576) | 0.192 (0.214) |
+| Spin-½ dimerized $\delta = 1/2$ | 256 → 65,536 | yes, $\beta = 6$ | 0.391 (0.532) |
+| Spin-½ dimerized $\delta = 3/10, 1/4$ | 256 → 65,536 | no | longer rings needed |
+| Ising ladder $g = 3$ | 256 → 65,536 | no | longer rings needed |
+| Large $D = 4$ | 729 → 531,441 | yes, $\beta = 5/2$ | 0.115 (0.693) |
+| Large $D = 1603/500$ | 729 → 531,441 | no | longer rings needed |
+
+More trial vectors help little. Sixteen instead of one raise the bound by at most 8 % for the
+Ising and spin-½ points, by 12 % for the spin-1 dimerized chain and by 37 % for $D = 4$. The three
+Ising points without a seed at $n_0 = 6$, namely $(g, h) = (1, 1/20), (3/2, 1/20), (3/2, 1/10)$,
+have one at $n_0 = 8$ (256 → 65,536).
+
+### Lean proof
+
+`scripts/variational/OneSided.lean` proves the route for the longitudinal Ising chain at all
+rational couplings $g = G/q$, $h = B/q$. It lies outside `code/lean/`, which agents may not edit,
+and outside every Lake library, so CI does not build it. Its parts are:
+
+| Declaration | Content |
+|---|---|
+| `purities_of_oneSided` | The reduction above, for every `RPRing` |
+| `trace_pow_le`, `partition_le` | Upper bound on the small ring |
+| `lt_partition` | Lower bound from one packed integer vector |
+| `gap_of_checks` | The gap on every even ring, from two kernel computations and rational inequalities |
+
+**The trace without eigenvectors.** Let $P = L(q + B) - qH$, a matrix of natural numbers. Its
+eigenvalues are at most $p_0 = L(2q + 2B + G)$. For $v \ge 0$ the Taylor polynomial satisfies
+$`e^{-v} \le T_4(-v)`$. With $m = 2^{k+1}$ and $a = \beta/(qm)$, the matrix
+$D\,T_4(-a(p_0 - P))$ is a polynomial in $P$ with natural coefficients as long as $ap_0 < 1$, and
+$`Z_L(\beta) \le e^{\beta L(1+g+h)}\,\mathrm{Tr}\,T_4(-a(p_0-P))^m`$. The kernel squares the matrix
+$k$ times. After each squaring it replaces every entry $d$ by $\lfloor d/2^e \rfloor + 1$. This is
+an upper bound because the entries are nonnegative and powers of nonnegative matrices are monotone.
+Entries then stay near 100 to 200 bits instead of growing to 14,000. The first version without
+rounding ran out of memory.
+
+**Generated points.** `scripts/variational/generate.jl` writes one file per point to
+`results/variational/ising/`, and `scripts/variational/replay.jl` checks them with Lean:
+
+```sh
+lake exe cache get && lake build SeedKernel.Ising.Bridge CertifiedGaps.Ring.Variational
+julia --project=code/julia code/models/lean_seeds/scripts/variational/generate.jl    # about 10 min
+julia code/models/lean_seeds/scripts/variational/replay.jl                           # about 25 min
+```
+
+All 27 points were checked on 2026-12-24 with Lean 4.36.0-rc1, one at a time on a shared 4-core
+cloud machine: 45 to 71 s and about 7 GB each. Every `gap` theorem depends on `propext`,
+`Classical.choice` and `Quot.sound` only, and none has a seed hypothesis. The columns "Lean record"
+and "certified bound" are the present entries of `home_page/_data/records.yml`. The Lean record at
+$(1/4, 1/20)$ is already unconditional, and its certified bound is taken from the certificate, since
+the leaderboard lists only the Lean value. All other Lean records assume their seeds. Values are
+rounded down.
+
+| $g$ | $h$ | gap proved, even $L \ge 6$ | $\beta_0$ | Lean record | certified bound |
+|---|---|---|---|---|---|
+| 1/4 | 1/20 | 0.4921 | 25 | 0.3922 | 0.5318 |
+| 1/4 | 1/10 | 1.0113 | 113/8 | 0.7332 | 1.0743 |
+| 1/4 | 1/4 | 2.6082 | 27/4 | 1.6605 | 2.6130 |
+| 1/4 | 1/2 | 4.0983 | 21/4 | 1.9756 | 3.1473 |
+| 1/4 | 1 | 5.0772 | 5 | 2.0336 | 3.2535 |
+| 1/2 | 1/20 | 0.3848 | 14 | 0.4563 | 0.4571 |
+| 1/2 | 1/10 | 0.8468 | 17/2 | 0.9591 | 0.9638 |
+| 1/2 | 1/4 | 2.3076 | 9/2 | 2.3615 | 2.5217 |
+| 1/2 | 1/2 | 3.5835 | 31/8 | 2.7753 | 3.6891 |
+| 1/2 | 1 | 4.7718 | 31/8 | 2.7276 | 4.3079 |
+| 3/4 | 1/20 | 0.1981 | 75/8 | 0.3170 | 0.3170 |
+| 3/4 | 1/10 | 0.5891 | 47/8 | 0.7712 | 0.7713 |
+| 3/4 | 1/4 | 1.8467 | 29/8 | 2.1017 | 2.4884 |
+| 3/4 | 1/2 | 3.0514 | 13/4 | 3.0117 | 3.2210 |
+| 3/4 | 1 | 4.4275 | 13/4 | 3.1374 | 4.5202 |
+| 1 | 1/20 | no one-sided seed at $n_0 = 6$ | | | |
+| 1 | 1/10 | 0.2590 | 39/8 | 0.5042 | 0.8602 |
+| 1 | 1/4 | 1.3245 | 25/8 | 1.6092 | 1.9285 |
+| 1 | 1/2 | 2.5459 | 23/8 | 2.7522 | 3.0107 |
+| 1 | 1 | 4.0830 | 11/4 | 3.6402 | 4.2863 |
+| 3/2 | 1/20 | no one-sided seed at $n_0 = 6$ | | | |
+| 3/2 | 1/10 | no one-sided seed at $n_0 = 6$ | | | |
+| 3/2 | 1/4 | 0.7124 | 11/4 | 1.0556 | 1.2948 |
+| 3/2 | 1/2 | 1.8221 | 19/8 | 2.1292 | 2.4075 |
+| 3/2 | 1 | 3.5061 | 9/4 | 3.7049 | 3.7705 |
+| 2 | 1/20 | 0.4919 | 19/8 | 0.9120 | 1.1332 |
+| 2 | 1/10 | 0.5474 | 19/8 | 0.9642 | 1.1885 |
+| 2 | 1/4 | 0.8660 | 9/4 | 1.2727 | 1.5180 |
+| 2 | 1/2 | 1.6423 | 17/8 | 2.0004 | 2.0010 |
+| 2 | 1 | 3.1935 | 2 | 3.4911 | 3.4989 |
+
+The proved gap exceeds the present Lean record at ten points. It also exceeds the certified bound at
+$(1/4, 1/2)$, $(1/4, 1)$ and $(1/2, 1)$. There the stored defects are about $10^{-8}$, set by the
+rounding-error bounds of the `Float64` spectra, whereas the exact integer trace gives $10^{-9}$ to
+$10^{-12}$. At the other points the thermal defect $2\varepsilon_{\mathrm{s}}$ costs up to half of the
+Lean record and up to 70 % of the certified bound; the loss is largest at $(1, 1/10)$.
+
+The generator is untrusted. LAPACK and Krylov proposals may differ between platforms, and any
+vector gives a valid lower bound.
+
+**Limits.** A vector entry is read by a shift of a packed block, so the Rayleigh check needs
+$2^{2n}(2n+1)$ reads and its cost grows about 21 times from 12 to 16 sites. For the models with
+65,536 or more states the matrix-vector product should act on the whole packed vector by masks and
+shifts (`SeedKernel/Packed.lean`), which needs a number of big-integer operations proportional to
+the number of bonds. The entrywise rounding needs the off-diagonal entries of $H$ to be nonpositive.
+The rotated spin-½ frames of the model files have this property. The Cartesian spin-1 frames do not:
+$\mathbf{S}_1 \cdot \mathbf{S}_2$ is the swap minus a projector multiple, and the swap has positive
+off-diagonal entries. There the traces must be taken in the $S^z$ basis with one sublattice rotated
+about the $z$ axis, and the change of basis must be proved. The reduction itself does not depend on
+the basis.
+
+## 7. Plan for the fifteen `sorry`ed seeds
+
+`code/lean/` has 15 `sorry`s, all in named seed statements (state of 2026-12-24). Eight belong to
+the spin-1 Heisenberg chain and seven are the `seeds` lemmas of the other model files.
+
+### What each seed needs
+
+| Seeds | Smallest known computation | Size in the kernel | Already available |
+|---|---|---|---|
+| Spin-1, $(36, 49/4)$ (`Heisenberg/Main.lean`, 2) | 16 integer totals $W_{n,g}$, $5 \le n \le 12$, $g \in \{I, P\}$ | Compiled evaluation takes 150 s and 3 GB per entry at $n = 9$ and is extrapolated to a day at $n = 12$, so the present recursion cannot run in the kernel | `SeedKernel/Heisenberg/Integers.lean` proves everything else (`HornerTotalsLarge`); $n = 4$ is checked |
+| Spin-1, $(60, 105/4)$ (2) | 9 totals, $n = 6, 8, 10$, twists $I, P, C$ | $n = 10$ is extrapolated to 20 min and 25 GB per entry, compiled | `HornerTotals60` is the only hypothesis left |
+| Open spin-1 chain (`Heisenberg/OpenChain.lean`, 4) | The 16 totals above and 6 boundary integers with $n = 5, 6$ | The boundary integers are small next to the totals | `BoundaryTotalsLarge`; $n \le 4$ is checked |
+| `IsingLongitudinal.seeds` (30 points) | One-sided: a trace in dimension 64 and one vector of 4,096 entries per point | One to two minutes and 7 GB per point (section 6) | One point proved in `SeedKernel`; section 6; PR #96 adds a general checker for two low states |
+| `SpinOneDimerized.seeds` (1 point) | One-sided: dimensions 81 and 6,561 (largest $S^z$ block 1,107) | Same size as an Ising point | `purities_of_oneSided`; needs the spin-1 matrix entries and a change to the $S^z$ basis |
+| `StaggeredHeisenberg.seeds` (5), `HeisenbergLadder.seeds` (1), `DimerizedHeisenberg.seeds` (3) | One-sided: dimension 256 ($S^z$ blocks up to 70) and one vector of 65,536 entries ($S^z = 0$ block 12,870) for 6 of the 9 points | Estimate: minutes per point with a packed matrix-vector product; two low-energy spectra with Gram checks cost 0.14 to 31 h instead | Section 6; $h = 1/4$ needs $n_0 = 10$; $\delta = 3/10, 1/4$ need longer rings |
+| `TwoLegIsing.seeds` (1) | No one-sided seed at $n_0 = 4$ | Section 5 route: about 16 h | Needs a longer ring with a one-sided seed, or a larger $g$ |
+| `SpinOneLargeD.seeds` (2) | $D = 4$: dimension 729 (block 141) and one vector of 531,441 entries (block 73,789) | One packed matrix-vector product at $n = 12$ takes 10 to 26 s (section 4) | $D = 1603/500$ has $5.85 \times 10^{-10}$ slack and no one-sided seed; it needs a new seed |
+
+Issue #115 (`lm1909:spin1-small-seed`) led to `code/models/spin1_small_seed`, which certifies
+design C of section 1: even $n \le 12$, twists $I, P$, trace error $10^{-3}$, and $\Delta_L >
+0.0390$ for even $L \ge 60$. The Lean record `small_seed` takes the two purity bounds as
+hypotheses. This is the smallest known list of spin-1 traces: ten, with error $10^{-3}$. None of
+them is checked in Lean at these settings. PR #96 is a draft for the free Ising chain. Its
+`SeedKernel/Seeds.lean` turns a checked low spectrum of any `RPRing` into purity bounds, for two
+low states per ring.
+
+### Order
+
+1. **Ising points.** Move `OneSided.lean` and the generated points into `SeedKernel`. This needs
+   permission to edit `code/lean/`. Then turn the matching leaderboard records into
+   `Record.Unconditional` ones.
+2. **Packed matrix-vector product** for the Rayleigh quotient, with its correctness proof
+   (`SeedKernel/PackingProofs.lean` has the lane lemmas). It lowers the memory of step 1 and is
+   needed for 65,536 states. Then prove the three remaining Ising points at $n_0 = 8$.
+3. **Spin-½ models at 256 → 65,536:** staggered $h = 1, 3/4, 1/2, 7/20$, the ladder $J_\perp = 4$
+   and dimerized $\delta = 1/2$. Their rotated frames have nonpositive off-diagonal entries.
+4. **Spin-1 dimerized** $\delta = 9/10$: a small computation, but the first one that needs the
+   change of basis for spin 1.
+5. **Large $D = 4$**, then the points that need longer rings: staggered $h = 1/4$ at $n_0 = 10$,
+   $\delta = 3/10, 1/4$, the Ising ladder and $D = 1603/500$.
+6. **Spin-1 Heisenberg** last. The computation is the trace of a filter on rings of up to 12
+   sites, and design C is the smallest input. No checker for $n = 12$ of acceptable cost is known.
+   The one-sided route does not shorten it: the seed length is 36 or more, and the trial state on
+   the doubled ring is already checked.
+
+The exception in `AGENTS.md` lets agents regenerate the witness files of `SeedKernel` with
+`certify.jl`. It does not cover this plan, because `certify.jl ising` writes data for one hard-coded
+point, and every further point needs new checker and bridge theorems. No file under `code/lean/`
+was changed for sections 6 and 7.
+
+### A `sorry`ed seed against an explicit hypothesis
+
+The repository uses both forms. In `code/lean/CertifiedGaps/Models/*.lean` the seeds are lemmas
+`seeds : ∀ p ∈ points, …` proved by `sorry`, and the gap theorems use them. In
+`code/leaderboard/` and `SeedKernel/Heisenberg/Integers.lean` the unproved input is a hypothesis
+(`Record.Seeded`, `HornerTotals`).
+
+| | `sorry`ed lemma | explicit hypothesis |
+|---|---|---|
+| Statement of the gap theorem | Looks unconditional; the gap in the proof shows only in `#print axioms` | Shows what is assumed |
+| Axioms | `sorryAx` in every theorem that uses the lemma | The three standard axioms |
+| If a seed is false | The library assumes a false proposition | The theorem stays true and becomes vacuous |
+| One point proved | The lemma for all points keeps its `sorry` | That point becomes unconditional (`Record.Seeded.unconditional`) |
+| Audit | `leaderboard_audit` must exclude it | Accepted, and the numbers are compared with the certificates |
+| Convenience | A theorem can be cited without arguments | The seeds must be passed on |
+
+**Recommendation: use hypotheses.** Define for each model a proposition `Seed (p : Point) : Prop`
+with the two purity bounds, state `gap (p) (hp : p ∈ points) (h : Seed p)`, and delete the lemma
+`seeds`. A proved seed is then a theorem `Seed p` for that point. The spin-1 statements in
+`Heisenberg/Main.lean` and `Heisenberg/OpenChain.lean` should take their purity bounds in the same
+way, since `SeedKernel` already derives these bounds from the integer totals. After this change
+`code/lean/` contains no `sorry`, CI can forbid the word, and no result is lost: the leaderboard
+records already have this form. The change touches the model files, their `Physical` variants, the
+blueprint statements that cite the lemmas, and `check_seeds.jl` if the point lists move.
