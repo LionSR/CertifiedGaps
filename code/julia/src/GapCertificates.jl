@@ -13,23 +13,25 @@ Lean ring theorem.
 module GapCertificates
 
 using IntervalArithmetic
-using ..ExactArithmetic: RationalBig, round_up, parse_rational
+using ..ExactArithmetic: RationalBig, exact_rational, round_up, parse_rational
 using ..RingModels
 using ..RingModels: _int
 using ..VerifiedSpectra
 using ..Recurrence: rational_gap_chain, certified_gap_bound
 using ..Seeds: seed_defects, coupled_seed_defects
 using ..RitzBounds: log_partition_lower, partial_spectrum_summary
-using ..Results: read_result, write_result, model_metadata, verify_model_metadata
+using ..Results: read_result, write_result, model_metadata, verify_model_metadata,
+    parse_exact_json
+using JSON3
 
 export seed_bounds, coupled_seed_bounds, certify_gap, check_certificate, certify_point,
-    check_point, certificate_row, lean_points
+    check_point, refresh_point, certificate_row, lean_points
 
 const FORMAT = "CertifiedGaps ring gap certificate v1"
 const GRID = big(10)^15                          # seed defects are rounded up to this grid
 
-_upper(x::Interval) = max(round_up(RationalBig(sup(x)), GRID), 1 // GRID)
-_endpoints(x::Interval) = [string(RationalBig(inf(x))), string(RationalBig(sup(x)))]
+_upper(x::Interval) = max(round_up(exact_rational(sup(x)), GRID), 1 // GRID)
+_endpoints(x::Interval) = [string(exact_rational(inf(x))), string(exact_rational(sup(x)))]
 
 # The model whose rings are diagonalized and its cell size: the model itself, or the exact cell
 # model of a `blocking = (; cell, charge, kwargs...)` (keywords of `cell_model`).
@@ -119,7 +121,7 @@ function coupled_seed_bounds(model::RingModel, n0::Integer, β0; blocking = noth
     zn = log_partition_enclosure(small, β)
     z2n, z2n2 = log_partition_lower(large, β), log_partition_lower(large, 2β)
     (; defect_s, defect_t) = coupled_seed_defects(zn, z2n, z2n2)
-    lower(x) = string(RationalBig(inf(x)))
+    lower(x) = string(exact_rational(inf(x)))
     return (; n0, β0 = β, blocking = _blocking_record(blocking, spectral, c), positive_transfer,
         route = "coupled", eps_s = _upper(defect_s), eps_t = _upper(defect_t), defect_s, defect_t,
         log_partition = Dict("logZ_n0_beta0" => _endpoints(zn),
@@ -342,6 +344,46 @@ function check_point(path, model::RingModel; n0::Integer, β0, params, model_dir
             fail("the seed defects exceed those of the Lean theorem")
     end
     return check_certificate(cert; spectra)
+end
+
+"""
+    refresh_point(path, model; n0, β0, params, model_dir, sources = (;), packages = (),
+        record = String[], kwargs...) -> Dict
+
+Rewrite only `"metadata"` of the stored certificate `path` after an edit of model-local sources.
+A fresh `certify_point` does not reproduce the stored numbers bit for bit, because the verified
+radii of LAPACK eigenpairs vary from run to run. This function therefore passes the stored seed
+(εₛ, εₜ, log Z enclosures and spectrum summaries) to `certify_gap` with the point's keyword
+arguments, copies the extra top-level fields named in `record`, and requires every value outside
+`"metadata"` to equal the stored one exactly. The spectra are not recomputed; `check_point` with
+`spectra = true` does that. The original run is kept under `"metadata_refresh"`.
+"""
+function refresh_point(path, model::RingModel; n0::Integer, β0, params, model_dir,
+    sources = (;), packages = (), record = String[], positive_transfer::AbstractString = "",
+    kwargs...)
+    exact(data) = delete!(Dict{String,Any}(parse_exact_json(sprint(JSON3.write, data))),
+        "metadata")
+    stored = read_result(path, Dict{String,Any})        # integers stay integers on rewrite
+    s = stored["seed"]
+    haskey(s, "route") && error("$(basename(path)): not a complete-spectrum seed")
+    seed = (; n0, β0 = parse_rational(s["beta0"]), blocking = get(stored, "blocking", nothing),
+        positive_transfer, eps_s = parse_rational(s["eps_s"]),
+        eps_t = parse_rational(s["eps_t"]), log_partition = stored["log_partition"],
+        spectra = stored["spectra"])
+    cert = certify_gap(model; n0, β0, params, positive_transfer, kwargs..., seed)
+    foreach(key -> cert[key] = stored[key], record)
+    exact(cert) == exact(stored) ||
+        error("$(basename(path)): the re-derived certificate differs from the stored one")
+    old = stored["metadata"]
+    cert["metadata"] = model_metadata(model_dir, old["config"]; sources...,
+        packages = (parentmodule(@__MODULE__), packages...), certified = true)
+    cert["metadata"]["metadata_refresh"] = Dict{String,Any}(
+        "note" => "numbers of the original run, unchanged; only the hashes, versions and " *
+                  "creation time were refreshed (GapCertificates.refresh_point)",
+        "original_created_utc" => old["created_utc"], "original_julia" => old["julia"],
+        "original_CertifiedGaps" => old["CertifiedGaps"])
+    write_result(path, cert)
+    return cert
 end
 
 """

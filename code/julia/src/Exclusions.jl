@@ -12,7 +12,7 @@ out this seed length for the stated recurrence only.
 module Exclusions
 
 using IntervalArithmetic
-using ..ExactArithmetic: RationalBig, round_down, parse_rational
+using ..ExactArithmetic: RationalBig, exact_rational, round_down, parse_rational
 using ..Recurrence: to_interval
 using ..VerifiedSpectra: BlockSpectrum, shifted_log_partition, ground_energy_enclosure
 
@@ -50,7 +50,7 @@ function rejection(s::Q, t::Q; steps = 64)
 end
 rejection(s, t; kwargs...) = rejection(Q(s), Q(t); kwargs...)
 
-_lower(x::Interval) = max(zero(Q), round_down(Q(inf(x)), GRID))
+_lower(x::Interval) = max(zero(Q), round_down(exact_rational(inf(x)), GRID))
 
 # Exact lower ends a, b of the ground energies E₀(n), E₀(2n) (as tuples (lo, hi)), and a cached
 # F_L(β) = log Tr exp[−β(H_L − a_L)] with a_L the lower end of E₀(L), so that H_L − a_L ⪰ 0 and

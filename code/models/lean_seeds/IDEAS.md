@@ -1,8 +1,8 @@
 # Toward a Lean-checked seed: route memos
 
-This document collects the five route memos written prior to computation for the studies in
-`models/lean_seeds/` (`seed_design`, `spectrum`, `anchor`, `spin1_kernel`, and `ising`), followed
-by a summary of their outcomes. Across all five studies, the guiding architecture is the same:
+This document collects the route memos for the studies in `models/lean_seeds/` (`seed_design`,
+`spectrum`, `anchor`, `spin1_kernel`, `ising`, and `variational`), followed by a summary of their
+outcomes. Across all studies, the guiding architecture is the same:
 Julia acts as an untrusted numerical search tool and witness generator, while the ultimate target
 is a self-contained proof inside the Lean 4 kernel (`decide +kernel`, with no `native_decide` and
 no custom axioms). Floating-point calculations below are exploratory and non-certifying; exact
@@ -165,6 +165,21 @@ checked by `decide +kernel` at $n = 6$ and $n = 12$, in both packed and chunked 
 43 certified parameter points in the repository to quantify where the low-rank Ritz + anchor
 strategy scales.
 
+## 6. `variational`: can the large ring be bounded from one side only?
+
+1. **Two low spectra with Gram checks** (section 5 of `METHOD.md`): works for any admissible seed,
+   but needs 300 to 2,465 states of the large ring for most models, and an anchor on both rings.
+2. **Monotonicity $Z_{2n} \le Z_n^2$ from reflection positivity:** the thermal purity of the large
+   ring then needs only a lower bound on $Z_{2n}(2\beta)$ and an upper bound on $Z_n(\beta)$. The
+   cost is $\varepsilon_\tau \approx 2\varepsilon_{\mathrm{s}}$, so it can fail where
+   the spatial defect of the present seed is large.
+3. **Upper bound on the small trace:** a certified eigenbasis needs eigenvectors, residuals and a
+   sorted-spectrum bound. Powers of a nonnegative matrix need only integer squarings, and rounding
+   up is sound entry by entry, but the matrix must have nonnegative entries.
+
+**Chosen route:** 2 with one trial vector, and repeated squaring for the trace, on the longitudinal
+Ising chain first, because its matrix entries are already identified in Lean.
+
 ## Outcome
 
 ### `seed_design`
@@ -231,12 +246,21 @@ $\sim 1{,}000$ hours for models with $65{,}536$- or $531{,}441$-dimensional seed
 $\beta_0$ ($300\text{--}2{,}465$ states below the tail cutoff), so Routes 1–2 do not scale there
 without symmetry block-diagonalization or cluster methods.
 
+### `variational`
+
+Routes 2 and 3 work. They prove unconditional gaps in the Lean kernel for 27 of the 30
+longitudinal Ising points, in about a minute each. The proofs are in `scripts/variational/` and
+`results/variational/`, outside the Lake libraries. The survey finds one-sided seeds at the present
+$n_0$ for 35 of the 43 targets. The weak-field, weak-dimerization and Ising-ladder points and
+$D = 1603/500$ need longer rings (`METHOD.md`, section 6).
+
 ### Overall synthesis
 
 The generator-and-kernel architecture is viable: Julia generates witness vectors and rational
 certificates, and packed `Nat` arithmetic or chunked evaluation checks them inside Lean's kernel
-with no new axioms. One seed is closed: the longitudinal Ising point $(g, h) = (1/4, 1/20)$ now has
-an unconditional, kernel-checked gap theorem. For the spin-1 Heisenberg chain no seed is closed;
+with no new axioms. The stored seed of the longitudinal Ising point
+$(g, h) = (1/4, 1/20)$ is proved in `SeedKernel`, and one-sided seeds give unconditional gap
+theorems at 27 Ising points. For the spin-1 Heisenberg chain no seed is closed;
 Design C of `seed_design` (even $n \le 12$, real twists $I, P$) is the recommended target. The
 bottleneck there is the spectral counting anchor, for which the local PSD comparison of `anchor` is
 exact and cheap but leaves too many levels for a one-shot count, so a certified continuation (or a

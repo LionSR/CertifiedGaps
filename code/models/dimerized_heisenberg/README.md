@@ -170,6 +170,23 @@ in the unit tests in $O(\log n)$ operations); because unlinked norm bounds lose 
 cancellation, their extensive error $O(\beta n (1-\delta))$ is too large to certify
 $\delta \le 1/2$ (recorded per $\delta$ in `results/summary.json`; see [`METHOD.md`](METHOD.md)).
 
+### Bounds proved in Lean
+
+The certified bounds above come from Julia certificates; the Lean 4 theorems prove the doubling
+step from the $n_0 = 4$ seeds, which they take as hypotheses, and give smaller numbers. The
+leaderboard records (`code/leaderboard/Leaderboard/Records/DimerizedHeisenberg.lean`) use the
+defects stored in the certificates; the model file
+(`code/lean/CertifiedGaps/Models/DimerizedHeisenberg.lean`) was written with coarser rounded
+defects and proves slightly less. All values are rounded down.
+
+| $\delta$ | leaderboard record | model file |
+|---|---:|---:|
+| $1/2$ | $0.534747$ | $0.5319$ |
+| $3/10$ | $0.173188$ | $0.1723$ |
+| $1/4$ | $0.058217$ | $0.0572$ |
+
+$\delta = 1/5$ has no Lean theorem.
+
 ## Reproduce
 
 From the repository root, in the core environment, with `export OPENBLAS_NUM_THREADS=1` (wall
@@ -306,8 +323,9 @@ whose SHA-256 each coupled certificate and `ritz_summary.json` record.
 
 PR #23 re-certified the six-point $\delta$ grid (exact RP factors, a local two-pass rounding
 bound, continuous-$`\beta`$ exclusion covers establishing the grid minimum $\delta = 1/4$, the dimer
-perturbation bound, 20-spin diagnostics), superseding the first pass whose bounds
-`0.532658, 0.172916, 0.057967` the Lean statements still reflect. Earlier results were produced
+perturbation bound, 20-spin diagnostics), superseding the first pass with bounds
+`0.532658, 0.172916, 0.057967`; the Lean model file still uses rounded defects of that pass
+("Bounds proved in Lean"). Earlier results were produced
 under the core's former name `ThermalMPOGap` from `certificates/dimerized_heisenberg/`; later,
 shared helpers moved into the core (see the git history).
 

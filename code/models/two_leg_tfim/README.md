@@ -101,6 +101,20 @@ the core `lean_points` and checked exactly by `check.jl`). $g = 5/2$ has no admi
 $n_0 \le 4$ (complete spectra) nor at $n_0 = 6$ with the coupled defects (minimum coupled
 $\varepsilon_\tau \approx 0.24$); $g = 2$ has none at $n_0 \le 4$.
 
+### Bounds proved in Lean
+
+The certified bounds above come from Julia certificates; the Lean 4 theorems prove the doubling
+step from the $n_0 = 4$ seeds, which they take as hypotheses, and give smaller numbers. The
+leaderboard records (`code/leaderboard/Leaderboard/Records/TwoLegIsing.lean`) use the defects
+stored in the certificates; the model file (`code/lean/CertifiedGaps/Models/TwoLegIsing.lean`) was
+written with coarser rounded defects and proves slightly less. All values are rounded down.
+
+| $g$ | leaderboard record | model file |
+|---|---:|---:|
+| $3$ | $0.636349536$ | $0.6331$ |
+
+$g = 11/4$ and $4$ have no Lean theorem.
+
 ## Reproduce
 
 From the repository root, with Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`, in the core

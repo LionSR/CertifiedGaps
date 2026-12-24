@@ -116,6 +116,25 @@ and `check.jl` checks this in exact rationals
 (`GapCertificates.lean_points`). The 16-site exact diagonalization gaps
 are floating-point references.
 
+### Bounds proved in Lean
+
+The certified bounds above come from Julia certificates; the Lean 4 theorems prove the doubling
+step from the $n_0 = 8$ seeds, which they take as hypotheses, and give smaller numbers. The
+leaderboard records (`code/leaderboard/Leaderboard/Records/StaggeredHeisenberg.lean`) use the
+defects stored in the certificates; the model file
+(`code/lean/CertifiedGaps/Models/StaggeredHeisenberg.lean`) was written with coarser rounded
+defects and proves slightly less. All values are rounded down.
+
+| $h$ | leaderboard record | model file |
+|---|---:|---:|
+| $1$ | $1.148250$ | $1.1475$ |
+| $3/4$ | $0.890771$ | $0.8898$ |
+| $1/2$ | $0.594775$ | $0.5939$ |
+| $7/20$ | $0.383498$ | $0.3828$ |
+| $1/4$ | $0.214477$ | $0.2138$ |
+
+$h = 3/20$ has no Lean theorem.
+
 ## Reproduce
 
 From the repository root, using Julia 1.12 and `export OPENBLAS_NUM_THREADS=1`, in the core

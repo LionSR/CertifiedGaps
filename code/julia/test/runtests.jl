@@ -3,6 +3,7 @@ using CertifiedGaps.ExactArithmetic, CertifiedGaps.Results, CertifiedGaps.Spins
 using CertifiedGaps.ReflectionPositivity, CertifiedGaps.ExactDiagonalization
 using CertifiedGaps.Models, CertifiedGaps.Seeds
 using ITensors, ITensorMPS, CertifiedGaps.Purification
+import Nemo   # not `using`: it exports inf, sup and interval-like names too
 
 @testset "CertifiedGaps" begin
     @testset "recurrence constants (survey §2.6)" begin
@@ -262,6 +263,45 @@ using ITensors, ITensorMPS, CertifiedGaps.Purification
             end
             @test s.eps_s == Rational{BigInt}(-setrounding(() -> expm1(x), BigFloat, RoundDown))
         end
+        # Inputs with more bits than the global precision (issue #114): the endpoints stay outward
+        # rounded, which Arb decides at 4096 bits. The scales cover x from order one down to 2^-120.
+        field = Nemo.ArbField(4096)
+        ball(q) = field(numerator(q)) / field(denominator(q))
+        for bits in (300, 512, 1024), k in (1, 40, 120), global_bits in (64, 256)
+            x = setprecision(() -> -(big(1) / 3) * big(2.0)^-k, BigFloat, bits)
+            q = exact_rational(x)
+            zero_log = interval(BigFloat(0; precision = bits))
+            r = setprecision(BigFloat, global_bits) do
+                seed_defects(zero_log, interval(x), interval(x) * 3)     # log ratios x and x
+            end
+            exact = 1 - exp(ball(q))
+            for (d, eps) in ((r.defect_s, r.eps_s), (r.defect_t, r.eps_t))
+                @test ball(exact_rational(inf(d))) <= exact <= ball(exact_rational(sup(d)))
+                @test exact <= ball(eps)
+                @test Float64(eps) ≈ -expm1(Float64(x)) rtol = 1e-12
+            end
+            c = setprecision(BigFloat, global_bits) do
+                coupled_seed_defects(zero_log, interval(x), interval(x))
+            end
+            @test exact <= ball(c.eps_s) && exact <= ball(c.eps_t)
+        end
+    end
+
+    @testset "exact conversion of BigFloat endpoints" begin
+        x = setprecision(() -> big(1) / 3, BigFloat, 512)
+        @test BigFloat(exact_rational(x); precision = 512) == x
+        @test exact_rational(x) == setprecision(() -> Rational{BigInt}(x), BigFloat, 4096)
+        @test exact_rational(0.1) == Rational{BigInt}(0.1) && exact_rational(-0.0) == 0
+    end
+
+    @testset "to_interval encloses" begin
+        for q in (2^53 + 1, big(2)^53 + 1, -(big(2)^300 + 1), big(3)^400 // big(7)^300, 0.1f0, 0.1,
+            setprecision(() -> big(1) / 3, BigFloat, 512))
+            i = to_interval(q)
+            @test exact_rational(inf(i)) <= exact_rational(q) <= exact_rational(sup(i))
+        end
+        @test inf(to_interval(π)) < big(π) < sup(to_interval(π))
+        @test isthin(to_interval(3)) && isthin(to_interval(2.5))
     end
 
     @testset "TFIM: exact diagonalisation against free fermions" begin

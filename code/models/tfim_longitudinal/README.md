@@ -109,6 +109,16 @@ $2Lh$ at $L = 6, 8$ lies below the $L \ge 10$ certified bound, so $L_0 = 10$.
 | $(2, 1/10)$ | 6 | $13/4$ | $1.753 \times 10^{-3}$ | $9.115 \times 10^{-3}$ | $1.188551$ | $1.187576883$ | $0.964312$ |
 | $(2, 1/4)$ | 6 | $13/4$ | $5.741 \times 10^{-4}$ | $3.170 \times 10^{-3}$ | $1.518032$ | $1.516083442$ | $1.272893$ |
 
+### Bounds proved in Lean
+
+The Lean 4 theorems cover the 30 points of the $n_0 = 6$ grid, not the coupled $n_0 = 10$ seeds and
+not the six points with smaller $h$. The leaderboard records
+(`code/leaderboard/Leaderboard/Records/IsingLongitudinal.lean`) prove between $0.076316$ (at $g = 1$,
+$h = 1/20$) and $3.704950$ (at $g = 3/2$, $h = 1$); the model file
+(`code/lean/CertifiedGaps/Models/IsingLongitudinal.lean`), written with coarser rounded defects,
+between $0.0754$ and $3.7032$ at the same points. The seeds are hypotheses except at $g = 1/4$,
+$h = 1/20$, where the kernel proves them and the bound is $0.392280$. All values are rounded down.
+
 ## Reproduce
 
 From the repository root, in the core environment `code/julia/` (this model has no environment of
