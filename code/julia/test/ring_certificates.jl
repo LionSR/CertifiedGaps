@@ -281,7 +281,7 @@ end
     @test decode_model(parse_exact_json(JSON3.write(encode_model(m)))).reflection == m.reflection
 end
 
-@testset "model drivers: certify_point, check_point, certificate_row, lean_points" begin
+@testset "model drivers: certify, check and refresh a point, certificate_row, lean_points" begin
     mktempdir() do repo
         mkpath(joinpath(repo, "julia", "src"))
         write(joinpath(repo, "julia", "src", "Core.jl"), "k = 1\n")
@@ -310,6 +310,18 @@ end
         @test_throws ErrorException check_point(path, rotated_staggered(5); point...)
         write(joinpath(dir, "src", "a.jl"), "# edited\n")
         @test_throws ErrorException check_point(path, m; point...)
+        # A refresh accepts the edited source, keeps every number, and rejects another point.
+        @test_throws ErrorException refresh_point(path, m; point...)      # "note" not named
+        refresh_point(path, m; point..., record = ["note"])
+        @test check_point(path, m; point...)["gap_lower_bound"] == cert["gap_lower_bound"]
+        fresh = read_result(path)
+        @test fresh["note"] == "demo" && fresh["seed"]["eps_s"] == cert["seed"]["eps_s"]
+        @test haskey(fresh["metadata"], "metadata_refresh")
+        @test_throws ErrorException refresh_point(path, m; point..., params = Dict("h" => 5),
+            record = ["note"])
+        # The stored blocking record belongs to another model.
+        @test_throws ArgumentError refresh_point(path, rotated_staggered(5); point...,
+            record = ["note"])
     end
     # The point list of a Lean model file.
     lean = tempname() * ".lean"
