@@ -263,7 +263,6 @@ import Nemo   # not `using`: it exports inf, sup and interval-like names too
             end
             @test s.eps_s == Rational{BigInt}(-setrounding(() -> expm1(x), BigFloat, RoundDown))
         end
-    end
         # Inputs with more bits than the global precision (issue #114): the endpoints stay outward
         # rounded, which Arb decides at 4096 bits. The scales cover x from order one down to 2^-120.
         field = Nemo.ArbField(4096)
