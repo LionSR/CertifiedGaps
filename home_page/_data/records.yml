@@ -760,6 +760,52 @@ records:
     method: 'coupled seed at 6 cells (Rayleigh–Ritz bounds on 24 spins)'
     notes: >-
       Seeds of 2 and 4 cells provably fail at all $\beta_0$; the coupled seed of 6 cells closes.
+  - id: dimerized-delta-1-10
+    family: dimerized-heisenberg
+    parameter: '$\delta = 1/10$'
+    params: {delta: "1/10"}
+    lengths: {L0: 20}
+    bound: {value: "180296//1000000", decimal: "0.180296"}
+    seed: {n0: 20, beta0: "99/4", text: 'Twisted traces on even rings of $n \le 10$ cells at $\beta = 22$, lifted to $\beta_0 = 99/4$; a matrix-product state on 40 cells'}
+    numerical_gap: "0.37428"
+    gap_source: '10-cell ring (20 spins), Lanczos'
+    tier: certified
+    method: 'temperature lifting, partial spectra with a reflection-positivity tail bound'
+    lean: {name: Leaderboard.Records.DimerizedHeisenberg.delta_1_10, r: "86684271/1000000", beta: "99/4", decimal: "0.180293"}
+    certificate: data/models/dimerized_lifted_seed/certificate_delta_1_10.json
+    check: code/models/dimerized_lifted_seed/check.jl
+    date: "2026-12-18"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      Half the dimerization of the row at $\delta = 1/5$; seeds of 2 and 4 cells fail here for every
+      $\beta_0$ (proved in `code/models/dimerized_heisenberg`). The rings of 4, 6, 8 cells have complete
+      verified spectra; on 10 cells only a few low levels per symmetry block are enclosed, and
+      reflection positivity bounds the weight of the others. The sector decomposition of the
+      twisted traces for the two-spin cell with its internal reflection is proved on paper
+      (`METHOD.md` of the model), not in Lean; the Lean theorem takes the two seed defects as
+      hypotheses.
+  - id: dimerized-delta-1-20
+    family: dimerized-heisenberg
+    parameter: '$\delta = 1/20$'
+    params: {delta: "1/20"}
+    lengths: {L0: 40}
+    bound: {value: "78908//1000000", decimal: "0.078908"}
+    seed: {n0: 40, beta0: "105/2", text: 'Twisted traces on even rings of $n \le 10$ cells at $\beta = 28$, lifted to $\beta_0 = 105/2$; a matrix-product state on 80 cells'}
+    numerical_gap: "0.26972"
+    gap_source: '10-cell ring (20 spins), Lanczos'
+    tier: certified
+    method: 'temperature lifting, partial spectra with a reflection-positivity tail bound'
+    lean: {name: Leaderboard.Records.DimerizedHeisenberg.delta_1_20, r: "62967537/1000000", beta: "105/2", decimal: "0.078907"}
+    certificate: data/models/dimerized_lifted_seed/certificate_delta_1_20.json
+    check: code/models/dimerized_lifted_seed/check.jl
+    date: "2026-12-18"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      Same calculation as at $\delta = 1/10$, closer to the critical Heisenberg chain at
+      $\delta = 0$. The gap of the 10-cell ring still has a finite-size part, so the numerical gap
+      overestimates the gap of long rings.
   # ---------------------------------------------------------------- spin1-dimerized
   - id: spin1-dimerized-delta-9-10
     family: spin1-dimerized
