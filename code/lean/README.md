@@ -275,8 +275,8 @@ lake build SeedKernel       # opt-in: kernel-checked seed arithmetic (≈80 s)
 lake build SeedKernelBench  # opt-in: kernel benchmarks up to n = 12 (≈2 min, up to 4 GB RAM per file)
 ```
 
-Lean is pinned at `v4.36.0-rc1` and Mathlib at commit
-`807d3836b165983210ee2ecf3cd28f239436949c` (October 19, 2026). `CertifiedGaps` comprises
+Lean is pinned at `v4.37.0-rc2` and Mathlib at commit
+`0c200c9b54fe785fbaeea52be8f47c60245788bc` (`v4.37.0-rc2`). `CertifiedGaps` comprises
 roughly 10,400 lines of Lean
 and `SeedKernel` roughly 1,200 lines (excluding generated witness files). All declarations live in
 the `CertifiedGaps` namespace; declaration names below omit that prefix.

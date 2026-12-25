@@ -38,7 +38,7 @@ KERNEL_CHECK_MODULE=CertifiedGaps.Transfer.HistoryShuffleAudit \
   lake env lean code/lean/scripts/KernelCheck.lean
 ```
 
-The finite-degree source builds in approximately three seconds with the pinned Lean 4.36.0-rc1
+The finite-degree source builds in approximately three seconds with the pinned Lean 4.37.0-rc2
 toolchain and cached dependencies. The product-history module and its audit add a few seconds.
 Use the same replay command for `CertifiedGaps.Transfer.ProductPoissonHistory` and its audit.
 
