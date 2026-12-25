@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.TwoBoundary
-import CertifiedGaps.Spectral.OperatorBounds
-import CertifiedGaps.Transfer.OpenSingleSite
-import CertifiedGaps.Transfer.SingleSiteA4
+module
+
+public import CertifiedGaps.Open.TwoBoundary
+public import CertifiedGaps.Spectral.OperatorBounds
+public import CertifiedGaps.Transfer.OpenSingleSite
+public import CertifiedGaps.Transfer.SingleSiteA4
 
 /-!
 # The rotation group on the single-site transfer matrix and its leading line
@@ -43,6 +45,8 @@ hence to `a ψ` with `a` real (everything is real) and `a³ = 1`, so `a = 1`. Th
   `ψ` in the trivial `D₂` character and fixed by the relabeling.
 * `avgProj_mulVec_of_fixed`: such a `ψ` is fixed by `Π`.
 -/
+
+@[expose] public section
 
 open Matrix Finset
 
@@ -144,7 +148,7 @@ omit [DecidableEq d] [Fintype d] in
 theorem relabelMat_conjTranspose_mul_self (π : Equiv.Perm ι) :
     (relabelMat (m := m) π)ᴴ * relabelMat π = 1 := by
   ext γ γ'
-  simp only [mul_apply, conjTranspose_apply, relabelMat, of_apply, one_apply]
+  simp only [Matrix.mul_apply, conjTranspose_apply, relabelMat, of_apply, Matrix.one_apply]
   rw [Finset.sum_eq_single (relabelSeq (⇑π.symm) γ)]
   · rw [(relabelSeq_symm π γ).1]
     by_cases h : γ = γ' <;> simp [h, eq_comm]
@@ -161,7 +165,7 @@ theorem relabelMat_mul_comm (π : Equiv.Perm ι)
     (hT : ∀ γ γ', T (relabelSeq π γ) (relabelSeq π γ') = T γ γ') :
     relabelMat π * T.map (↑) = T.map (↑) * relabelMat π := by
   ext γ γ'
-  simp only [mul_apply, relabelMat, of_apply, map_apply, ite_mul, one_mul, zero_mul,
+  simp only [Matrix.mul_apply, relabelMat, of_apply, map_apply, ite_mul, one_mul, zero_mul,
     mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [Finset.sum_eq_single (relabelSeq (⇑π.symm) γ')]
   · rw [ite_eq_left (relabelSeq_symm π γ').1.symm, ← hT γ (relabelSeq (⇑π.symm) γ'),
@@ -176,7 +180,7 @@ omit [DecidableEq d] [Fintype d] in
 theorem relabelMat_mul (π π' : ι → ι) :
     relabelMat (m := m) π * relabelMat π' = relabelMat (π' ∘ π) := by
   ext γ γ'
-  simp only [mul_apply, relabelMat, of_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
+  simp only [Matrix.mul_apply, relabelMat, of_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
     Finset.mem_univ, ite_true]
   congr 1
   apply propext
@@ -188,7 +192,7 @@ omit [DecidableEq d] [Fintype d] [Fintype ι] in
 /-- Relabeling by the identity is the identity. -/
 theorem relabelMat_id : relabelMat (m := m) (id : ι → ι) = 1 := by
   ext γ γ'
-  simp only [relabelMat, of_apply, one_apply]
+  simp only [relabelMat, of_apply, Matrix.one_apply]
   have : relabelSeq (id : ι → ι) γ = γ := by funext t; simp [relabelSeq]
   rw [this]
   by_cases h : γ = γ' <;> simp [h, eq_comm]

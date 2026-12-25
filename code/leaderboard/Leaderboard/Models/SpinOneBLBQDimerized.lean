@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinOne
-import CertifiedGaps.Local.CellSwap
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinOne
+public import CertifiedGaps.Local.CellSwap
 
 /-!
 # The dimerized spin-one bilinear-biquadratic (BLBQ) chain
@@ -28,6 +30,8 @@ Both the intra-cell term `oc` (`oc_eq`) and the inter-cell bond `bondMatrix` (`b
 identified directly with the unshifted Cartesian BLBQ interaction, with zero frame change.
 -/
 
+@[expose] public section
+
 open Matrix Real
 open scoped Kronecker
 
@@ -36,10 +40,10 @@ namespace Leaderboard.Models.SpinOneBLBQDimerized
 open CertifiedGaps SpinOne
 
 /-- Elementary symmetric basis matrices `E_aa` and `E_ab + E_ba` in the 3D Cartesian basis. -/
-private def diagE (a : Fin 3) : Matrix (Fin 3) (Fin 3) ℝ :=
+def diagE (a : Fin 3) : Matrix (Fin 3) (Fin 3) ℝ :=
   of fun i j ↦ if i = a ∧ j = a then 1 else 0
 
-private def symE (a b : Fin 3) : Matrix (Fin 3) (Fin 3) ℝ :=
+def symE (a b : Fin 3) : Matrix (Fin 3) (Fin 3) ℝ :=
   of fun i j ↦ if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then 1 else 0
 
 private theorem diagE_transpose (a : Fin 3) : (diagE a)ᵀ = diagE a := by
@@ -49,7 +53,7 @@ private theorem symE_transpose (a b : Fin 3) : (symE a b)ᵀ = symE a b := by
   ext i j; simp [symE, or_comm, and_comm]
 
 /-- The 10 real symmetric/antisymmetric single-site BLBQ factors weighted by `√w`. -/
-private noncomputable def siteFactor (lam : ℝ) : Fin 10 → Matrix (Fin 3) (Fin 3) ℝ :=
+noncomputable def siteFactor (lam : ℝ) : Fin 10 → Matrix (Fin 3) (Fin 3) ℝ :=
   ![Real.sqrt (1 + lam / 2) • G 0,
     Real.sqrt (1 + lam / 2) • G 1,
     Real.sqrt (1 + lam / 2) • G 2,
@@ -61,7 +65,7 @@ private noncomputable def siteFactor (lam : ℝ) : Fin 10 → Matrix (Fin 3) (Fi
     Real.sqrt (lam / 2) • symE 1 2,
     Real.sqrt lam • (1 : Matrix (Fin 3) (Fin 3) ℝ)]
 
-private theorem siteFactor_symm (lam : ℝ) (α : Fin 10) :
+theorem siteFactor_symm (lam : ℝ) (α : Fin 10) :
     (siteFactor lam α)ᵀ = siteFactor lam α ∨ (siteFactor lam α)ᵀ = -siteFactor lam α := by
   fin_cases α
   · right; simp [siteFactor, transpose_smul, G_transpose]
@@ -91,7 +95,7 @@ noncomputable def model (lam δ : ℝ) : RPRing (Fin 3 × Fin 3) (Fin 10) where
 
 /-! ### Exact Cartesian identification of `S₁ · S₂ - lam (S₁ · S₂)²` -/
 
-private noncomputable def Gc (α : Fin 3) : Matrix (Fin 3) (Fin 3) ℂ := (G α).map Complex.ofReal
+noncomputable def Gc (α : Fin 3) : Matrix (Fin 3) (Fin 3) ℂ := (G α).map Complex.ofReal
 
 /-- The complex spin-1 exchange matrix `S₁ · S₂ = -∑_α G_α ⊗ G_α`. -/
 noncomputable def exchangeC : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=
@@ -113,24 +117,26 @@ private theorem exchangeC_sq_eq : exchangeC * exchangeC = 1 + K9C := by
   rw [exchangeC_eq]
   have hSS : swap9C * swap9C = 1 := by
     ext ⟨a, b⟩ ⟨c, d⟩
-    simp only [mul_apply, swap9C, of_apply, Fintype.sum_prod_type, one_apply, Prod.mk.injEq,
+    simp only [Matrix.mul_apply, swap9C, of_apply, Fintype.sum_prod_type, Matrix.one_apply,
+      Prod.mk.injEq,
       ite_mul, one_mul, zero_mul]
     fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
       simp [Fin.sum_univ_three]
   have hSK : swap9C * K9C = K9C := by
     ext ⟨a, b⟩ ⟨c, d⟩
-    simp only [mul_apply, swap9C, K9C, of_apply, Fintype.sum_prod_type,
+    simp only [Matrix.mul_apply, swap9C, K9C, of_apply, Fintype.sum_prod_type,
       ite_mul, one_mul, zero_mul]
     fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
       simp [Fin.sum_univ_three]
   have hKS : K9C * swap9C = K9C := by
     ext ⟨a, b⟩ ⟨c, d⟩
-    simp only [mul_apply, swap9C, K9C, of_apply, Fintype.sum_prod_type,
+    simp only [Matrix.mul_apply, swap9C, K9C, of_apply, Fintype.sum_prod_type,
       ite_mul, one_mul, zero_mul]
     fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp
   have hKK : K9C * K9C = (3 : ℂ) • K9C := by
     ext ⟨a, b⟩ ⟨c, d⟩
-    simp only [mul_apply, K9C, of_apply, Fintype.sum_prod_type, Matrix.smul_apply, smul_eq_mul,
+    simp only [Matrix.mul_apply, K9C, of_apply, Fintype.sum_prod_type, Matrix.smul_apply,
+      smul_eq_mul,
       ite_mul, one_mul, zero_mul]
     fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp
   rw [sub_mul, mul_sub, mul_sub, hSS, hSK, hKS, hKK]

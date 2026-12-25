@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Symmetry
+module
+
+public import CertifiedGaps.Ring.Symmetry
 
 /-!
 # Phase gauges and bond-changing symmetries of twisted rings
@@ -23,6 +25,8 @@ generalizations:
   arbitrary bond operators; the antiunitary symmetry is then the case where the transformed bonds
   are the conjugate ones.
 -/
+
+@[expose] public section
 
 open Matrix
 

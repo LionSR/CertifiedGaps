@@ -3,11 +3,15 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.SpinOneLargeD
-import CertifiedGaps.Models.SpinOneLargeD
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.SpinOneLargeD
+public import CertifiedGaps.Models.SpinOneLargeD
 
 /-! # Records: the spin-1 Heisenberg chain with single-ion anisotropy `D` -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.SpinOneLargeD
 

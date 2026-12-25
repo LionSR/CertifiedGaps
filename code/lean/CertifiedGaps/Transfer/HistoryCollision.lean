@@ -1,6 +1,8 @@
-import CertifiedGaps.Transfer.PoissonHistory
-import CertifiedGaps.Transfer.SigmaProductMeasurable
-import Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import CertifiedGaps.Transfer.PoissonHistory
+public import CertifiedGaps.Transfer.SigmaProductMeasurable
+public import Mathlib.MeasureTheory.Measure.Prod
 
 /-!
 # Null collisions between histories
@@ -9,6 +11,8 @@ Every ordered event-time coordinate has an atomless marginal. Fubini and the cou
 history decomposition show that two independently integrated histories almost surely have
 distinct merged event times, including all empty-history cases.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal NNReal

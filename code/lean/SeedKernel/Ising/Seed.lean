@@ -352,7 +352,7 @@ theorem seed_spatial :
       exp_le_exp.2 (by norm_num [β, θ, lam6_1, lam6_2, scale, rad])
     have e2 : exp (-(β * (((-74 + 5 * 6 : ℤ) : ℝ) / 20 - ((6 : ℕ) : ℝ) / 4 - (θ - rad)))) ≤
         exp (-14) ^ 4 := by
-      rw [← exp_nat_mul]
+      rw [← exp_natCast_mul]
       exact exp_le_exp.2 (by norm_num [β, θ, lam6_1, scale, rad])
     have hq0 : 0 ≤ exp (-14) := (exp_pos _).le
     have e2' : exp (-14) ^ 4 ≤ q ^ 4 := pow_le_pow_left₀ hq0 hq 4
@@ -367,7 +367,7 @@ theorem seed_spatial :
   · refine le_trans ?_ hfinal
     norm_num [q, θ, β, lam6_1, lam12_1, scale, rad]
   · refine le_trans (le_of_eq ?_) hl
-    rw [← exp_nat_mul, ← exp_add]
+    rw [← exp_natCast_mul, ← exp_add]
     · congr 1; push_cast; ring
 
 /-- **The thermal seed of the first grid point**, unconditionally. -/
@@ -386,11 +386,11 @@ theorem seed_thermal :
   have hq2 : exp (-14) ^ 2 ≤ q ^ 2 := pow_le_pow_left₀ hq0 hq 2
   have hT : T ≤ q ^ 2 + 2 ^ 12 * q ^ 2 := by
     have e1 : exp (-(β * ((lam12_2 : ℝ) / (20 * scale) - rad - (θ - rad)))) ≤ exp (-14) ^ 2 := by
-      rw [← exp_nat_mul]
+      rw [← exp_natCast_mul]
       exact exp_le_exp.2 (by norm_num [β, θ, lam12_1, lam12_2, scale, rad])
     have e2 : exp (-(β * (((-230 + 5 * 12 : ℤ) : ℝ) / 20 - ((12 : ℕ) : ℝ) / 4 - (θ - rad)))) ≤
         exp (-14) ^ 2 := by
-      rw [← exp_nat_mul]
+      rw [← exp_natCast_mul]
       exact exp_le_exp.2 (by norm_num [β, θ, lam12_1, scale, rad])
     have e3 := mul_le_mul_of_nonneg_left (e2.trans hq2) (by norm_num : (0 : ℝ) ≤ 2 ^ 12)
     simp only [T]
@@ -403,7 +403,7 @@ theorem seed_thermal :
   · refine le_trans ?_ hfinal
     norm_num [q, β, rad]
   · refine le_trans (le_of_eq ?_) hl
-    rw [← exp_nat_mul, ← exp_add]
+    rw [← exp_natCast_mul, ← exp_add]
     · congr 1; push_cast; ring
 
 /-- The first of the thirty grid points of `IsingLongitudinal.points`. -/

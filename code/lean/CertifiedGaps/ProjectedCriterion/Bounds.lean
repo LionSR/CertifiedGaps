@@ -3,16 +3,21 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.GCongr
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.GCongr
 
 /-! Rational witnesses for the real inequalities of Paper V, Sections VII and VIII. -/
+
+@[expose] public section
+
 noncomputable section
 namespace CertifiedGaps.ProjectedCriterion
 
@@ -35,9 +40,9 @@ theorem powerLower {x p y : ℝ} (m n : ℕ) (hx : 0 ≤ x)
 theorem expUpper {x y : ℝ} (m n : ℕ) (hy : 0 ≤ y) (hn : 0 < n)
     (e : n * x ≤ m) (h : (2.719 : ℝ) ^ m ≤ y ^ n) : exp x ≤ y :=
   le_of_pow_le_pow_left₀ hn.ne' hy <| calc
-    exp x ^ n = exp (n * x) := (exp_nat_mul x n).symm
+    exp x ^ n = exp (n * x) := (exp_natCast_mul n x).symm
     _ ≤ exp (m * (1 : ℝ)) := exp_le_exp.mpr (by simpa using e)
-    _ = exp 1 ^ m := exp_nat_mul 1 m
+    _ = exp 1 ^ m := exp_natCast_mul m 1
     _ ≤ 2.719 ^ m := pow_le_pow_left₀ (exp_pos _).le (exp_one_lt_d9.le.trans (by norm_num)) _
     _ ≤ y ^ n := h
 

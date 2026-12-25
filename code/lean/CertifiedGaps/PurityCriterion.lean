@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Data.Nat.Log
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Data.Nat.Log
 
 /-!
 # A two-purity doubling criterion for a uniform spectral gap
@@ -53,6 +55,8 @@ The moment form is stated with the eigenvalue moduli `|λᵢ(β)|` indexed by `�
 is padded by zeros) and only for even lengths `L ≥ n₀`, which is all that the proofs use; this is
 implied by the note's eq. (5).
 -/
+
+@[expose] public section
 
 open Filter Finset Real
 
@@ -363,7 +367,7 @@ theorem partitionFunction_pos (L : ℕ) (β : ℝ) : 0 < partitionFunction E L �
 
 /-- `e^{-2βe} = (e^{-βe})²`. -/
 theorem exp_neg_mul_two_mul (β e : ℝ) : exp (-(2 * β * e)) = exp (-(β * e)) ^ 2 := by
-  rw [← exp_nat_mul]; ring_nf
+  rw [← exp_natCast_mul]; ring_nf
 
 omit [∀ L, Nonempty (ι L)] in
 /-- `Z_L(2β) = ∑ₘ (e^{-βEₘ})²`. -/
@@ -810,7 +814,7 @@ theorem gapGT_of_coefficient (E : (L : ℕ) → ι L → ℝ) {n₀ : ℕ} (hn�
   -- From purity to a gap: `e^{β_j c} = (C u₀)^{-2^j} = 1/(C u_j)`, and `3/C < 1 - 3u_j`.
   have hexp : exp (β₀ * 2 ^ j * (log (1 / (C * u₀)) / β₀)) * (C * u) = 1 := by
     rw [show β₀ * 2 ^ j * (log (1 / (C * u₀)) / β₀) = (2 ^ j : ℕ) * log (1 / (C * u₀)) by
-        field_simp; push_cast; ring, exp_nat_mul, exp_log (by positivity)]
+        field_simp; push_cast; ring, exp_natCast_mul, exp_log (by positivity)]
     simp only [u, coefficientDefect]
     rw [mul_div_cancel₀ _ hC.ne', ← mul_pow]
     rw [one_div_mul_cancel (by positivity), one_pow]

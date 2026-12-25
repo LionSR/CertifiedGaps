@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Real spin one-half factors
@@ -16,6 +18,8 @@ and `iSʸ` is antisymmetric. After a sublattice rotation `e^{iπSʸ}` on every o
 Heisenberg bond `S · S` becomes `-SˣSˣ + SʸSʸ - SᶻSᶻ`, that is
 `-(Sˣ ⊗ Sˣ + iSʸ ⊗ iSʸ + Sᶻ ⊗ Sᶻ)`: minus a sum of squares of real tensor products.
 -/
+
+@[expose] public section
 
 open Matrix
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.PurityCriterion
-import Mathlib.Analysis.Matrix.PosDef
+module
+
+public import CertifiedGaps.PurityCriterion
+public import Mathlib.Analysis.Matrix.PosDef
 
 /-!
 # Moment form from traces of powers of a positive semidefinite matrix
@@ -19,6 +21,8 @@ roots of the eigenvalues of `T` (indexed through `Fintype.equivFin` and padded w
 * `CertifiedGaps.trace_pow_eq_sum_eigenvalues`: `tr (T ^ N) = ∑ i, λ i ^ N` for Hermitian `T`.
 * `CertifiedGaps.hasMomentForm_of_trace_pow`: the moment form from a positive semidefinite `T`.
 -/
+
+@[expose] public section
 
 open Matrix Unitary
 open scoped ComplexOrder

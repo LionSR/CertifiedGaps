@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Hamiltonian
-import CertifiedGaps.Spectral.OperatorBounds
+module
+
+public import CertifiedGaps.Ring.Hamiltonian
+public import CertifiedGaps.Spectral.OperatorBounds
 
 /-!
 # Uniform energy bounds for ring Hamiltonians
@@ -29,6 +31,8 @@ Hamiltonian, uniform in the length `L`. This file lifts operator inequalities on
   `B_{j,j+1} + B_{j+1,j+2}` is bounded below by `a`, then `H_L ≥ (a/2) L`, since summing the `L`
   pairs counts every bond twice (`two_mul_qform_twistedRingHamiltonian`).
 -/
+
+@[expose] public section
 
 open Matrix
 

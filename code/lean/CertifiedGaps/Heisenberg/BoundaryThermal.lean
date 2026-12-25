@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.BoundaryData
-import CertifiedGaps.Heisenberg.BoundaryTraces
-import CertifiedGaps.Heisenberg.EnergyBound
-import CertifiedGaps.Heisenberg.SzBridge
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Trace.WeightedFrobenius
+module
+
+public import CertifiedGaps.Heisenberg.BoundaryData
+public import CertifiedGaps.Heisenberg.BoundaryTraces
+public import CertifiedGaps.Heisenberg.EnergyBound
+public import CertifiedGaps.Heisenberg.SzBridge
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Trace.WeightedFrobenius
 
 /-!
 # The fifteen thermal traces from the integer recurrence
@@ -57,6 +59,8 @@ approximation" and "Rational intervals from the printed table" of the appendix.
 * The lower bound uses `max(0, √W - ε)² ≥ W - 2ε√W`, which does not subtract the paper's
   `4·10⁻²⁰`; the upper bound is the paper's.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker
@@ -675,7 +679,7 @@ theorem similarity_apply (g : ℤ) (m : ℕ) (σ τ : Fin (m + 1) → Fin 3) :
     (((band (m + 1) g).matrix (3 ^ (m + 1)) (wordNum (m + 1) σ) (wordNum (m + 1) τ) : ℤ) : ℂ) =
       80 * ((jv σ : ℂ) * contraction g (m + 1) σ τ * ((jv τ : ℂ))⁻¹) := by
   rw [band_entry, contraction]
-  simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.add_apply, one_apply, smul_eq_mul,
+  simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.add_apply, Matrix.one_apply, smul_eq_mul,
     hamiltonianZ_apply]
   have hjv : ((jv τ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (jv_pos τ).ne'
   by_cases hστ : σ = τ

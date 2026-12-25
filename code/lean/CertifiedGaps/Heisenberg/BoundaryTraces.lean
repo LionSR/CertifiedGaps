@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.BoundaryData
-import CertifiedGaps.Heisenberg.BoundaryInit
-import CertifiedGaps.Trace.Frobenius
+module
+
+public import CertifiedGaps.Heisenberg.BoundaryData
+public import CertifiedGaps.Heisenberg.BoundaryInit
+public import CertifiedGaps.Trace.Frobenius
 
 /-!
 # The fifteen short-chain thermal traces of the boundary-field paper
@@ -49,6 +51,8 @@ The spin matrices are those of `Local/SpinOne.lean` (Cartesian basis, `S 0 = Sˣ
   ten significant digits. They imply the paper's enclosure of `Z_{6,1}` (`trace_six_one_mem`)
   and the polynomial bound `≤ .0037440319` (paper: `< .0037442021`).
 -/
+
+@[expose] public section
 
 open Matrix
 

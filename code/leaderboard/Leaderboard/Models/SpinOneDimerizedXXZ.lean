@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinOne
-import CertifiedGaps.Local.CellSwap
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinOne
+public import CertifiedGaps.Local.CellSwap
 
 /-!
 # The dimerized spin-one XXZ chain
@@ -24,6 +26,8 @@ weak bond `(1 - δ)` on-site, with internal cell reflection `F = cellSwap`:
 * on-site term `o = -(1 - δ) ∑_α c_α (G_α ⊗ G_α) = (1 - δ) h_XXZ`, which is real symmetric and
   commutes with `cellSwap`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -105,26 +109,26 @@ theorem bond_eq {Δ δ : ℝ} (hΔ : 0 ≤ Δ) (hδ : -1 ≤ δ) :
     have h1 : (model Δ δ).Dc α =
         (cellSwap * (model Δ δ).C α * cellSwap).map Complex.ofReal := by
       ext p q
-      simp only [RPRing.Dc, RPRing.Rc, RPRing.Cc, mul_apply, Matrix.map_apply,
+      simp only [RPRing.Dc, RPRing.Rc, RPRing.Cc, Matrix.mul_apply, Matrix.map_apply,
         Complex.ofReal_sum, Complex.ofReal_mul]
       rfl
     rw [h1]
     simp only [model, Matrix.mul_smul, Matrix.smul_mul, cellSwap_mul_kronecker_mul_cellSwap]
     ext ⟨a, b⟩ ⟨c, e⟩
     by_cases hbe : b = e <;>
-      simp [Matrix.map_apply, kroneckerMap_apply, Complex.ofReal_mul, one_apply, hbe]
+      simp [Matrix.map_apply, kroneckerMap_apply, Complex.ofReal_mul, Matrix.one_apply, hbe]
   have hC : (model Δ δ).Cc α =
       ((Real.sqrt (1 + δ) * weight Δ α : ℝ) : ℂ) • (1 ⊗ₖ (G α).map Complex.ofReal) := by
     simp only [RPRing.Cc, model]
     ext ⟨a, b⟩ ⟨c, e⟩
     by_cases hac : a = c <;>
-      simp [Matrix.map_apply, kroneckerMap_apply, Complex.ofReal_mul, one_apply, hac]
+      simp [Matrix.map_apply, kroneckerMap_apply, Complex.ofReal_mul, Matrix.one_apply, hac]
   rw [hC, hD]
   have hw : weight Δ α ^ 2 = coeff Δ α := weight_sq hΔ α
   ext ⟨⟨a, b⟩, ⟨c, d⟩⟩ ⟨⟨a', b'⟩, ⟨c', d'⟩⟩
   have hm := congrFun (congrFun (map_G_kronecker α) (b, c)) (b', c')
   simp only [Matrix.neg_apply, Matrix.smul_apply, kroneckerMap_apply, smul_eq_mul,
-    Matrix.map_apply, one_apply] at hm ⊢
+    Matrix.map_apply, Matrix.one_apply] at hm ⊢
   have hsc : ((Real.sqrt (1 + δ) * weight Δ α : ℝ) : ℂ) *
       ((Real.sqrt (1 + δ) * weight Δ α : ℝ) : ℂ) = ((1 + δ : ℝ) : ℂ) * (coeff Δ α : ℂ) := by
     rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]

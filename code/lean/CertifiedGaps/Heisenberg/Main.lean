@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.Gap
-import CertifiedGaps.Models.SpinOneLargeD
+module
+
+public import CertifiedGaps.Heisenberg.Gap
+public import CertifiedGaps.Models.SpinOneLargeD
 
 /-!
 # The spin-one Heisenberg gap, unconditionally (with open inputs)
@@ -41,6 +43,8 @@ about the traces `Z_L(β) = Re Tr e^{-β H_L}` of the Lean Hamiltonian:
 The seeds `seed_spatial`, `seed_thermal` at `(2304, 784)` of the note's Theorem 1 are proved from
 the second pair by the kernel-checked chain `chain36`.
 -/
+
+@[expose] public section
 
 open Real
 

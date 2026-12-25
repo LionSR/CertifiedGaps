@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinOne
-import CertifiedGaps.Local.CellSwap
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinOne
+public import CertifiedGaps.Local.CellSwap
 
 /-!
 # The dimerized spin-one Heisenberg chain
@@ -25,6 +27,8 @@ certificate; `gap` gives `Δ_L > log r / β₀` for every even `L ≥ 2`. The se
 only `sorry`. The `δ = 7/10` certificate of that directory uses an odd seed (`n₀ = 3` cells)
 and is not covered here.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

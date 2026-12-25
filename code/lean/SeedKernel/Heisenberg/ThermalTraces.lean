@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.ThermalPacked
+module
+
+public import CertifiedGaps.Heisenberg.ThermalPacked
 
 /-!
 # The periodic integer totals with `n = 4` in the kernel
@@ -23,6 +25,8 @@ a declaration, and `n = 5` has three times the rows and `22` columns instead of 
 `SeedKernel/Eval/ThermalTotals.lean` evaluates the entries with `n ≤ 9` with compiled code
 (not a proof).
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg
 

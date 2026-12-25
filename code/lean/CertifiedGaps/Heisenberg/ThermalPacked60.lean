@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.ThermalPacked
-import CertifiedGaps.Heisenberg.ThermalTable60
+module
+
+public import CertifiedGaps.Heisenberg.ThermalPacked
+public import CertifiedGaps.Heisenberg.ThermalTable60
 
 /-!
 # A fast evaluator of the `b = 21/2` totals
@@ -54,6 +56,8 @@ packed evaluator of `Heisenberg/ThermalPacked.lean` and proves that they agree
   vectors. Here the band is `2B` with the divisor `32`, which gives the same floors, so that the
   banded matrix of the `b = 49/4` table and the proof of its entries serve both tables.
 -/
+
+@[expose] public section
 
 open Finset Matrix
 open scoped Nat

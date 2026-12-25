@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import CertifiedGaps.Spectral.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import CertifiedGaps.Spectral.Basic
 
 /-!
 # Integer Horner columns with floor rounding
@@ -37,6 +39,8 @@ cache shares the repeated evaluations of the previous column. Compiled evaluatio
 such sharing and is exponential in `J`; large blocks are meant to be computed by an external
 program and only small ones checked here.
 -/
+
+@[expose] public section
 
 open Matrix
 

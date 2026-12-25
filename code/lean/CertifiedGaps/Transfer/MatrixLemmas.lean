@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Matrix.Spectrum
-import CertifiedGaps.Transfer.PiTensor
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Matrix.Spectrum
+public import CertifiedGaps.Transfer.PiTensor
 
 /-!
 # Matrix lemmas for transfer matrices: marked traces, blocks, eigenvalues
@@ -34,6 +36,8 @@ If a relabeling `σ` of `D` preserves `T` and moves keys by an injective map `π
   `CertifiedGaps.trace_pow_eq_sum_eigenvalues` in `Transfer/MomentForm.lean`).
 * `hasDerivAt_sum_prod_smul`: the derivative at `0` of `∑_e (∏ⱼ c_{e,j}(u)) • P_e`.
 -/
+
+@[expose] public section
 
 open Matrix
 
@@ -189,7 +193,7 @@ theorem pow_apply_eq_zero_of_key_ne {T : Matrix D D R} {key : D → κ}
   induction N generalizing y with
   | zero => rw [pow_zero, one_apply_ne fun e ↦ h (congrArg key e)]
   | succ N ih =>
-    rw [pow_succ, mul_apply]
+    rw [pow_succ, Matrix.mul_apply]
     refine Finset.sum_eq_zero fun z _ ↦ ?_
     by_cases hz : key x = key z
     · rw [hT z y (hz ▸ h), mul_zero]
@@ -203,7 +207,7 @@ theorem blockOf_pow_succ_apply {T : Matrix D D R} {key : D → κ}
   induction N generalizing y with
   | zero => simp [blockOf]
   | succ N ih =>
-    rw [pow_succ, mul_apply, pow_succ T (N + 1), mul_apply]
+    rw [pow_succ, Matrix.mul_apply, pow_succ T (N + 1), Matrix.mul_apply]
     simp only [ih]
     simp only [blockOf, of_apply]
     split_ifs with hxy

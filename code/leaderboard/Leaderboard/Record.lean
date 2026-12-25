@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.PurityCriterion
+module
+
+public import CertifiedGaps.PurityCriterion
 
 /-!
 # Leaderboard records
@@ -25,6 +27,8 @@ cells.
 
 Only even rings are covered. Odd rings or open chains would need new record forms.
 -/
+
+@[expose] public section
 
 namespace Leaderboard
 

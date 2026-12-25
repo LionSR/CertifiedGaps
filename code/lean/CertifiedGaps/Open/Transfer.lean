@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.Model
-import CertifiedGaps.Ring.Transfer
-import CertifiedGaps.Transfer.ProductLimit
+module
+
+public import CertifiedGaps.Open.Model
+public import CertifiedGaps.Ring.Transfer
+public import CertifiedGaps.Transfer.ProductLimit
 
 /-!
 # Transfer-matrix factorization of Trotterized open chains
@@ -45,6 +47,8 @@ open-chain and ring Trotter traces are the boundary and bulk moments of one Herm
 * `RPRing.trace_openSlice_pow`: `Tr (slice)^M = ⟨v, Xⁿ⁺¹ v⟩`.
 * `RPRing.tendsto_openSliceTrace`: the Trotter traces converge to `Re Tr e^{-βH}`.
 -/
+
+@[expose] public section
 
 open Filter Matrix
 open scoped Kronecker
@@ -182,7 +186,7 @@ theorem transpose_onsite (τ : ℝ) : (R.onsite τ)ᵀ = R.onsite τ := by
   ext a c
   simp only [transpose_apply, onsite, realOnsite, map_apply, Matrix.sub_apply, Matrix.smul_apply,
     smul_eq_mul]
-  rw [← transpose_apply R.o, R.o_symm, one_apply, one_apply]
+  rw [← transpose_apply R.o, R.o_symm, Matrix.one_apply, Matrix.one_apply]
   simp [eq_comm]
 
 /-! ### Bonds of the open chain -/
@@ -515,7 +519,7 @@ theorem conjTranspose_timeReversal (b : R.Boundary) (M : ℕ) :
 theorem timeReversal_mul_apply (b : R.Boundary) {M : ℕ} (A : Matrix (Fin M → Option ι)
     (Fin M → Option ι) ℂ) (p q : Fin M → Option ι) :
     (b.timeReversal M * A) p q = b.timeSign p * A (fun t ↦ p t.rev) q := by
-  simp [mul_apply, timeReversal, ite_mul]
+  simp [Matrix.mul_apply, timeReversal, ite_mul]
 
 /-- Right multiplication by `J` reverses the column labels. -/
 theorem mul_timeReversal_apply (b : R.Boundary) {M : ℕ} (A : Matrix (Fin M → Option ι)
@@ -524,13 +528,13 @@ theorem mul_timeReversal_apply (b : R.Boundary) {M : ℕ} (A : Matrix (Fin M →
   have hJ : ∀ y, b.timeReversal M y q =
       if y = (fun t ↦ q t.rev) then (b.timeSign q : ℂ) else 0 := fun y ↦ by
     rw [← transpose_apply (b.timeReversal M) q y, transpose_timeReversal]; rfl
-  simp only [mul_apply, hJ, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  simp only [Matrix.mul_apply, hJ, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- `J` is an involution. -/
 theorem timeReversal_mul_self (b : R.Boundary) (M : ℕ) :
     b.timeReversal M * b.timeReversal M = 1 := by
   ext p r
-  rw [timeReversal_mul_apply, one_apply]
+  rw [timeReversal_mul_apply, Matrix.one_apply]
   simp only [timeReversal, of_apply, Fin.rev_rev, timeSign_rev]
   by_cases h : p = r
   · subst h

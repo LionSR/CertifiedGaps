@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.TimeOrdering
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import CertifiedGaps.Transfer.TimeOrdering
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Chronological interleavings of ordered histories
@@ -14,6 +16,8 @@ permutations preserve those constraints. Specializing to the internal order of t
 histories gives a genuine shuffle integral over the product of their ordered-time simplexes.
 All identities are valid for Banach-valued integrands: no commutativity is required.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 
@@ -69,7 +73,6 @@ set of coinciding times. The precedence relation need not be a total order. -/
 theorem iUnion_timeShuffle_ae_eq (b : ℝ) {n : ℕ} (r : Fin n → Fin n → Prop) :
     (⋃ σ : TimeShuffle r, timeChamber b n σ.val) =ᵐ[volume] orderedTimeDomain b r := by
   filter_upwards [ae_injective_times n] with t ht
-  apply propext
   constructor
   · intro h
     obtain ⟨σ, hσ⟩ := Set.mem_iUnion.mp h

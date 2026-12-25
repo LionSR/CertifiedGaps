@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Symmetry
-import CertifiedGaps.Trace.Frobenius
+module
+
+public import CertifiedGaps.Ring.Symmetry
+public import CertifiedGaps.Trace.Frobenius
 
 /-!
 # Orbits of representative columns
@@ -22,6 +24,8 @@ derives that hypothesis from a set of signed-permutation symmetries of `H`.
   `gibbsTrace_enclosure_of_rep`. The representative need not be chosen equivariantly; only the
   exact columns are compared.
 -/
+
+@[expose] public section
 
 open Matrix
 open CertifiedGaps.Spectral (nsq)

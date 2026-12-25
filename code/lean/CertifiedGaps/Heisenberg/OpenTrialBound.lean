@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.OpenMatrixProduct
-import CertifiedGaps.Heisenberg.OpenChain
-import CertifiedGaps.Heisenberg.TrialBound
+module
+
+public import CertifiedGaps.Transfer.OpenMatrixProduct
+public import CertifiedGaps.Heisenberg.OpenChain
+public import CertifiedGaps.Heisenberg.TrialBound
 
 /-!
 # The matrix-product trial bound on the opposite-field chain
@@ -35,6 +37,8 @@ integer certificate in the paper's scaling: the energy `500000 ⟨ψ, (H + a m) 
 * `exists_oppositeFieldSpectrum_lt_of_openMPS`: the opposite-field chain with the paper's
   integer certificate.
 -/
+
+@[expose] public section
 
 open Matrix
 

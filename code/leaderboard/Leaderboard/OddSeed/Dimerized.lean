@@ -3,11 +3,13 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.OddSeed.Moment
-import CertifiedGaps.Models.SpinOneDimerized
-import CertifiedGaps.Transfer.ProductLimit
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Algebra.Exponential
+module
+
+public import Leaderboard.OddSeed.Moment
+public import CertifiedGaps.Models.SpinOneDimerized
+public import CertifiedGaps.Transfer.ProductLimit
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Algebra.Exponential
 
 /-!
 # The positive cell-transfer operator of the dimerized spin-1 chain (odd seeds in Lean)
@@ -31,6 +33,8 @@ identifies the site Hamiltonian with the cell model's Hamiltonian, giving
 * `trace_siteSlice_pow_eq_trace_transfer`: `Tr (siteSlice δ L τ ^ M) = Tr ((Fᵀ F) ^ L)`.
 * `hasSpatialMomentBoundsAll`: the all-lengths moment inequalities of `model δ`.
 -/
+
+@[expose] public section
 
 open Matrix Real Filter NormedSpace
 open scoped Kronecker ComplexOrder Matrix.Norms.Operator
@@ -61,7 +65,8 @@ noncomputable def sFactor (τ J : ℝ) : Option (Fin 3) → Matrix (Fin 3) (Fin 
 theorem sFactor_eq_map (τ J : ℝ) (γ : Option (Fin 3)) :
     sFactor τ J γ = (realSFactor τ J γ).map (↑) := by
   cases γ with
-  | none => ext a b; simp only [sFactor, realSFactor, map_apply, one_apply]; split_ifs <;> simp
+  | none => ext a b; simp only [sFactor, realSFactor, map_apply,
+    Matrix.one_apply]; split_ifs <;> simp
   | some α => ext a b; simp [sFactor, realSFactor, Gc, map_apply, Matrix.smul_apply,
       Complex.ofReal_mul]
 
@@ -218,7 +223,7 @@ theorem trace_siteSlice_pow_eq_trace_transfer (δ : ℝ) (L : ℕ) (hL : 1 ≤ L
   rw [← Fintype.prod_sum fun m x ↦ F x (q ((finRotate L).symm m)) * F x (q m),
     ← Equiv.prod_comp (finRotate L)]
   refine Finset.prod_congr rfl fun m _ ↦ ?_
-  simp only [Equiv.symm_apply_apply, mul_apply, transpose_apply]
+  simp only [Equiv.symm_apply_apply, Matrix.mul_apply, transpose_apply]
   rfl
 
 /-- The site transfer matrix has real entries. -/
@@ -445,7 +450,7 @@ theorem siteOp_reindex (L : ℕ) (j : Fin L) (A : Matrix (Fin 3 × Fin 3) (Fin 3
         then 1 else 0 := by
     rw [Finset.prod_congr rfl
       (g := fun i ↦ if (σ (siteA L i), σ (siteB L i)) = (τ (siteA L i), τ (siteB L i))
-        then (1 : ℂ) else 0) (fun i hi ↦ by simp [one_apply])]
+        then (1 : ℂ) else 0) (fun i hi ↦ by simp [Matrix.one_apply])]
     rw [Finset.prod_ite_zero, Finset.prod_const_one]
     by_cases h : ∀ i ∈ Finset.univ.erase j,
         (σ (siteA L i), σ (siteB L i)) = (τ (siteA L i), τ (siteB L i))
@@ -469,9 +474,11 @@ theorem siteOp_reindex (L : ℕ) (j : Fin L) (A : Matrix (Fin 3 × Fin 3) (Fin 3
 theorem Cc_eq (δ : ℝ) (α : Fin 3) : (model δ).Cc α = (Real.sqrt (1 + δ) : ℂ) • (1 ⊗ₖ Gc α) := by
   ext x y
   by_cases h : x.1 = y.1
-  · simp [RPRing.Cc, model, Gc, kroneckerMap_apply, one_apply, map_apply, Matrix.smul_apply, h,
+  · simp [RPRing.Cc, model, Gc, kroneckerMap_apply, Matrix.one_apply, map_apply, Matrix.smul_apply,
+    h,
       Complex.ofReal_mul]
-  · simp [RPRing.Cc, model, Gc, kroneckerMap_apply, one_apply, map_apply, Matrix.smul_apply, h]
+  · simp [RPRing.Cc, model, Gc, kroneckerMap_apply, Matrix.one_apply, map_apply, Matrix.smul_apply,
+    h]
 
 /-- Mapping a real Kronecker product to `ℂ` commutes with the Kronecker product. -/
 theorem map_kronecker_ofReal (A B : Matrix (Fin 3) (Fin 3) ℝ) :
@@ -498,7 +505,7 @@ theorem Dc_eq (δ : ℝ) (α : Fin 3) : (model δ).Dc α = (Real.sqrt (1 + δ) :
   have hDc : (model δ).Dc α =
       ((model δ).refl * (model δ).C α * (model δ).refl).map Complex.ofReal := by
     ext p q
-    simp [RPRing.Dc, RPRing.Rc, RPRing.Cc, Matrix.map_mul, mul_apply, map_apply]
+    simp [RPRing.Dc, RPRing.Rc, RPRing.Cc, Matrix.map_mul, Matrix.mul_apply, map_apply]
   rw [hDc, hreal, map_smul_ofReal, map_kronecker_ofReal]
   simp [Matrix.map_one, Gc]
 
@@ -511,7 +518,7 @@ theorem bondMatrix_entry (δ : ℝ) (hmδ : -1 ≤ δ) (a b c d a' b' c' d' : Fi
   have hsq : (Real.sqrt (1 + δ) : ℂ) * Real.sqrt (1 + δ) = (1 + δ : ℝ) := by
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by nlinarith : (0 : ℝ) ≤ 1 + δ)]
   simp only [RPRing.bondMatrix, Matrix.sum_apply, Matrix.smul_apply, Matrix.neg_apply, Cc_eq δ,
-    Dc_eq δ, kroneckerMap_apply, smul_kronecker, kronecker_smul, one_apply, hsq, smul_smul]
+    Dc_eq δ, kroneckerMap_apply, smul_kronecker, kronecker_smul, Matrix.one_apply, hsq, smul_smul]
   ring_nf
   by_cases ha : a = a'
   · by_cases hd : d = d'

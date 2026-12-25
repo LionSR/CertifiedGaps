@@ -1,6 +1,8 @@
-import CertifiedGaps.Transfer.PoissonHistory
-import CertifiedGaps.Transfer.HistoryShuffle
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import CertifiedGaps.Transfer.PoissonHistory
+public import CertifiedGaps.Transfer.HistoryShuffle
+public import Mathlib.MeasureTheory.Integral.Pi
 
 /-!
 # Finite products of labeled Poisson histories
@@ -9,6 +11,8 @@ The product history measure is decomposed along its countable measurable partiti
 bondwise label words. This gives an absolutely convergent integral expansion over actual
 product ordered-simplex measures; chronological shuffle identities then apply to each term.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Function
 open scoped ENNReal NNReal

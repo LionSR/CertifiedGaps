@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import CertifiedGaps.Spectral.Basic
-import CertifiedGaps.Trace.Eisenstein
-import CertifiedGaps.Trace.Horner
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import CertifiedGaps.Spectral.Basic
+public import CertifiedGaps.Trace.Eisenstein
+public import CertifiedGaps.Trace.Horner
 
 /-!
 # Horner columns over `ℤ[ω]` with coordinatewise floors
@@ -33,6 +35,8 @@ bound) and so at most `2 √(card ι)` in norm, plus `1` from the coefficient; `
 the error already present. Integer vectors (`v = 0` throughout) are a special case, so the same
 recursion serves the untwisted and `P`-twisted rings with the paper's constant `2√d + 1`.
 -/
+
+@[expose] public section
 
 open Matrix
 open CertifiedGaps.Spectral (nsq nsq_eq_sum nsq_nonneg)

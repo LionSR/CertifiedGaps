@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Models.SpinOneLargeD
+module
+
+public import CertifiedGaps.Models.SpinOneLargeD
 
 /-!
 # The spin-1 bilinear–biquadratic chain with single-ion anisotropy
@@ -23,6 +25,8 @@ where `G_α = i S^α` are antisymmetric and `1, E_{aa}, S_{ab}` are symmetric (`
 `o = D (Sᶻ)²` (`oc_eq`).
 -/
 
+@[expose] public section
+
 open Matrix Real
 open scoped Kronecker
 
@@ -30,12 +34,12 @@ namespace Leaderboard.Models.SpinOneBLBQLargeD
 
 open CertifiedGaps CertifiedGaps.SpinOne CertifiedGaps.SpinOneLargeD
 
-private def E00 : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 0, 0; 0, 0, 0]
-private def E11 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 1, 0; 0, 0, 0]
-private def E22 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 0, 0; 0, 0, 1]
-private def S01 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 0; 1, 0, 0; 0, 0, 0]
-private def S02 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 0, 0, 0; 1, 0, 0]
-private def S12 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 0, 1; 0, 1, 0]
+def E00 : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 0, 0; 0, 0, 0]
+def E11 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 1, 0; 0, 0, 0]
+def E22 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 0, 0; 0, 0, 1]
+def S01 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 0; 1, 0, 0; 0, 0, 0]
+def S02 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 0, 0, 0; 1, 0, 0]
+def S12 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 0, 1; 0, 1, 0]
 
 private theorem E00_T : E00ᵀ = E00 := by ext i j; fin_cases i <;> fin_cases j <;> simp [E00]
 private theorem E11_T : E11ᵀ = E11 := by ext i j; fin_cases i <;> fin_cases j <;> simp [E11]
@@ -79,7 +83,8 @@ theorem oc_eq (lam D : ℝ) :
     (model lam D).oc = (D : ℂ) • (SpinOne.S 2 * SpinOne.S 2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [RPRing.oc, model, Sz2, SpinOne.S, SpinOne.leviCivita, mul_apply, Fin.sum_univ_three]
+    simp [RPRing.oc, model, Sz2, SpinOne.S, SpinOne.leviCivita, Matrix.mul_apply,
+      Fin.sum_univ_three]
 
 private def swap9 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=
   Matrix.of fun p q ↦ if p.1 = q.2 ∧ p.2 = q.1 then 1 else 0
@@ -89,7 +94,7 @@ private def K9 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=
 
 private theorem swap9_mul_swap9 : swap9 * swap9 = 1 := by
   ext ⟨a, b⟩ ⟨c, e⟩
-  simp only [swap9, mul_apply, Matrix.of_apply, one_apply, Prod.mk.injEq,
+  simp only [swap9, Matrix.mul_apply, Matrix.of_apply, Matrix.one_apply, Prod.mk.injEq,
     Fintype.sum_prod_type]
   rw [Finset.sum_eq_single b]
   · rw [Finset.sum_eq_single a]
@@ -101,7 +106,7 @@ private theorem swap9_mul_swap9 : swap9 * swap9 = 1 := by
 
 private theorem swap9_mul_K9 : swap9 * K9 = K9 := by
   ext ⟨a, b⟩ ⟨c, e⟩
-  simp only [swap9, K9, mul_apply, Matrix.of_apply, Fintype.sum_prod_type]
+  simp only [swap9, K9, Matrix.mul_apply, Matrix.of_apply, Fintype.sum_prod_type]
   rw [Finset.sum_eq_single b]
   · rw [Finset.sum_eq_single a]
     · by_cases hab : a = b <;> by_cases hce : c = e <;> simp [hab, hce, eq_comm]
@@ -112,7 +117,7 @@ private theorem swap9_mul_K9 : swap9 * K9 = K9 := by
 
 private theorem K9_mul_swap9 : K9 * swap9 = K9 := by
   ext ⟨a, b⟩ ⟨c, e⟩
-  simp only [swap9, K9, mul_apply, Matrix.of_apply, Fintype.sum_prod_type]
+  simp only [swap9, K9, Matrix.mul_apply, Matrix.of_apply, Fintype.sum_prod_type]
   rw [Finset.sum_eq_single e]
   · rw [Finset.sum_eq_single c]
     · by_cases hab : a = b <;> by_cases hce : c = e <;> simp [hab, hce, eq_comm]
@@ -123,7 +128,7 @@ private theorem K9_mul_swap9 : K9 * swap9 = K9 := by
 
 private theorem K9_mul_K9 : K9 * K9 = (3 : ℂ) • K9 := by
   ext ⟨a, b⟩ ⟨c, e⟩
-  simp only [K9, mul_apply, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
+  simp only [K9, Matrix.mul_apply, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
     Fintype.sum_prod_type]
   by_cases hab : a = b <;> by_cases hce : c = e
   · subst hab; subst hce
@@ -221,7 +226,7 @@ theorem bondMatrix_eq {lam : ℝ} (hlam : 0 ≤ lam) (D : ℝ) :
       (1 : Matrix (Fin 3) (Fin 3) ℝ).map Complex.ofReal = 1 := by
     ext ⟨a, b⟩ ⟨c, e⟩
     by_cases hac : a = c <;> by_cases hbe : b = e <;>
-      simp [kroneckerMap_apply, one_apply, hac, hbe]
+      simp [kroneckerMap_apply, Matrix.one_apply, hac, hbe]
   rw [h1map, exchange_sq_eq, exchange_eq]
   have hG := G_sum_eq
   have hS := sym_sum_eq

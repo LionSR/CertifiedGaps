@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Transfer.ProductLimit
-import Leaderboard.OddSeed.Moment
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Transfer.ProductLimit
+public import Leaderboard.OddSeed.Moment
 
 /-!
 # The two-leg 3-state quantum Potts ladder
@@ -26,6 +28,8 @@ sum of symmetric outer products. Hence `Tr (rungSlice^M) = Tr ((Aᴴ A)^L)` for 
 every sufficiently large `M`, yielding `HasSpatialMomentBoundsAll (model g).spectrum 2` and
 validating odd seed lengths (`n₀ = 3` rungs).
 -/
+
+@[expose] public section
 
 open Matrix Real Filter
 open scoped Kronecker ComplexOrder
@@ -127,7 +131,7 @@ noncomputable def rungWeight (g τ : ℝ) : Matrix Cell Cell ℝ :=
 nonnegative. -/
 theorem rungWeight_nonneg {g τ : ℝ} (hg : 0 ≤ g) (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1 / 2)
     (u v : Cell) : 0 ≤ rungWeight g τ u v := by
-  simp only [rungWeight, model, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, one_apply,
+  simp only [rungWeight, model, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply,
     rungZ, diagonal_apply, rungX, of_apply]
   by_cases h1 : u.1 = v.1 <;> by_cases h2 : u.2 = v.2
   · have huv : u = v := Prod.ext h1 h2
@@ -211,7 +215,7 @@ theorem one_add_smul_neg_site (g : ℝ) (L : ℕ) (τ : ℝ) (j : Fin L) :
       siteOp j ((rungWeight g τ).map Complex.ofReal) := by
   ext σ σ'
   simp only [RPRing.site, Matrix.add_apply, Matrix.smul_apply, Matrix.neg_apply,
-    siteOp_apply, one_apply, smul_eq_mul, rungWeight, RPRing.oc, map_apply,
+    siteOp_apply, Matrix.one_apply, smul_eq_mul, rungWeight, RPRing.oc, map_apply,
     Matrix.sub_apply, Complex.ofReal_sub, Complex.ofReal_mul]
   by_cases h : ∀ i, i ≠ j → σ i = σ' i
   · rw [ite_eq_left h, ite_eq_left h]
@@ -248,7 +252,7 @@ theorem bond_factor_eq_diagonal (g : ℝ) (L : ℕ) (τ : ℝ) (α : Fin 4) (j :
   ext σ σ'
   rw [Matrix.add_apply, Matrix.smul_apply,
     bondOp_diag_apply j (finRotate L j) _ _ hdiag σ σ',
-    one_apply, diagonal_apply]
+    Matrix.one_apply, diagonal_apply]
   by_cases h : σ = σ'
   · subst h
     simp [mul_assoc]
@@ -353,7 +357,7 @@ theorem spatialTransfer_apply {g τ : ℝ} (hτ : 0 ≤ τ) (M : ℕ) (u v : Fin
     refine Finset.sum_congr rfl fun S _ ↦ ?_
     simp only [transferFactor, of_apply]
     ring
-  rw [← hreal, spatialTransfer, mul_apply]
+  rw [← hreal, spatialTransfer, Matrix.mul_apply]
   simp only [conjTranspose_apply, transferFactorC, map_apply, Complex.star_def,
     Complex.conj_ofReal, Complex.ofReal_sum, Complex.ofReal_mul]
 

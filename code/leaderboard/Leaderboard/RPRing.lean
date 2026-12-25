@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.Record
-import CertifiedGaps.Ring.Gap
+module
+
+public import Leaderboard.Record
+public import CertifiedGaps.Ring.Gap
 
 /-!
 # Seeded records from chain certificates
@@ -22,6 +24,8 @@ by `rfl`, and the positivity of `n₀`, `β`, `r - 1` by `norm_num`. Records of 
 transfer with `Record.Seeded.congr`; a proof of the seeds makes a record unconditional
 (`Record.Seeded.unconditional`).
 -/
+
+@[expose] public section
 
 namespace Leaderboard
 

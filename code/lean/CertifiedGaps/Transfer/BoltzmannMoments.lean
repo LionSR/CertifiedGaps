@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Lift
+module
+
+public import CertifiedGaps.Seed.Lift
 
 /-!
 # Real moments of finite Boltzmann sums
@@ -11,6 +13,8 @@ import CertifiedGaps.Seed.Lift
 The same sequence of weights represents every positive temperature multiplier. Padding
 the finite spectrum with zeros gives the index type used for countable transfer spectra.
 -/
+
+@[expose] public section
 
 open Real Function
 

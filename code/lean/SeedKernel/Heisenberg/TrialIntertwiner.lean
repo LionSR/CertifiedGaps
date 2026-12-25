@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.TrialBound
-import SeedKernel.Heisenberg.TrialCompute
-import SeedKernel.Heisenberg.TrialReduction
+module
+
+public import CertifiedGaps.Heisenberg.TrialBound
+public import SeedKernel.Heisenberg.TrialCompute
+public import SeedKernel.Heisenberg.TrialReduction
 
 /-!
 # The intertwiner of the trial-state transfer matrix
@@ -29,6 +31,8 @@ one comparison of integers per packed row decides every entry (`radix_eq_zero`).
   `M ↦ ∑ Aₛ M Aₛ'ᵀ` (Kronecker products).
 * `rowPack_T`, `rowPack_O`: their packed rows are the lists `TPack`, `OPack`.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 
@@ -131,7 +135,7 @@ theorem mulVec_copies {d m : Fin 11 → ℕ} (t : ∀ b, Matrix (Fin (m b)) (Fin
     (copies d m t *ᵥ v) ⟨b, (k, c)⟩ = ∑ c' : Fin (m b), t b c c' * v ⟨b, (k, c')⟩ := by
   simp only [mulVec, dotProduct, copies, Fintype.sum_sigma, blockDiagonal'_apply]
   rw [Finset.sum_eq_single b]
-  · simp only [↓reduceDIte, cast_eq, kroneckerMap_apply, Fintype.sum_prod_type, one_apply]
+  · simp only [↓reduceDIte, cast_eq, kroneckerMap_apply, Fintype.sum_prod_type, Matrix.one_apply]
     rw [Finset.sum_eq_single k]
     · simp
     · intro k' _ hk; simp [Ne.symm hk]
@@ -339,7 +343,7 @@ theorem rowPack_sub (w : ℕ) (f g : Pair → ℤ) (a : Fin 26) :
 theorem rowPack_sandwich (w : ℕ) (X M Y : Matrix (Fin 26) (Fin 26) ℤ) (a : Fin 26) :
     rowPack w (vecM (X * M * Yᵀ)) a =
       ∑ c : Fin 26, X a c * ∑ d : Fin 26, M c d * ∑ b : Fin 26, Y b d * powS w b := by
-  simp only [rowPack, vecM, mul_apply, transpose_apply, Finset.sum_mul, Finset.mul_sum]
+  simp only [rowPack, vecM, Matrix.mul_apply, transpose_apply, Finset.sum_mul, Finset.mul_sum]
   calc ∑ b : Fin 26, ∑ d : Fin 26, ∑ c : Fin 26, X a c * M c d * Y b d * powS w b
       = ∑ b : Fin 26, ∑ c : Fin 26, ∑ d : Fin 26, X a c * M c d * Y b d * powS w b :=
         Finset.sum_congr rfl fun _ _ ↦ Finset.sum_comm
@@ -400,7 +404,7 @@ theorem gam_gam_sigS (t t' : Fin 3) (w : ℕ) (d : Fin 26) :
     (gamL t' (gamL t (sigS w))).getD d 0 =
       ∑ b : Fin 26, (trialA t * trialA t') b d * powS w b := by
   rw [gamL_getD]
-  simp only [gam_sigS, mul_apply, Finset.mul_sum, Finset.sum_mul]
+  simp only [gam_sigS, Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ ↦ Finset.sum_congr rfl fun e _ ↦ ?_
   ring
@@ -409,7 +413,7 @@ theorem lcomb_lcomb (s s' : Fin 3) (v : List ℤ) (a : Fin 26) :
     (lcombL s (lcombL s' v)).getD a 0 =
       ∑ c : Fin 26, (trialA s * trialA s') a c * v.getD c 0 := by
   rw [lcombL_getD]
-  simp only [lcombL_getD, mul_apply, Finset.mul_sum, Finset.sum_mul]
+  simp only [lcombL_getD, Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun c _ ↦ Finset.sum_congr rfl fun e _ ↦ ?_
   ring
@@ -620,7 +624,7 @@ theorem EntryBound.copies {d m : Fin 11 → ℕ} {t : ∀ b, Matrix (Fin (m b)) 
   simp only [SeedKernel.Trial.copies, blockDiagonal'_apply]
   split_ifs with hb
   · subst hb
-    simp only [cast_eq, kroneckerMap_apply, one_apply]
+    simp only [cast_eq, kroneckerMap_apply, Matrix.one_apply]
     split_ifs
     · simpa using h b c c'
     · simpa using hK
@@ -758,7 +762,7 @@ theorem Vm_mul_Wm (hW : WIdxOk) (hWa : WAbsOk) (hV : VIdxOk) (hVa : VAbsOk) (hc 
     Vm * Wm = (trialScale : ℤ) • 1 := by
   have h1 : EntryBound ((trialScale : ℤ) • (1 : Matrix Iota Iota ℤ)) 161280 := by
     intro i j
-    simp only [Matrix.smul_apply, one_apply, smul_eq_mul]
+    simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
     split_ifs <;> simp [trialScale]
   have hD := ((entryBound_Vm hVa).mul (entryBound_Wm hWa)).sub h1
   rw [card_Pair] at hD

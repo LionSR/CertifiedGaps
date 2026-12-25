@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Trace.Horner
-import CertifiedGaps.Spectral.FunctionalCalculus
-import CertifiedGaps.Spectral.OperatorBounds
+module
+
+public import CertifiedGaps.Trace.Horner
+public import CertifiedGaps.Spectral.FunctionalCalculus
+public import CertifiedGaps.Spectral.OperatorBounds
 
 /-!
 # Integer Horner columns in a weighted norm
@@ -28,6 +30,8 @@ Each step adds the floor error, of weighted norm at most `√(∑ ωᵢ)`, and t
 `(cⱼ - aⱼ) e_r`, of weighted norm at most `√ω_r`; the weighted contraction does not enlarge the
 error already present. With `ω ≡ 1` this is `hornerFloor_error`.
 -/
+
+@[expose] public section
 
 open Matrix
 

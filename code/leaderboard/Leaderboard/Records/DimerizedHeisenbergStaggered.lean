@@ -3,13 +3,17 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.DimerizedHeisenbergStaggered
-import Leaderboard.Models.DimerizedHeisenbergStaggered
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.DimerizedHeisenbergStaggered
+public import Leaderboard.Models.DimerizedHeisenbergStaggered
 
 /-!
 # Records: the dimerized spin-½ Heisenberg chain in a staggered field (physical frame, 2-spin cells)
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.DimerizedHeisenbergStaggered
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Models.DimerizedHeisenberg
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Local.SpinHalfRotation
+module
+
+public import CertifiedGaps.Models.DimerizedHeisenberg
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Local.SpinHalfRotation
 
 /-!
 # The dimerized spin-one-half chain in the physical frame
@@ -17,6 +19,8 @@ pairs: the on-site term is `(1 + δ) S · S` within a pair and the bond is
 For `δ ≤ 1` it is the rotated chain `model δ` conjugated by `e^{iπSʸ}` on the second spin of every
 pair (`physicalHamiltonian_eq`), so the gap theorem holds for the physical chain (`physical_gap`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -67,7 +71,7 @@ theorem cellRot_conj (A B : Matrix (Fin 2) (Fin 2) ℂ) :
 theorem Cc_eq (δ : ℝ) (α : Fin 3) :
     (model δ).Cc α = ((Real.sqrt (1 - δ) : ℝ) : ℂ) • (1 ⊗ₖ Pc α) := by
   ext ⟨a, b⟩ ⟨c', e⟩
-  by_cases h : a = c' <;> simp [RPRing.Cc, model, Pc, kroneckerMap_apply, one_apply, h]
+  by_cases h : a = c' <;> simp [RPRing.Cc, model, Pc, kroneckerMap_apply, Matrix.one_apply, h]
 
 /-- The reflected bond factors of the rotated chain as complex matrices. -/
 theorem Dc_eq (δ : ℝ) (α : Fin 3) :
@@ -79,7 +83,7 @@ theorem Dc_eq (δ : ℝ) (α : Fin 3) :
   change Complex.ofRealHom.mapMatrix (cellSwap * (Real.sqrt (1 - δ) • (1 ⊗ₖ P α)) * cellSwap) = _
   rw [Matrix.mul_smul, Matrix.smul_mul, cellSwap_mul_kronecker_mul_cellSwap]
   ext ⟨a, b⟩ ⟨c', e⟩
-  by_cases h : b = e <;> simp [Pc, kroneckerMap_apply, one_apply, h]
+  by_cases h : b = e <;> simp [Pc, kroneckerMap_apply, Matrix.one_apply, h]
 
 /-- The on-site term of the rotated chain as a complex matrix. -/
 theorem oc_eq (δ : ℝ) :

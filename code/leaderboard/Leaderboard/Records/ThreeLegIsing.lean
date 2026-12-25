@@ -3,11 +3,15 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.OddSeed.Record
-import Leaderboard.Chains.ThreeLegIsing
-import Leaderboard.Models.ThreeLegIsing
+module
+
+public import Leaderboard.OddSeed.Record
+public import Leaderboard.Chains.ThreeLegIsing
+public import Leaderboard.Models.ThreeLegIsing
 
 /-! # Records: the three-leg transverse-field Ising ladder (open rungs, odd seed `n₀ = 3`) -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.ThreeLegIsing
 

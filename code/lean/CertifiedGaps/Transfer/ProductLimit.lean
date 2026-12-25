@@ -3,19 +3,21 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # A first-order Lie–Trotter (Chernoff) product formula
@@ -37,6 +39,8 @@ It is obtained by comparing `g (1 / M)` with `exp ((1 / M) • A)`, whose `M`-th
 * `CertifiedGaps.tendsto_list_prod_one_add_smul_pow`: the product formula for complex matrices
   (with the default product topology on `Matrix n n ℂ`).
 -/
+
+@[expose] public section
 
 open Filter Topology
 
@@ -141,7 +145,7 @@ theorem tendsto_pow_of_tendsto_natCast_smul {X : ℕ → 𝔸} {A : 𝔸}
             gcongr
             linarith [Real.add_one_le_exp (C / M)]
         _ = Real.exp C := by
-            rw [← Real.exp_nat_mul]; congr 1; field_simp
+            rw [← Real.exp_natCast_mul]; congr 1; field_simp
     calc ‖X M ^ M - Y M ^ M‖ ≤ M * (1 + C / M) ^ M * ‖X M - Y M‖ :=
           norm_pow_sub_pow_le hK hXM hYM M
       _ = (1 + C / M) ^ M * ‖(M : ℂ) • (X M - Y M)‖ := by

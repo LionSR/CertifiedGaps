@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinOne
-import CertifiedGaps.Ring.Hamiltonian
+module
+
+public import CertifiedGaps.Local.SpinOne
+public import CertifiedGaps.Ring.Hamiltonian
 
 /-!
 # The periodic spin-one Heisenberg chain and its partition function
@@ -36,6 +38,8 @@ exactly such an eigenvalue sum.
 * `partitionFunction_eq_sum`: `partitionFunction L β = ∑ₘ exp (-(β Eₘ(L)))`, the form of
   `CertifiedGaps.partitionFunction spectrum L β`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 

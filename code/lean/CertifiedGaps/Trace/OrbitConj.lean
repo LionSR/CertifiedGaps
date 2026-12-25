@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Trace.Orbit
+module
+
+public import CertifiedGaps.Trace.Orbit
 
 /-!
 # Orbits of representative columns under antiunitary symmetries
@@ -23,6 +25,8 @@ symmetries. They still preserve the norm of every column of the real function `F
 * `IsColumnSymmetry.of_map`, `IsConjColumnSymmetry.of_map`: the hypotheses from an intertwining
   identity over any commutative ring with a ring hom to `ℂ` (such as `ℤ[ω]`).
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open CertifiedGaps.Spectral (nsq nsq_eq_sum nsq_smul nsq_mulVec_of_unitary)

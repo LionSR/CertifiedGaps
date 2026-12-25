@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
+module
+
+public import Leaderboard.RPRing
 
 /-!
 # Records from a chain and a bridge seed
@@ -16,6 +18,8 @@ A chain certificate from the seed `(n₀, β)` covers the even `L ≥ n₀`. A s
 inequality `r^a z^b < (1 - z)^b`, which `decide` checks.
 -/
 
+@[expose] public section
+
 namespace Leaderboard
 
 open CertifiedGaps CertifiedGaps.ChainCertificate Real
@@ -25,7 +29,7 @@ theorem exp_mul_lt_of_pow {r β β₁ z : ℝ} {a b : ℕ} (hr : 0 < r) (hβ : 0
     (hab : β₁ * b = β * a) (hz1 : z < 1) (h : r ^ a * z ^ b < (1 - z) ^ b) :
     exp (β₁ * (log r / β)) * z < 1 - z := by
   have hx : exp (β₁ * (log r / β)) ^ b = r ^ a := by
-    rw [← exp_nat_mul, ← exp_log hr, ← exp_nat_mul, exp_log hr]
+    rw [← exp_natCast_mul, ← exp_log hr, ← exp_natCast_mul, exp_log hr]
     congr 1
     field_simp
     linear_combination log r * hab

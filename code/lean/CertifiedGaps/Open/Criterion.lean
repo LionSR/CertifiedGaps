@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.MomentBounds
+module
+
+public import CertifiedGaps.Open.MomentBounds
 
 /-!
 # The boundary-field gap criterion for open chains
@@ -38,6 +40,8 @@ multiplicative form,
   `n ≥ 4 N₀ 2^m`, odd or even, from general seeds, `m` base steps (`OpenStep`) and the
   hand-over `x`. `Open/Certificate.lean` checks the base steps in rational arithmetic.
 -/
+
+@[expose] public section
 
 open Filter Finset Real
 
@@ -912,7 +916,7 @@ theorem gapGT_of_openChain {N₀ K₀ m : ℕ} (hN₀ : 1 ≤ N₀) (hK₀ : 1 �
     have : β (m + j) * (log (1 / (10 * x)) / (β₀ * 2 ^ m)) =
         ((2 ^ j : ℕ) : ℝ) * log (1 / (10 * x)) := by
       simp only [β]; push_cast; rw [pow_add]; field_simp
-    rw [this, exp_nat_mul, exp_log (by positivity)]
+    rw [this, exp_natCast_mul, exp_log (by positivity)]
   have hx10 : (1 / (10 * x)) ^ (2 ^ j) * y = 1 / 10 := by
     simp only [y, xs, coefficientDefect]
     rw [mul_div_assoc', ← mul_pow, one_div_mul_cancel h10x.ne', one_pow]

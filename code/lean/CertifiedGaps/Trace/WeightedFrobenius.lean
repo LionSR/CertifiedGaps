@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Trace.Frobenius
-import CertifiedGaps.Trace.Poisson
-import CertifiedGaps.Trace.WeightedHorner
+module
+
+public import CertifiedGaps.Trace.Frobenius
+public import CertifiedGaps.Trace.Poisson
+public import CertifiedGaps.Trace.WeightedHorner
 
 /-!
 # Gibbs traces from integer Horner columns of a similar matrix
@@ -33,6 +35,8 @@ The paper bounds the rounding error after undoing the similarity, through
 `‖J⁻¹‖ ‖J‖ ≤ √2`; here the rounding error is bounded in the weighted norm `‖J⁻¹ ·‖`, in which
 `D / s` is a contraction, and the similarity is undone once per column (the factor `j_r`).
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open CertifiedGaps.Spectral (nsq nsq_eq_sum nsq_nonneg nsq_smul qform)

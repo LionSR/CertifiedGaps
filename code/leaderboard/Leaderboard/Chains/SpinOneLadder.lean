@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.ChainCheck
+module
+
+public import CertifiedGaps.ChainCheck
 
 /-!
 # Chain certificates: `Leaderboard.Records.SpinOneLadder`
@@ -12,6 +14,8 @@ Generated from the seed defects of `data/models/spin1_ladder/certificate_*.json`
 is the 14-step chain of `Leaderboard.Records.SpinOneLadder.x`, and `x_valid` checks it in
 the kernel.
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Chains.SpinOneLadder
 

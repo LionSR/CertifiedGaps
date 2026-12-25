@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Trace.PackedHorner
+module
+
+public import CertifiedGaps.Trace.PackedHorner
 
 /-!
 # Block bands: four banded matrices as one
@@ -28,6 +30,8 @@ block `a` is row `blk d a k` (`k` for the first block, `d + k` for the second).
   block `(a, b)` at `k, l`, provided the four blocks stay in range and the off-diagonal blocks
   have zero diagonal.
 -/
+
+@[expose] public section
 
 open Finset
 

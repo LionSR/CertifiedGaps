@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.LiftedSeed
-import CertifiedGaps.Heisenberg.Hamiltonian
-import CertifiedGaps.Heisenberg.Gap
+module
+
+public import CertifiedGaps.Seed.LiftedSeed
+public import CertifiedGaps.Heisenberg.Hamiltonian
+public import CertifiedGaps.Heisenberg.Gap
 
 /-!
 # The seed at `(60, 105/4)` of the spin-one chain
@@ -35,6 +37,8 @@ The inputs, each a statement about the Lean Heisenberg ring and a third family `
 The certificate accepts table errors up to `1.01 × 10⁻⁵`, so the hypothesis `≤ 10⁻⁵` holds
 strictly.
 -/
+
+@[expose] public section
 
 open Finset Real Matrix
 
@@ -117,6 +121,18 @@ theorem boltzmannRep_partitionFunction (L : ℕ) : BoltzmannRep (partitionFuncti
 /-- The untwisted entry of `traces60` is the partition function. -/
 theorem traces60_zero (Zc : ℕ → ℝ → ℝ) : traces60 Zc 0 = fun n β ↦ partitionFunction n β := rfl
 
+/-- The untwisted entry of `traces60` at a length and an inverse temperature. -/
+theorem traces60_zero_apply (Zc : ℕ → ℝ → ℝ) (L : ℕ) (β : ℝ) :
+    traces60 Zc 0 L β = partitionFunction L β := rfl
+
+/-- The three traces at one length are Boltzmann sums when the `C`-twisted one is. -/
+theorem boltzmannRep_traces60 {Zc : ℕ → ℝ → ℝ} {L : ℕ} (hZc : BoltzmannRep (Zc L)) (g : Fin 3) :
+    BoltzmannRep (traces60 Zc g L) := by
+  fin_cases g
+  · exact boltzmannRep_partitionFunction L
+  · exact boltzmannRep_twistedPartitionFunction L
+  · exact hZc
+
 /-- The lifted length `k = q r = 30`. -/
 theorem seed60_k : seed60.k = 30 := rfl
 
@@ -168,10 +184,41 @@ theorem seed60_trial (htrial : ∃ m, spectrum 120 m < -(700741 / 500000 * 120))
   rw [show 4 * seed60.k = 120 from rfl, seed60_kappa, Nat.cast_ofNat]
   exact htrial
 
+/-- The two purities of an arbitrary family of traces `T` from the certificate `seed60`. For a
+variable `T` the kernel cannot unfold the partition function at the lengths `60` and `120` when it
+compares numerals. -/
+theorem seed60_purities_of {T : Fin 3 → ℕ → ℝ → ℝ}
+    (happ₀ : SectorApprox SectorScheme.ion (fun g n ↦ T g n seed60.beta) seed60.lengths₀)
+    (happ₁ : SectorApprox SectorScheme.ion (fun g n ↦ T g n seed60.liftBeta) seed60.lengths₁)
+    (htab : seed60.table.HoldsStrict
+      (fun g n ↦ shiftedTrace seed60.beta seed60.kappa n (T g n seed60.beta)))
+    (hrep : ∀ g, BoltzmannRep (T g 30)) {ι : Type*} [Fintype ι] (En : ι → ℝ)
+    (hE : ∀ β, T 0 (4 * seed60.k) β = ∑ i, Real.exp (-(β * En i)))
+    (htrial : ∃ i, En i < -((seed60.kappa : ℝ) * ((4 * seed60.k : ℕ) : ℝ)))
+    (hpos : 0 < T 0 60 (105 / 4)) :
+    7 / 8 ≤ T 0 120 (105 / 4) / T 0 60 (105 / 4) ^ 2 ∧
+      7 / 8 ≤ T 0 120 (105 / 2) / T 0 120 (105 / 4) ^ 2 := by
+  have hpos' : 0 < T 0 (2 * seed60.k) seed60.liftBeta := by
+    rw [show 2 * seed60.k = 60 from rfl, seed60_liftBeta]
+    exact hpos
+  obtain ⟨h1, h2⟩ := LiftedSeed.purities seed60_valid (Z := T) happ₀ happ₁ htab
+    (fun g ↦ by rw [seed60_k]; exact hrep g) En hE htrial hpos'
+  have e1 : ((seed60.spatialDefect : ℚ) : ℝ) = 1 / 8 := by norm_num [seed60]
+  have e2 : ((seed60.thermalDefect : ℚ) : ℝ) = 1 / 8 := by norm_num [seed60]
+  have e2b : (2 : ℝ) * (105 / 4) = 105 / 2 := by norm_num
+  rw [seed60_liftBeta, show 4 * seed60.k = 120 from rfl, show 2 * seed60.k = 60 from rfl, e1]
+    at h1
+  rw [seed60_liftBeta, show 4 * seed60.k = 120 from rfl, e2, e2b] at h2
+  have e : (7 / 8 : ℝ) = 1 - 1 / 8 := by norm_num
+  rw [e]
+  exact ⟨h1, h2⟩
+
 /-- The partition function at length `60` is positive. -/
 theorem partitionFunction_pos_sixty : 0 < partitionFunction 60 (105 / 4) := by
-  rw [partitionFunction_eq_gibbsTrace]
-  exact gibbsTrace_pos (hamiltonian_isHermitian 60) _
+  have h (L : ℕ) (β : ℝ) : 0 < partitionFunction L β := by
+    rw [partitionFunction_eq_gibbsTrace]
+    exact gibbsTrace_pos (hamiltonian_isHermitian L) _
+  exact h _ _
 
 /-- **The seed at `(60, 105/4)` from its inputs** (OpenAI's Proposition 5.4). The inputs are the
 sector representation of the three twisted traces, a Boltzmann representation of the
@@ -184,32 +231,18 @@ theorem seed60_of_inputs (Zc : ℕ → ℝ → ℝ)
     (hZc : BoltzmannRep (Zc 30)) (htab : TraceTable60 Zc)
     (htrial : ∃ m, spectrum 120 m < -(700741 / 500000 * 120)) :
     7 / 8 ≤ spatialPurity 60 (105 / 4) ∧ 7 / 8 ≤ thermalPurity 120 (105 / 4) := by
-  have hrep : ∀ g, BoltzmannRep (traces60 Zc g seed60.k) := fun g ↦ by
-    rw [seed60_k]
-    fin_cases g
-    · exact boltzmannRep_partitionFunction 30
-    · exact boltzmannRep_twistedPartitionFunction 30
-    · exact hZc
-  have hpos : 0 < traces60 Zc 0 (2 * seed60.k) seed60.liftBeta := by
-    rw [show 2 * seed60.k = 60 from rfl, seed60_liftBeta]
-    exact partitionFunction_pos_sixty
-  obtain ⟨h1, h2⟩ := LiftedSeed.purities seed60_valid (Z := traces60 Zc)
+  have h := seed60_purities_of (T := traces60 Zc)
     (sectorApprox_traces60 (hion _ (by rw [seed60_beta]; norm_num) _ seed60_lengths₀))
     (sectorApprox_traces60 (hion _ (by rw [seed60_liftBeta]; norm_num) _ seed60_lengths₁))
-    (seed60_holds htab) hrep (spectrum (4 * seed60.k))
-    (fun β ↦ partitionFunction_eq_sum (4 * seed60.k) β) (seed60_trial htrial) hpos
-  have e1 : ((seed60.spatialDefect : ℚ) : ℝ) = 1 / 8 := by norm_num [seed60]
-  have e2 : ((seed60.thermalDefect : ℚ) : ℝ) = 1 / 8 := by norm_num [seed60]
-  rw [seed60_liftBeta, show 4 * seed60.k = 120 from rfl, show 2 * seed60.k = 60 from rfl, e1]
-    at h1
-  rw [seed60_liftBeta, show 4 * seed60.k = 120 from rfl, e2] at h2
-  simp only [traces60_zero] at h1 h2
-  have e : (7 / 8 : ℝ) = 1 - 1 / 8 := by norm_num
-  -- Rewrite `2 · (105/4)` in both places: the numerals `2 : ℝ` of the two statements may carry
-  -- different instance terms, which the kernel would unfold.
-  have e2b : (2 : ℝ) * (105 / 4) = 105 / 2 := by norm_num
-  rw [e2b] at h2
-  rw [e, spatialPurity, thermalPurity, show 2 * 60 = 120 from rfl, e2b]
-  exact ⟨h1, h2⟩
+    (seed60_holds htab) (boltzmannRep_traces60 hZc) (spectrum (4 * seed60.k))
+    (fun β ↦ by rw [traces60_zero_apply]; exact partitionFunction_eq_sum (4 * seed60.k) β)
+    (seed60_trial htrial)
+    (by rw [traces60_zero_apply]; exact partitionFunction_pos_sixty)
+  rw [traces60_zero_apply, traces60_zero_apply, traces60_zero_apply] at h
+  -- Rewrite `2 · (105/4)`: the numerals `2 : ℝ` of the two statements may carry different
+  -- instance terms, which the kernel would unfold.
+  rw [spatialPurity, thermalPurity, show 2 * 60 = 120 from rfl,
+    show (2 : ℝ) * (105 / 4) = 105 / 2 by norm_num]
+  exact h
 
 end CertifiedGaps.SpinOneHeisenberg

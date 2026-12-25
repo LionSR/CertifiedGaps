@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.ChainCheck
-import CertifiedGaps.Ring.Transfer
-import CertifiedGaps.Transfer.MomentForm
-import CertifiedGaps.Transfer.ProductLimit
+module
+
+public import CertifiedGaps.ChainCheck
+public import CertifiedGaps.Ring.Transfer
+public import CertifiedGaps.Transfer.MomentForm
+public import CertifiedGaps.Transfer.ProductLimit
 
 /-!
 # The two-purity criterion for reflection-positive rings
@@ -26,6 +28,8 @@ gap bound `log r / β₀` on every even ring `L ≥ n₀` from the two seed ineq
 * `RPRing.spatialMomentBounds`: the moment inequalities at every `β > 0`.
 * `RPRing.gapGT_of_chainCertificate`: the uniform gap from seeds and a valid certificate.
 -/
+
+@[expose] public section
 
 open Filter Matrix
 open scoped ComplexOrder

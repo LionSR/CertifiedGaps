@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The Eisenstein integers `ℤ[ω]`
@@ -29,6 +31,8 @@ index-two subring), so this file defines the minimal structure the recursion nee
 * `EisensteinInt.fdiv z s = ⌊u/s⌋ + ⌊v/s⌋ ω`, the paper's coordinatewise floor; its error is at
   most `2` in modulus (`norm_toComplex_fdiv_sub_le`), the paper's bound `|δu| + |δv| ≤ 2`.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.Trace
 

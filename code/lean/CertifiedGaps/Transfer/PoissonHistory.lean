@@ -1,5 +1,7 @@
-import CertifiedGaps.Transfer.TimeOrdering
-import Mathlib.Probability.Distributions.Poisson.Basic
+module
+
+public import CertifiedGaps.Transfer.TimeOrdering
+public import Mathlib.Probability.Distributions.Poisson.Basic
 
 /-!
 # Finite labeled event histories
@@ -8,6 +10,8 @@ The history measure is a countable disjoint union of labeled increasing-time sim
 It is constructed from Lebesgue measure; its exponential mass and Poisson event-count law
 are theorems, not inputs. There are no spin matrices or partition-function assumptions here.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal NNReal

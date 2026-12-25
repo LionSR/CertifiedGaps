@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Packed lanes
@@ -28,6 +30,8 @@ the packed Horner recursion (`Trace/PackedHorner.lean`):
   `(2^(w d) - 1)/(2^w - 1)`) and the unit vectors `t · 2^(w k)`;
 * `lanes_mem_of_and_eq`: one `&&&` test checks `2^b ≤ f i < 2^(b + 1)` in every lane.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.Trace.Packed
 

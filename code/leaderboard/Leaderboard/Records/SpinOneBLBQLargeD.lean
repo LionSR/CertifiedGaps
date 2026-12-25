@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.SpinOneBLBQLargeD
-import Leaderboard.Models.SpinOneBLBQLargeD
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.SpinOneBLBQLargeD
+public import Leaderboard.Models.SpinOneBLBQLargeD
 
 /-!
 # Records: the spin-1 bilinear–biquadratic chain with single-ion anisotropy (Cartesian basis)
@@ -14,6 +16,8 @@ Every theorem below applies directly to `(model lam D).spectrum`, which is the e
 Cartesian-basis spectrum of `H_L = ∑ⱼ [Sⱼ·Sⱼ₊₁ - λ (Sⱼ·Sⱼ₊₁)²] + D ∑ⱼ (Sⱼᶻ)²` on `L` sites
 (see `Leaderboard.Models.SpinOneBLBQLargeD.oc_eq` and `bondMatrix_eq`).
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.SpinOneBLBQLargeD
 

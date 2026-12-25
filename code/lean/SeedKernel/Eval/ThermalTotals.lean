@@ -3,7 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.ThermalPacked
+module
+
+public import CertifiedGaps.Heisenberg.ThermalPacked
+public meta import CertifiedGaps.Heisenberg.ThermalPacked
 
 /-!
 # Compiled evaluation of the periodic integer totals (not a proof)
@@ -28,6 +31,8 @@ are not evaluated here.
 Run with `lake env lean lean/SeedKernel/Eval/ThermalTotals.lean` from the repository root
 (opt-in library `SeedKernelEval`).
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg.ThermalPacked
 

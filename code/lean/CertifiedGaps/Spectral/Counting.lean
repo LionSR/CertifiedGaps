@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Spectral.Basic
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import CertifiedGaps.Spectral.Basic
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Counting eigenvalues by subspaces
@@ -33,6 +35,8 @@ All results are dimension counts against the eigenspaces of a Hermitian matrix `
 * `exists_eigenvalue_near` (**residual bound**): some eigenvalue satisfies
   `(λᵢ - θ)² ‖x‖² ≤ ‖A x - θ x‖²`.
 -/
+
+@[expose] public section
 
 open Matrix Module
 open scoped ComplexOrder

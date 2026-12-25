@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.MomentBounds
+module
+
+public import CertifiedGaps.Open.MomentBounds
 
 /-!
 # Boundary witnesses with a leading-weight bound, and their limits
@@ -29,6 +31,8 @@ per:concentration). The leading-weight bound then holds at `μ` itself
 * `LeadingWitness.of_tendsto`: they pass to limits.
 * `OpenMomentWitness.eq_zero_or_sign_eq_one`, `LeadingWitness.mul_poly_le`.
 -/
+
+@[expose] public section
 
 open Filter Finset Topology
 

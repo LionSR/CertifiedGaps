@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.TwoSeeded
-import Leaderboard.Chains.SpinOneHeisenberg
-import CertifiedGaps.Heisenberg.Main
+module
+
+public import Leaderboard.TwoSeeded
+public import Leaderboard.Chains.SpinOneHeisenberg
+public import CertifiedGaps.Heisenberg.Main
 
 /-!
 # Records: the spin-1 Heisenberg chain
@@ -29,6 +31,8 @@ bounds its seed defects (point `theta_0`) from twisted traces on rings of at mos
 `models/spin1_small_seed` bounds in exact rationals from twisted traces on rings of at most 12
 sites and the length-120 trial.
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.SpinOneHeisenberg
 

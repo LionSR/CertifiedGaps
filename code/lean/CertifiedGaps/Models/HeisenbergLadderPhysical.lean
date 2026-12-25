@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Models.HeisenbergLadder
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Local.SpinHalfRotation
+module
+
+public import CertifiedGaps.Models.HeisenbergLadder
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Local.SpinHalfRotation
 
 /-!
 # The two-leg ladder in the physical frame
@@ -15,6 +17,8 @@ even ring it is the rotated ladder `model J⊥` conjugated by `e^{iπSʸ}` on th
 sublattice (leg `b` of the even rungs and leg `a` of the odd rungs; `physicalHamiltonian_eq`),
 so the gap theorem holds for the physical ladder (`physical_gap`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -80,7 +84,7 @@ theorem Cc_eq (Jperp : ℝ) (α : Fin 2 × Fin 3) :
     unfold RPRing.Cc
     simp only [model]
     split_ifs <;> ext ⟨a, b⟩ ⟨c', e⟩ <;> by_cases hbe : b = e <;> by_cases hac : a = c' <;>
-      simp [Pc, kroneckerMap_apply, one_apply, hbe, hac]
+      simp [Pc, kroneckerMap_apply, Matrix.one_apply, hbe, hac]
   rw [h, legS]
   split_ifs <;> rw [Pc_eq] <;> simp [smul_kronecker, kronecker_smul]
 

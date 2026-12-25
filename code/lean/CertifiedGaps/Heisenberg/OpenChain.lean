@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.Gap
-import CertifiedGaps.Heisenberg.Gap
-import CertifiedGaps.Models.SpinOneLargeD
+module
+
+public import CertifiedGaps.Open.Gap
+public import CertifiedGaps.Heisenberg.Gap
+public import CertifiedGaps.Models.SpinOneLargeD
 
 /-!
 # The boundary-field gap of the open spin-one Heisenberg chain
@@ -51,6 +53,8 @@ boundary-field preprint).
   `log(10⁶/2241)/392` at odd `n ≥ 1921`, and `spin_one_opposite_field_gap(_sharp)` the same gaps
   for the opposite-field chain at even `n ≥ 1920`, with the four inputs as open `sorry` lemmas.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace Real
 

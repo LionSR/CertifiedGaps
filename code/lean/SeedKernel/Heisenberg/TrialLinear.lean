@@ -3,12 +3,15 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.List.GetD
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.GCongr
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.List.GetD
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.GCongr
 
 /-!
 # Integer list matrices for kernel computation
@@ -31,6 +34,8 @@ The kernel evaluates `Nat` arithmetic on literals with GMP but pays a large fixe
 reduction step (and more for `Int`), so one big multiplication per entry is far cheaper than `n`
 small ones.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 
@@ -105,7 +110,7 @@ theorem lget_lmul {k : ℕ} (m : ℕ) (X Y : List (List ℤ)) (hX : ∀ r ∈ X,
 theorem toMat_lmul {n k m : ℕ} (X Y : List (List ℤ)) (hX : ∀ r ∈ X, r.length = k)
     (hY : Y.length = k) : toMat n m (lmul m X Y) = toMat n k X * toMat k m Y := by
   ext i j
-  rw [toMat_apply, lget_lmul m X Y hX hY i j j.isLt, mul_apply]
+  rw [toMat_apply, lget_lmul m X Y hX hY i j j.isLt, Matrix.mul_apply]
   rfl
 
 /-! ### Packed products of offset matrices

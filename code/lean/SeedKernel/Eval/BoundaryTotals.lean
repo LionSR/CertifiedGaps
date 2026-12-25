@@ -3,7 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.BoundaryData
+module
+
+public import CertifiedGaps.Heisenberg.BoundaryData
+public meta import CertifiedGaps.Heisenberg.BoundaryData
 
 /-!
 # Compiled evaluation of the boundary-field integers (not a proof)
@@ -21,6 +24,8 @@ the definitions as written: the remaining hypothesis is a fact about the Lean co
 Run with `lake env lean SeedKernel/Eval/BoundaryTotals.lean` in `lean/` (opt-in library
 `SeedKernelEval`; `models/lean_seeds/check.jl` runs it).
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg.BoundaryThermal
 

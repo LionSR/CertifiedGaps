@@ -3,9 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.HistoryShuffle
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
+
+public import CertifiedGaps.Transfer.HistoryShuffle
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+meta import Lean.Elab.Command
 
 /-!
 # Finite-history shuffle regression checks
@@ -14,6 +17,8 @@ Concrete tests cover inverse permutations, forbidden within-history reversals, e
 actual product measures, nonzero integrals, and a nonsymmetric integrand with independently
 proved integrability. The final command audits every declaration in the shuffle namespaces.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set CertifiedGaps.TimeOrdering
 open scoped ENNReal

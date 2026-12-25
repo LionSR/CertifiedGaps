@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Chain
+module
+
+public import CertifiedGaps.Chain
 
 /-!
 # Rational chain certificates
@@ -17,6 +19,8 @@ the gap bound `log r / β₀`.
 The data are produced by `lean/scripts/chain_certificate.jl` from the seed defects; that script
 only searches, and Lean re-checks every inequality.
 -/
+
+@[expose] public section
 
 open Real
 

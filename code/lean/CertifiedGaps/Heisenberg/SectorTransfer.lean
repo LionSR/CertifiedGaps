@@ -3,11 +3,13 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.SzBridge
-import CertifiedGaps.Transfer.SingleSiteD2
-import CertifiedGaps.Transfer.SpectralForm
-import CertifiedGaps.Heisenberg.Gap
-import CertifiedGaps.Models.SpinOneLargeD
+module
+
+public import CertifiedGaps.Heisenberg.SzBridge
+public import CertifiedGaps.Transfer.SingleSiteD2
+public import CertifiedGaps.Transfer.SpectralForm
+public import CertifiedGaps.Heisenberg.Gap
+public import CertifiedGaps.Models.SpinOneLargeD
 
 /-!
 # Sector moment form of the spin-one ring partition functions
@@ -40,6 +42,8 @@ The generic ring Hamiltonians with closing-bond signs `1` and `rotZ` are `H_L` a
 * `spinOneD2`: the `D₂` symmetry with cyclic relabeling of the spin-one generators.
 * `exists_sector_approx`: the approximate moment form for finitely many lengths.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker

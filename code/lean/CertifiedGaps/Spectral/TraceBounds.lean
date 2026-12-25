@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Spectral.Counting
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import CertifiedGaps.Spectral.Counting
+public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Bounds on `∑ᵢ f(λᵢ)` from eigenvalue counts
@@ -25,6 +27,8 @@ function `t ↦ #{i : aᵢ < t}` alone:
 * `binned_le_sum` (**binned lower bound**): with counts `M_k ≤ #{aᵢ < tₖ}` and `f ≥ 0`,
   `∑_{k<m} M_k (f(tₖ) - f(t_{k+1})) ≤ ∑ f(aᵢ)`.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped ComplexOrder

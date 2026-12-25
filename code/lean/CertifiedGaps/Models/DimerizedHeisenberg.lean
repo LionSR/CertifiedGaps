@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinHalf
-import CertifiedGaps.Local.CellSwap
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinHalf
+public import CertifiedGaps.Local.CellSwap
 
 /-!
 # The dimerized spin-one-half Heisenberg chain
@@ -28,6 +30,8 @@ chain certificate; `gap` gives `Δ_L > log r / β₀` for every even `L ≥ 4`. 
 certified in `models/dimerized_heisenberg` (complete spectra of the rings of `8` and `16`
 spins); `seeds` is the only `sorry`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

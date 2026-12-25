@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Dominant
-import CertifiedGaps.Seed.Limits
-import CertifiedGaps.Seed.Scheme
+module
+
+public import CertifiedGaps.Seed.Dominant
+public import CertifiedGaps.Seed.Limits
+public import CertifiedGaps.Seed.Scheme
 
 /-!
 # Seed certificates from trace tables
@@ -31,6 +33,8 @@ The analytic input in `D₂` form, `D2Approx Z ZP ns` (provided by `SingleSite.D
 * `TableCertificate.seed_of_table`: the seed for sector data that obey the table.
 * `TableCertificate.purities`: the seed purities of the traces.
 -/
+
+@[expose] public section
 
 open Finset
 
@@ -113,7 +117,12 @@ def FilterCheck (s : Fin (C.scheme.m + 1)) : Prop :=
   | _, _ => False
 
 instance (s : Fin (C.scheme.m + 1)) : Decidable (C.FilterCheck s) := by
-  unfold FilterCheck; split <;> infer_instance
+  unfold FilterCheck
+  exact match C.filter s, C.seed.cap s with
+    | some _, some _ => inferInstance
+    | none, none => inferInstanceAs (Decidable True)
+    | some _, none => inferInstanceAs (Decidable False)
+    | none, some _ => inferInstanceAs (Decidable False)
 
 /-- The rational conditions of a certificate. -/
 def Valid : Prop :=

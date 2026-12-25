@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialCompute
-import SeedKernel.Heisenberg.OpenTrialData
+module
+
+public import SeedKernel.Heisenberg.TrialCompute
+public import SeedKernel.Heisenberg.OpenTrialData
 
 /-!
 # Kernel computations of the open-chain trial bound
@@ -30,6 +32,8 @@ with the offset `β = max |xᵢ|` and packed in radix `2^w`, and each column of 
 reversed once per block (`colsOf`). The width `w` is fixed per block, so the run also checks the
 lane condition `n² (2β) (2 off) < 2^w` of every product (`vecmatOk`).
 -/
+
+@[expose] public section
 
 namespace SeedKernel.OpenTrial
 

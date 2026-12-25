@@ -47,6 +47,8 @@ even ring lengths only. Odd rings and open chains would need new record forms.
 
 1. Put the theorem in `code/leaderboard/Leaderboard/Records/<Model>.lean`, in the namespace
    `Leaderboard.Records.<Model>`. Import the file from `code/leaderboard/Leaderboard.lean`.
+   Begin the file as the other records do, with `module`, `public import` and
+   `@[expose] public section`.
 2. Give the theorem a one-line docstring that names the model and its parameters.
 3. Add the row to `home_page/_data/records.yml` with a `lean:` entry naming the theorem, and run
 

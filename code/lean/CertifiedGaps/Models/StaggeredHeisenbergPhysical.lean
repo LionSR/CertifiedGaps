@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Models.StaggeredHeisenberg
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Local.SpinHalfRotation
+module
+
+public import CertifiedGaps.Models.StaggeredHeisenberg
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Local.SpinHalfRotation
 
 /-!
 # The staggered-field chain in the physical frame
@@ -15,6 +17,8 @@ On an even ring it is the rotated chain `model h` conjugated by `e^{iπSʸ}` on 
 (`physicalHamiltonian_eq`), so the two have the same spectrum (`physicalSpectrum_eq`) and the gap
 theorem of `StaggeredHeisenberg` holds for the physical chain (`physical_gap`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Certificate
-import CertifiedGaps.Transfer.SingleSiteLimit
-import CertifiedGaps.Transfer.SingleSiteSectors
+module
+
+public import CertifiedGaps.Seed.Certificate
+public import CertifiedGaps.Transfer.SingleSiteLimit
+public import CertifiedGaps.Transfer.SingleSiteSectors
 
 /-!
 # `D₂` sectors of the single-site transfer matrix
@@ -41,6 +43,8 @@ and letting the number of time steps grow (`eventually_abs_trace_transfer_sub_le
   functions.
 * `RPRing.d2Approx`: the same for a reflection-positive ring without an internal reflection.
 -/
+
+@[expose] public section
 
 open Matrix Filter
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinOne
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinOne
 
 /-!
 # The two-leg spin-1 Heisenberg ladder
@@ -18,6 +20,8 @@ reflection-positive ring (`model Jperp`) with trivial cell reflection (`refl = 1
 factors `G_α ⊗ 1` and `1 ⊗ G_α` (`bondMatrix_eq`), and real symmetric rung term
 `o = -J⊥ ∑_α G_α ⊗ G_α = J⊥ S₁·S₂` (`oc_eq`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -83,7 +87,7 @@ theorem bondMatrix_eq (Jperp : ℝ) :
   refine Finset.sum_congr rfl fun α _ ↦ ?_
   ext ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ ⟨⟨c1, c2⟩, ⟨d1, d2⟩⟩
   simp only [RPRing.Cc, model, G, S, Matrix.add_apply, Matrix.neg_apply,
-    kroneckerMap_apply, Matrix.map_apply, of_apply, one_apply, Fin.isValue, ite_true,
+    kroneckerMap_apply, Matrix.map_apply, of_apply, Matrix.one_apply, Fin.isValue, ite_true,
     one_ne_zero, ite_false]
   have hI (x y : ℂ) : Complex.I * x * (Complex.I * y) = -(x * y) := by
     linear_combination x * y * Complex.I_sq

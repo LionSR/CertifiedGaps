@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Local.SpinHalfRotation
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Local.SpinHalfRotation
 
 /-!
 # The spin-one-half XYZ chain in a staggered field
@@ -24,6 +26,8 @@ reflection-positive ring `model Jx Jy Jz h` (`physicalHamiltonian_eq`), whose bo
 (`physicalSpectrum_eq`).
 -/
 
+@[expose] public section
+
 open Matrix Real
 open scoped Kronecker
 
@@ -32,7 +36,7 @@ namespace Leaderboard.Models.XYZStaggeredField
 open CertifiedGaps CertifiedGaps.SpinHalf
 
 /-- Real coupling weights `(Jx, Jy, Jz)`. -/
-private def xyzWeight (Jx Jy Jz : ℝ) : Fin 3 → ℝ := ![Jx, Jy, Jz]
+def xyzWeight (Jx Jy Jz : ℝ) : Fin 3 → ℝ := ![Jx, Jy, Jz]
 
 /-- The rotated 1-site spin-½ XYZ staggered-field chain `(Jx, Jy, Jz, h)` as a
 reflection-positive ring (`refl = 1`, valid for `0 ≤ Jx`, `0 ≤ Jy`, `0 ≤ Jz`). -/

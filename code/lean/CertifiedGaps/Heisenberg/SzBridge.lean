@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.Hamiltonian
-import CertifiedGaps.Ring.Conjugation
+module
+
+public import CertifiedGaps.Heisenberg.Hamiltonian
+public import CertifiedGaps.Ring.Conjugation
 
 /-!
 # From the Cartesian basis to the `S^z` basis
@@ -34,6 +36,8 @@ Both rings are instances of the generic `twistedRingHamiltonian` (`twistedHamilt
 * `twistedPartitionFunction_eq_gibbsTrace_twistedHamiltonianZ`: `Z_L(β, P)` in the `S^z`
   basis.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open scoped Kronecker

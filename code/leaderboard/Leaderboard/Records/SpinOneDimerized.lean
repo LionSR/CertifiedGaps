@@ -3,12 +3,16 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.OddSeed.Record
-import Leaderboard.Chains.SpinOneDimerized
-import CertifiedGaps.Models.SpinOneDimerized
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.OddSeed.Record
+public import Leaderboard.Chains.SpinOneDimerized
+public import CertifiedGaps.Models.SpinOneDimerized
 
 /-! # Records: the dimerized spin-1 Heisenberg chain (2-site cells) -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.SpinOneDimerized
 

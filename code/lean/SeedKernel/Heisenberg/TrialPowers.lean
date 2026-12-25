@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialData
+module
+
+public import SeedKernel.Heisenberg.TrialData
 
 /-!
 # Traces of powers of one reduced block
@@ -21,6 +23,8 @@ are computed by repeated squaring with the packed products of `SeedKernel.Trial.
 these computed numbers are the Mathlib traces of the Mathlib matrix powers. The kernel only
 evaluates the chain, once per block (`TrialBlocks*.lean`).
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 

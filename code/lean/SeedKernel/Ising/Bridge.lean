@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Ising.Checker
-import SeedKernel.Ising.Chunked
-import SeedKernel.Ising.Hamiltonian
+module
+
+public import SeedKernel.Ising.Checker
+public import SeedKernel.Ising.Chunked
+public import SeedKernel.Ising.Hamiltonian
 
 /-!
 # From the integer checker to the Ising Hamiltonian
@@ -22,6 +24,8 @@ file identifies them with the matrix `IsingLongitudinal.model (1/4) (1/20)`:
   residual are the squared norms `Spectral.nsq` of `vec v` and of `H x - θ x` (`dot_self_eq`,
   `residualSq_eq`).
 -/
+
+@[expose] public section
 
 open Matrix Complex CertifiedGaps CertifiedGaps.Spectral
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.ChainCheck
-import CertifiedGaps.Open.Criterion
+module
+
+public import CertifiedGaps.ChainCheck
+public import CertifiedGaps.Open.Criterion
 
 /-!
 # Rational certificates for the boundary-field gap
@@ -28,6 +30,8 @@ searches, and Lean re-checks every inequality.
 * `gapGT_of_openSeeds`: the boundary-field gap `Δ_n > (log 10)/392` for every `n ≥ 1920`
   from the four seeds of the note's eq. (C1).
 -/
+
+@[expose] public section
 
 open Real
 

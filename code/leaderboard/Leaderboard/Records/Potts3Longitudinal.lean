@@ -3,10 +3,12 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.Record
-import Leaderboard.RPRing
-import Leaderboard.Models.Potts3Longitudinal
-import Leaderboard.Chains.Potts3Longitudinal
+module
+
+public import Leaderboard.Record
+public import Leaderboard.RPRing
+public import Leaderboard.Models.Potts3Longitudinal
+public import Leaderboard.Chains.Potts3Longitudinal
 
 /-!
 # Leaderboard records: 3-state Potts chain in transverse and longitudinal fields
@@ -15,6 +17,8 @@ Seeded uniform spectral gap records for the periodic 3-state quantum Potts chain
 `Leaderboard.Models.Potts3Longitudinal.model g h` (`g ≥ 0`, `h > 0`) in the physical
 computational basis, covering every even ring length `L ≥ 4` sites.
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.Potts3Longitudinal
 

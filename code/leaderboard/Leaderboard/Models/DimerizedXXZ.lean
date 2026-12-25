@@ -3,11 +3,13 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Local.SpinHalf
-import CertifiedGaps.Local.CellSwap
-import CertifiedGaps.Local.SpinHalfRotation
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Local.SpinHalf
+public import CertifiedGaps.Local.CellSwap
+public import CertifiedGaps.Local.SpinHalfRotation
 
 /-!
 # The dimerized spin-one-half XXZ chain
@@ -26,6 +28,8 @@ For `0 ≤ Δ` and `δ ≤ 1`, `physicalHamiltonian Δ δ L` is unitarily equiva
 `(model Δ δ).hamiltonian L` (`physicalHamiltonian_eq`), so the two have the same spectrum
 (`physicalSpectrum_eq`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -109,7 +113,7 @@ theorem cellRot_conj (A B : Matrix (Fin 2) (Fin 2) ℂ) :
 theorem Cc_eq (Δ δ : ℝ) (α : Fin 3) :
     (model Δ δ).Cc α = ((Real.sqrt ((1 - δ) * xxzWeight Δ α) : ℝ) : ℂ) • (1 ⊗ₖ Pc α) := by
   ext ⟨a, b⟩ ⟨c', e⟩
-  by_cases h : a = c' <;> simp [RPRing.Cc, model, Pc, kroneckerMap_apply, one_apply, h]
+  by_cases h : a = c' <;> simp [RPRing.Cc, model, Pc, kroneckerMap_apply, Matrix.one_apply, h]
 
 /-- The reflected bond factors of `model Δ δ` as complex matrices. -/
 theorem Dc_eq (Δ δ : ℝ) (α : Fin 3) :
@@ -122,7 +126,7 @@ theorem Dc_eq (Δ δ : ℝ) (α : Fin 3) :
     (cellSwap * (Real.sqrt ((1 - δ) * xxzWeight Δ α) • (1 ⊗ₖ P α)) * cellSwap) = _
   rw [Matrix.mul_smul, Matrix.smul_mul, cellSwap_mul_kronecker_mul_cellSwap]
   ext ⟨a, b⟩ ⟨c', e⟩
-  by_cases h : b = e <;> simp [Pc, kroneckerMap_apply, one_apply, h]
+  by_cases h : b = e <;> simp [Pc, kroneckerMap_apply, Matrix.one_apply, h]
 
 /-- The on-site term of `model Δ δ` as a complex matrix. -/
 theorem oc_eq (Δ δ : ℝ) :

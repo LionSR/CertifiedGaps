@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.BoundaryInit
-import CertifiedGaps.Heisenberg.Reseed120
+module
+
+public import CertifiedGaps.Heisenberg.BoundaryInit
+public import CertifiedGaps.Heisenberg.Reseed120
 
 /-!
 # The boundary seeds from the trace table
@@ -32,6 +34,8 @@ Trotter approximants and proves `ThermalCore` from this table and the boundary t
   `seed_boundary` and `seed_open_thermal` from `ThermalCore`, `TrialData`, the trace table and
   the periodic trial states.
 -/
+
+@[expose] public section
 
 open Matrix Real
 

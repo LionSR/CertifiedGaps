@@ -3,11 +3,13 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.CappedMass
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Rat.Cast.Lemmas
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Data.Rat.BigOperators
+module
+
+public import CertifiedGaps.Seed.CappedMass
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Rat.Cast.Lemmas
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Data.Rat.BigOperators
 
 /-!
 # Seeds from a dominant sector
@@ -32,6 +34,8 @@ bundled in `SectorSeed.Valid`, which `decide` checks.
 * `SectorSeed.exists_dominant`: some `|x i₀| > ℓ` in sector `0`.
 * `SectorSeed.seed`: the two inequalities above.
 -/
+
+@[expose] public section
 
 open Finset
 

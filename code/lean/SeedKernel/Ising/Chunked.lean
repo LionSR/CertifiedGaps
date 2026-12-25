@@ -1,4 +1,8 @@
-import SeedKernel.Ising.Checker
+module
+
+public import SeedKernel.Ising.Checker
+
+@[expose] public section
 
 namespace SeedKernel.Ising
 

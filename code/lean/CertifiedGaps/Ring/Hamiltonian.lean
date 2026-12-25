@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Logic.Equiv.Fin.Rotate
-import CertifiedGaps.Transfer.PiTensor
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import CertifiedGaps.Transfer.PiTensor
 
 /-!
 # Ring Hamiltonians and Gibbs traces
@@ -50,6 +52,8 @@ through one definition lets a single conjugation lemma (`conj_twistedRingHamilto
 * `twistedRingHamiltonian_eq_sum`: the twisted ring is the sum of its bonds `twistedBond`.
 * `twistedRingHamiltonian_isHermitian`, `ringHamiltonian_isHermitian`, `siteSum_isHermitian`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open scoped Kronecker
@@ -202,7 +206,7 @@ theorem bondOp_kronecker {L : ℕ} {j k : Fin L} (hjk : j ≠ k) (A B : Matrix d
       Finset.mem_erase, Finset.mem_univ, and_true]
     split_ifs with h₁ h₂ h₂ <;> simp_all
   · simp only [Finset.mem_erase, Finset.mem_univ, and_true] at hi
-    simp [hi.1, hi.2, one_apply]
+    simp [hi.1, hi.2, Matrix.one_apply]
 
 /-- Summing over the configurations `τ` that agree with `σ` away from two distinct sites
 `j, k` is summing over the pair of letters `(τ j, τ k)`. -/
@@ -244,7 +248,7 @@ theorem update_update_of_ne {L : ℕ} {j k i : Fin L} (σ : Fin L → d) (p : d 
 theorem bondOp_mul {L : ℕ} {j k : Fin L} (hjk : j ≠ k) (B C : Matrix (d × d) (d × d) ℂ) :
     bondOp j k B * bondOp j k C = bondOp j k (B * C) := by
   ext σ τ
-  simp only [mul_apply, bondOp, of_apply, ite_mul, zero_mul]
+  simp only [Matrix.mul_apply, bondOp, of_apply, ite_mul, zero_mul]
   rw [sum_ite_agree_off hjk]
   simp only [Function.update_self, Function.update_of_ne hjk]
   by_cases h : ∀ i, i ≠ j → i ≠ k → σ i = τ i
@@ -261,7 +265,7 @@ omit [Fintype d] in
 theorem bondOp_one {L : ℕ} (j k : Fin L) :
     bondOp j k (1 : Matrix (d × d) (d × d) ℂ) = 1 := by
   ext σ τ
-  simp only [bondOp, of_apply, one_apply, Prod.mk.injEq]
+  simp only [bondOp, of_apply, Matrix.one_apply, Prod.mk.injEq]
   by_cases hστ : σ = τ
   · subst hστ; simp
   · rw [ite_eq_right hστ]
@@ -303,7 +307,7 @@ theorem siteOp_apply {L : ℕ} (j : Fin L) (A : Matrix d d ℂ) (σ τ : Fin L �
       ∏ i ∈ ({j}ᶜ : Finset (Fin L)), if σ i = τ i then (1 : ℂ) else 0 :=
     Finset.prod_congr rfl fun i hi ↦ by
       rw [Finset.mem_compl, Finset.mem_singleton] at hi
-      simp [hi, one_apply]
+      simp [hi, Matrix.one_apply]
   rw [hp, Finset.prod_ite_zero, Finset.prod_const_one]
   have hiff : (∀ i ∈ ({j}ᶜ : Finset (Fin L)), σ i = τ i) ↔ ∀ i, i ≠ j → σ i = τ i := by
     simp [Finset.mem_compl]

@@ -3,11 +3,13 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.Main
-import CertifiedGaps.Heisenberg.SectorTransferC
-import CertifiedGaps.Heisenberg.Seed60
-import CertifiedGaps.Heisenberg.TrialBound
-import SeedKernel.Heisenberg.Trial
+module
+
+public import CertifiedGaps.Heisenberg.Main
+public import CertifiedGaps.Heisenberg.SectorTransferC
+public import CertifiedGaps.Heisenberg.Seed60
+public import CertifiedGaps.Heisenberg.TrialBound
+public import SeedKernel.Heisenberg.Trial
 
 /-!
 # The spin-one gap for `L ≥ 60` from the source-2 trace table alone
@@ -23,6 +25,8 @@ table remains (`TraceTable60`, OpenAI's Lemma "finite thermal inputs" at `b = 21
 * `gap_sixty_of_table`: OpenAI's eq. (1.3), `Δ_L > (4/105) log(80/79)` for every even `L ≥ 60`;
 * `gap_sixty_chain_of_table`: the sharper `Δ_L > log(1.16321)/(105/4) ≈ 0.00576`.
 -/
+
+@[expose] public section
 
 open Real
 

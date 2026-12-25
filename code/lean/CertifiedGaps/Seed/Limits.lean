@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Limits and energy shifts of seeds
@@ -17,6 +19,8 @@ Two model-independent steps of every seed certificate:
   `H ↦ H + κ` per bond, which rescales the traces as `Z_n(β) ↦ e^{-βκn} Z_n(β)`
   (`shiftedTrace`). Tables are stated for the shifted traces, the purities for the traces.
 -/
+
+@[expose] public section
 
 open Real
 
@@ -67,7 +71,7 @@ theorem shiftedTrace_change (β κ a : ℝ) (n : ℕ) (z : ℝ) :
 
 theorem shiftedTrace_eq_pow (β κ : ℝ) (n : ℕ) (z : ℝ) :
     shiftedTrace β κ n z = exp (-(β * κ)) ^ n * z := by
-  rw [shiftedTrace, ← exp_nat_mul]; ring_nf
+  rw [shiftedTrace, ← exp_natCast_mul]; ring_nf
 
 /-- The trial-state bound `e^{βκn} < Z` in shifted form. -/
 theorem one_lt_shiftedTrace_of_exp_lt {β κ z : ℝ} {n : ℕ} (h : exp (β * κ * n) < z) :
@@ -105,7 +109,7 @@ theorem purities_of_shifted {s Z₁ Z₂ Z₂' p q B : ℝ} {n : ℕ} (hs : 0 < 
 /-- The shifted trace at double temperature: `e^{-2βκm} z = (e^{-βκ})^{2m} z`. -/
 theorem shiftedTrace_two_mul (β κ : ℝ) (m : ℕ) (z : ℝ) :
     shiftedTrace (2 * β) κ m z = (exp (-(β * κ)) ^ m) ^ 2 * z := by
-  rw [shiftedTrace, ← pow_mul, ← exp_nat_mul]
+  rw [shiftedTrace, ← pow_mul, ← exp_natCast_mul]
   push_cast; ring_nf
 
 end CertifiedGaps

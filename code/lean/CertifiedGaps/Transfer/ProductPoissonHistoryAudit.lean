@@ -3,7 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.ProductPoissonHistory
+module
+
+public import CertifiedGaps.Transfer.ProductPoissonHistory
+meta import Lean.Elab.Command
 
 /-!
 # Product-history regrouping regression checks
@@ -11,6 +14,8 @@ import CertifiedGaps.Transfer.ProductPoissonHistory
 Check empty/zero cases, actual product factorial weights, label and shuffle multiplicities,
 nonzero complete-history expansions, and an enforcing transitive axiom whitelist.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal NNReal

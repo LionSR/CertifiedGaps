@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialChecks
+module
+
+public import SeedKernel.Heisenberg.TrialChecks
 
 /-!
 # Kernel check of `O W = W C`, blocks `0 ≤ b < 4`
@@ -12,6 +14,8 @@ The packed comparison for the columns of the blocks `0 ≤ b < 4` on the radix v
 width `71` (see `TrialChecks` and `O_mul_Wm`). The import of `TrialChecks` only orders the
 kernel runs, so that a parallel build does not hold several of them in memory at once.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 

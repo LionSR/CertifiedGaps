@@ -3,11 +3,16 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Linarith
 
 /-! Section III. Convert two-level variance inequalities into caps on one weight.
 The spectral and variational inputs are explicit. -/
+
+@[expose] public section
+
 namespace CertifiedGaps.VarianceCap
 
 open Real

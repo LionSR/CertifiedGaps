@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Seed.Certificate
-import CertifiedGaps.Transfer.SingleSiteD2
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Seed.Certificate
+public import CertifiedGaps.Transfer.SingleSiteD2
 
 /-!
 # Seeds of reflection-positive rings from trace tables
@@ -25,6 +27,8 @@ The sector representation is free for a ring without an internal cell reflection
 
 What remains model-specific is numerical: the table bounds and the trial-state bounds.
 -/
+
+@[expose] public section
 
 open Finset Real
 

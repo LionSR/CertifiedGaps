@@ -3,10 +3,12 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Local.Pauli
-import CertifiedGaps.Local.CellSwap
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Local.Pauli
+public import CertifiedGaps.Local.CellSwap
 
 /-!
 # The cluster chain in a transverse field
@@ -24,6 +26,8 @@ on-site term `o = -g (Z ⊗ 1 + 1 ⊗ Z)`) by the alternating real orthogonal ce
 `physicalHamiltonian g L` (`physicalHamiltonian_eq`). Thus the physical and rotated rings share
 the same spectrum (`physicalSpectrum_eq`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -115,12 +119,12 @@ noncomputable def physicalSpectrum (g : ℝ) (L : ℕ) : (Fin L → Fin 2 × Fin
 private theorem Weven_mul_conjTranspose : Weven * Wevenᴴ = 1 := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Weven, H2, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
+    simp [Weven, H2, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
 
 private theorem Wodd_mul_conjTranspose : Wodd * Woddᴴ = 1 := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Wodd, Weven, H2, CZ, F, cellSwap, mul_apply, Fintype.sum_prod_type,
+    simp [Wodd, Weven, H2, CZ, F, cellSwap, Matrix.mul_apply, Fintype.sum_prod_type,
       kroneckerMap_apply] <;> norm_num
 
 private theorem cellFrame_unitary (L : ℕ) (i : Fin L) :
@@ -143,13 +147,13 @@ private theorem Dc_zero (g : ℝ) : (model g).Dc 0 = X ⊗ₖ 1 := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
     simp [RPRing.Dc, RPRing.Rc, RPRing.Cc, model, cellSwap, pauliX, X,
-      mul_apply, Fintype.sum_prod_type, kroneckerMap_apply]
+      Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply]
 
 private theorem Dc_one (g : ℝ) : (model g).Dc 1 = Z ⊗ₖ X := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
     simp [RPRing.Dc, RPRing.Rc, RPRing.Cc, model, cellSwap, pauliX, pauliZ, X, Z,
-      mul_apply, Fintype.sum_prod_type, kroneckerMap_apply]
+      Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply]
 
 private theorem oc_eq (g : ℝ) : (model g).oc = ((-g : ℝ) : ℂ) • (Z ⊗ₖ 1 + 1 ⊗ₖ Z) := by
   ext ⟨a, b⟩ ⟨c, e⟩
@@ -159,56 +163,56 @@ private theorem oc_eq (g : ℝ) : (model g).oc = ((-g : ℝ) : ℂ) • (Z ⊗�
 private theorem Weven_conj_IX : Weven * (1 ⊗ₖ X) * Wevenᴴ = 1 ⊗ₖ Z := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Weven, H2, X, Z, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
+    simp [Weven, H2, X, Z, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
 
 private theorem Weven_conj_XI : Weven * (X ⊗ₖ 1) * Wevenᴴ = Z ⊗ₖ 1 := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Weven, H2, X, Z, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
+    simp [Weven, H2, X, Z, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
 
 private theorem Weven_conj_XZ : Weven * (X ⊗ₖ Z) * Wevenᴴ = Z ⊗ₖ X := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Weven, H2, X, Z, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
+    simp [Weven, H2, X, Z, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
 
 private theorem Weven_conj_ZX : Weven * (Z ⊗ₖ X) * Wevenᴴ = X ⊗ₖ Z := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Weven, H2, X, Z, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
+    simp [Weven, H2, X, Z, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
 
 private theorem Wodd_conj_IX : Wodd * (1 ⊗ₖ X) * Woddᴴ = Z ⊗ₖ X := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, mul_apply, Fintype.sum_prod_type,
+    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, Matrix.mul_apply, Fintype.sum_prod_type,
       kroneckerMap_apply] <;> norm_num
 
 private theorem Wodd_conj_XI : Wodd * (X ⊗ₖ 1) * Woddᴴ = X ⊗ₖ Z := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, mul_apply, Fintype.sum_prod_type,
+    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, Matrix.mul_apply, Fintype.sum_prod_type,
       kroneckerMap_apply] <;> norm_num
 
 private theorem Wodd_conj_XZ : Wodd * (X ⊗ₖ Z) * Woddᴴ = 1 ⊗ₖ Z := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, mul_apply, Fintype.sum_prod_type,
+    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, Matrix.mul_apply, Fintype.sum_prod_type,
       kroneckerMap_apply] <;> norm_num
 
 private theorem Wodd_conj_ZX : Wodd * (Z ⊗ₖ X) * Woddᴴ = Z ⊗ₖ 1 := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, mul_apply, Fintype.sum_prod_type,
+    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, Matrix.mul_apply, Fintype.sum_prod_type,
       kroneckerMap_apply] <;> norm_num
 
 private theorem Weven_conj_Zsum : Weven * (Z ⊗ₖ 1 + 1 ⊗ₖ Z) * Wevenᴴ = X ⊗ₖ 1 + 1 ⊗ₖ X := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Weven, H2, X, Z, mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
+    simp [Weven, H2, X, Z, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply] <;> norm_num
 
 private theorem Wodd_conj_Zsum : Wodd * (Z ⊗ₖ 1 + 1 ⊗ₖ Z) * Woddᴴ = X ⊗ₖ 1 + 1 ⊗ₖ X := by
   ext ⟨a, b⟩ ⟨c, e⟩
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases e <;>
-    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, mul_apply, Fintype.sum_prod_type,
+    simp [Wodd, Weven, H2, CZ, F, cellSwap, X, Z, Matrix.mul_apply, Fintype.sum_prod_type,
       kroneckerMap_apply] <;> norm_num
 
 private theorem rotated_site (g : ℝ) (L : ℕ) (j : Fin L) :

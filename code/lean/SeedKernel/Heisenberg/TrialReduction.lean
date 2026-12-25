@@ -3,11 +3,13 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.SemiringInverse
-import Mathlib.Data.Rat.Cast.Defs
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.SemiringInverse
+public import Mathlib.Data.Rat.Cast.Defs
 
 /-!
 # Trace reduction by an integer intertwiner
@@ -17,6 +19,8 @@ has an integer left inverse up to a nonzero scalar (`V W = c 1`, square), then
 `tr (T^k) = tr (B^k)` and `tr (T^k O) = tr (B^k C)`. With `B` and `C` block diagonal with blocks
 `1 ⊗ tᵦ` and `1 ⊗ oᵦ`, the traces become `∑ᵦ dᵦ tr (tᵦ^k)` and `∑ᵦ dᵦ tr (tᵦ^k oᵦ)`.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 

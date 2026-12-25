@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Models.DimerizedHeisenbergPhysical
+module
+
+public import CertifiedGaps.Models.DimerizedHeisenbergPhysical
 
 /-!
 # The dimerized spin-½ Heisenberg chain in a staggered field
@@ -20,6 +22,8 @@ and the exact same bond factors `C α = √(1 - δ) • (1 ⊗ₖ P α)` as `Dim
 and `physicalSpectrum_eq` proves `physicalSpectrum δ h L = (model δ h).spectrum L` for all
 `δ ≤ 1`, `h ∈ ℝ`, and `L ≥ 2`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -95,7 +99,7 @@ noncomputable def physicalSpectrum (δ h : ℝ) (L : ℕ) : (Fin L → Fin 2 × 
 private theorem Cc_eq' (δ h : ℝ) (α : Fin 3) :
     (model δ h).Cc α = ((Real.sqrt (1 - δ) : ℝ) : ℂ) • (1 ⊗ₖ Pc α) := by
   ext ⟨a, b⟩ ⟨c', e⟩
-  by_cases h1 : a = c' <;> simp [RPRing.Cc, model, Pc, kroneckerMap_apply, one_apply, h1]
+  by_cases h1 : a = c' <;> simp [RPRing.Cc, model, Pc, kroneckerMap_apply, Matrix.one_apply, h1]
 
 private theorem Dc_eq' (δ h : ℝ) (α : Fin 3) :
     (model δ h).Dc α = ((Real.sqrt (1 - δ) : ℝ) : ℂ) • (Pc α ⊗ₖ 1) := by
@@ -107,7 +111,7 @@ private theorem Dc_eq' (δ h : ℝ) (α : Fin 3) :
     (cellSwap * (Real.sqrt (1 - δ) • (1 ⊗ₖ P α)) * cellSwap) = _
   rw [Matrix.mul_smul, Matrix.smul_mul, cellSwap_mul_kronecker_mul_cellSwap]
   ext ⟨a, b⟩ ⟨c', e⟩
-  by_cases h1 : b = e <;> simp [Pc, kroneckerMap_apply, one_apply, h1]
+  by_cases h1 : b = e <;> simp [Pc, kroneckerMap_apply, Matrix.one_apply, h1]
 
 private theorem oc_eq' (δ h : ℝ) :
     (model δ h).oc =
@@ -115,7 +119,7 @@ private theorem oc_eq' (δ h : ℝ) :
         (h : ℂ) • (Pc 2 ⊗ₖ 1 + 1 ⊗ₖ Pc 2) := by
   ext ⟨a, b⟩ ⟨c', e⟩
   by_cases hac : a = c' <;> by_cases hbe : b = e <;>
-    simp [RPRing.oc, model, rotField, Pc, kroneckerMap_apply, one_apply,
+    simp [RPRing.oc, model, rotField, Pc, kroneckerMap_apply, Matrix.one_apply,
       Matrix.sum_apply, Finset.mul_sum, hac, hbe]
 
 /-- For every `δ ≤ 1`, `h ∈ ℝ`, and `L ≥ 2`, the physical dimerized chain in a staggered field is

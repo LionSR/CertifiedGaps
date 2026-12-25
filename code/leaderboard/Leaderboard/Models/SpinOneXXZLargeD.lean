@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Models.SpinOneLargeD
+module
+
+public import CertifiedGaps.Models.SpinOneLargeD
 
 /-!
 # The spin-one XXZ chain with single-ion anisotropy
@@ -22,6 +24,8 @@ and `D ∈ ℝ`, it is a reflection-positive ring (`model Δ D`) with real antis
 * `Leaderboard.Models.SpinOneXXZLargeD.hamiltonian_eq`: the ring Hamiltonian equals the physical
   spin-1 XXZ-$D$ Hamiltonian whenever `0 ≤ Δ`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -86,7 +90,7 @@ theorem oc_eq (Δ D : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [RPRing.oc, model, Sz2, SpinOne.S, SpinOne.leviCivita,
-      mul_apply, Fin.sum_univ_three]
+      Matrix.mul_apply, Fin.sum_univ_three]
 
 /-- For `Δ ≥ 0`, the ring Hamiltonian of `model Δ D` is
 `∑ⱼ (SˣⱼSˣⱼ₊₁ + SʸⱼSʸⱼ₊₁ + Δ SᶻⱼSᶻⱼ₊₁) + D ∑ⱼ (Sᶻⱼ)²`. -/

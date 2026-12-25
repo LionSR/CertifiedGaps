@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialLinear
+module
+
+public import SeedKernel.Heisenberg.TrialLinear
 
 /-!
 # Data of the open-chain trial bound (generated)
@@ -19,6 +21,8 @@ is untrusted input: `OpenTrialBlocks` recomputes the outputs in the kernel.
 * `openOutputs`: per block, for `m = 34, 78, 142, 240`, the triple
   `(ℓ tᵐ ν, zₘ ν, ℓ tᵐ⁻¹ ν′)` of the block iteration (`OpenTrialCompute.blockOut`).
 -/
+
+@[expose] public section
 
 namespace SeedKernel.OpenTrial
 

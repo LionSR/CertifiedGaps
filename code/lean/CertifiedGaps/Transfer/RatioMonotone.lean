@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.PolynomialFilter
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Pow
+module
+
+public import CertifiedGaps.Transfer.PolynomialFilter
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Monotone power-to-polynomial ratios
@@ -36,6 +38,8 @@ for `k₀` implies the one for every `k ≥ k₀`.
 * `pow_div_sq_le_of_ratioCheck`: the same from `RatioCheck p k₀ v` and `k₀ ≤ k`, for
   `v ≤ x ≤ U`.
 -/
+
+@[expose] public section
 
 open Set
 

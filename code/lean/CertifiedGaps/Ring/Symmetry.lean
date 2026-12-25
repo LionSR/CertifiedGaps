@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Hamiltonian
+module
+
+public import CertifiedGaps.Ring.Hamiltonian
 
 /-!
 # Signed-permutation symmetries of ring Hamiltonians
@@ -33,6 +35,8 @@ semiring, so that an integer Hamiltonian can be checked on its integer entries a
   the gauge gives the signed rotation symmetry of a twisted ring (`intertwines_twisted_rotate`),
   as in `thermal72.tex` (the unitary `G_k`).
 -/
+
+@[expose] public section
 
 open Matrix
 
@@ -98,7 +102,7 @@ theorem signedPerm_mul [CommSemiring R] {e : ι ≃ ι} {u : ι → R} {H H' : M
     (h : Intertwines e u H H') : signedPerm e u * H = H' * signedPerm e u := by
   ext σ τ
   have hσ : ∀ ρ, (σ = e ρ) ↔ (e.symm σ = ρ) := fun ρ ↦ e.symm_apply_eq.symm
-  simp only [mul_apply, signedPerm, of_apply, ite_mul, zero_mul, mul_ite, mul_zero, hσ,
+  simp only [Matrix.mul_apply, signedPerm, of_apply, ite_mul, zero_mul, mul_ite, mul_zero, hσ,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   have := h (e.symm σ) τ
   rw [Equiv.apply_symm_apply] at this
@@ -113,9 +117,9 @@ theorem commute_signedPerm [CommSemiring R] {e : ι ≃ ι} {u : ι → R} {H : 
 theorem signedPerm_conjTranspose_mul_self {e : ι ≃ ι} {u : ι → ℂ} (hu : ∀ σ, ‖u σ‖ = 1) :
     (signedPerm e u)ᴴ * signedPerm e u = 1 := by
   ext σ τ
-  simp only [mul_apply, conjTranspose_apply, signedPerm, of_apply]
+  simp only [Matrix.mul_apply, conjTranspose_apply, signedPerm, of_apply]
   rw [Finset.sum_eq_single (e σ) (fun ρ _ hρ ↦ by simp [hρ]) (by simp)]
-  simp only [ite_true, e.injective.eq_iff, one_apply]
+  simp only [ite_true, e.injective.eq_iff, Matrix.one_apply]
   split_ifs with h
   · subst h
     rw [RCLike.star_def, RCLike.conj_mul, hu]; simp

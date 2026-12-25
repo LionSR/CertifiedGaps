@@ -1,6 +1,8 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-!
 # Bounded measurable kernels on finite measure spaces
@@ -9,6 +11,8 @@ This file constructs the integral operator on `L²` from a bounded jointly measu
 The construction uses actual integration, and is independent of the transfer matrix and its
 moments. Hermitian symmetry of the kernel implies self-adjointness of the resulting operator.
 -/
+
+@[expose] public section
 
 noncomputable section
 

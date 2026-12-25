@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Trace.Horner
-import CertifiedGaps.Trace.PackedLanes
+module
+
+public import CertifiedGaps.Trace.Horner
+public import CertifiedGaps.Trace.PackedLanes
 
 /-!
 # Integer Horner recursions of banded matrices, all columns at once
@@ -56,6 +58,8 @@ number of kernel steps (about `10` GB for `d = 243`, `K = 192`).
 * `runCols_numerator`, `run_numerator`: the weighted sums of squares of the computed columns.
 * `hornerFloor_submatrix`: relabelling the index set.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.Trace.Packed
 

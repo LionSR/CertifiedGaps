@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.SectorTransfer
-import CertifiedGaps.Local.SpinOneRotation
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Transfer.SingleSiteA4
+module
+
+public import CertifiedGaps.Heisenberg.SectorTransfer
+public import CertifiedGaps.Local.SpinOneRotation
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Transfer.SingleSiteA4
 
 /-!
 # `I`, `O`, `N` sectors of the spin-one ring
@@ -44,6 +46,8 @@ diagonal `-(1, 1, 1)`, conjugate to `cRot` by the proper rotation `cBasis` with 
 * `spinOneA4`: the `A₄` symmetry of the spin-one generators.
 * `exists_ion_approx`: the sector representation of `Z_n`, `Z_n(P)` and `Z_n(C)`.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker
@@ -98,7 +102,8 @@ theorem cBasis_transpose_mul_self : cBasisᵀ * cBasis = 1 := by
   generalize √3 = b at hb ⊢
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cBasis, mul_apply, Fin.sum_univ_three, one_apply] <;> ring_nf <;> simp [ha, hb] <;>
+    simp [cBasis, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> ring_nf <;> simp [ha,
+      hb] <;>
     ring_nf
 
 set_option linter.unusedSimpArgs false in
@@ -121,7 +126,7 @@ theorem cBasis_conj_cRot : cBasisᵀ * cRot * cBasis = permRot (finRotate 3) := 
   generalize √3 = b at hb hb3 ⊢
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cBasis, cRot, permRot, mul_apply, Fin.sum_univ_three] <;> ring_nf <;>
+    simp [cBasis, cRot, permRot, Matrix.mul_apply, Fin.sum_univ_three] <;> ring_nf <;>
     simp [ha, hb, hb3] <;> ring_nf
 
 /-! ### The `C`-twisted ring is the axis-cycle-twisted single-site ring -/
@@ -193,14 +198,14 @@ theorem exists_ion_approx {β : ℝ} (hβ : 0 < β) (ns : Finset ℕ) (hns : ∀
 def flipX : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, -1, 0; 0, 0, -1]
 
 theorem flipX_transpose_mul_self : flipXᵀ * flipX = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [flipX, mul_apply, Fin.sum_univ_three]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [flipX, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem flipX_preservesCross : PreservesCross flipX := by
   intro α c e
   fin_cases α <;> fin_cases c <;> fin_cases e <;> simp [flipX, Fin.sum_univ_three, leviCivita]
 
 theorem flipX_conj_cRot : flipXᵀ * cRot * flipX = cRotᵀ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [flipX, cRot, mul_apply, Fin.sum_univ_three]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [flipX, cRot, Matrix.mul_apply, Fin.sum_univ_three]
 
 /-- **The twist by `C⁻¹` gives the same partition function**: the trace table may use either
 orientation of the `2π/3` rotation. -/

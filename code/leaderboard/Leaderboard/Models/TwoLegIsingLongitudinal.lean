@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.Pauli
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.Pauli
 
 /-!
 # The two-leg Ising ladder in transverse and longitudinal fields
@@ -21,6 +23,8 @@ change is needed.
 * `Leaderboard.Models.TwoLegIsingLongitudinal.model`: the two-leg Ising ladder in transverse
   field `g` and longitudinal field `h` as an `RPRing`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

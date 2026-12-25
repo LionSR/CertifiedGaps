@@ -3,13 +3,18 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-! Section III. Group all unspecified mass into a dummy group before applying
 this lemma. The distinguished weight lies in [u,v] with v = min G R. -/
+
+@[expose] public section
+
 noncomputable section
 namespace CertifiedGaps.ProjectedLift
 

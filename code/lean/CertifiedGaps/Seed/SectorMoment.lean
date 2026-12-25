@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Reseed
+module
+
+public import CertifiedGaps.Seed.Reseed
 
 /-!
 # Doubling even moments of a sector
@@ -12,6 +14,8 @@ The inverse row maps simultaneous trace approximations to approximations of one 
 Its absolute row sum controls the error at both lengths, so a bound on the shorter
 moment gives a bound on the longer one by squaring and taking a limit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

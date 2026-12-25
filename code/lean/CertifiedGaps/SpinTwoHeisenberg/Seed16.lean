@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.SectorMoment
-import CertifiedGaps.SpinTwoHeisenberg.SectorTransfer
-import CertifiedGaps.SpinTwoHeisenberg.TrialBound
+module
+
+public import CertifiedGaps.Seed.SectorMoment
+public import CertifiedGaps.SpinTwoHeisenberg.SectorTransfer
+public import CertifiedGaps.SpinTwoHeisenberg.TrialBound
 
 /-!
 # The projected trace at sixteen sites
@@ -14,6 +16,8 @@ Paper V, Section II. At inverse temperature 3 the ordinary three twists use the 
 `ion` scheme. The odd part of the twisted kernel needs a separate power sum, one entry
 per quartet. This odd power sum and the numerical eighth moments remain hypotheses.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.MomentForm
-import Mathlib.Data.Matrix.PEquiv
+module
+
+public import CertifiedGaps.Transfer.MomentForm
+public import Mathlib.Data.Matrix.PEquiv
 
 /-!
 # `ℤ₃` sectors of a real symmetric matrix
@@ -32,6 +34,8 @@ The two traces are `(s₀ + 2 s₁) / 3` and `(s₀ - s₁) / 3` with `s₀ = Tr
   Hermitian projection `P` commuting with a Hermitian `Y`.
 * `exists_cyclic_sectors`: the `ℤ₃` sector decomposition above.
 -/
+
+@[expose] public section
 
 open Matrix
 
@@ -150,7 +154,7 @@ theorem exists_cyclic_sectors {Y : Matrix D D ℝ} (hY : Y.IsHermitian) (σ : D 
     rw [sq, ← Matrix.mul_one (A * A), Matrix.mul_assoc, hAM, hAM]
     ext x y
     simp only [conjTranspose_apply, hAdef, PEquiv.toMatrix_toPEquiv_apply, submatrix_apply, id,
-      one_apply, Pi.single_apply]
+      Matrix.one_apply, Pi.single_apply]
     have : x = σ y ↔ σ (σ x) = y :=
       ⟨fun h ↦ by rw [h, hσ], fun h ↦ by rw [← h, hσ]⟩
     by_cases h : x = σ y

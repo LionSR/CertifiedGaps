@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinOne
-import CertifiedGaps.Local.SpinTwoCartesian
-import CertifiedGaps.Transfer.SingleSiteA4
+module
+
+public import CertifiedGaps.Local.SpinOne
+public import CertifiedGaps.Local.SpinTwoCartesian
+public import CertifiedGaps.Transfer.SingleSiteA4
 
 /-!
 # Tetrahedral symmetry of the spin-two generators
@@ -14,6 +16,8 @@ The half turns act on the three bond labels by the usual Cartesian signs. On the
 basis they fix both diagonal quadrupoles. Cycling the axes permutes the off-diagonal
 quadrupoles and rotates the plane of the diagonal ones by a third of a turn.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,20 +37,21 @@ def axisCycle : Matrix (Fin 5) (Fin 5) ℝ :=
 theorem axisCycle_mul_G (α : Fin 3) : axisCycle * G α = G (finRotate 3 α) * axisCycle :=
   Matrix.ext fun i j ↦ by
     fin_cases α <;> fin_cases i <;> fin_cases j <;>
-      norm_num [mul_apply, Fin.sum_univ_five, axisCycle, G]
+      norm_num [Matrix.mul_apply, Fin.sum_univ_five, axisCycle, G]
     all_goals linarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]
 
-private theorem axisCycle_orthogonal : axisCycle * star axisCycle = 1 :=
+theorem axisCycle_orthogonal : axisCycle * star axisCycle = 1 :=
   Matrix.ext fun i j ↦ by
     fin_cases i <;> fin_cases j <;>
-      norm_num [mul_apply, Fin.sum_univ_five, axisCycle, star_eq_conjTranspose, one_apply]
+      norm_num [Matrix.mul_apply, Fin.sum_univ_five, axisCycle, star_eq_conjTranspose,
+        Matrix.one_apply]
     all_goals linarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]
 
-private def cycleUnitary : unitary (Matrix (Fin 5) (Fin 5) ℝ) :=
+def cycleUnitary : unitary (Matrix (Fin 5) (Fin 5) ℝ) :=
   ⟨axisCycle, Unitary.mem_iff.mpr
     ⟨mul_eq_one_comm.mp axisCycle_orthogonal, axisCycle_orthogonal⟩⟩
 
-private def cycleSymmetry : LabelSymmetry G (0 : Matrix (Fin 5) (Fin 5) ℝ) where
+def cycleSymmetry : LabelSymmetry G (0 : Matrix (Fin 5) (Fin 5) ℝ) where
   perm := finRotate 3
   map := conjAlgHom cycleUnitary
   trace_map := trace_conjAlgHom _
@@ -55,7 +60,7 @@ private def cycleSymmetry : LabelSymmetry G (0 : Matrix (Fin 5) (Fin 5) ℝ) whe
   map_o := map_zero _
 
 -- The signs on the three bond labels and the five site coordinates are different.
-private def axisSymmetry (s : Fin 3 → ℝ) (r : Fin 5 → ℝ)
+def axisSymmetry (s : Fin 3 → ℝ) (r : Fin 5 → ℝ)
     (hs : ∀ α, s α * s α = 1) (hr : ∀ i, r i * r i = 1)
     (h : ∀ α i j, r i * r j * G α i j = s α * G α i j) :
     SignSymmetry G (0 : Matrix (Fin 5) (Fin 5) ℝ) where

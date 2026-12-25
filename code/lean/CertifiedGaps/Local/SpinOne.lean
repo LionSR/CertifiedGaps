@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # Spin-one building blocks
@@ -38,6 +40,8 @@ for which `S⁺` has the nonnegative matrix elements `√2`.
 * `map_G_kronecker`: `G_α ⊗ G_α = -(S^α ⊗ S^α)`.
 * `szBasis_conjTranspose_mul_self`, `conj_S`: `Uᴴ S^α U = spinZ α`; `conj_rotZ`.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker
@@ -152,7 +156,7 @@ theorem szBasis_conjTranspose : szBasisᴴ =
 theorem szBasis_conjTranspose_mul_self : szBasisᴴ * szBasis = 1 := by
   rw [szBasis_conjTranspose, szBasis, mul_fin_three]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [one_apply] <;> ring_nf <;> simp [invSqrtTwo_sq] <;>
+  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply] <;> ring_nf <;> simp [invSqrtTwo_sq] <;>
     norm_num
 
 /-- `szBasis` is unitary: `U Uᴴ = 1`. -/

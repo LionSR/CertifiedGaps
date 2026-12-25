@@ -3,11 +3,15 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.ProjectedCriterion.Criterion
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import CertifiedGaps.ProjectedCriterion.Criterion
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-! # From spectral weights to the excitation tests -/
+
+@[expose] public section
 
 noncomputable section
 

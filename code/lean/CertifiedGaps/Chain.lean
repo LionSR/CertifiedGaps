@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.PurityCriterion
+module
+
+public import CertifiedGaps.PurityCriterion
 
 /-!
 # The two-purity criterion with unequal seed defects
@@ -31,6 +33,8 @@ scale `J` where `gapGT_of_seeds` takes over.
 * `purities_ge_chain`: the purity bounds along a certified chain.
 * `gapGT_of_chain`: the uniform gap bound `log r / β₀` from a finite certified chain.
 -/
+
+@[expose] public section
 
 open Filter Finset Real
 
@@ -103,7 +107,7 @@ theorem gapGT_of_chain (E : (L : ℕ) → ι L → ℝ) {n₀ : ℕ} (hn₀ : 0 
     refine gapGT_of_thermalPurity E L (by positivity) (hstep j hjJ).1 hP ?_
     have : exp (β₀ * 2 ^ j * (log r / β₀)) = r ^ 2 ^ j := by
       rw [show β₀ * 2 ^ j * (log r / β₀) = (2 ^ j : ℕ) * log r by field_simp; push_cast; ring,
-        exp_nat_mul, exp_log hr]
+        exp_natCast_mul, exp_log hr]
     rw [this]
     exact hrate j hjJ
   · -- From scale `J` on: `gapGT_of_seeds` with seed scale `(n₀ 2^J, β₀ 2^J)`.

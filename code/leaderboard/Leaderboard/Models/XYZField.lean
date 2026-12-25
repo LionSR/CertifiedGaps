@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.Pauli
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.Pauli
 
 /-!
 # The spin-one-half XYZ chain in a magnetic field
@@ -20,6 +22,8 @@ and symmetric. No basis change or internal cell reflection (`refl = 1`) is neede
 Setting `J_z = 0` recovers the free-fermion XY chain in a field; turning on `J_z < 0` with
 `|Jₓ| ≠ Jᵧ` gives a genuinely interacting, non-U(1) XYZ chain.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

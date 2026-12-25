@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialPowers
-import SeedKernel.Heisenberg.TrialChecksInsertion4
+module
+
+public import SeedKernel.Heisenberg.TrialPowers
+public import SeedKernel.Heisenberg.TrialChecksInsertion4
 
 /-!
 # Kernel evaluation of the block traces
@@ -14,6 +16,8 @@ the four traces with the stored values. The blocks are checked one after another
 peak memory is that of the largest block (`m = 32`). The import of `TrialChecksInsertion4` only
 orders the kernel runs of the trial files, so that a parallel build holds one of them at a time.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 

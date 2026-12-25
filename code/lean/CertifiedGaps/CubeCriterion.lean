@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.PurityCriterion
+module
+
+public import CertifiedGaps.PurityCriterion
 
 /-!
 # Three-direction spacetime bootstrap
@@ -13,6 +15,8 @@ The hypotheses are scalar moment inequalities. They do not assume a spectral gap
 `WindowInput` states the spatial moment interpolation inequality connecting these data to
 the thermal purities of the square tori. Model-specific transfer and seed proofs are separate.
 -/
+
+@[expose] public section
 
 open Real
 
@@ -153,7 +157,7 @@ theorem gapGT_of_cube_seeds (D : CubeData) (E : (L : ℕ) → ι L → ℝ)
         (2 ^ j : ℕ) * log (1 / (25 * ε)) := by
       field_simp
       simp [mul_comm]
-    rw [heq, exp_nat_mul, exp_log (by positivity)]
+    rw [heq, exp_natCast_mul, exp_log (by positivity)]
     simp only [coefficientDefect, mul_div_cancel₀ _ (by norm_num : (25 : ℝ) ≠ 0),
       ← mul_pow, one_div_mul_cancel (by positivity : (25 : ℝ) * ε ≠ 0), one_pow]
   nlinarith

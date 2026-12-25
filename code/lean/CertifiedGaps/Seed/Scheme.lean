@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.PolynomialFilter
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
+module
+
+public import CertifiedGaps.Transfer.PolynomialFilter
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Sector schemes and trace tables
@@ -36,6 +38,8 @@ by interval arithmetic through `inv`.
 `SectorApprox S Z ns` is the spectral input: the traces `Z g n` are, to any accuracy, the
 combinations `∑_s coeff g s · M_s(n)` of power sums of finitely many real numbers in the sectors.
 -/
+
+@[expose] public section
 
 open Finset Matrix
 

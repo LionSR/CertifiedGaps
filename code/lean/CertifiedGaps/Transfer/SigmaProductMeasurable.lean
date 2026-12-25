@@ -1,4 +1,6 @@
-import Mathlib.MeasureTheory.MeasurableSpace.Prod
+module
+
+public import Mathlib.MeasureTheory.MeasurableSpace.Prod
 
 /-!
 # Joint measurability on countable disjoint unions
@@ -6,6 +8,8 @@ import Mathlib.MeasureTheory.MeasurableSpace.Prod
 Componentwise joint measurability extends to the product of two countable measurable sigma
 types. The proof uses measurable component embeddings and a countable union of their images.
 -/
+
+@[expose] public section
 
 open Set Function
 

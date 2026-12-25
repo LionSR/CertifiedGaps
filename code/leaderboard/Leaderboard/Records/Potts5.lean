@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.Potts5
-import Leaderboard.Models.Potts5
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.Potts5
+public import Leaderboard.Models.Potts5
 
 /-!
 # Records: the 5-state quantum Potts chain (physical computational basis)
@@ -14,6 +16,8 @@ Every theorem below applies directly to `(model g).spectrum`, which is the exact
 spectrum of the periodic 5-state quantum Potts chain on `L` sites (see
 `Leaderboard.Models.Potts5.oc_eq` and `bondMatrix_eq`).
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.Potts5
 

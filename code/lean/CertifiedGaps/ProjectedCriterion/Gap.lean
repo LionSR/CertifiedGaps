@@ -3,11 +3,16 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.ProjectedCriterion.Comparison
-import CertifiedGaps.ProjectedCriterion.Window
+module
+
+public import CertifiedGaps.ProjectedCriterion.Comparison
+public import CertifiedGaps.ProjectedCriterion.Window
 
 /-! Conditional gap criterion for the projected and twisted trace of Paper V.
 The identification of the trace and the physical excitation bounds are hypotheses. -/
+
+@[expose] public section
+
 namespace CertifiedGaps.ProjectedCriterion
 
 open Real

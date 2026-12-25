@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.MomentBounds
-import CertifiedGaps.Spectral.FunctionalCalculus
-import CertifiedGaps.Spectral.Schur
-import CertifiedGaps.Transfer.MomentForm
+module
+
+public import CertifiedGaps.Open.MomentBounds
+public import CertifiedGaps.Spectral.FunctionalCalculus
+public import CertifiedGaps.Spectral.Schur
+public import CertifiedGaps.Transfer.MomentForm
 
 /-!
 # Two-boundary pairings with an isolated leading line
@@ -47,6 +49,8 @@ powers of `X` is used.
 * `IsLeadingLine.eq_smul_of_eigen`: for `r < |λ₀|` the eigenspace of `λ₀` is the line of `ψ`.
 * `IsLeadingLine.openMomentWitness`, `IsLeadingLine.mul_poly_le`.
 -/
+
+@[expose] public section
 
 open Finset Matrix
 

@@ -1,4 +1,6 @@
-import CertifiedGaps.Transfer.ContinuousKernel.Compact
+module
+
+public import CertifiedGaps.Transfer.ContinuousKernel.Compact
 
 /-!
 # Audit of the bounded-kernel operator construction

@@ -3,10 +3,13 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Tactic.Ring
 
 /-!
 # Tensor products of local matrices and ordered products
@@ -29,6 +32,8 @@ spin chains.
 * `dotProduct_list_prod_mulVec`: a matrix element of an ordered product is a sum over open paths.
 * `piTensor_eq_zero`, `sum_smul_piTensor_single`: a zero factor, and linearity at one site.
 -/
+
+@[expose] public section
 
 open Matrix
 
@@ -90,7 +95,7 @@ theorem pow_succ_apply_eq_sum_path (T : Matrix D D R) :
         T ((Fin.cons x q : Fin (n + 1) → D) k) ((Fin.snoc q y : Fin (n + 1) → D) k)
   | 0, x, y => by simp [Fin.snoc]
   | n + 1, x, y => by
-    rw [pow_succ', mul_apply, sum_fin_succ_fun]
+    rw [pow_succ', Matrix.mul_apply, sum_fin_succ_fun]
     refine Finset.sum_congr rfl fun z _ ↦ ?_
     rw [pow_succ_apply_eq_sum_path T n, Finset.mul_sum]
     refine Finset.sum_congr rfl fun q _ ↦ ?_
@@ -129,7 +134,7 @@ theorem piTensor_one [DecidableEq n] :
     piTensor (fun _ : ι ↦ (1 : Matrix n n R)) = 1 := by
   classical
   ext σ τ
-  simp only [piTensor_apply, one_apply]
+  simp only [piTensor_apply, Matrix.one_apply]
   rw [Finset.prod_ite_zero, Finset.prod_const_one]
   split_ifs with h₁ h₂ h₂ <;> simp_all [funext_iff]
 
@@ -137,7 +142,7 @@ theorem piTensor_one [DecidableEq n] :
 theorem piTensor_mul [DecidableEq ι] (A B : ι → Matrix n n R) :
     piTensor A * piTensor B = piTensor fun i ↦ A i * B i := by
   ext σ τ
-  simp only [mul_apply, piTensor_apply, ← Finset.prod_mul_distrib]
+  simp only [Matrix.mul_apply, piTensor_apply, ← Finset.prod_mul_distrib]
   exact (Fintype.prod_sum fun i r ↦ A i (σ i) r * B i r (τ i)).symm
 
 /-- An ordered product of tensor products is the tensor product of the sitewise ordered

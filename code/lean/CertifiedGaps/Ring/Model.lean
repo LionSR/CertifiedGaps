@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Hamiltonian
+module
+
+public import CertifiedGaps.Ring.Hamiltonian
 
 /-!
 # Reflection-positive rings
@@ -34,6 +36,8 @@ neighbouring cells and the intra-cell terms are part of `o`.
 * `RPRing.partitionFunction_eq_gibbsTrace`: `Z_L(β) = gibbsTrace H_L β`.
 * `RPRing.partitionFunction_eq_sum`: `Re Tr e^{-βH_L} = ∑ₘ e^{-β Eₘ}`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open scoped Kronecker

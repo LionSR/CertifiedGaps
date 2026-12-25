@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.ChainCheck
-import CertifiedGaps.Transfer.MomentForm
+module
+
+public import CertifiedGaps.ChainCheck
+public import CertifiedGaps.Transfer.MomentForm
 
 /-!
 # Odd seed lengths: the moment form at all ring lengths
@@ -31,6 +33,8 @@ transfer matrix whose powers give every `Z L` (`Z L = Re tr (T ^ L)` for all `L 
 * `hasMomentFormAll_of_trace_pow`: the moment form from a positive semidefinite transfer matrix
   at all lengths.
 -/
+
+@[expose] public section
 
 open Filter Finset Real
 open scoped ComplexOrder

@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Models.IsingLongitudinal
-import CertifiedGaps.Spectral.Schur
+module
+
+public import CertifiedGaps.Models.IsingLongitudinal
+public import CertifiedGaps.Spectral.Schur
 
 /-!
 # The Ising ring Hamiltonian in the computational basis
@@ -20,6 +22,8 @@ form with the classical energies, `Re ⟪x, H x⟫ ≥ ∑_σ (E(σ) - g L) |x(�
 `Ring/Hamiltonian.lean` (`siteOp_mulVec_apply`, `bondOp_diag_apply`), the quadratic form and
 Cauchy–Schwarz from `Spectral/` (`Spectral.qform`, `Spectral.re_dotProduct_sq_le`).
 -/
+
+@[expose] public section
 
 open Matrix Complex CertifiedGaps CertifiedGaps.Spectral
 

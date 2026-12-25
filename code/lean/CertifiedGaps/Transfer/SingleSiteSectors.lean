@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.SingleSite
+module
+
+public import CertifiedGaps.Transfer.SingleSite
 
 /-!
 # On-site symmetries of the single-site transfer matrix
@@ -34,6 +36,8 @@ identify the sectors that a label permutation exchanges.
 * `SignSymmetry`, `LabelSymmetry`: the data a model supplies for each kind of symmetry, with
   `SignSymmetry.transfer_eq_zero` and `LabelSymmetry.transfer_map`.
 -/
+
+@[expose] public section
 
 open Matrix
 

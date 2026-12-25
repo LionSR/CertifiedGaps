@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.MatrixProduct
+module
+
+public import CertifiedGaps.Transfer.MatrixProduct
 
 /-!
 # Matrix-product trial states on an open chain
@@ -42,6 +44,8 @@ The computation runs in three steps.
   fields `μ₀ f₀` and `μ₁ f₁`, is `∑ⱼ L₀ Tʲ O T^(n-1-j) u + μ₀ L₀ G₀ Tⁿ u + μ₁ L₀ Tⁿ G₁ u`.
 * `OpenMPS.exists_eigenvalue_lt`: the variational bound with these integers.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker

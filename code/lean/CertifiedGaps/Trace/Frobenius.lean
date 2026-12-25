@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Hamiltonian
-import CertifiedGaps.Spectral.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import CertifiedGaps.Ring.Hamiltonian
+public import CertifiedGaps.Spectral.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Gibbs traces from representative columns
@@ -40,6 +42,8 @@ enclosure needs only the per-column error `E` and the integer `W` as data.
 The paper states `|√W - Q ‖F‖_F| ≤ √(3^n) E < ℰ`; only `≤ ℰ` is used, so the hypotheses below
 ask for `(∑ ν) E² ≤ ℰ²`, a rational inequality.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open scoped Finset

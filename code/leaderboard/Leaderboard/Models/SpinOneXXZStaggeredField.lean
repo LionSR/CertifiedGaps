@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Ring.Conjugation
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Ring.Conjugation
 
 /-!
 # The spin-one XXZ chain in a staggered field
@@ -22,6 +24,8 @@ on-site term is `-h Sᶻ`. Thus `physicalSpectrum Δ h L = (model Δ h).spectrum
 (`physicalSpectrum_eq`).
 -/
 
+@[expose] public section
+
 open Matrix Real
 open scoped Kronecker
 
@@ -30,9 +34,9 @@ namespace Leaderboard.Models.SpinOneXXZStaggeredField
 open CertifiedGaps
 
 /-- Exact integer spin-1 matrices `X̃ = √2 Sˣ`, `Ã = i√2 Sʸ`, and `Sᶻ` in the `Sᶻ` basis. -/
-private def Xtilde : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 0; 1, 0, 1; 0, 1, 0]
-private def Atilde : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 0; -1, 0, 1; 0, -1, 0]
-private def SzMat : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 0, 0; 0, 0, -1]
+def Xtilde : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 0; 1, 0, 1; 0, 1, 0]
+def Atilde : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 0; -1, 0, 1; 0, -1, 0]
+def SzMat : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 0, 0; 0, 0, -1]
 
 /-- The rotated 1-site spin-1 XXZ staggered-field chain `(Δ, h)` as a reflection-positive ring
 (`refl = 1`, valid for `0 ≤ Δ`). -/
@@ -54,7 +58,7 @@ noncomputable def spinOneSz : Fin 3 → Matrix (Fin 3) (Fin 3) ℂ :=
     SzMat.map Complex.ofReal]
 
 /-- The complex XXZ coupling weights `(1, 1, Δ)`. -/
-private def xxzWeight (Δ : ℝ) : Fin 3 → ℂ := ![1, 1, (Δ : ℂ)]
+def xxzWeight (Δ : ℝ) : Fin 3 → ℂ := ![1, 1, (Δ : ℂ)]
 
 /-- Each physical spin-1 matrix `S^α` is Hermitian. -/
 theorem spinOneSz_isHermitian (α : Fin 3) : (spinOneSz α).IsHermitian := by
@@ -93,7 +97,7 @@ noncomputable def physicalSpectrum (Δ h : ℝ) (L : ℕ) : (Fin L → Fin 3) �
   (physicalHamiltonian_isHermitian Δ h L).eigenvalues
 
 /-- The single-site orthogonal π-rotation `R₁ = e^{iπ Sʸ} = antidiag(1, -1, 1)`. -/
-private def rot1 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 1; 0, -1, 0; 1, 0, 0]
+def rot1 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 1; 0, -1, 0; 1, 0, 0]
 
 private theorem rot1_conjTranspose : rot1ᴴ = rot1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [rot1, Matrix.conjTranspose_apply]
@@ -103,7 +107,7 @@ private theorem rot1_mul_conjTranspose : rot1 * rot1ᴴ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [rot1, Matrix.mul_apply, Fin.sum_univ_three]
 
 /-- `e^{iπ Sʸ}` on the odd sites. -/
-private noncomputable def rotation (L : ℕ) (i : Fin L) : Matrix (Fin 3) (Fin 3) ℂ :=
+noncomputable def rotation (L : ℕ) (i : Fin L) : Matrix (Fin 3) (Fin 3) ℂ :=
   if Odd (i : ℕ) then rot1 else 1
 
 private theorem rotation_mul_conjTranspose (L : ℕ) (i : Fin L) :

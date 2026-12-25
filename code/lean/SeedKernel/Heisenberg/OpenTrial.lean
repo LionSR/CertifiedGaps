@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.OpenTrialBound
-import SeedKernel.Heisenberg.TrialBlocks
-import SeedKernel.Heisenberg.TrialIntertwiner
-import SeedKernel.Heisenberg.OpenTrialSpec
-import SeedKernel.Heisenberg.OpenTrialBlocks1
-import SeedKernel.Heisenberg.OpenTrialBlocks2
+module
+
+public import CertifiedGaps.Heisenberg.OpenTrialBound
+public import SeedKernel.Heisenberg.TrialBlocks
+public import SeedKernel.Heisenberg.TrialIntertwiner
+public import SeedKernel.Heisenberg.OpenTrialSpec
+public import SeedKernel.Heisenberg.OpenTrialBlocks1
+public import SeedKernel.Heisenberg.OpenTrialBlocks2
 
 /-!
 # The opposite-field trial bounds (kernel-checked)
@@ -43,6 +45,8 @@ The proof has three parts.
 * `oppositeField_trial_34`, `oppositeField_trial_78`, `oppositeField_trial_142`,
   `oppositeField_trial_240`: `∃ i, oppositeFieldSpectrum (3/5) m i < -a m + α`.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.OpenTrial
 

@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Polynomial filters: eigenvalue caps from finitely many moments
@@ -37,6 +39,8 @@ condition is decidable and a concrete filter is checked by `decide`:
 * `CertifiedGaps.PolynomialFilter.abs_lt_of_filterPoly`: the same for the filters
   `F = X^(2a) q²`, which are nonnegative by construction.
 -/
+
+@[expose] public section
 
 open Finset
 

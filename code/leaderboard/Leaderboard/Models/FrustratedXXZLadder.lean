@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinHalf
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinHalf
 
 /-!
 # The frustrated two-leg spin-1/2 XXZ ladder
@@ -25,6 +27,8 @@ involution `refl = (2i S^y) ⊗ (2i S^y)` satisfies `refl * o * refl = o` and tu
 and `0 ≤ Δ` (`bondMatrix_eq`), with on-site rung term `o = J⊥ h_XXZ(1, 2; Δ)` (`oc_eq`).
 -/
 
+@[expose] public section
+
 open Matrix Real
 open scoped Kronecker
 
@@ -33,7 +37,7 @@ namespace Leaderboard.Models.FrustratedXXZLadder
 open CertifiedGaps SpinHalf
 
 /-- The single-spin π-rotation `2i S^y = !![0, 1; -1, 0]` (`rotYᵀ = -rotY`, `rotY² = -1`). -/
-private def rotY : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; -1, 0]
+def rotY : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; -1, 0]
 
 private theorem rotY_transpose : rotYᵀ = -rotY := by
   ext i j; fin_cases i <;> fin_cases j <;> norm_num [rotY]
@@ -47,11 +51,11 @@ private theorem rotY_P_rotY (k : Fin 3) :
     (ext i j; fin_cases i <;> fin_cases j <;> norm_num [rotY, P, Matrix.mul_apply])
 
 /-- Nonnegative real weight of bond factor `α = (sign, axis) ∈ Fin 2 × Fin 3`. -/
-private noncomputable def wt (Jx Δ : ℝ) (α : Fin 2 × Fin 3) : ℝ :=
+noncomputable def wt (Jx Δ : ℝ) (α : Fin 2 × Fin 3) : ℝ :=
   (if α.1 = 0 then (1 + Jx) / 2 else (1 - Jx) / 2) * (if α.2 = 2 then Δ else 1)
 
 /-- The real symmetric/antisymmetric rung operator `S₁^α ± S₂^α` (with `i S^y` for `α = 1`). -/
-private noncomputable def rungOp (α : Fin 2 × Fin 3) :
+noncomputable def rungOp (α : Fin 2 × Fin 3) :
     Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=
   if α.1 = 0 then P α.2 ⊗ₖ 1 + 1 ⊗ₖ P α.2 else P α.2 ⊗ₖ 1 - 1 ⊗ₖ P α.2
 
@@ -69,7 +73,7 @@ private theorem rungOp_symm (α : Fin 2 × Fin 3) :
        ext ⟨a, b⟩ ⟨c, e⟩; simp [kroneckerMap_apply]; ring)
 
 /-- The real symmetric rung XXZ exchange `S₁^x S₂^x - (i S₁^y)(i S₂^y) + Δ S₁^z S₂^z`. -/
-private noncomputable def rungXXZ (Δ : ℝ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=
+noncomputable def rungXXZ (Δ : ℝ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=
   P 0 ⊗ₖ P 0 - P 1 ⊗ₖ P 1 + Δ • (P 2 ⊗ₖ P 2)
 
 /-- The frustrated two-leg spin-1/2 XXZ ladder `(Jx, Δ, J⊥)` as a reflection-positive ring of
@@ -106,7 +110,7 @@ noncomputable def model (Jx Δ Jperp : ℝ) : RPRing (Fin 2 × Fin 2) (Fin 2 × 
     simp only [rungXXZ, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.add_mul,
       Matrix.mul_sub, Matrix.sub_mul, hpair]
 
-private noncomputable def Pc (k : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ := (P k).map Complex.ofReal
+noncomputable def Pc (k : Fin 3) : Matrix (Fin 2) (Fin 2) ℂ := (P k).map Complex.ofReal
 
 /-- The on-site rung term of `model Jx Δ Jperp` is
 `J⊥ (S₁^x S₂^x - (i S₁^y)(i S₂^y) + Δ S₁^z S₂^z)`. -/

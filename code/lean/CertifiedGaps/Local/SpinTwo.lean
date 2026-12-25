@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # Spin-two exchange in the magnetic basis
@@ -13,6 +15,8 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 The basis is ordered by magnetic number from `-2` through `2`. Raising and lowering
 operators express the unit-coupling exchange without introducing imaginary entries.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker

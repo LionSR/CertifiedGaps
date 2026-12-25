@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.ThermalTable
-import CertifiedGaps.Heisenberg.Seed60
-import CertifiedGaps.Heisenberg.TrialBound
-import CertifiedGaps.Ring.SymmetryPhase
-import CertifiedGaps.Trace.HornerEisenstein
-import CertifiedGaps.Trace.OrbitConj
+module
+
+public import CertifiedGaps.Heisenberg.ThermalTable
+public import CertifiedGaps.Heisenberg.Seed60
+public import CertifiedGaps.Heisenberg.TrialBound
+public import CertifiedGaps.Ring.SymmetryPhase
+public import CertifiedGaps.Trace.HornerEisenstein
+public import CertifiedGaps.Trace.OrbitConj
 
 /-!
 # The thermal table at `b = 21/2` from the paper's integer totals
@@ -92,6 +94,8 @@ state alone (`seed60_of_hornerTotals60_mps`, `gap_sixty_of_hornerTotals60_mps`).
   `Heisenberg/ThermalPacked60.lean` evaluates the same totals with packed big integers, for all
   three twists (`hornerTotal60_eq_of_packedTotal60`, `hornerTotals60_of_packed`).
 -/
+
+@[expose] public section
 
 open Finset Matrix
 open scoped Finset Nat Kronecker

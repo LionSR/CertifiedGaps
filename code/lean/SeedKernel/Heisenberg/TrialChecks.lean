@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialCompute
+module
+
+public import SeedKernel.Heisenberg.TrialCompute
 
 /-!
 # Kernel checks of the intertwiner identities: data, `T W = W B`, `V W = c 1`
@@ -20,6 +22,8 @@ The comparisons for `O W = W C` (width `71`) are in `TrialChecksInsertion1`–
 `TrialChecksInsertion4`, one file per group of columns, to bound the memory of each kernel
 run. The widths exceed the a priori entry bounds used in `T_mul_Wm`, `O_mul_Wm`, `Vm_mul_Wm`.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 

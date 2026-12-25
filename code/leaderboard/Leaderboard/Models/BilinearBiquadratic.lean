@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Heisenberg.EnergyBound
-import CertifiedGaps.Ring.Gap
+module
+
+public import CertifiedGaps.Heisenberg.EnergyBound
+public import CertifiedGaps.Ring.Gap
 
 /-!
 # The spin-1 bilinear–biquadratic chain
@@ -19,6 +21,8 @@ basis of `SpinOne.S`. Let `G_α = i S^α` be the real antisymmetric generators a
 The square roots of the two weights give the real bond factors of the reflection-positive ring
 `model θ`. For `sin θ ≤ 0 ≤ cos θ` its bond is the physical one (`bondMatrix_eq`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

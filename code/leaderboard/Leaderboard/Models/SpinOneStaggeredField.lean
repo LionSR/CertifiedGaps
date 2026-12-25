@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Ring.Conjugation
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Ring.Conjugation
 
 /-!
 # The spin-one Heisenberg chain in a staggered magnetic field
@@ -19,6 +21,8 @@ tensor products (`model h`). On an even ring, `physicalHamiltonian h L` is unita
 to `(model h).hamiltonian L` (`physicalHamiltonian_eq`), so the two have the same spectrum
 (`physicalSpectrum_eq`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

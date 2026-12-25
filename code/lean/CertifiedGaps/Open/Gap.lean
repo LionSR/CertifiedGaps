@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.Bounds
-import CertifiedGaps.Open.Certificate
+module
+
+public import CertifiedGaps.Open.Bounds
+public import CertifiedGaps.Open.Certificate
 
 /-!
 # The boundary-field gap for open chains of reflection-positive rings
@@ -23,6 +25,8 @@ the case of the note's eq. (C1).
 * `RPRing.freeGapGT_of_traces`: the gap with open boundary conditions (free ends).
 * `RPRing.openGapGT_of_seeds`: the boundary-field gap from the four seeds of the note.
 -/
+
+@[expose] public section
 
 open Matrix Real
 

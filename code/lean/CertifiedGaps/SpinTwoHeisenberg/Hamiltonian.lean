@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinTwo
-import CertifiedGaps.Ring.Hamiltonian
+module
+
+public import CertifiedGaps.Local.SpinTwo
+public import CertifiedGaps.Ring.Hamiltonian
 
 /-!
 # Periodic spin-two Heisenberg chain
@@ -12,6 +14,8 @@ import CertifiedGaps.Ring.Hamiltonian
 The gap uses the two lowest levels of the ordinary ring, counted with multiplicity.
 The auxiliary trace in Paper V also uses the ring with a half turn at the seam.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 

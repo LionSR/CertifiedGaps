@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinHalf
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Hermitian
+module
+
+public import CertifiedGaps.Local.SpinHalf
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 /-!
 # The rotation `e^{iπSʸ}` of spin one-half
@@ -15,6 +17,8 @@ matrices (`Pc α = c_α S_α` with `c = (1, i, 1)`), and the rotation `rot = e^{
 `P_α ↦ s_α P_α` with `s = (-1, 1, -1)`. Since `-s_α c_α² = 1`, a rotated bond
 `-(s_α Pc α) ⊗ Pc α` is the exchange term `S_α ⊗ S_α`.
 -/
+
+@[expose] public section
 
 open Matrix
 
@@ -54,11 +58,11 @@ def rot : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
 theorem rot_conj (A : Matrix (Fin 2) (Fin 2) ℂ) :
     rot * A * rotᴴ = !![A 1 1, -A 1 0; -A 0 1, A 0 0] := by
   ext a b; fin_cases a <;> fin_cases b <;>
-    simp [rot, mul_apply, conjTranspose_apply, Fin.sum_univ_two, vecMul, dotProduct]
+    simp [rot, Matrix.mul_apply, conjTranspose_apply, Fin.sum_univ_two, vecMul, dotProduct]
 
 /-- The rotation is unitary. -/
 theorem rot_mul_conjTranspose : rot * rotᴴ = 1 := by
-  ext a b; fin_cases a <;> fin_cases b <;> simp [rot, mul_apply, conjTranspose_apply]
+  ext a b; fin_cases a <;> fin_cases b <;> simp [rot, Matrix.mul_apply, conjTranspose_apply]
 
 /-- The rotation maps `P_α ↦ s_α P_α`. -/
 theorem rot_conj_Pc (α : Fin 3) : rot * Pc α * rotᴴ = s α • Pc α := by

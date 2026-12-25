@@ -1,10 +1,15 @@
-import Lean
+module
+
+public import Lean
 
 /-!
 Exact arithmetic checks for two fixed-point trial vectors of the longitudinal Ising chain.
 This module imports no spectral axioms. A successful check is an arithmetic theorem only;
 the spectral enclosure theorem and RPRing Hamiltonian identification are separate obligations.
 -/
+
+@[expose] public section
+
 namespace SeedKernel.Ising
 
 def scale : Int := 2^52

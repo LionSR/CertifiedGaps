@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Spectral.Counting
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import CertifiedGaps.Spectral.Counting
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # Inertia from an `L D Lᴴ` factorization
@@ -24,6 +26,8 @@ evaluates it), and the decidable shape condition `LDLCert.UnitLower`. Its theore
 `LDLCert.exists_nonneg_subspace` and `LDLCert.exists_neg_subspace` transport the conclusions to
 the cast matrix over any `RCLike` field.
 -/
+
+@[expose] public section
 
 open Matrix Module
 
@@ -164,7 +168,7 @@ theorem map_eq_LDL {T : Matrix (Fin m) (Fin m) ℚ} (h : C.Factors T) :
       C.L.map (fun q : ℚ ↦ (q : 𝕜)) * diagonal (fun l ↦ ((C.d l : ℝ) : 𝕜)) *
         (C.L.map fun q : ℚ ↦ (q : 𝕜))ᴴ := by
   ext i j
-  rw [map_apply, ← h i j, entry_eq_sum, mul_apply]
+  rw [map_apply, ← h i j, entry_eq_sum, Matrix.mul_apply]
   simp only [mul_diagonal, map_apply, conjTranspose_apply, star_ratCast, RCLike.ofReal_ratCast]
   push_cast
   rfl

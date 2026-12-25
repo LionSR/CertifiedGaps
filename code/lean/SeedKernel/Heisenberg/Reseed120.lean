@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.Reseed120
-import SeedKernel.Heisenberg.Seed60
+module
+
+public import CertifiedGaps.Heisenberg.Reseed120
+public import SeedKernel.Heisenberg.Seed60
 
 /-!
 # The ring inputs of the boundary-field gap from the trace table alone
@@ -18,6 +20,8 @@ shared with the seed at `(36, 49/4)`):
 * `seed_ring_spatial_of_table`, `seed_ring_thermal_of_table`: the inputs `ring_spatial`,
   `ring_thermal` of `BoundaryFieldInputs` (`P_s(120, 49), P_τ(240, 49) ≥ 0.948`).
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg
 

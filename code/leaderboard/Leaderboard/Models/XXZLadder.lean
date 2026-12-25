@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Models.HeisenbergLadderPhysical
+module
+
+public import CertifiedGaps.Models.HeisenbergLadderPhysical
 
 /-!
 # The two-leg spin-1/2 XXZ ladder in the rotated and physical frames
@@ -23,6 +25,8 @@ unitarily onto `physicalHamiltonian Δ J⊥ L` (`physicalHamiltonian_eq`, `physi
 * `Leaderboard.Models.XXZLadder.physicalSpectrum_eq`: on an even ring, `physicalSpectrum Δ J⊥ L`
   equals `(model Δ J⊥).spectrum L` whenever `0 ≤ Δ`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -115,7 +119,7 @@ theorem Cc_eq (Δ Jperp : ℝ) (α : Fin 2 × Fin 3) :
     unfold RPRing.Cc
     simp only [model]
     split_ifs <;> ext ⟨a, b⟩ ⟨c', e⟩ <;> by_cases hbe : b = e <;> by_cases hac : a = c' <;>
-      simp [Pc, kroneckerMap_apply, one_apply, hbe, hac]
+      simp [Pc, kroneckerMap_apply, Matrix.one_apply, hbe, hac]
   rw [h, legS]
   split_ifs <;> rw [Pc_eq] <;> simp [smul_kronecker, kronecker_smul]
 

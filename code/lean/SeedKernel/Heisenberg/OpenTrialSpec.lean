@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.OpenTrialCompute
+module
+
+public import SeedKernel.Heisenberg.OpenTrialCompute
 
 /-!
 # The block iteration computes matrix products
@@ -17,6 +19,8 @@ every input that passes the checks.
   `(ℓ tᵐ ν, zₘ₋₁ ν, ℓ tᵐ⁻¹ ν′)` for `m = 34, 78, 142, 240`, with
   `z_k = 500000 ∑_{j < k} ℓ tʲ o t^(k-1-j) - 300000 ℓ′ tᵏ` (`Params.zVec`).
 -/
+
+@[expose] public section
 
 namespace SeedKernel.OpenTrial
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.MatrixLemmas
+module
+
+public import CertifiedGaps.Transfer.MatrixLemmas
 
 /-!
 # A single-site time step and its transfer matrix, at every ring length
@@ -46,6 +48,8 @@ the ring length.
   where `D_r(γ) = ∏ₜ r(γ t)` and `π γ` relabels every time label of `γ`.
 * `trace_stepOp_pow_id`: for a sign twist, `Tr V(τ)^m = Tr (diag(D_r) X^(n+1))`.
 -/
+
+@[expose] public section
 
 open Matrix
 

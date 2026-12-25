@@ -3,11 +3,15 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.HeisenbergLadderStaggeredField
-import Leaderboard.Models.HeisenbergLadderStaggeredField
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.HeisenbergLadderStaggeredField
+public import Leaderboard.Models.HeisenbergLadderStaggeredField
 
 /-! # Records: the two-leg spin-1/2 Heisenberg ladder in a staggered field (physical frame) -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.HeisenbergLadderStaggeredField
 

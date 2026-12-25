@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Certificate
-import CertifiedGaps.Seed.Lift
+module
+
+public import CertifiedGaps.Seed.Certificate
+public import CertifiedGaps.Seed.Lift
 
 /-!
 # Reseeding a table seed at a doubled temperature
@@ -60,6 +62,8 @@ seed at `(2n, 4β₀)`.
 * `ReseedData.spatial`: the spatial seed at the doubled temperature.
 * `thermalPurity_ge_of_dominant`: the thermal seed at the doubled temperature.
 -/
+
+@[expose] public section
 
 open Finset Real
 

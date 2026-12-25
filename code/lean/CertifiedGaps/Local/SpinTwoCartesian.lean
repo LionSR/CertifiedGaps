@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinTwo
+module
+
+public import CertifiedGaps.Local.SpinTwo
 
 /-!
 # Real spin-two generators
@@ -11,6 +13,8 @@ import CertifiedGaps.Local.SpinTwo
 The Cartesian basis is ordered as the three off-diagonal quadrupoles yz, zx, xy,
 followed by x² − y² and 3z² − r², each normalized. The generators are i times spin.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.PurityCriterion
-import CertifiedGaps.Transfer.BoltzmannMoments
-import CertifiedGaps.SpinTwoHeisenberg.TrialBound
-import CertifiedGaps.SpinTwoHeisenberg.TwistBound
+module
+
+public import CertifiedGaps.PurityCriterion
+public import CertifiedGaps.Transfer.BoltzmannMoments
+public import CertifiedGaps.SpinTwoHeisenberg.TrialBound
+public import CertifiedGaps.SpinTwoHeisenberg.TwistBound
 
 /-!
 # Conditional spin-2 Heisenberg gap
@@ -15,6 +17,8 @@ The energies are the two lowest eigenvalues of the periodic ring with multiplici
 The hypotheses separate the three finite bounds from the representation of the
 projected trace, its bulk limit and the contribution of the lowest two states.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinTwoHeisenberg
 

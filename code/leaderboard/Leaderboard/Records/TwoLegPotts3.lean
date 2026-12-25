@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.OddSeed.Record
-import Leaderboard.Models.TwoLegPotts3
-import Leaderboard.Chains.TwoLegPotts3
+module
+
+public import Leaderboard.OddSeed.Record
+public import Leaderboard.Models.TwoLegPotts3
+public import Leaderboard.Chains.TwoLegPotts3
 
 /-!
 # Leaderboard records: two-leg 3-state quantum Potts ladder (odd seed `n₀ = 3`)
@@ -14,6 +16,8 @@ Seeded uniform spectral gap records for the periodic two-leg 3-state quantum Pot
 `Leaderboard.Models.TwoLegPotts3.model g` (`g > 0`) in the physical computational basis,
 covering every even ring length `L ≥ 4` rungs (`2L` sites) via `HasSpatialMomentBoundsAll`.
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.TwoLegPotts3
 

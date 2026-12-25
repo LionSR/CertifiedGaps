@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialLinear
+module
+
+public import SeedKernel.Heisenberg.TrialLinear
 
 /-!
 # Data of the trial-state reduction (generated)
@@ -19,6 +21,8 @@ untrusted input: the files importing it recheck each identity in the kernel.
   index `p = 26a + b`, and `V = c W⁻¹` grouped by column, with `c = trialScale`.
 * `blockTrace N b = (tr (tᵦ^N), tr (tᵦ^(N-2) oᵦ))` for `N = 72, 120`.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 

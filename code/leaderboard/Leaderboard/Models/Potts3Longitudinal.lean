@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
+module
+
+public import CertifiedGaps.Ring.Gap
 
 /-!
 # The 3-state quantum Potts chain in transverse and longitudinal fields
@@ -19,6 +21,8 @@ symmetric and reflection positivity holds with no basis change:
 * `o = -g (X + X†) - h (Z + Z†)`, where `X + X† = J₃ - I₃` (`shiftSum`) and
   `Z + Z† = diag(2, -1, -1)` (`diagField`).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

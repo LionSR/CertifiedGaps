@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Scheme
+module
+
+public import CertifiedGaps.Seed.Scheme
 
 /-!
 # The short-ring trace table of the spin-one chain
@@ -17,6 +19,8 @@ caps of the lean_seeds design C (`models/lean_seeds/results/seed_design/certific
 design `real_even`), which uses only the even lengths with trace error `10⁻³`. The seed at
 `(36, 49/4)` (`Seed36.lean`) uses all nine lengths.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg
 

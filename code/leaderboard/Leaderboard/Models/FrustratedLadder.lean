@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinHalf
-import CertifiedGaps.Local.SpinHalfRotation
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinHalf
+public import CertifiedGaps.Local.SpinHalfRotation
 
 /-!
 # The frustrated two-leg spin-½ Heisenberg ladder
@@ -25,6 +27,8 @@ maps `P_k ↦ s_k P_k` (`s = (-1, 1, -1)`), so `-h` has the exact reflected RP f
 (`bondMatrix_eq`), and `o = J⊥ S₁·S₂` (`oc_eq`). No frame change is needed:
 `(model Jx Jperp).spectrum` is directly the physical spectrum.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -51,7 +55,7 @@ private theorem kron_sub {α β γ δ R : Type*} [Ring R]
 
 private theorem map_mul_ofReal {m : Type*} [Fintype m] (A B : Matrix m m ℝ) :
     (A * B).map Complex.ofReal = A.map Complex.ofReal * B.map Complex.ofReal := by
-  ext i j; simp [mul_apply, Complex.ofReal_sum, Complex.ofReal_mul]
+  ext i j; simp [Matrix.mul_apply, Complex.ofReal_sum, Complex.ofReal_mul]
 
 private theorem map_smul_ofReal {m n : Type*} (r : ℝ) (A : Matrix m n ℝ) :
     (r • A).map Complex.ofReal = (r : ℂ) • A.map Complex.ofReal := by
@@ -64,7 +68,7 @@ theorem J_transpose : Jᵀ = -J := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [J]
 
 theorem J_mul_J : J * J = -1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [J, mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- The real symmetric rung involution `F = J ⊗ J = -σʸ ⊗ σʸ`. -/
 def rungRefl : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ := J ⊗ₖ J
@@ -80,7 +84,7 @@ def sR : Fin 3 → ℝ := ![-1, 1, -1]
 
 theorem J_mul_P_mul_J (k : Fin 3) : J * P k * J = -(sR k) • P k := by
   fin_cases k <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [J, P, sR, mul_apply, Fin.sum_univ_two] <;> norm_num
+    simp [J, P, sR, Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
 
 /-- Physical rung exchange `S₁·S₂ = Sˣ⊗Sˣ - (iSʸ)⊗(iSʸ) + Sᶻ⊗Sᶻ` as a real matrix. -/
 noncomputable def physRungExchange : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=
@@ -136,7 +140,8 @@ private theorem Rc_conj_P1 (Jx Jperp : ℝ) (k : Fin 3) :
   have hmap := congrArg (Matrix.map · Complex.ofReal) hreal
   rw [map_mul_ofReal, map_mul_ofReal, map_smul_ofReal] at hmap
   have h1 : (P k ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℝ)).map Complex.ofReal = Pc k ⊗ₖ 1 := by
-    ext ⟨a, b⟩ ⟨c', d⟩; by_cases hbd : b = d <;> simp [Pc, kroneckerMap_apply, one_apply, hbd]
+    ext ⟨a, b⟩ ⟨c', d⟩; by_cases hbd : b = d <;> simp [Pc, kroneckerMap_apply, Matrix.one_apply,
+      hbd]
   have hs : ((sR k : ℝ) : ℂ) = s k := by fin_cases k <;> simp [sR, s]
   change rungRefl.map Complex.ofReal * (Pc k ⊗ₖ 1) * rungRefl.map Complex.ofReal = _
   rw [← h1, ← hs]
@@ -150,7 +155,8 @@ private theorem Rc_conj_P2 (Jx Jperp : ℝ) (k : Fin 3) :
   have hmap := congrArg (Matrix.map · Complex.ofReal) hreal
   rw [map_mul_ofReal, map_mul_ofReal, map_smul_ofReal] at hmap
   have h2 : ((1 : Matrix (Fin 2) (Fin 2) ℝ) ⊗ₖ P k).map Complex.ofReal = 1 ⊗ₖ Pc k := by
-    ext ⟨a, b⟩ ⟨c', d⟩; by_cases hac : a = c' <;> simp [Pc, kroneckerMap_apply, one_apply, hac]
+    ext ⟨a, b⟩ ⟨c', d⟩; by_cases hac : a = c' <;> simp [Pc, kroneckerMap_apply, Matrix.one_apply,
+      hac]
   have hs : ((sR k : ℝ) : ℂ) = s k := by fin_cases k <;> simp [sR, s]
   change rungRefl.map Complex.ofReal * (1 ⊗ₖ Pc k) * rungRefl.map Complex.ofReal = _
   rw [← h2, ← hs]
@@ -186,13 +192,13 @@ theorem bondMatrix_eq {Jx : ℝ} (h1 : -1 ≤ Jx) (h2 : Jx ≤ 1) (Jperp : ℝ) 
       ((Real.sqrt ((1 + Jx) / 2) : ℝ) : ℂ) • (Pc k ⊗ₖ 1 + 1 ⊗ₖ Pc k) := by
     ext ⟨a, b⟩ ⟨c', d⟩
     by_cases hac : a = c' <;> by_cases hbd : b = d <;>
-      simp [RPRing.Cc, model, Pc, kroneckerMap_apply, one_apply, hac, hbd]
+      simp [RPRing.Cc, model, Pc, kroneckerMap_apply, Matrix.one_apply, hac, hbd]
     ring
   have hCc1 (k : Fin 3) : (model Jx Jperp).Cc (1, k) =
       ((Real.sqrt ((1 - Jx) / 2) : ℝ) : ℂ) • (Pc k ⊗ₖ 1 - 1 ⊗ₖ Pc k) := by
     ext ⟨a, b⟩ ⟨c', d⟩
     by_cases hac : a = c' <;> by_cases hbd : b = d <;>
-      simp [RPRing.Cc, model, Pc, kroneckerMap_apply, one_apply, hac, hbd]
+      simp [RPRing.Cc, model, Pc, kroneckerMap_apply, Matrix.one_apply, hac, hbd]
   have hDc0 (k : Fin 3) : (model Jx Jperp).Dc (0, k) =
       (s k * ((Real.sqrt ((1 + Jx) / 2) : ℝ) : ℂ)) • (Pc k ⊗ₖ 1 + 1 ⊗ₖ Pc k) := by
     rw [RPRing.Dc, hCc0, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.add_mul,

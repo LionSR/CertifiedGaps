@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.OddSeed.Criterion
-import Leaderboard.OddSeed.Dimerized
-import Leaderboard.RPRing
+module
+
+public import Leaderboard.OddSeed.Criterion
+public import Leaderboard.OddSeed.Dimerized
+public import Leaderboard.RPRing
 
 /-!
 # Seeded records at an odd seed length
@@ -20,6 +22,8 @@ hypotheses, certified by computer in `code/models/<slug>/`.
 
 * `RPRing.seededAll`: a seeded record from an all-lengths moment form and a valid chain certificate.
 -/
+
+@[expose] public section
 
 namespace Leaderboard
 

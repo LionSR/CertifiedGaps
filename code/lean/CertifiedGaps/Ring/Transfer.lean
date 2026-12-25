@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Model
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import CertifiedGaps.Ring.Model
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Transfer-matrix factorization of Trotterized reflection-positive rings
@@ -31,6 +33,8 @@ One first-order Trotter slice of width `τ` is the ordered product
 * `RPRing.trace_trotterSlice_pow_eq_trace_transfer`: `Tr (slice)^M = Tr (Fᵀ F)^N`.
 * `RPRing.exists_posSemidef_transfer`: the factorization through a positive semidefinite `T`.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker ComplexOrder
@@ -199,7 +203,7 @@ def onsite (τ : ℝ) : Matrix d d ℂ := (R.realOnsite τ).map (↑)
 /-- `O = 1 - τ o` as complex matrices. -/
 theorem onsite_eq (τ : ℝ) : R.onsite τ = 1 - (τ : ℂ) • R.oc := by
   ext a b
-  simp [onsite, realOnsite, oc, one_apply, apply_ite]
+  simp [onsite, realOnsite, oc, Matrix.one_apply, apply_ite]
 
 /-- The complex reflection is an involution. -/
 theorem Rc_mul_Rc : R.Rc * R.Rc = 1 := by
@@ -385,7 +389,7 @@ theorem trace_trotterSlice_pow_eq_trace_transfer [DecidableEq ι] {N : ℕ} (hN 
   rw [← Fintype.prod_sum fun m x ↦ F x (q ((finRotate N).symm m)) * F x (q m),
     ← Equiv.prod_comp (finRotate N)]
   refine Finset.prod_congr rfl fun m _ ↦ ?_
-  simp only [Equiv.symm_apply_apply, mul_apply, transpose_apply]
+  simp only [Equiv.symm_apply_apply, Matrix.mul_apply, transpose_apply]
   rfl
 
 /-- The one-cell transfer matrix has real entries. -/

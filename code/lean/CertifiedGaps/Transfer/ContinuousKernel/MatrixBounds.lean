@@ -1,5 +1,7 @@
-import CertifiedGaps.Local.SpinOne
-import Mathlib.Analysis.Matrix.Normed
+module
+
+public import CertifiedGaps.Local.SpinOne
+public import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # Matrix-word trace bounds
@@ -8,6 +10,8 @@ The induced maximum-row-sum norm is submultiplicative. The real Cartesian spin-o
 are contractions in this norm, giving an absolute trace bound of three for every finite
 matrix word in its original order.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Matrix.Norms.Operator NNReal

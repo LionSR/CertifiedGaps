@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.CubeCriterion
-import CertifiedGaps.Chain
+module
+
+public import CertifiedGaps.CubeCriterion
+public import CertifiedGaps.Chain
 
 /-!
 # Three-direction bootstrap with unequal defects
@@ -14,6 +16,8 @@ time. Each directional update is checked separately. The finite interpolation wi
 the quadratic tail give a uniform spectral gap. Transfer inequalities and the initial
 spectral seeds are explicit inputs, as in the two-purity chain criterion.
 -/
+
+@[expose] public section
 
 open Real
 
@@ -135,7 +139,7 @@ theorem gapGT_of_cube_chain (D : CubeData) (E : (L : ℕ) → ι L → ℝ)
     have heq : β₀ * 2 ^ j * (log r / β₀) = (2 ^ j : ℕ) * log r := by
       field_simp
       simp [mul_comm]
-    simpa only [heq, exp_nat_mul, exp_log hr, sub_sub_cancel] using hrate j hjJ
+    simpa only [heq, exp_natCast_mul, exp_log hr, sub_sub_cancel] using hrate j hjJ
   · have hnJ : n₀ * 2 ^ J ≤ L :=
       (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right two_pos hjJ)).trans hjL
     have hseedJ : SeedBound (D.shift J) ε 0 0 0 := by

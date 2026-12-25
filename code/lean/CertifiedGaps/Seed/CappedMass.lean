@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.FractionalCappedMass
+module
+
+public import CertifiedGaps.Seed.FractionalCappedMass
 
 /-!
 # Power sums of bounded weights
@@ -22,6 +24,8 @@ higher moments `∑ λ^(q r)` (eq. (c-capped) of the certificate note).
 * `sum_pow_le_capped`: the capped-mass bound with one full bar, `∑ tⱼⁿ ≤ hⁿ + (m - h)ⁿ` for
   weights in `[0, h]` of mass at most `m ∈ [h, 2h]`.
 -/
+
+@[expose] public section
 
 open Finset
 

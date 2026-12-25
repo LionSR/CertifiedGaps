@@ -3,10 +3,15 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.ProjectedCriterion.Comparison
-import CertifiedGaps.Transfer.ProjectedMoments
+module
+
+public import CertifiedGaps.ProjectedCriterion.Comparison
+public import CertifiedGaps.Transfer.ProjectedMoments
 
 /-! A power sum in one direction gives a decreasing normalized log trace. -/
+
+@[expose] public section
+
 noncomputable section
 namespace CertifiedGaps.ProjectedCriterion
 

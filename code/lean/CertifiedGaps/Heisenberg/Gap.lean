@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.PurityCriterion
-import CertifiedGaps.Heisenberg.Hamiltonian
+module
+
+public import CertifiedGaps.PurityCriterion
+public import CertifiedGaps.Heisenberg.Hamiltonian
 
 /-!
 # A uniform gap for the periodic spin-one Heisenberg ring from thermal-MPO inputs
@@ -33,6 +35,8 @@ rings of 2304 and 4608 sites (Proposition 5.5 of OpenAI's *The periodic spin-one
   `Δ_L > log (1/(5ε₀)) / β₀`.
 * `gapGT_log_twenty`: Theorem 1 of the note, `Δ_L > (log 20)/784` for every even `L ≥ 2304`.
 -/
+
+@[expose] public section
 
 open Real
 

@@ -3,10 +3,15 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.ProjectedCriterion.Table
-import CertifiedGaps.ProjectedCriterion.Tail
+module
+
+public import CertifiedGaps.ProjectedCriterion.Table
+public import CertifiedGaps.ProjectedCriterion.Tail
 
 /-! Scale j has length N j and inverse temperature beta (N j). -/
+
+@[expose] public section
+
 noncomputable section
 namespace CertifiedGaps.ProjectedCriterion
 
@@ -68,7 +73,7 @@ theorem weightExp : ∀ j, weight j ≤ exp (-(beta (N (j + 7)) / 100))
     _ ≤ exp (-(beta (N (j + 7)) / 100)) ^ 2 :=
       pow_le_pow_left₀ (weightBounds j).1.le (weightExp j) _
     _ = exp (2 * -(beta (N (j + 7)) / 100)) := by simpa using
-      (exp_nat_mul (-(beta (N (j + 7)) / 100)) 2).symm
+      (exp_natCast_mul 2 (-(beta (N (j + 7)) / 100))).symm
     _ = _ := congrArg exp (by
       simp only [N, ratio, beta, ite_eq_right (show ¬j + 7 < 7 by omega)]
       ring)

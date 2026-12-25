@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # Capped mass for real powers
@@ -12,6 +14,8 @@ A nonnegative list of total mass at most `m` and individual weights at most `h`,
 `h ≤ m ≤ 2h`, has `p`th moment at most `h ^ p + (m - h) ^ p` for every real `p ≥ 1`.
 Fractional powers arise when the ratio of successive ring lengths is nonintegral.
 -/
+
+@[expose] public section
 
 open Finset Real
 

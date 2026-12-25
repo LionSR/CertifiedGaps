@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.CyclicSectors
-import CertifiedGaps.Transfer.SingleSiteD2
+module
+
+public import CertifiedGaps.Transfer.CyclicSectors
+public import CertifiedGaps.Transfer.SingleSiteD2
 
 /-!
 # `A₄` sectors of the single-site transfer matrix
@@ -38,6 +40,8 @@ where `P` is the sign twist `s_z` and `C` the relabeling twist `π`.
 * `RPRing.sectorApprox_ion`: the same for a reflection-positive ring without an internal
   reflection.
 -/
+
+@[expose] public section
 
 open Matrix Filter Finset
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Lean
+module
+
+public import Lean
 
 /-!
 # `lake exe leaderboard_audit [out.json]`
@@ -13,6 +15,8 @@ The executable links Lean core only and loads the library from its `.olean` file
 so it never compiles Mathlib to C. Numbers are read by kernel reduction, never by compiled code,
 which an `implemented_by` could make disagree with the statement.
 -/
+
+@[expose] public section
 
 open Lean Meta
 

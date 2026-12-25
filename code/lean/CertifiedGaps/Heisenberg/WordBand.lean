@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.SzBridge
-import CertifiedGaps.Trace.PackedHorner
+module
+
+public import CertifiedGaps.Heisenberg.SzBridge
+public import CertifiedGaps.Trace.PackedHorner
 
 /-!
 # Spin-one words as numbers, and exchange bonds as bands
@@ -31,6 +33,8 @@ file collects the word numbering and the bands shared by the boundary-field recu
   entries of an embedded exchange bond in terms of the two hops.
 * `hopBand_term`: the band `hopBand n j k c` has the entry `c` exactly at the hop `j → k`.
 -/
+
+@[expose] public section
 
 open Matrix
 

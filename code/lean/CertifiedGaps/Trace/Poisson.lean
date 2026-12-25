@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecificLimits.Normed
-import CertifiedGaps.Spectral.FunctionalCalculus
-import CertifiedGaps.Spectral.OperatorBounds
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import CertifiedGaps.Spectral.FunctionalCalculus
+public import CertifiedGaps.Spectral.OperatorBounds
 
 /-!
 # Conditioned Poisson weights and exponential tails
@@ -46,6 +48,8 @@ eigenvalue through the functional calculus `hR.cfc f = U diag(f(λᵢ)) Uᴴ` of
 * `exp_le_sum_add_geometric`, `exp_mem_Icc_taylor`, `exp_mem_Icc_taylor_100`: the enclosure
   `s ≤ e^x ≤ s + t` with `s = ∑_{j ≤ N} x^j/j!` and `t = x^N/N!` for `0 ≤ 2x ≤ N + 1`.
 -/
+
+@[expose] public section
 
 open Finset
 

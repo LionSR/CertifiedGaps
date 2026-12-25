@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Quadratic forms, eigenbases and eigenvalue counts
@@ -27,6 +29,8 @@ stated for matrices over a field `𝕜` with `[RCLike 𝕜]`, so it applies verb
   counting function. Sorted-eigenvalue statements (Weyl monotonicity, Courant–Fischer) are
   phrased through counting functions, which avoids choosing a sorting of `hA.eigenvalues`.
 -/
+
+@[expose] public section
 
 open Matrix
 
@@ -163,7 +167,7 @@ theorem nsq_conjTranspose_mulVec [DecidableEq n] {M : Matrix n n 𝕜} (hM : M *
 /-- The sum of the squared column norms is the squared Frobenius norm `Re Tr (Mᴴ M)`. -/
 theorem sum_nsq_mulVec_single {m : Type*} [Fintype m] [DecidableEq n] (M : Matrix m n 𝕜) :
     ∑ r, nsq (M *ᵥ Pi.single r 1) = RCLike.re (trace (Mᴴ * M)) := by
-  simp only [nsq_eq_sum, mulVec_single_one, col_apply, trace, diag_apply, mul_apply,
+  simp only [nsq_eq_sum, mulVec_single_one, col_apply, trace, diag_apply, Matrix.mul_apply,
     conjTranspose_apply, map_sum]
   refine Finset.sum_congr rfl fun r _ ↦ Finset.sum_congr rfl fun i _ ↦ ?_
   rw [RCLike.star_def, RCLike.conj_mul, ← RCLike.ofReal_pow, RCLike.ofReal_re]

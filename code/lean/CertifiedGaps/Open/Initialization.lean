@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.MomentBounds
-import CertifiedGaps.Seed.Lift
-import CertifiedGaps.Transfer.RatioMonotone
+module
+
+public import CertifiedGaps.Open.MomentBounds
+public import CertifiedGaps.Seed.Lift
+public import CertifiedGaps.Transfer.RatioMonotone
 
 /-!
 # Starting the boundary recurrence from short-chain data
@@ -42,6 +44,8 @@ moves a witness between the two normalizations.
   in:seedbounds, `A(m, J) ≥ (1 + R^{2^J})⁻²`.
 * `OpenMomentWitness.boundaryDefect_le`: the boundary defect from `(1 - E) G(k) ≤ c μᵏ`.
 -/
+
+@[expose] public section
 
 open Finset Real
 
@@ -270,7 +274,7 @@ theorem thermalPurity_ge_of_ground (E : (n : ℕ) → ι n → ℝ) {n : ℕ} {�
     1 / (1 + R ^ 2 ^ J) ^ 2 ≤ thermalPurity E n (2 ^ J * β₀) := by
   -- The Boltzmann factors at `2^J β₀` and `2^{J+1} β₀` are powers of `yᵢ = e^{-β₀ Eᵢ}`.
   have hpow (k : ℕ) (e : ℝ) : exp (-((k * β₀) * e)) = exp (-(β₀ * e)) ^ k := by
-    rw [← exp_nat_mul]; ring_nf
+    rw [← exp_natCast_mul]; ring_nf
   have e1 : partitionFunction E n (2 ^ J * β₀) = ∑ i, exp (-(β₀ * E n i)) ^ 2 ^ J := by
     simp only [partitionFunction]
     exact sum_congr rfl fun i _ ↦ by rw [← hpow]; push_cast; ring_nf

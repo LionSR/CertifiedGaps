@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.PurityCriterion
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Topology.MetricSpace.Sequences
+module
+
+public import CertifiedGaps.PurityCriterion
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Topology.MetricSpace.Sequences
 
 /-!
 # Boundary moment inequalities for open chains
@@ -45,6 +47,8 @@ within `D M` of `s c` for every even `M ≤ n` (`G_odd`).
 * `OpenMomentWitness.leadingRoot_eq`: `μ = leadingRoot Z` for every witness.
 * `OpenMomentWitness.leadingOverlap_eq`: `c = leadingOverlap Z G` for every witness with `ρ < 1`.
 -/
+
+@[expose] public section
 
 open Filter Finset Real Topology
 

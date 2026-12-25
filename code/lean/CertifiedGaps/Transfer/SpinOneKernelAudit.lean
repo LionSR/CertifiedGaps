@@ -1,9 +1,14 @@
-import CertifiedGaps.Transfer.SpinOneKernel
+module
+
+public import CertifiedGaps.Transfer.SpinOneKernel
+meta import Lean.Elab.Command
 
 /-!
 Regression checks for the actual merged-history kernel and normalized complex `L²` operator.
 The three-event example distinguishes increasing-time products from their reversals.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.BoundaryInitTable
-import CertifiedGaps.Heisenberg.BoundaryTraces
-import CertifiedGaps.Heisenberg.SectorTransferC
-import CertifiedGaps.Local.SpinOneRotation
-import CertifiedGaps.Open.LeadingLimit
-import CertifiedGaps.Transfer.SingleSiteLeading
+module
+
+public import CertifiedGaps.Heisenberg.BoundaryInitTable
+public import CertifiedGaps.Heisenberg.BoundaryTraces
+public import CertifiedGaps.Heisenberg.SectorTransferC
+public import CertifiedGaps.Local.SpinOneRotation
+public import CertifiedGaps.Open.LeadingLimit
+public import CertifiedGaps.Transfer.SingleSiteLeading
 
 /-!
 # The leading boundary weight at `b₀` from the fifteen thermal traces
@@ -77,6 +79,8 @@ Write `β = b₀ = 49/4`, `s = e^{-βa}` for the shift and `X̃ = s X_M`.
   with `U_P`), not from the checkerboard transfer matrix of `Open/Transfer.lean`. Both
   approximate the same partition functions, so the statement is unchanged.
 -/
+
+@[expose] public section
 
 open Matrix Filter Topology Finset
 open scoped Kronecker
@@ -184,11 +188,11 @@ theorem rotHalfPiZ_preservesCross : PreservesCross rotHalfPiZ := by
 
 /-- The `π` rotation about `z` is orthogonal. -/
 theorem rotPiZ_orthogonal : rotPiZᵀ * rotPiZ = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [rotPiZ, mul_apply, Fin.sum_univ_three]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [rotPiZ, Matrix.mul_apply, Fin.sum_univ_three]
 
 /-- The `π/2` rotation about `z` is orthogonal. -/
 theorem rotHalfPiZ_orthogonal : rotHalfPiZᵀ * rotHalfPiZ = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [rotHalfPiZ, mul_apply, Fin.sum_univ_three]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [rotHalfPiZ, Matrix.mul_apply, Fin.sum_univ_three]
 
 /-- **The transverse chains agree.** The right fields `c S^x`, `-c S^x`, `c S^y` and `-c S^y`
 give the same partition function: rotations about `z` fix the bonds and the left field. -/
@@ -553,10 +557,12 @@ theorem eventually_holds (htab : TraceTable) (h72 : 1 < shiftedZ 72 (49 / 4)) :
   · have h72' : (72 : ℕ) ∈ seedLengths := by decide
     have a := abs_le.1 (happ 72 h72' 0)
     have hδ2 : δ ≤ (shiftedZ 72 (49 / 4) - 1) / 2 := min_le_right _ _
-    have e : shiftedTrace (seed36.beta : ℝ) (seed36.kappa : ℝ) 72 (seedTraces 0 72 seed36.beta) =
-        shiftedZ 72 (49 / 4) := by
+    -- For a variable length: at `72` the kernel would unfold the partition function.
+    have e (n : ℕ) : shiftedTrace (seed36.beta : ℝ) (seed36.kappa : ℝ) n
+        (seedTraces 0 n seed36.beta) = shiftedZ n (49 / 4) := by
       have hb : ((seed36.beta : ℚ) : ℝ) = 49 / 4 := by norm_num [seed36]
       rw [hb]; rfl
+    rw [e 72] at a
     change 1 < seed36.scheme.trace (secData M) (xData M) (0 : Fin 2) 72
     linarith
 

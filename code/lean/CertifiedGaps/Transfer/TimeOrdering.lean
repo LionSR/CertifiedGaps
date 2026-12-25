@@ -1,7 +1,9 @@
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Fintype.Perm
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Chronological chambers
@@ -13,6 +15,8 @@ construction in the pinned spatial-transfer proof:
 the September 24, 2026 periodic spin-one Haldane-gap preprint, `transfer.tex`,
 commit `adc7f1241b42e322a6451854ab7e4b4c146bf78a` in `openai/math`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal
@@ -105,7 +109,6 @@ theorem mem_iUnion_timeChamber {b : ℝ} {n : ℕ} {t : Fin n → ℝ}
 theorem iUnion_timeChamber_ae_eq (b : ℝ) (n : ℕ) :
     (⋃ σ, timeChamber b n σ) =ᵐ[volume] timeCube b n := by
   filter_upwards [ae_injective_times n] with t ht
-  apply propext
   constructor
   · intro h; obtain ⟨σ, hσ⟩ := Set.mem_iUnion.mp h; exact hσ.1
   · exact fun h => mem_iUnion_timeChamber h ht

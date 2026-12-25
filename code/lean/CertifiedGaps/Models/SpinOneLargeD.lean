@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Heisenberg.Hamiltonian
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Heisenberg.Hamiltonian
 
 /-!
 # The spin-one chain with single-ion anisotropy
@@ -25,6 +27,8 @@ It depends on the seed inequalities `seeds` (`sorry`), which are certified numer
 eigenvalue enclosures). Everything else is proved, and the rational chain certificates are
 checked by `decide`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -62,7 +66,7 @@ theorem oc_eq (D : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [RPRing.oc, model, Sz2, SpinOne.S, SpinOne.leviCivita,
-      mul_apply, Fin.sum_univ_three]
+      Matrix.mul_apply, Fin.sum_univ_three]
 
 /-- The Hamiltonian of the ring is `∑ⱼ Sⱼ · Sⱼ₊₁ + D ∑ⱼ (Sᶻⱼ)²`. -/
 theorem hamiltonian_eq (D : ℝ) (L : ℕ) :

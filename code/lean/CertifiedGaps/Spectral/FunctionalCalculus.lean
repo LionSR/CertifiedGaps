@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import CertifiedGaps.Spectral.Basic
+module
+
+public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import CertifiedGaps.Spectral.Basic
 
 /-!
 # Real functions of a Hermitian matrix
@@ -26,6 +28,8 @@ continuity side conditions and a C⋆-algebra structure on matrices; the lemmas 
 * `nsq_conj_diagonal_mulVec_le`: `‖U diag(g) Uᴴ v‖² ≤ η² ‖v‖²` for unitary `U` and `|gᵢ| ≤ η`,
   and its case `nsq_hermFun_mulVec_le`: `‖f(A) v‖ ≤ max |f(λᵢ)| ‖v‖`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 

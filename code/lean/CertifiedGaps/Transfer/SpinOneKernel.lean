@@ -1,4 +1,6 @@
-import CertifiedGaps.Transfer.MergedHistory
+module
+
+public import CertifiedGaps.Transfer.MergedHistory
 
 /-!
 # The continuous spin-one history operator
@@ -12,6 +14,8 @@ We construct `K` on complex `L²` and `X a b = exp(-a*b) • K b`. Both are Hilb
 compact, and self-adjoint. No operator trace, partition-function, moment, rotation-sector, or
 twisted-trace identity is asserted here.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -61,7 +65,7 @@ theorem hasHilbertSchmidtBound_K (b : ℝ≥0) :
     HasHilbertSchmidtBound (K b) (9 * Real.exp (6 * b)) := by
   have h := (kernel b).hasHilbertSchmidtBound_operator (historyMeasure b 3)
   have he : Real.exp (3 * (b : ℝ)) ^ 2 = Real.exp (6 * b) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring_nf
   change HasHilbertSchmidtBound (K b)
@@ -112,7 +116,7 @@ theorem hasHilbertSchmidtBound_X (a : ℝ) (b : ℝ≥0) :
   have h := hasHilbertSchmidtBound_K b n v hv
   have he : Real.exp (-a * (b : ℝ)) ^ 2 * (9 * Real.exp (6 * b)) =
       9 * Real.exp ((6 - 2 * a) * b) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     calc
       _ = 9 * (Real.exp (2 * (-a * b)) * Real.exp (6 * b)) := by ring_nf
       _ = _ := by

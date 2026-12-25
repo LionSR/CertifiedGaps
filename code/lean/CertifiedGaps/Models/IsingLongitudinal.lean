@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.Pauli
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.Pauli
 
 /-!
 # The Ising chain in transverse and longitudinal fields
@@ -21,6 +23,8 @@ by `decide`, and `gap` gives `Δ_L > log r / β₀` for every even `L ≥ 6`.
 The seeds are certified in `models/tfim_longitudinal` (complete spectra of the rings of `6`
 and `12` sites with rigorous eigenvalue enclosures); `seeds` is the only `sorry`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 

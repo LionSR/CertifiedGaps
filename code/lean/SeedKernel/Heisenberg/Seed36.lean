@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.Seed36
-import SeedKernel.Heisenberg.Trial
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import CertifiedGaps.Heisenberg.Seed36
+public import SeedKernel.Heisenberg.Trial
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # The spin-one gap from the trace table alone
@@ -21,6 +23,8 @@ of the seed at `(36, 49/4)`. What remains is the trace table at `n = 4, …, 12`
   `Δ_L > log(1.05882)/(49/4) ≈ 0.00467`;
 * `gap_log_twenty_of_table`: OpenAI's eq. (1.4), `Δ_L > (log 20)/784` for every even `L ≥ 2304`.
 -/
+
+@[expose] public section
 
 open Real Matrix
 
@@ -51,7 +55,7 @@ theorem gap_log_twenty_of_table (htab : TraceTable) {L : ℕ} (hL : 2304 ≤ L) 
   have h20 : log 20 ≤ 3 := by
     rw [log_le_iff_le_exp (by norm_num)]
     have e1 := Real.exp_one_gt_d9
-    have : exp 3 = exp 1 ^ 3 := by rw [← exp_nat_mul]; norm_num
+    have : exp 3 = exp 1 ^ 3 := by rw [← exp_natCast_mul]; norm_num
     rw [this]
     nlinarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2.7182818283) e1.le 3]
   have hr : (1 : ℝ) / 20 ≤ log (105882 / 100000) := by

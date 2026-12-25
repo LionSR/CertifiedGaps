@@ -3,11 +3,15 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Models.XYField
-import Leaderboard.Chains.XYField
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Models.XYField
+public import Leaderboard.Chains.XYField
 
 /-! # Records: the XY chain in a field -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.XYField
 

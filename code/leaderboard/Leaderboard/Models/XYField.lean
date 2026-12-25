@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.Pauli
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.Pauli
 
 /-!
 # The XY chain in a field
@@ -16,6 +18,8 @@ antisymmetric generator `iY = !![0, 1; -1, 0]`, `(iY) ⊗ (iY) = -Y ⊗ Y`, so t
 bond factors `√(-J_x) X` (symmetric) and `√J_y iY` (antisymmetric) and the real on-site term
 `-h Z`. No basis change is needed. `bondMatrix_eq` checks that the bond is the physical one.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

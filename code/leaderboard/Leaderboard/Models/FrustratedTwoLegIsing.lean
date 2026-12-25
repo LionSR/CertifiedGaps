@@ -3,8 +3,10 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.Pauli
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.Pauli
 
 /-!
 # The frustrated two-leg transverse-field Ising ladder
@@ -23,6 +25,8 @@ defines the reflection-positive ring `model Jx g` for all `-1 ≤ Jx ≤ 1` (`bo
 on-site term `o = -Z₁ Z₂ - g (X₁ + X₂)` (`oc_eq`). No frame change is needed:
 `(model Jx g).spectrum` is directly the physical spectrum.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -45,8 +49,8 @@ noncomputable def model (Jx g : ℝ) : RPRing (Fin 2 × Fin 2) (Fin 2) where
     simp [transpose_sub, transpose_add, transpose_smul, ← kroneckerMap_transpose,
       pauliZ_transpose, pauliX_transpose]
 
-private def pauliZc : Matrix (Fin 2) (Fin 2) ℂ := pauliZ.map Complex.ofReal
-private def pauliXc : Matrix (Fin 2) (Fin 2) ℂ := pauliX.map Complex.ofReal
+def pauliZc : Matrix (Fin 2) (Fin 2) ℂ := pauliZ.map Complex.ofReal
+def pauliXc : Matrix (Fin 2) (Fin 2) ℂ := pauliX.map Complex.ofReal
 
 /-- The on-site term of `model Jx g` is `-Z₁ Z₂ - g (X₁ + X₂)`. -/
 theorem oc_eq (Jx g : ℝ) :

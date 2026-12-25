@@ -3,11 +3,13 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.EnergyBound
-import CertifiedGaps.Heisenberg.Seed36
-import CertifiedGaps.Trace.Horner
-import CertifiedGaps.Trace.Orbit
-import CertifiedGaps.Trace.Poisson
+module
+
+public import CertifiedGaps.Heisenberg.EnergyBound
+public import CertifiedGaps.Heisenberg.Seed36
+public import CertifiedGaps.Trace.Horner
+public import CertifiedGaps.Trace.Orbit
+public import CertifiedGaps.Trace.Poisson
 
 /-!
 # The thermal table at `b = 49/4` from the paper's integer totals
@@ -74,6 +76,8 @@ eighteen printed totals `W_{n,g}`.
   (`hornerTotal_eq_of_packed`); with it the kernel checks the two totals with `n = 4`
   (`SeedKernel/Heisenberg/ThermalTraces.lean`).
 -/
+
+@[expose] public section
 
 open Finset Matrix
 open scoped Finset Nat

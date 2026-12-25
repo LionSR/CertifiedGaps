@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinTwoCartesian
+module
+
+public import CertifiedGaps.Local.SpinTwoCartesian
 
 /-!
 # Magnetic and Cartesian bases for spin two
@@ -12,13 +14,15 @@ The rows of `U` follow increasing magnetic number. Its columns follow the Cartes
 quadrupoles of `G`. We check the intertwining equations before dividing by √2.
 -/
 
+@[expose] public section
+
 open Matrix Real
 
 noncomputable section
 
 namespace CertifiedGaps.SpinTwo
 
-private def V : Matrix (Fin 5) (Fin 5) ℂ :=
+def V : Matrix (Fin 5) (Fin 5) ℂ :=
   !![0, 0, Complex.I, 1, 0;
      Complex.I, 1, 0, 0, 0;
      0, 0, 0, 0, √2;
@@ -30,7 +34,7 @@ def U : Matrix (Fin 5) (Fin 5) ℂ := (√2)⁻¹ • V
 
 private theorem V_norm : Vᴴ * V = (2 : ℝ) • (1 : Matrix (Fin 5) (Fin 5) ℂ) :=
   Matrix.ext <| by
-    norm_num [Fin.forall_fin_succ, V, mul_apply, Fin.sum_univ_succ, one_apply,
+    norm_num [Fin.forall_fin_succ, V, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply,
       ← Complex.ofReal_mul]
 
 /-- The basis change is unitary. -/
@@ -54,7 +58,7 @@ private theorem sqrt_two_sq : ((√2 : ℝ) : ℂ) ^ 2 = 2 := by
 /-- The Cartesian x generator becomes i times the magnetic x spin. -/
 theorem map_Gx : U * (G 0).map (↑) * Uᴴ = (Complex.I / 2) • (Splus + Sminus) :=
   transport _ _ <| Matrix.ext <| by
-    norm_num [Fin.forall_fin_succ, V, G, mul_apply, Fin.sum_univ_succ, Splus, Sminus,
+    norm_num [Fin.forall_fin_succ, V, G, Matrix.mul_apply, Fin.sum_univ_succ, Splus, Sminus,
       sqrt_six, map_ofNat]
     ring_nf
     norm_num [sqrt_two_sq, Complex.I_sq, ← mul_div_assoc]
@@ -62,7 +66,7 @@ theorem map_Gx : U * (G 0).map (↑) * Uᴴ = (Complex.I / 2) • (Splus + Sminu
 /-- The Cartesian y generator becomes i times the magnetic y spin. -/
 theorem map_Gy : U * (G 1).map (↑) * Uᴴ = (1 / 2 : ℂ) • (Splus - Sminus) :=
   transport _ _ <| Matrix.ext <| by
-    norm_num [Fin.forall_fin_succ, V, G, mul_apply, Fin.sum_univ_succ, Splus, Sminus,
+    norm_num [Fin.forall_fin_succ, V, G, Matrix.mul_apply, Fin.sum_univ_succ, Splus, Sminus,
       sqrt_six, map_ofNat]
     ring_nf
     norm_num [sqrt_two_sq, ← mul_div_assoc]
@@ -70,7 +74,7 @@ theorem map_Gy : U * (G 1).map (↑) * Uᴴ = (1 / 2 : ℂ) • (Splus - Sminus)
 /-- The Cartesian z generator is diagonal in the magnetic basis. -/
 theorem map_Gz : U * (G 2).map (↑) * Uᴴ = Complex.I • Sz :=
   transport _ _ <| Matrix.ext <| by
-    norm_num [Fin.forall_fin_succ, V, G, mul_apply, Fin.sum_univ_succ, Sz, diagonal_apply]
+    norm_num [Fin.forall_fin_succ, V, G, Matrix.mul_apply, Fin.sum_univ_succ, Sz, diagonal_apply]
     ring_nf
     norm_num [Complex.I_sq]
 

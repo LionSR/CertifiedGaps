@@ -3,9 +3,11 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.XYZLadder
-import Leaderboard.Models.XYZLadder
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.XYZLadder
+public import Leaderboard.Models.XYZLadder
 
 /-!
 # Records: the two-leg spin-½ XYZ ladder (physical basis, rung cells)
@@ -14,6 +16,8 @@ Every theorem below applies directly to `(model Jx Jy Jz Jperp).spectrum`, which
 unrotated physical `Sᶻ`-basis spectrum of the periodic two-leg spin-½ XYZ ladder on `L` rungs
 (see `Leaderboard.Models.XYZLadder.oc_eq` and `bondMatrix_eq`).
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.XYZLadder
 

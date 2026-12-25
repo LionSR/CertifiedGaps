@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Model
+module
+
+public import CertifiedGaps.Ring.Model
 
 /-!
 # Sitewise unitary conjugation
@@ -22,6 +24,8 @@ Gibbs trace unchanged (`gibbsTrace_twistedRingHamiltonian_conj`,
 `gibbsTrace_ringHamiltonian_conj`). This lets a model state its reflection-positivity
 factorization in one basis and compute its seeds in another.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open scoped Kronecker

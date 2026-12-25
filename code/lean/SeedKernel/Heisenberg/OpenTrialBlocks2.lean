@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.OpenTrialCompute
+module
+
+public import SeedKernel.Heisenberg.OpenTrialCompute
 
 /-!
 # Kernel evaluation of the open-chain block iterations, part 2
@@ -13,6 +15,8 @@ packed vector-matrix products per state) and compares its outputs with `openOutp
 file checks the blocks `4`–`10` (spins `2` to `5`). The two parts are independent, so that a
 parallel build runs them side by side.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.OpenTrial
 

@@ -1,10 +1,15 @@
-import CertifiedGaps.Transfer.PoissonHistory
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+
+public import CertifiedGaps.Transfer.PoissonHistory
+public import Mathlib.Logic.Equiv.Fin.Rotate
+meta import Lean.Elab.Command
 
 /-!
 Regression checks for chronological ordering and the empty-history normalization.
 Run with `lake build CertifiedGaps.Transfer.PoissonHistoryAudit`.
 -/
+
+@[expose] public section
 
 open MeasureTheory CertifiedGaps.TimeOrdering CertifiedGaps.PoissonHistory
 open scoped ENNReal NNReal

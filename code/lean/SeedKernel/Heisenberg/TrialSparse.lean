@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialLinear
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SeedKernel.Heisenberg.TrialLinear
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # Sparse matrices, entry bounds and Kronecker products
@@ -18,6 +20,8 @@ by evaluating both sides on one radix vector:
 * `kronecker_mulVec`: `(A ⊗ B) vec M = vec (A M Bᵀ)`.
 * `chunksZ`, `vadd`, `vsumN`: flat vectors and their rows, with their `getD` lemmas.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 
@@ -102,7 +106,7 @@ theorem EntryBound.mul [Fintype β] {M : Matrix α β ℤ} {N : Matrix β γ ℤ
     (hM : EntryBound M a) (hN : EntryBound N b) :
     EntryBound (M * N) (Fintype.card β * (a * b)) := by
   intro i j
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   calc |∑ k, M i k * N k j| ≤ ∑ k, |M i k * N k j| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _k : β, a * b := by
         gcongr with k
@@ -129,7 +133,7 @@ def vecM {n : Type*} (M : Matrix n n ℤ) : n × n → ℤ := fun p ↦ M p.1 p.
 theorem kronecker_mulVec {n : Type*} [Fintype n] (A B M : Matrix n n ℤ) :
     (A ⊗ₖ B) *ᵥ vecM M = vecM (A * M * Bᵀ) := by
   ext ⟨a, b⟩
-  simp only [vecM, mulVec, dotProduct, kroneckerMap_apply, Fintype.sum_prod_type, mul_apply,
+  simp only [vecM, mulVec, dotProduct, kroneckerMap_apply, Fintype.sum_prod_type, Matrix.mul_apply,
     transpose_apply, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun d _ ↦ Finset.sum_congr rfl fun c _ ↦ ?_

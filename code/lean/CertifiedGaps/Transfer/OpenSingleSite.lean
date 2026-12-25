@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.SingleSiteLimit
+module
+
+public import CertifiedGaps.Transfer.SingleSiteLimit
 
 /-!
 # Open chains with two end fields in the single-site transfer matrix
@@ -40,6 +42,8 @@ the boundary vectors. The interior bonds are those of the ring, so `X` is the sa
 * `tendsto_openPairing`: the pairings `⟨v_L, X_M^{k+1} v_R⟩` of the transfer matrices of `M`
   steps of width `β / M` converge to the open-chain partition function.
 -/
+
+@[expose] public section
 
 open Matrix Filter Topology NormedSpace
 open scoped Kronecker

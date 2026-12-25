@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Reseed
-import CertifiedGaps.Heisenberg.Seed36
-import CertifiedGaps.Heisenberg.Seed60
+module
+
+public import CertifiedGaps.Seed.Reseed
+public import CertifiedGaps.Heisenberg.Seed36
+public import CertifiedGaps.Heisenberg.Seed60
 
 /-!
 # The ring seed at `(120, 49)` of the spin-one chain
@@ -55,6 +57,8 @@ resulting numbers, Lean (paper):
 * `ringSpatial120_of_table`, `ringThermal120_of_table`: the inputs `ring_spatial`, `ring_thermal`
   of `BoundaryFieldInputs`.
 -/
+
+@[expose] public section
 
 open Finset Real Matrix
 

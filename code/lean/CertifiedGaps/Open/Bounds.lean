@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Open.MomentBounds
-import CertifiedGaps.Open.Transfer
-import CertifiedGaps.Ring.Gap
+module
+
+public import CertifiedGaps.Open.MomentBounds
+public import CertifiedGaps.Open.Transfer
+public import CertifiedGaps.Ring.Gap
 
 /-!
 # Boundary moment inequalities for open chains of reflection-positive rings
@@ -24,6 +26,8 @@ Hermitian matrix `X = F J` (`RPRing.trace_trotterSlice_pow_eq_trace_openTransfer
 * `RPRing.openMomentBounds_trotterTrace`: the inequalities for the Trotter approximants.
 * `RPRing.openMomentBounds`: the inequalities for the exact partition functions.
 -/
+
+@[expose] public section
 
 open Filter Matrix
 

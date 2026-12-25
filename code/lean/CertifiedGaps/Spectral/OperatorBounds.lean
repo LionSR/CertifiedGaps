@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Spectral.Basic
+module
+
+public import CertifiedGaps.Spectral.Basic
 
 /-!
 # Operator inequalities through quadratic forms
@@ -30,6 +32,8 @@ Two-sided bounds `a ≤ A ≤ b` on a matrix, stated through the quadratic form 
 * `exists_eq_conjTranspose_mul_self`: a Hermitian matrix with a nonnegative form is a Gram
   matrix `Cᴴ C`.
 -/
+
+@[expose] public section
 
 open Matrix
 

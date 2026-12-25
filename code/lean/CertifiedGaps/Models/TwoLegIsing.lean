@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.Pauli
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.Pauli
 
 /-!
 # The two-leg transverse-field Ising ladder
@@ -19,6 +21,8 @@ certificate; `gap` gives `Δ_L > log r / β₀` for every even `L ≥ 4`. The se
 `models/two_leg_tfim` (complete spectra of the rings of `4` and `8` rungs with rigorous
 eigenvalue enclosures); `seeds` is the only `sorry`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

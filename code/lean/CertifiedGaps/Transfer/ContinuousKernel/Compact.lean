@@ -1,5 +1,7 @@
-import CertifiedGaps.Transfer.ContinuousKernel.Basic
-import CertifiedGaps.Transfer.ContinuousKernel.HilbertSchmidt
+module
+
+public import CertifiedGaps.Transfer.ContinuousKernel.Basic
+public import CertifiedGaps.Transfer.ContinuousKernel.HilbertSchmidt
 
 /-!
 # Hilbert–Schmidt bounds and compactness for bounded measurable kernels
@@ -7,6 +9,8 @@ import CertifiedGaps.Transfer.ContinuousKernel.HilbertSchmidt
 The squared norms of the images of every orthonormal family have a uniform finite-sum bound.
 This is proved by applying Bessel's inequality to each section of the kernel and integrating.
 -/
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter

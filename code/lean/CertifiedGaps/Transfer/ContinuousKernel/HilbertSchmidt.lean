@@ -1,7 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 
 /-!
 # Square-summable basis images give compact operators
@@ -14,6 +16,8 @@ The predicates `HasHilbertSchmidtBound` and `IsHilbertSchmidt` record the finite
 criterion. The constant in `HasHilbertSchmidtBound T C` bounds the squared Hilbert–Schmidt norm;
 we do not construct a Schatten norm or assert that any given bound is optimal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

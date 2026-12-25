@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialSparse
-import SeedKernel.Heisenberg.TrialPowers
-import SeedKernel.Heisenberg.TrialRecipe
+module
+
+public import SeedKernel.Heisenberg.TrialSparse
+public import SeedKernel.Heisenberg.TrialPowers
+public import SeedKernel.Heisenberg.TrialRecipe
 
 /-!
 # Kernel computations of the intertwiner checks
@@ -21,6 +23,8 @@ enters row `a` with weight `S^b`, `S = 2^u` (`TPack`, `OPack`, `ZPack`), where t
 blocks `lo ≤ b < hi` (with exponents counted from the first column of block `lo`, and
 `L = start hi - start lo`), which keeps the numbers small when a check is split.
 -/
+
+@[expose] public section
 
 namespace SeedKernel.Trial
 

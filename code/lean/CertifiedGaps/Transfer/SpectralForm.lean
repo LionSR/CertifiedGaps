@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Transfer.SingleSiteLimit
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Transfer.SingleSiteLimit
 
 /-!
 # Partition functions and purities as sums over transfer eigenvalues
@@ -29,6 +31,8 @@ ring (`SingleSite.tendsto_trace_stepOp_pow`).
 * `RPRing.tendsto_sum_transferEigenvalues_pow`: the partition function.
 * `RPRing.tendsto_spatialPurity`, `RPRing.tendsto_thermalPurity`: the two purities.
 -/
+
+@[expose] public section
 
 open Filter Matrix Topology
 

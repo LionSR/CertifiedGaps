@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Hamiltonian
+module
+
+public import CertifiedGaps.Ring.Hamiltonian
 
 /-!
 # The variational lower bound on a Gibbs trace
@@ -19,6 +21,8 @@ eigenvalues, so it bounds the lowest one; the Gibbs trace is a sum of positive t
 * `exp_lt_gibbsTrace_of_eigenvalue_lt`: one low eigenvalue bounds the Gibbs trace.
 * `exp_lt_gibbsTrace_of_re_dotProduct_lt`: the two combined.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 

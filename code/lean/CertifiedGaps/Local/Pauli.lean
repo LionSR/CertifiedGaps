@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FinCases
 
 /-!
 # The real Pauli matrices `X` and `Z`
@@ -13,6 +15,8 @@ import Mathlib.Tactic.FinCases
 The Ising models need only `X` and `Z`, which are real and symmetric, so their bond factors and
 on-site terms are real without any basis change.
 -/
+
+@[expose] public section
 
 open Matrix
 

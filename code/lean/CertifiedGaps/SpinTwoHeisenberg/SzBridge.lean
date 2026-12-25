@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinTwoRotation
-import CertifiedGaps.Local.SpinOne
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Transfer.SingleSiteLimit
+module
+
+public import CertifiedGaps.Local.SpinTwoRotation
+public import CertifiedGaps.Local.SpinOne
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Transfer.SingleSiteLimit
 
 /-!
 # Spin-two exchange in the two bases
@@ -14,6 +16,8 @@ import CertifiedGaps.Transfer.SingleSiteLimit
 The single-site transfer construction uses real generators. The numerical traces
 use the magnetic basis. Only the closing bond changes under the z twist.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker

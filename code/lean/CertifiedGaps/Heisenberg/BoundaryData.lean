@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.WordBand
+module
+
+public import CertifiedGaps.Heisenberg.WordBand
 
 /-!
 # The integer recurrence of the boundary-field thermal appendix
@@ -34,6 +36,8 @@ columns at once (`runBoundary`, through `Trace.Packed.run`: lanes of `128` bits 
 `2⁵²`). The table entry is `k_{n,g} = ⌊10¹⁶ ∑_{w,r} x(w,r)² (2 - p_w)(1 + p_r) / (2 Q²)⌋`
 (`quotient`).
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg
 

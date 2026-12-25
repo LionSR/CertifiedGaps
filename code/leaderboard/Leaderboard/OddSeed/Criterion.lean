@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.OddSeed.Moment
+module
+
+public import Leaderboard.OddSeed.Moment
 
 /-!
 # The two-purity criterion at odd seed lengths
@@ -24,6 +26,8 @@ lengths `L` stay even, as the records require).
 * `gapGT_of_seeds_all`, `gapGT_of_chain_all`, `gapGT_of_chainCertificate_all`: the gap bounds from
   seeds at an arbitrary `n₀ > 0`.
 -/
+
+@[expose] public section
 
 open Filter Finset Real
 
@@ -238,7 +242,7 @@ theorem gapGT_of_coefficient_all (E : (L : ℕ) → ι L → ℝ) {n₀ : ℕ} (
   refine gapGT_of_thermalPurity E L (by positivity) (by linarith) hP ?_
   have hexp : exp (β₀ * 2 ^ j * (log (1 / (C * u₀)) / β₀)) * (C * u) = 1 := by
     rw [show β₀ * 2 ^ j * (log (1 / (C * u₀)) / β₀) = (2 ^ j : ℕ) * log (1 / (C * u₀)) by
-        field_simp; push_cast; ring, exp_nat_mul, exp_log (by positivity)]
+        field_simp; push_cast; ring, exp_natCast_mul, exp_log (by positivity)]
     simp only [u, coefficientDefect]
     rw [mul_div_cancel₀ _ hC.ne', ← mul_pow]
     rw [one_div_mul_cancel (by positivity), one_pow]
@@ -316,7 +320,7 @@ theorem gapGT_of_chain_all (E : (L : ℕ) → ι L → ℝ) {n₀ : ℕ} (hn₀ 
     refine gapGT_of_thermalPurity E L (by positivity) (hstep j hjJ).1 hP ?_
     have : exp (β₀ * 2 ^ j * (log r / β₀)) = r ^ 2 ^ j := by
       rw [show β₀ * 2 ^ j * (log r / β₀) = (2 ^ j : ℕ) * log r by field_simp; push_cast; ring,
-        exp_nat_mul, exp_log hr]
+        exp_natCast_mul, exp_log hr]
     rw [this]
     exact hrate j hjJ
   · -- From scale `J` on: `gapGT_of_seeds_all` with seed scale `(n₀ 2^J, β₀ 2^J)`.

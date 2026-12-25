@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Model
-import CertifiedGaps.Transfer.ProductLimit
-import CertifiedGaps.Transfer.SingleSite
+module
+
+public import CertifiedGaps.Ring.Model
+public import CertifiedGaps.Transfer.ProductLimit
+public import CertifiedGaps.Transfer.SingleSite
 
 /-!
 # The single-site time step converges to the Gibbs operator
@@ -43,6 +45,8 @@ A reflection-positive ring `RPRing` without an internal cell reflection is the c
 * `RPRing.exists_transfer_approx`: such a ring has approximate transfer spectra at all lengths:
   real numbers `xᵢ` with `|∑ᵢ xᵢ^L - Z_L(β)| ≤ δ` for finitely many lengths `L ≥ 2`.
 -/
+
+@[expose] public section
 
 open Matrix Filter Topology NormedSpace
 open scoped Kronecker

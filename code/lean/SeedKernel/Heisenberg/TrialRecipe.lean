@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialData
+module
+
+public import SeedKernel.Heisenberg.TrialData
 
 /-!
 # The integer matrix-product trial state
@@ -20,6 +22,8 @@ fifteen off-diagonal integers) times an integer Clebsch–Gordan-type factor.
 * `trialA_eq_code`: it equals the matrices written by the Julia generator (`TrialData`).
 * `trialSparse s`: its nonzero entries row by row, used by the kernel computations.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg
 

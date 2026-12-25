@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Model
+module
+
+public import CertifiedGaps.Ring.Model
 
 /-!
 # Open chains of a reflection-positive ring
@@ -32,6 +34,8 @@ ones at even length.
 * `RPRing.openHamiltonian_isHermitian`.
 * `RPRing.openPartitionFunction_eq_sum`: `Re Tr e^{-βH_n} = ∑ₘ e^{-β Eₘ}`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 

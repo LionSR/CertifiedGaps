@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Hamiltonian
-import CertifiedGaps.Seed.CappedMass
-import CertifiedGaps.Seed.Limits
+module
+
+public import CertifiedGaps.Ring.Hamiltonian
+public import CertifiedGaps.Seed.CappedMass
+public import CertifiedGaps.Seed.Limits
 
 /-!
 # Temperature lifting of Boltzmann sums
@@ -37,6 +39,8 @@ Boltzmann sums as well (`boltzmannRep_gibbsTrace`), so the lifting applies to ev
   dominant factor.
 * `shiftedTrace_sq_le_iff`: such a purity bound is invariant under an energy shift.
 -/
+
+@[expose] public section
 
 open Finset Real
 
@@ -111,7 +115,7 @@ theorem shift (h : BoltzmannRep f) (κ : ℝ) (n : ℕ) :
 /-- The Boltzmann factors at `β` and `(l/j) β` as powers of `yᵢ = e^{-β Eᵢ / j}`. -/
 theorem exp_eq_pow {j : ℕ} (hj : 1 ≤ j) (l : ℕ) (β e : ℝ) :
     exp (-((l / j * β) * e)) = exp (-(β * e) / j) ^ l := by
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   have : (j : ℝ) ≠ 0 := by exact_mod_cast (show j ≠ 0 by omega)
   congr 1
   field_simp
@@ -225,7 +229,7 @@ when it holds for the traces: the shift factor at `2β` is the square of the one
 theorem shiftedTrace_sq_le_iff (β κ : ℝ) (n : ℕ) (z₁ z₂ c : ℝ) :
     shiftedTrace β κ n z₁ ^ 2 ≤ c * shiftedTrace (2 * β) κ n z₂ ↔ z₁ ^ 2 ≤ c * z₂ := by
   have e : exp (-(2 * β * κ * n)) = exp (-(β * κ * n)) ^ 2 := by
-    rw [← exp_nat_mul]; push_cast; ring_nf
+    rw [← exp_natCast_mul]; push_cast; ring_nf
   rw [shiftedTrace, shiftedTrace, e, mul_pow, mul_left_comm]
   exact mul_le_mul_iff_of_pos_left (by positivity)
 

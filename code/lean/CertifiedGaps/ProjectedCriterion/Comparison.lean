@@ -3,11 +3,16 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.FractionalCappedMass
-import CertifiedGaps.ProjectedCriterion.Scales
+module
+
+public import CertifiedGaps.Seed.FractionalCappedMass
+public import CertifiedGaps.ProjectedCriterion.Scales
 
 /-! Adjacent-scale maximum principle. Rates are log traces divided by Nᵢ Nⱼ.
 The larger of the two orientations is used at each edge, without assuming symmetry. -/
+
+@[expose] public section
+
 noncomputable section
 namespace CertifiedGaps.ProjectedCriterion
 

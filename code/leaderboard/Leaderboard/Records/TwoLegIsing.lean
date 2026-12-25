@@ -3,11 +3,15 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.TwoLegIsing
-import CertifiedGaps.Models.TwoLegIsing
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.TwoLegIsing
+public import CertifiedGaps.Models.TwoLegIsing
 
 /-! # Records: the two-leg transverse-field Ising ladder (rung cells) -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.TwoLegIsing
 

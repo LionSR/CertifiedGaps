@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Local.SpinHalf
+module
+
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Local.SpinHalf
 
 /-!
 # The spin-one-half two-leg Heisenberg ladder
@@ -30,6 +32,8 @@ The physical ladder is in `HeisenbergLadderPhysical`.
 It depends on the seed inequalities `seeds` (`sorry`), certified numerically in
 `models/heisenberg_ladder` (complete spectra of the rings of `4` and `8` rungs).
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker

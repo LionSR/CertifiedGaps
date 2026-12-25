@@ -3,14 +3,16 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.BoundaryLeading
-import CertifiedGaps.Heisenberg.OpenChain
-import CertifiedGaps.Heisenberg.ThermalTable60
-import SeedKernel.Heisenberg.BoundaryTraces
-import SeedKernel.Heisenberg.OpenTrial
-import SeedKernel.Heisenberg.Reseed120
-import SeedKernel.Heisenberg.Seed36
-import SeedKernel.Heisenberg.ThermalTraces
+module
+
+public import CertifiedGaps.Heisenberg.BoundaryLeading
+public import CertifiedGaps.Heisenberg.OpenChain
+public import CertifiedGaps.Heisenberg.ThermalTable60
+public import SeedKernel.Heisenberg.BoundaryTraces
+public import SeedKernel.Heisenberg.OpenTrial
+public import SeedKernel.Heisenberg.Reseed120
+public import SeedKernel.Heisenberg.Seed36
+public import SeedKernel.Heisenberg.ThermalTraces
 
 /-!
 # The spin-one gaps from the papers' printed integers
@@ -41,6 +43,8 @@ kernel-checked.
 `OpenChain.lean` cannot import this file (it sits below the kernel library), so its `sorry`
 seeds stay in place; the theorems here are the `sorry`-free versions.
 -/
+
+@[expose] public section
 
 open Real
 

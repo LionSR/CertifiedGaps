@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Transfer.MatrixProduct
-import CertifiedGaps.Heisenberg.SzBridge
+module
+
+public import CertifiedGaps.Transfer.MatrixProduct
+public import CertifiedGaps.Heisenberg.SzBridge
 
 /-!
 # The matrix-product trial bound on the spin-one partition function
@@ -27,6 +29,8 @@ model-specific fact is that `exchangeZ` is symmetric.
   integer forms `exp_lt_partitionFunctionZ_of_mps_int` and
   `exp_lt_partitionFunctionZ_of_mps_700741` (`κ = 700741/500000`).
 -/
+
+@[expose] public section
 
 open Matrix
 

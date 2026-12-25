@@ -3,7 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.ThermalPacked60
+module
+
+public import CertifiedGaps.Heisenberg.ThermalPacked60
+public meta import CertifiedGaps.Heisenberg.ThermalPacked60
 
 /-!
 # Compiled evaluation of the `b = 21/2` totals (not a proof)
@@ -27,6 +30,8 @@ evaluated here.
 Run with `lake env lean code/lean/SeedKernel/Eval/ThermalTotals60.lean` from the repository root
 (opt-in library `SeedKernelEval`).
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg.ThermalPacked
 

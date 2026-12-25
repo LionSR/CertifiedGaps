@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Local.SpinOne
+module
+
+public import CertifiedGaps.Local.SpinOne
 
 /-!
 # Rotations of the spin-one matrices
@@ -31,6 +33,8 @@ is `rotExchange` of the permutation matrix `[β = π α]` (`rotExchange_permRot`
 * `conj_rotExchange`: `(Q ⊗ Q)ᵀ (rotExchange R) (Q ⊗ Q) = rotExchange (Qᵀ R Q)`.
 * `rotExchange_one`, `rotExchange_permRot`.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker
@@ -61,7 +65,7 @@ theorem rotExchange_isHermitian (R : Matrix (Fin 3) (Fin 3) ℝ) : (rotExchange 
 
 /-- The untwisted exchange is `S · S`. -/
 theorem rotExchange_one : rotExchange 1 = exchange := by
-  simp [rotExchange, one_apply, exchange, apply_ite Complex.ofReal]
+  simp [rotExchange, Matrix.one_apply, exchange, apply_ite Complex.ofReal]
 
 /-- The permutation matrix `[β = π α]` of an axis permutation, as a rotation. -/
 def permRot (π : Fin 3 → Fin 3) : Matrix (Fin 3) (Fin 3) ℝ :=
@@ -87,7 +91,7 @@ theorem conj_S_of_preservesCross {Q : Matrix (Fin 3) (Fin 3) ℝ} (hQ : Preserve
   have h := congrArg (fun r : ℝ ↦ -Complex.I * (r : ℂ)) (hQ α b c)
   simp only [Fin.sum_univ_three, Complex.ofReal_add, Complex.ofReal_mul,
     Complex.ofReal_intCast] at h
-  simp only [mul_apply, conjTranspose_apply, map_apply, S, of_apply, Matrix.sum_apply,
+  simp only [Matrix.mul_apply, conjTranspose_apply, map_apply, S, of_apply, Matrix.sum_apply,
     Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_three, Complex.star_def, Complex.conj_ofReal]
   linear_combination h
 
@@ -110,7 +114,7 @@ theorem conj_rotExchange {Q : Matrix (Fin 3) (Fin 3) ℝ} (hQ : PreservesCross Q
       conj_S_of_preservesCross hQ, conj_S_of_preservesCross hQ, sum_smul_kronecker_sum_smul]
   simp only [rotExchange, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, hS,
     Finset.smul_sum, smul_smul]
-  simp only [Fin.sum_univ_three, mul_apply, transpose_apply, Complex.ofReal_add,
+  simp only [Fin.sum_univ_three, Matrix.mul_apply, transpose_apply, Complex.ofReal_add,
     Complex.ofReal_mul]
   module
 

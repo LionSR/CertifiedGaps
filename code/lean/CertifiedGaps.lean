@@ -1,154 +1,156 @@
+module
+
 -- The abstract criterion and its rational certificates
-import CertifiedGaps.PurityCriterion
-import CertifiedGaps.CubeCriterion
-import CertifiedGaps.CubeChain
-import CertifiedGaps.Chain
-import CertifiedGaps.ChainCheck
+public import CertifiedGaps.PurityCriterion
+public import CertifiedGaps.CubeCriterion
+public import CertifiedGaps.CubeChain
+public import CertifiedGaps.Chain
+public import CertifiedGaps.ChainCheck
 -- Transfer-matrix tools
-import CertifiedGaps.Transfer.PiTensor
-import CertifiedGaps.Transfer.MomentForm
-import CertifiedGaps.Transfer.ProjectedMoments
-import CertifiedGaps.Transfer.ProductLimit
+public import CertifiedGaps.Transfer.PiTensor
+public import CertifiedGaps.Transfer.MomentForm
+public import CertifiedGaps.Transfer.ProjectedMoments
+public import CertifiedGaps.Transfer.ProductLimit
 -- Continuous-time history prerequisites
-import CertifiedGaps.Transfer.TimeOrdering
-import CertifiedGaps.Transfer.PoissonHistory
-import CertifiedGaps.Transfer.HistoryShuffle
-import CertifiedGaps.Transfer.ProductPoissonHistory
-import CertifiedGaps.Transfer.BoltzmannMoments
-import CertifiedGaps.Transfer.SpinOneKernel
-import CertifiedGaps.Transfer.PolynomialFilter
-import CertifiedGaps.Transfer.RatioMonotone
-import CertifiedGaps.Transfer.MatrixProduct
-import CertifiedGaps.Transfer.OpenMatrixProduct
-import CertifiedGaps.Transfer.MatrixLemmas
-import CertifiedGaps.Transfer.SingleSite
-import CertifiedGaps.Transfer.SingleSiteLimit
-import CertifiedGaps.Transfer.SingleSiteSectors
-import CertifiedGaps.Transfer.SingleSiteD2
-import CertifiedGaps.Transfer.CyclicSectors
-import CertifiedGaps.Transfer.SingleSiteA4
-import CertifiedGaps.Transfer.OpenSingleSite
-import CertifiedGaps.Transfer.SingleSiteLeading
-import CertifiedGaps.Transfer.SpectralForm
+public import CertifiedGaps.Transfer.TimeOrdering
+public import CertifiedGaps.Transfer.PoissonHistory
+public import CertifiedGaps.Transfer.HistoryShuffle
+public import CertifiedGaps.Transfer.ProductPoissonHistory
+public import CertifiedGaps.Transfer.BoltzmannMoments
+public import CertifiedGaps.Transfer.SpinOneKernel
+public import CertifiedGaps.Transfer.PolynomialFilter
+public import CertifiedGaps.Transfer.RatioMonotone
+public import CertifiedGaps.Transfer.MatrixProduct
+public import CertifiedGaps.Transfer.OpenMatrixProduct
+public import CertifiedGaps.Transfer.MatrixLemmas
+public import CertifiedGaps.Transfer.SingleSite
+public import CertifiedGaps.Transfer.SingleSiteLimit
+public import CertifiedGaps.Transfer.SingleSiteSectors
+public import CertifiedGaps.Transfer.SingleSiteD2
+public import CertifiedGaps.Transfer.CyclicSectors
+public import CertifiedGaps.Transfer.SingleSiteA4
+public import CertifiedGaps.Transfer.OpenSingleSite
+public import CertifiedGaps.Transfer.SingleSiteLeading
+public import CertifiedGaps.Transfer.SpectralForm
 -- Spectral counting: eigenvalue counts, inertia, Schur bounds, trace bounds, operator bounds
-import CertifiedGaps.Spectral.Basic
-import CertifiedGaps.Spectral.OperatorBounds
-import CertifiedGaps.Spectral.FunctionalCalculus
-import CertifiedGaps.Spectral.Counting
-import CertifiedGaps.Spectral.Inertia
-import CertifiedGaps.Spectral.Schur
-import CertifiedGaps.Spectral.TraceBounds
+public import CertifiedGaps.Spectral.Basic
+public import CertifiedGaps.Spectral.OperatorBounds
+public import CertifiedGaps.Spectral.FunctionalCalculus
+public import CertifiedGaps.Spectral.Counting
+public import CertifiedGaps.Spectral.Inertia
+public import CertifiedGaps.Spectral.Schur
+public import CertifiedGaps.Spectral.TraceBounds
 -- Seeds from short-ring trace tables and trial states
-import CertifiedGaps.Seed.FractionalCappedMass
-import CertifiedGaps.Seed.VarianceCap
-import CertifiedGaps.Seed.ProjectedLift
-import CertifiedGaps.Seed.CappedMass
-import CertifiedGaps.Seed.Scheme
-import CertifiedGaps.Seed.SectorMoment
-import CertifiedGaps.Seed.Limits
-import CertifiedGaps.Seed.Dominant
-import CertifiedGaps.Seed.Certificate
-import CertifiedGaps.Seed.Ring
-import CertifiedGaps.Seed.Lift
-import CertifiedGaps.Seed.LiftedSeed
-import CertifiedGaps.Seed.Reseed
+public import CertifiedGaps.Seed.FractionalCappedMass
+public import CertifiedGaps.Seed.VarianceCap
+public import CertifiedGaps.Seed.ProjectedLift
+public import CertifiedGaps.Seed.CappedMass
+public import CertifiedGaps.Seed.Scheme
+public import CertifiedGaps.Seed.SectorMoment
+public import CertifiedGaps.Seed.Limits
+public import CertifiedGaps.Seed.Dominant
+public import CertifiedGaps.Seed.Certificate
+public import CertifiedGaps.Seed.Ring
+public import CertifiedGaps.Seed.Lift
+public import CertifiedGaps.Seed.LiftedSeed
+public import CertifiedGaps.Seed.Reseed
 -- Reflection-positive rings
-import CertifiedGaps.Ring.Hamiltonian
-import CertifiedGaps.Ring.Model
-import CertifiedGaps.Ring.Transfer
-import CertifiedGaps.Ring.Gap
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Ring.Variational
-import CertifiedGaps.Ring.EnergyBound
-import CertifiedGaps.Ring.Symmetry
-import CertifiedGaps.Ring.SymmetryPhase
+public import CertifiedGaps.Ring.Hamiltonian
+public import CertifiedGaps.Ring.Model
+public import CertifiedGaps.Ring.Transfer
+public import CertifiedGaps.Ring.Gap
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Ring.Variational
+public import CertifiedGaps.Ring.EnergyBound
+public import CertifiedGaps.Ring.Symmetry
+public import CertifiedGaps.Ring.SymmetryPhase
 -- Rigorous Gibbs-trace enclosures: Poisson truncation, integer Horner columns, Frobenius form,
 -- representative columns
-import CertifiedGaps.Trace.Poisson
-import CertifiedGaps.Trace.Horner
-import CertifiedGaps.Trace.Frobenius
-import CertifiedGaps.Trace.Orbit
-import CertifiedGaps.Trace.OrbitConj
-import CertifiedGaps.Trace.Eisenstein
-import CertifiedGaps.Trace.HornerEisenstein
-import CertifiedGaps.Trace.WeightedHorner
-import CertifiedGaps.Trace.WeightedFrobenius
-import CertifiedGaps.Trace.PackedLanes
-import CertifiedGaps.Trace.PackedHorner
+public import CertifiedGaps.Trace.Poisson
+public import CertifiedGaps.Trace.Horner
+public import CertifiedGaps.Trace.Frobenius
+public import CertifiedGaps.Trace.Orbit
+public import CertifiedGaps.Trace.OrbitConj
+public import CertifiedGaps.Trace.Eisenstein
+public import CertifiedGaps.Trace.HornerEisenstein
+public import CertifiedGaps.Trace.WeightedHorner
+public import CertifiedGaps.Trace.WeightedFrobenius
+public import CertifiedGaps.Trace.PackedLanes
+public import CertifiedGaps.Trace.PackedHorner
 -- The spin-one Heisenberg ring (Theorem 1 of the note)
-import CertifiedGaps.Heisenberg.Hamiltonian
-import CertifiedGaps.Heisenberg.Gap
-import CertifiedGaps.Heisenberg.Main
-import CertifiedGaps.Heisenberg.SzBridge
-import CertifiedGaps.Heisenberg.TraceTable
-import CertifiedGaps.Heisenberg.SectorTransfer
-import CertifiedGaps.Heisenberg.SectorTransferC
-import CertifiedGaps.Heisenberg.TrialBound
-import CertifiedGaps.Heisenberg.Seed36
-import CertifiedGaps.Heisenberg.Seed60
-import CertifiedGaps.Heisenberg.EnergyBound
-import CertifiedGaps.Heisenberg.ThermalTable
-import CertifiedGaps.Heisenberg.WordBand
-import CertifiedGaps.Heisenberg.ThermalPacked
-import CertifiedGaps.Heisenberg.ThermalPacked60
-import CertifiedGaps.Heisenberg.ThermalTable60
-import CertifiedGaps.Heisenberg.Reseed120
+public import CertifiedGaps.Heisenberg.Hamiltonian
+public import CertifiedGaps.Heisenberg.Gap
+public import CertifiedGaps.Heisenberg.Main
+public import CertifiedGaps.Heisenberg.SzBridge
+public import CertifiedGaps.Heisenberg.TraceTable
+public import CertifiedGaps.Heisenberg.SectorTransfer
+public import CertifiedGaps.Heisenberg.SectorTransferC
+public import CertifiedGaps.Heisenberg.TrialBound
+public import CertifiedGaps.Heisenberg.Seed36
+public import CertifiedGaps.Heisenberg.Seed60
+public import CertifiedGaps.Heisenberg.EnergyBound
+public import CertifiedGaps.Heisenberg.ThermalTable
+public import CertifiedGaps.Heisenberg.WordBand
+public import CertifiedGaps.Heisenberg.ThermalPacked
+public import CertifiedGaps.Heisenberg.ThermalPacked60
+public import CertifiedGaps.Heisenberg.ThermalTable60
+public import CertifiedGaps.Heisenberg.Reseed120
 -- Comparison of projected traces on successive length and temperature scales
-import CertifiedGaps.ProjectedCriterion.Bounds
-import CertifiedGaps.ProjectedCriterion.Table
-import CertifiedGaps.ProjectedCriterion.Tail
-import CertifiedGaps.ProjectedCriterion.Scales
-import CertifiedGaps.ProjectedCriterion.Comparison
-import CertifiedGaps.ProjectedCriterion.PowerSums
-import CertifiedGaps.ProjectedCriterion.Window
-import CertifiedGaps.ProjectedCriterion.Gap
-import CertifiedGaps.ProjectedCriterion.Criterion
+public import CertifiedGaps.ProjectedCriterion.Bounds
+public import CertifiedGaps.ProjectedCriterion.Table
+public import CertifiedGaps.ProjectedCriterion.Tail
+public import CertifiedGaps.ProjectedCriterion.Scales
+public import CertifiedGaps.ProjectedCriterion.Comparison
+public import CertifiedGaps.ProjectedCriterion.PowerSums
+public import CertifiedGaps.ProjectedCriterion.Window
+public import CertifiedGaps.ProjectedCriterion.Gap
+public import CertifiedGaps.ProjectedCriterion.Criterion
 -- The spin-two Heisenberg ring
-import CertifiedGaps.SpinTwoHeisenberg.Hamiltonian
-import CertifiedGaps.SpinTwoHeisenberg.Symmetry
-import CertifiedGaps.SpinTwoHeisenberg.SzBridge
-import CertifiedGaps.SpinTwoHeisenberg.SectorTransfer
-import CertifiedGaps.SpinTwoHeisenberg.TrialBound
-import CertifiedGaps.SpinTwoHeisenberg.TwistBound
-import CertifiedGaps.SpinTwoHeisenberg.Seed16
-import CertifiedGaps.SpinTwoHeisenberg.Gap
+public import CertifiedGaps.SpinTwoHeisenberg.Hamiltonian
+public import CertifiedGaps.SpinTwoHeisenberg.Symmetry
+public import CertifiedGaps.SpinTwoHeisenberg.SzBridge
+public import CertifiedGaps.SpinTwoHeisenberg.SectorTransfer
+public import CertifiedGaps.SpinTwoHeisenberg.TrialBound
+public import CertifiedGaps.SpinTwoHeisenberg.TwistBound
+public import CertifiedGaps.SpinTwoHeisenberg.Seed16
+public import CertifiedGaps.SpinTwoHeisenberg.Gap
 -- Open chains with boundary fields (Appendices A–C of the note)
-import CertifiedGaps.Open.MomentBounds
-import CertifiedGaps.Open.Criterion
-import CertifiedGaps.Open.Certificate
-import CertifiedGaps.Open.Model
-import CertifiedGaps.Open.Transfer
-import CertifiedGaps.Open.Bounds
-import CertifiedGaps.Open.Gap
-import CertifiedGaps.Open.Initialization
-import CertifiedGaps.Open.TwoBoundary
-import CertifiedGaps.Open.LeadingLimit
-import CertifiedGaps.Heisenberg.OpenChain
-import CertifiedGaps.Heisenberg.BoundaryInit
-import CertifiedGaps.Heisenberg.BoundaryInitTable
-import CertifiedGaps.Heisenberg.OpenTrialBound
-import CertifiedGaps.Heisenberg.BoundaryData
-import CertifiedGaps.Heisenberg.BoundaryTraces
-import CertifiedGaps.Heisenberg.BoundaryThermal
-import CertifiedGaps.Heisenberg.BoundaryLeading
+public import CertifiedGaps.Open.MomentBounds
+public import CertifiedGaps.Open.Criterion
+public import CertifiedGaps.Open.Certificate
+public import CertifiedGaps.Open.Model
+public import CertifiedGaps.Open.Transfer
+public import CertifiedGaps.Open.Bounds
+public import CertifiedGaps.Open.Gap
+public import CertifiedGaps.Open.Initialization
+public import CertifiedGaps.Open.TwoBoundary
+public import CertifiedGaps.Open.LeadingLimit
+public import CertifiedGaps.Heisenberg.OpenChain
+public import CertifiedGaps.Heisenberg.BoundaryInit
+public import CertifiedGaps.Heisenberg.BoundaryInitTable
+public import CertifiedGaps.Heisenberg.OpenTrialBound
+public import CertifiedGaps.Heisenberg.BoundaryData
+public import CertifiedGaps.Heisenberg.BoundaryTraces
+public import CertifiedGaps.Heisenberg.BoundaryThermal
+public import CertifiedGaps.Heisenberg.BoundaryLeading
 -- Local building blocks of the models
-import CertifiedGaps.Local.Pauli
-import CertifiedGaps.Local.SpinHalf
-import CertifiedGaps.Local.SpinHalfRotation
-import CertifiedGaps.Local.SpinOne
-import CertifiedGaps.Local.SpinOneRotation
-import CertifiedGaps.Local.SpinTwo
-import CertifiedGaps.Local.SpinTwoCartesian
-import CertifiedGaps.Local.SpinTwoRotation
-import CertifiedGaps.Local.CellSwap
+public import CertifiedGaps.Local.Pauli
+public import CertifiedGaps.Local.SpinHalf
+public import CertifiedGaps.Local.SpinHalfRotation
+public import CertifiedGaps.Local.SpinOne
+public import CertifiedGaps.Local.SpinOneRotation
+public import CertifiedGaps.Local.SpinTwo
+public import CertifiedGaps.Local.SpinTwoCartesian
+public import CertifiedGaps.Local.SpinTwoRotation
+public import CertifiedGaps.Local.CellSwap
 -- Models (one file per directory `models/<slug>`; `*Physical` for rotated frames)
-import CertifiedGaps.Models.SpinOneLargeD
-import CertifiedGaps.Models.SpinOneDimerized
-import CertifiedGaps.Models.HeisenbergLadder
-import CertifiedGaps.Models.HeisenbergLadderPhysical
-import CertifiedGaps.Models.StaggeredHeisenberg
-import CertifiedGaps.Models.StaggeredHeisenbergPhysical
-import CertifiedGaps.Models.DimerizedHeisenberg
-import CertifiedGaps.Models.DimerizedHeisenbergPhysical
-import CertifiedGaps.Models.TwoLegIsing
-import CertifiedGaps.Models.IsingLongitudinal
+public import CertifiedGaps.Models.SpinOneLargeD
+public import CertifiedGaps.Models.SpinOneDimerized
+public import CertifiedGaps.Models.HeisenbergLadder
+public import CertifiedGaps.Models.HeisenbergLadderPhysical
+public import CertifiedGaps.Models.StaggeredHeisenberg
+public import CertifiedGaps.Models.StaggeredHeisenbergPhysical
+public import CertifiedGaps.Models.DimerizedHeisenberg
+public import CertifiedGaps.Models.DimerizedHeisenbergPhysical
+public import CertifiedGaps.Models.TwoLegIsing
+public import CertifiedGaps.Models.IsingLongitudinal

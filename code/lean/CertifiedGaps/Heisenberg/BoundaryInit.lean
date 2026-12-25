@@ -3,10 +3,12 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.OpenChain
-import CertifiedGaps.Open.Criterion
-import CertifiedGaps.Open.Initialization
-import CertifiedGaps.Trace.Poisson
+module
+
+public import CertifiedGaps.Heisenberg.OpenChain
+public import CertifiedGaps.Open.Criterion
+public import CertifiedGaps.Open.Initialization
+public import CertifiedGaps.Trace.Poisson
 
 /-!
 # The boundary seeds of the spin-one chain from short-chain data
@@ -64,6 +66,8 @@ from the seed-36 trace table and the periodic trial states.
   The outputs are `e₇₈(b₁) ≤ .1335` (paper `.133`) and `e₁₄₂(b₂) ≤ .1306 < .14`.
 * The thermal inequalities are stated with `≤` instead of `<`.
 -/
+
+@[expose] public section
 
 open Real
 
@@ -165,7 +169,7 @@ theorem shiftFactor_pos (β : ℝ) : 0 < shiftFactor β := exp_pos _
 
 theorem shiftFactor_pow (β : ℝ) (n : ℕ) :
     shiftFactor β ^ n = exp (-(β * (700741 / 500000) * n)) := by
-  rw [shiftFactor, ← exp_nat_mul]; ring_nf
+  rw [shiftFactor, ← exp_natCast_mul]; ring_nf
 
 /-- `e^{b₀α} ≤ 141.38`, from the Taylor enclosure with 25 terms. -/
 theorem exp_le : exp (49 / 4 * (2021 / 5000)) ≤ 14138 / 100 := by

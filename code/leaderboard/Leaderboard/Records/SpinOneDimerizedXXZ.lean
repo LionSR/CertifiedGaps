@@ -3,10 +3,12 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.Record
-import Leaderboard.RPRing
-import Leaderboard.Models.SpinOneDimerizedXXZ
-import Leaderboard.Chains.SpinOneDimerizedXXZ
+module
+
+public import Leaderboard.Record
+public import Leaderboard.RPRing
+public import Leaderboard.Models.SpinOneDimerizedXXZ
+public import Leaderboard.Chains.SpinOneDimerizedXXZ
 
 /-!
 # Leaderboard records: dimerized spin-1 XXZ chain
@@ -15,6 +17,8 @@ Seeded uniform spectral gap records for the periodic dimerized spin-1 XXZ chain
 `Leaderboard.Models.SpinOneDimerizedXXZ.model Δ δ` (`Δ ≥ 0`, `δ ∈ (0, 1)`) in the
 physical Cartesian basis, covering every even ring length `L ≥ 2` cells (`2L` spins).
 -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.SpinOneDimerizedXXZ
 

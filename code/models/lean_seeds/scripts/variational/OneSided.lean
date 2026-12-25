@@ -3,10 +3,12 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Ring.Variational
-import CertifiedGaps.Spectral.FunctionalCalculus
-import SeedKernel.Ising.Bridge
-import CertifiedGaps.ChainCheck
+module
+
+public import CertifiedGaps.Ring.Variational
+public import CertifiedGaps.Spectral.FunctionalCalculus
+public import SeedKernel.Ising.Bridge
+public import CertifiedGaps.ChainCheck
 
 /-!
 # One-sided seeds: a full trace on the small ring, one trial vector on the large ring
@@ -31,6 +33,8 @@ No eigenvalue has to be counted or excluded on either ring.
 
 The couplings are `g = G/q` and `h = B/q`, with `q`, `G`, `B` natural numbers.
 -/
+
+@[expose] public section
 
 open Matrix CertifiedGaps CertifiedGaps.Spectral
 
@@ -520,7 +524,7 @@ theorem partition_le {q G B W k τ : ℕ} (hq : 0 < q) {es cs : List ℕ} (hk : 
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     have e2 : Real.exp (-(β * E)) =
         Real.exp (β * (L * (1 + B / q + G / q))) * Real.exp (-(a * v)) ^ 2 ^ (es.length + 1) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add, ← ha, hv]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, ← ha, hv]
       congr 1; push_cast; ring
     rw [e2]
     gcongr
@@ -622,7 +626,7 @@ theorem purities_of_oneSided {d ι : Type} [Fintype d] [DecidableEq d] [Nonempty
         ≤ (1 - s) ^ 2 * (R.partitionFunction n β ^ 2) ^ 2 := by gcongr
       _ = ((1 - s) * R.partitionFunction n β ^ 2) ^ 2 := by ring
       _ ≤ Real.exp (-(β * E)) ^ 2 := by gcongr
-      _ = Real.exp (-(2 * β * E)) := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      _ = Real.exp (-(2 * β * E)) := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
       _ ≤ _ := h₂
 
 /-- A rational lower bound on `e^{-z}`: the Taylor polynomial at `-z/K` to the power `K`. -/
@@ -653,7 +657,7 @@ theorem expLow_le {K : ℕ} (hK : 0 < K) {z : ℚ} (h0 : 0 ≤ z) (h1 : z ≤ K)
   have hle : 1 - u + u ^ 2 / 2 - u ^ 3 / 6 + u ^ 4 / 24 - u ^ 5 / 120 - u ^ 6 / 600 ≤
       Real.exp (-u) := by nlinarith
   have e : Real.exp (-z) = Real.exp (-u) ^ K := by
-    rw [← Real.exp_nat_mul]; congr 1; rw [hu]; field_simp
+    rw [← Real.exp_natCast_mul]; congr 1; rw [hu]; field_simp
   rw [e, expLow]
   push_cast
   exact pow_le_pow_left₀ hpos hle K
@@ -710,7 +714,7 @@ theorem gap_of_checks (q G B n W k τ w l : ℕ) (V : List (List ℕ))
         _ ≤ Real.exp (β * (n * (1 + B / q + G / q))) ^ 2 *
               Real.exp (-(β * ((2 * n * (2 * q + 2 * B + G) - κ₁ / κ₂) / q))) := by gcongr
         _ = Real.exp (-(β * E)) := by
-          rw [← Real.exp_nat_mul, ← Real.exp_add, hE]
+          rw [← Real.exp_natCast_mul, ← Real.exp_add, hE]
           congr 1; push_cast; field_simp; ring)
   have hs' : (s : ℝ) ≤ c.sAt 0 := by exact_mod_cast hs
   have ht' : 1 - (1 - (s : ℝ)) ^ 2 ≤ c.tAt 0 := by exact_mod_cast ht

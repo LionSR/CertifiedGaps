@@ -3,7 +3,9 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import CertifiedGaps.Models.HeisenbergLadderPhysical
+module
+
+public import CertifiedGaps.Models.HeisenbergLadderPhysical
 
 /-!
 # The two-leg spin-1/2 Heisenberg ladder in a checkerboard staggered field
@@ -27,6 +29,8 @@ ring of rungs with uniform real diagonal field `+h (Sᶻ ⊗ 1 + 1 ⊗ Sᶻ)`) u
 * `Leaderboard.Models.HeisenbergLadderStaggeredField.physicalSpectrum_eq`: on an even ring,
   `physicalSpectrum J⊥ h L` equals `(model J⊥ h).spectrum L`.
 -/
+
+@[expose] public section
 
 open Matrix Real
 open scoped Kronecker
@@ -112,7 +116,7 @@ theorem oc_eq (Jperp h : ℝ) :
   ext ⟨a, b⟩ ⟨c', e⟩
   by_cases hbe : b = e <;> by_cases hac : a = c' <;>
     simp [RPRing.oc, model, rungExchange, rungSzSum, Pc, kroneckerMap_apply,
-      Matrix.sum_apply, Finset.mul_sum, one_apply, hbe, hac]
+      Matrix.sum_apply, Finset.mul_sum, Matrix.one_apply, hbe, hac]
 
 /-- Conjugating `Sᶻ ⊗ 1 + 1 ⊗ Sᶻ` by `rungRot L j` gives `(-1)^j (Sᶻ ⊗ 1 - 1 ⊗ Sᶻ)`. -/
 theorem conj_rungSzSum (L : ℕ) (j : Fin L) :

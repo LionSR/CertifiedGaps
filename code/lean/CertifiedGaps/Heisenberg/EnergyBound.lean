@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.SectorTransferC
-import CertifiedGaps.Ring.EnergyBound
+module
+
+public import CertifiedGaps.Heisenberg.SectorTransferC
+public import CertifiedGaps.Ring.EnergyBound
 
 /-!
 # Uniform energy bounds for the spin-one Heisenberg ring
@@ -48,6 +50,8 @@ consecutive bonds are distinct, so the lower bound is proved for `L ≥ 3` and t
 `L ≥ 2`. The paper's Schur test bounds the spectral radius of `D⁻¹ T D`; here the same weights
 bound the quadratic form directly (`Spectral.abs_qform_le_of_schur`).
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped Kronecker
@@ -284,7 +288,7 @@ theorem qform_rotTwistedHamiltonian_le {L : ℕ} (hL : 2 ≤ L) {R : Matrix (Fin
 /-- The identity preserves the cross product. -/
 theorem preservesCross_one : PreservesCross (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   intro α b c
-  fin_cases α <;> fin_cases b <;> fin_cases c <;> simp [leviCivita, one_apply]
+  fin_cases α <;> fin_cases b <;> fin_cases c <;> simp [leviCivita, Matrix.one_apply]
 
 /-- The untwisted ring is the ring twisted by the identity. -/
 theorem hamiltonian_eq_rotTwisted (L : ℕ) : hamiltonian L = rotTwistedHamiltonian 1 L := by
@@ -307,7 +311,7 @@ theorem qform_hamiltonian_le {L : ℕ} (hL : 2 ≤ L) (x : (Fin L → Fin 3) →
 def piRotZ : Matrix (Fin 3) (Fin 3) ℝ := !![-1, 0, 0; 0, -1, 0; 0, 0, 1]
 
 theorem piRotZ_transpose_mul_self : piRotZᵀ * piRotZ = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [piRotZ, mul_apply, Fin.sum_univ_three]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [piRotZ, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem piRotZ_preservesCross : PreservesCross piRotZ := by
   intro α c e
@@ -341,7 +345,8 @@ theorem cRot_transpose_mul_self : cRotᵀ * cRot = 1 := by
   generalize √3 = b at hb ⊢
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cRot, mul_apply, Fin.sum_univ_three, one_apply] <;> ring_nf <;> simp [hb] <;> ring_nf
+    simp [cRot, Matrix.mul_apply, Fin.sum_univ_three,
+      Matrix.one_apply] <;> ring_nf <;> simp [hb] <;> ring_nf
 
 set_option linter.unusedSimpArgs false in
 /-- `cRot` preserves the cross product: it is a proper rotation. -/

@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Ring.Conjugation
-import CertifiedGaps.Ring.Variational
+module
+
+public import CertifiedGaps.Ring.Conjugation
+public import CertifiedGaps.Ring.Variational
 
 /-!
 # Matrix-product trial states on a ring
@@ -39,6 +41,8 @@ The computation runs in three steps.
 * `MPS.exp_lt_gibbsTrace`: `Tr (T^(N-2) O) < -κ Tr Tᴺ → e^{βκN} < Z_N(β)`, with the
   integer form `MPS.exp_lt_gibbsTrace_int`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open scoped Kronecker
@@ -224,7 +228,7 @@ theorem insertionC_eq (h : Matrix (d × d) (d × d) ℤ) :
     insertionC A h = (insertion h A).map (↑) := by
   ext x y
   simp only [insertionC, insertion, tensorC, Matrix.map_apply, Matrix.sum_apply,
-    Matrix.smul_apply, smul_eq_mul, kroneckerMap_apply, mul_apply]
+    Matrix.smul_apply, smul_eq_mul, kroneckerMap_apply, Matrix.mul_apply]
   push_cast
   rfl
 
@@ -232,7 +236,7 @@ omit [Fintype D] [DecidableEq D] in
 /-- The local transfer matrix `∑ 1(s, t) Aₛ ⊗ Aₜ` of the identity is `T`. -/
 theorem sum_one_smul_kronecker :
     ∑ s, ∑ t, (1 : Matrix d d ℂ) s t • (tensorC A s ⊗ₖ tensorC A t) = transferC A := by
-  simp [one_apply, ite_smul, transferC]
+  simp [Matrix.one_apply, ite_smul, transferC]
 
 omit [Fintype D] [DecidableEq D] in
 /-- The local transfer matrix of the matrix unit `|a⟩⟨b|` is `Aₐ ⊗ A_b`. -/

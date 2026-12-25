@@ -3,10 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.SpinTwoHeisenberg.Hamiltonian
-import CertifiedGaps.Seed.Limits
+module
+
+public import CertifiedGaps.SpinTwoHeisenberg.Hamiltonian
+public import CertifiedGaps.Seed.Limits
 
 /-! # The finite trace bounds at the limiting shift -/
+
+@[expose] public section
 
 noncomputable section
 

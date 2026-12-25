@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.BoundaryThermal
+module
+
+public import CertifiedGaps.Heisenberg.BoundaryThermal
 
 /-!
 # The boundary-field thermal table in the kernel
@@ -20,6 +22,8 @@ about 10 to 12 s per entry; the whole file about 45 s and 6 GB of memory. The en
 `n = 5` are left as hypotheses: one trial run of `k_{5,1}` needed about 10 GB and half an hour,
 because the kernel keeps every intermediate packed row; `n = 6` would need several times that.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg
 

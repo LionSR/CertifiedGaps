@@ -3,8 +3,10 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import SeedKernel.Heisenberg.TrialBlocks
-import SeedKernel.Heisenberg.TrialIntertwiner
+module
+
+public import SeedKernel.Heisenberg.TrialBlocks
+public import SeedKernel.Heisenberg.TrialIntertwiner
 
 /-!
 # The trial-state energy bound of the spin-one seed (kernel-checked)
@@ -29,6 +31,8 @@ The proof has three parts, all checked by the kernel (`decide +kernel`, no nativ
 3. **Arithmetic.** The weighted sums equal the stored integers `trialV72`, `trialU72`, … (the
    upstream certificate values), which satisfy the inequalities.
 -/
+
+@[expose] public section
 
 namespace CertifiedGaps.SpinOneHeisenberg
 

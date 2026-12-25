@@ -3,9 +3,11 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Heisenberg.ThermalTable
-import CertifiedGaps.Heisenberg.WordBand
-import CertifiedGaps.Trace.PackedRealify
+module
+
+public import CertifiedGaps.Heisenberg.ThermalTable
+public import CertifiedGaps.Heisenberg.WordBand
+public import CertifiedGaps.Trace.PackedRealify
 
 /-!
 # A fast evaluator of the periodic integer totals
@@ -61,6 +63,8 @@ big-integer recursion `Trace.Packed.runCols`, and proves that the two agree
 * The paper omits the steps `j > 191` because their coefficients vanish; so does
   `packedHornerTotal`, and `coeffNat_tail` checks the vanishing.
 -/
+
+@[expose] public section
 
 open Finset Matrix
 open scoped Nat

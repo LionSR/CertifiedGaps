@@ -1,7 +1,9 @@
-import CertifiedGaps.Transfer.HistoryCollision
-import CertifiedGaps.Transfer.SigmaProductMeasurable
-import CertifiedGaps.Transfer.ContinuousKernel.MatrixBounds
-import CertifiedGaps.Transfer.ContinuousKernel.Compact
+module
+
+public import CertifiedGaps.Transfer.HistoryCollision
+public import CertifiedGaps.Transfer.SigmaProductMeasurable
+public import CertifiedGaps.Transfer.ContinuousKernel.MatrixBounds
+public import CertifiedGaps.Transfer.ContinuousKernel.Compact
 
 /-!
 # Chronologically merged history kernels
@@ -11,6 +13,8 @@ histories. Summing its matrix trace over the disjoint chambers makes the time de
 explicitly measurable. Colliding times are assigned zero. Swapping histories relabels events,
 without reversing or commuting any matrix factors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

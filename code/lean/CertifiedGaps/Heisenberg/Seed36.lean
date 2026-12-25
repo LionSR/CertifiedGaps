@@ -3,12 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Seed.Certificate
-import CertifiedGaps.Heisenberg.Main
-import CertifiedGaps.Heisenberg.SectorTransfer
-import CertifiedGaps.Heisenberg.SzBridge
-import CertifiedGaps.Heisenberg.TraceTable
-import CertifiedGaps.Heisenberg.TrialBound
+module
+
+public import CertifiedGaps.Seed.Certificate
+public import CertifiedGaps.Heisenberg.Main
+public import CertifiedGaps.Heisenberg.SectorTransfer
+public import CertifiedGaps.Heisenberg.SzBridge
+public import CertifiedGaps.Heisenberg.TraceTable
+public import CertifiedGaps.Heisenberg.TrialBound
 
 /-!
 # The seed at `(36, 49/4)` of the spin-one chain
@@ -32,6 +34,8 @@ The inputs, each a statement about the Lean Heisenberg ring:
 * a trial state with `500000 Tr (T⁷⁰ O) < -700741 Tr T⁷²` (eq. (c-trial)), which gives
   `e^{-βκ·72} Z₇₂(β) > 1` (`one_lt_shiftedZ_of_mps`).
 -/
+
+@[expose] public section
 
 open Finset Real Matrix
 
@@ -102,6 +106,37 @@ theorem partitionFunction_pos (L : ℕ) (β : ℝ) : 0 < partitionFunction L β 
 noncomputable def seedTraces : Fin 2 → ℕ → ℝ → ℝ :=
   ![fun n β ↦ partitionFunction n β, fun n β ↦ twistedPartitionFunction n β]
 
+/-- The untwisted entry of `seedTraces` is the partition function. -/
+theorem seedTraces_zero (L : ℕ) (β : ℝ) : seedTraces 0 L β = partitionFunction L β := rfl
+
+/-- The seed purities of an arbitrary family of traces `T`, from its sector representation, its
+table and its trial-state bounds. For a variable `T` the kernel cannot unfold the partition
+function at the lengths `36` and `72` when it compares numerals. -/
+theorem seed36_purities_of {T : Fin 2 → ℕ → ℝ → ℝ}
+    (happ : SectorApprox SectorScheme.d2 (fun g n ↦ T g n (49 / 4)) seedLengths)
+    (htab : ∀ n ∈ tableLengths, ∀ g : Fin 2,
+      |shiftedTrace (49 / 4) kappa n (T g n (49 / 4)) - ![traceCenter, twistedCenter] g n| ≤
+        3 / 100000)
+    (hpos : 0 < T 0 36 (49 / 4)) (hmps : 1 < shiftedTrace (49 / 4) kappa 72 (T 0 72 (49 / 4)))
+    (hmps2 : 1 < shiftedTrace (49 / 2) kappa 72 (T 0 72 (49 / 2))) :
+    1 - (seed36.seed.spatialDefect : ℝ) ≤ T 0 (2 * seed36.n₀) (seed36.beta : ℝ) /
+        T 0 seed36.n₀ (seed36.beta : ℝ) ^ 2 ∧
+      1 - (seed36.thermalDefect : ℝ) ≤ T 0 (2 * seed36.n₀) (2 * (seed36.beta : ℝ)) /
+        T 0 (2 * seed36.n₀) (seed36.beta : ℝ) ^ 2 := by
+  have hb : ((seed36.beta : ℚ) : ℝ) = 49 / 4 := by norm_num [seed36]
+  have hn : seed36.n₀ = 36 := rfl
+  have h2b : (2 : ℝ) * (49 / 4) = 49 / 2 := by norm_num
+  refine TableCertificate.purities seed36_valid ?_ ?_ ?_ ?_ ?_
+  · rw [hb]; exact happ
+  · rw [hb]
+    refine TraceBounds.holdsStrict_centered (εt := 3 / 100000) (by norm_num) fun n hn g ↦ ?_
+    have e : ((3 / 100000 : ℚ) : ℝ) = 3 / 100000 := by norm_num
+    rw [e]
+    exact htab n hn g
+  · rw [hb]; exact hpos
+  · rw [hb, hn, show 2 * 36 = 72 from rfl]; exact hmps
+  · rw [hb, hn, h2b, show 2 * 36 = 72 from rfl]; exact hmps2
+
 /-- The seed purities in the certificate's own terms. -/
 theorem seed36_purities (hsec : SectorInput (49 / 4) seedLengths) (htab : TraceTable)
     (hmps : 1 < shiftedZ 72 (49 / 4)) (hmps2 : 1 < shiftedZ 72 (49 / 2)) :
@@ -109,23 +144,15 @@ theorem seed36_purities (hsec : SectorInput (49 / 4) seedLengths) (htab : TraceT
         seedTraces 0 seed36.n₀ (seed36.beta : ℝ) ^ 2 ∧
       1 - (seed36.thermalDefect : ℝ) ≤ seedTraces 0 (2 * seed36.n₀) (2 * (seed36.beta : ℝ)) /
         seedTraces 0 (2 * seed36.n₀) (seed36.beta : ℝ) ^ 2 := by
-  have hb : ((seed36.beta : ℚ) : ℝ) = 49 / 4 := by norm_num [seed36]
-  have hn : seed36.n₀ = 36 := rfl
-  have h2b : (2 : ℝ) * (49 / 4) = 49 / 2 := by norm_num
-  refine TableCertificate.purities seed36_valid ?_ ?_ ?_ ?_ ?_
-  · rw [hb]
-    convert hsec.toSectorApprox using 1
-    all_goals first | rfl | (apply heq_of_eq; funext g n; fin_cases g <;> rfl)
-  · rw [hb]
-    refine TraceBounds.holdsStrict_centered (εt := 3 / 100000) (by norm_num) fun n hn g ↦ ?_
-    have e : ((3 / 100000 : ℚ) : ℝ) = 3 / 100000 := by norm_num
-    rw [e]
-    fin_cases g
+  refine seed36_purities_of ?_ (fun n hn g ↦ ?_) ?_ ?_ ?_
+  · convert hsec.toSectorApprox using 1
+    funext g n; fin_cases g <;> rfl
+  · fin_cases g
     · exact (htab n hn).1
     · exact (htab n hn).2
-  · rw [hb]; exact partitionFunction_pos _ _
-  · rw [hb, hn, show 2 * 36 = 72 from rfl]; exact hmps
-  · rw [hb, hn, h2b, show 2 * 36 = 72 from rfl]; exact hmps2
+  · rw [seedTraces_zero]; exact partitionFunction_pos _ _
+  · rw [seedTraces_zero]; exact hmps
+  · rw [seedTraces_zero]; exact hmps2
 
 /-- **The seed at `(36, 49/4)`.** The three inputs give the starting defects of `Main.lean`, by
 the generic `TableCertificate.purities`. -/
@@ -142,11 +169,11 @@ theorem seed36_of_inputs (hsec : SectorInput (49 / 4) seedLengths) (htab : Trace
     rw [show seed36.seed.spatialDefect = 47916 / 10 ^ 6 from rfl]; push_cast; ring
   have e2 : ((seed36.thermalDefect : ℚ) : ℝ) = 181521 / 10 ^ 6 := by
     rw [show seed36.thermalDefect = 181521 / 10 ^ 6 from rfl]; push_cast; ring
-  rw [e1] at h1
-  rw [e2] at h2
-  refine ⟨by simpa [spatialPurity, seedTraces] using h1, ?_⟩
-  rw [thermalPurity, show (2 : ℝ) * (49 / 4) = 49 / 2 by norm_num]
-  simpa [seedTraces] using h2
+  rw [e1, show 2 * 36 = 72 from rfl, seedTraces_zero, seedTraces_zero] at h1
+  rw [e2, show 2 * 36 = 72 from rfl, seedTraces_zero, seedTraces_zero] at h2
+  rw [spatialPurity, thermalPurity, show 2 * 36 = 72 from rfl,
+    show (2 : ℝ) * (49 / 4) = 49 / 2 by norm_num]
+  exact ⟨h1, h2⟩
 
 /-! ### The trial-state input -/
 
@@ -160,8 +187,8 @@ theorem one_lt_shiftedZ_of_mps {D : Type*} [Fintype D] [DecidableEq D] (A : Fin 
   have h := exp_lt_partitionFunctionZ_of_mps_700741 A (N := 72) (by norm_num) hU hβ
   rw [← partitionFunction_eq_partitionFunctionZ (by norm_num)] at h
   have hk : (kappa : ℝ) = 700741 / 500000 := by norm_num [kappa]
-  rw [shiftedZ]
-  exact one_lt_shiftedTrace_of_exp_lt (by rwa [hk])
+  rw [← hk] at h
+  exact one_lt_shiftedTrace_of_exp_lt h
 
 /-- **The seed at `(36, 49/4)` from the sector representation, the trace table and a trial
 state.** -/

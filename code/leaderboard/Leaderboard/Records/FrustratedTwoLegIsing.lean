@@ -3,11 +3,15 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.FrustratedTwoLegIsing
-import Leaderboard.Models.FrustratedTwoLegIsing
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.FrustratedTwoLegIsing
+public import Leaderboard.Models.FrustratedTwoLegIsing
 
 /-! # Records: the frustrated two-leg transverse-field Ising ladder (rung cells) -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.FrustratedTwoLegIsing
 

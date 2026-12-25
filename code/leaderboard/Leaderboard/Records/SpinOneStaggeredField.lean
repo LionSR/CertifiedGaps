@@ -3,11 +3,15 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.RPRing
-import Leaderboard.Chains.SpinOneStaggeredField
-import Leaderboard.Models.SpinOneStaggeredField
+module
+
+public import Leaderboard.RPRing
+public import Leaderboard.Chains.SpinOneStaggeredField
+public import Leaderboard.Models.SpinOneStaggeredField
 
 /-! # Records: the spin-1 Heisenberg chain in a staggered field (physical frame) -/
+
+@[expose] public section
 
 namespace Leaderboard.Records.SpinOneStaggeredField
 

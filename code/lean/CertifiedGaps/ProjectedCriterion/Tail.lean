@@ -3,9 +3,14 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.ProjectedCriterion.Bounds
+module
+
+public import CertifiedGaps.ProjectedCriterion.Bounds
 
 /-! The comparison after the seven finite rows. -/
+
+@[expose] public section
+
 namespace CertifiedGaps.ProjectedCriterion
 
 open Real

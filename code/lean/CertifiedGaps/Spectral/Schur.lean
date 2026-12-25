@@ -3,7 +3,9 @@ Copyright (c) 2026 thermal-mpo-gap contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: thermal-mpo-gap contributors
 -/
-import CertifiedGaps.Spectral.Inertia
+module
+
+public import CertifiedGaps.Spectral.Inertia
 
 /-!
 # Counting eigenvalues through a Schur-type compression
@@ -27,6 +29,8 @@ codimension of any subspace on which `Zᴴ (H - t) Z - δ` is positive semidefin
 rational `L D Lᵀ` certificate of a matrix `T ≤ Zᴴ (H - t) Z - δ`, it is at most the number of
 negative pivots.
 -/
+
+@[expose] public section
 
 open Matrix Module
 
