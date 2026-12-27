@@ -153,4 +153,20 @@ theorem lower_64 {ψ : (Fin 64 → Fin 3) → ℂ} (hseed : Seed56)
   obtain ⟨m₀, hmin, hlow, -, -⟩ := certified_64 hseed h56 hψ
   exact hlow.trans (hmin m)
 
+/-! ### Every longer ring -/
+
+/-- **Ground energy per site, all lengths.** Every eigenvalue of every even ring of `L ≥ 56`
+sites is at least `-78.485975 L / 56`: the ground energy per site is at least `-1.4015353`
+uniformly in the length. (The value in the thermodynamic limit is `≈ -1.401484`.) -/
+theorem energy_per_site_lower {ψ : (Fin 56 → Fin 3) → ℂ} (hseed : Seed56)
+    (h16 : ∀ m, -22446808e-6 ≤ spectrum 16 m)
+    (hψ : TrialBounds 56 ψ (-78.48300990) (-78.48300989) 0.0004359335) {L : ℕ} (hL : 56 ≤ L)
+    (hLe : Even L) (m : Fin L → Fin 3) : -1.4015353 * (L : ℝ) ≤ spectrum L m := by
+  have h := mul_le_spectrum (by norm_num) hL (by decide) hLe (lower_56 hseed h16 hψ) m
+  have hL0 : (0 : ℝ) ≤ L := Nat.cast_nonneg L
+  have : (-1.4015353 : ℝ) * L ≤ (L : ℝ) / (56 : ℕ) * (-78.485975) := by
+    push_cast
+    nlinarith
+  exact this.trans h
+
 end RigorousRG.SpinOneHeisenberg
