@@ -100,14 +100,55 @@ limit.
 **Second target.** The same for the Ising chain at `g = 1/4`, `h = 1/20`, where the gap is
 proved inside Lean, so that the whole statement is kernel-checked.
 
-## Route 2 (queued): tensor RG with a proved error per truncated step
+## Route 2 (explored, partly negative): tensor RG with a proved error per truncated step
 
-Replacing a tensor `A` by a truncation changes the partition function by a multilinear
-telescoping sum. The Hilbert–Schmidt contraction bound controls it only relative to `‖A‖^N`,
-which is why the rigorous results sit at trivial fixed points. Idea to test: for
-reflection-positive tensors the chessboard estimate bounds every mixed network by the product
-of the pure free energies, which is the correct seminorm at any temperature. Status: idea, no
-computation.
+**Setting.** Stack a tensor `A[l,r,u,d]` on itself vertically into `B`, truncate the doubled
+horizontal bond with a projector `P`, `Q = 1 − P`. Write `z = Z^{1/V}` per coarse site, `z_P` for
+the truncated network (what HOTRG computes) and `z_Q` for the network with `Q` on every bond.
+
+**Statement supported by the evidence below (not yet written as a proof, not in Lean).** If
+(a) the transfer matrix across a column of sites is positive semidefinite (reflection positivity
+through sites), and (b) the row transfer matrices with `P` or with `Q` on every bond are
+symmetric (true when `P` commutes with the reflection of the two layers), then on a torus with an
+even number of coarse rows
+
+    z_P − z_Q ≤ z ≤ z_P + z_Q .
+
+Sketch: write `1 = P + Q` on every bond; with `M = V†V`, Hölder in the horizontal direction and
+Hölder for symmetric matrices in the vertical direction bound each mixed term by the product of
+the homogeneous ones, so `Z ≤ (z_P + z_Q)^V`; the same with `P = 1 − Q` gives the other side.
+
+**What the computer says** (all Float64, `scripts/`):
+
+- `chessboard_falsify.jl`: my first version of the claim assumed only reflection *symmetry* of
+  the tensor. **That version is false**: 65–105 violations per 1000 random symmetric tensors on
+  2×2, 4×2, 2×4 tori. With tensors satisfying (a): 0 violations in 15 000 trials on tori 4×2,
+  2×4, 2×2, 3×2 (bond dimension 2 and 3), and the ratio `|z − z_P| / z_Q` reaches 1.0000, so the
+  inequality is sharp.
+- (a) is preserved by the truncation in the stacking direction (`W†MW`), so stacking in one
+  direction only (squaring the row transfer matrix as a matrix-product operator) is covered at
+  every step. `strip_doubling_ising.jl` does this for critical 2D Ising. **The bound is then
+  useless**: `z_Q / z_P` is 0.1–0.35 at bond dimension 8–16 and the enclosure is lost. Reason:
+  the all-`Q` network puts the column transfer matrix in its next eigenvectors, whose eigenvalue
+  is comparable to the largest on a short circumference. The chessboard bound is first order in
+  an `ℓ¹`-type discarded mass, while the true HOTRG error is second order.
+- `hotrg_bound_ising.jl` (isotropic HOTRG, alternating directions, crude bound
+  `z_Q ≤ ‖QBQ‖_HS`): the enclosure contains Onsager's value at bond dimension 4, 8, 12 (width
+  3·10⁻³ at 12). **This is not covered by the statement**: after a truncation in one direction,
+  positivity (a) in the other direction requires the projector itself to be reflection positive,
+  which the HOSVD projector is not in general.
+
+**Structure found.** On the doubled bond `V ⊗ V ≅ End(V)` the layer swap is the transpose,
+reflection-positive bond operators are completely positive maps (the two-layer density matrix
+`ρ` is one, in Kraus form), and a projector preserves reflection positivity in both directions
+iff it is a completely positive orthogonal projector, i.e. a conditional expectation onto a
+`*`-subalgebra of `End(V)`. So "reflection-positive HOTRG" would coarse-grain the bond *algebra*.
+Whether such truncations are accurate enough is open.
+
+**Assessment.** A rigorous a posteriori bound for a truncated tensor-RG step exists in this
+form, but it is weak, and it does not reach the isotropic scheme. Making it second order (so that
+it sees the discarded weight rather than its square root) is the real problem. Parked; route 1
+has priority.
 
 ## Foundations (30%)
 

@@ -117,7 +117,7 @@ function main()
         # a_{j-1}² ∈ [s (a_j - q), s (a_j + q)]
         lo - qs[j] > 0 || error("bound lost at level $j: q = $(qs[j]) ≥ a = $lo")
         lo, hi = sqrt(exp(lognorm[j]) * (lo - qs[j])), sqrt(exp(lognorm[j]) * (hi + qs[j]))
-        j <= 6 || j % 4 == 0 || continue
+        true || continue
         @printf("level %2d: q/s = %.3e, ln a ∈ [%.10f, %.10f]\n", j - 1, qs[j], log(lo), log(hi))
     end
     f = onsager(β)
@@ -127,4 +127,4 @@ function main()
         log(lo) <= f <= log(hi))
 end
 
-main()
+abspath(PROGRAM_FILE) == (@__FILE__) && main()
