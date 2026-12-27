@@ -82,7 +82,9 @@ Status of the three hypotheses:
 - (i) is the existing computer-certified seed of `data/models/blbq_lifted_seed` (point
   `theta_0`), a `sorry`-free hypothesis here.
 - (ii) exact-integer Collatz–Wielandt over all `3¹⁶` basis states
-  (`scripts/cw_certify_spin1.jl`); **run in progress, not yet confirmed**. The Lean hypothesis is
+  (`scripts/cw_certify_spin1.jl`); completed with zero violations in all
+  sectors (`results/cw_spin1_n16.log`; floating point only proposes the positive vector, the
+  inequality is checked in `Int128` without rounding). The Lean hypothesis is
   about `spectrum 16` in the Cartesian basis; the script works in the `S^z` basis after a
   sublattice rotation. The unitary equivalence is standard but not formalized here.
 - (iii) for the bond-dimension-26 integer trial state: exact integers
