@@ -61,4 +61,18 @@ custom axioms, and zero edits under `code/lean/`) for the dimerized spin-1 Heise
 
 ## Outcome
 
-*(To be updated after Lean build, `leaderboard_audit`, `leanchecker`, and Julia checker verification.)*
+**Succeeded.** Route 3 produced the first unconditional Lean 4 spectral gap theorem
+(`Record.Unconditional`, `tier: lean-unconditional`) for a spin-1 quantum chain:
+
+- **Theorem:** `Leaderboard.Records.SpinOneDimerized.delta_9_10_unconditional` proves
+  $\Delta_L > \log(2.118823)/(29/8) \ge 0.207133998849$ for every even ring of $L \ge 2$ two-spin
+  cells ($N = 2L \ge 4$ spins) of `CertifiedGaps.SpinOneDimerized.model (9 / 10)`.
+- **Kernel verification:** `Leaderboard.Unconditional.SpinOneDimerizedData` (`traceCheck_d9_10`
+  on 81 states and `rayleighCheck_d9_10` on 6,561 states with 1,001 nonzero entries) built in
+  109 s (1.90 GB peak RSS) and replayed via `leanchecker` in 112.7 s (1.80 GB RSS);
+  `Leaderboard.Unconditional.SpinOneDimerized` built in 2m50s (2.11 GB RSS) and replayed via
+  `leanchecker` in 139.4 s (2.21 GB RSS); `leaderboard_audit` confirmed `kind = "unconditional"`
+  and axioms `["Classical.choice", "Quot.sound", "propext"]` only.
+- **Companion Julia certificate:** `data/models/spin1_dimerized_unconditional/certificate_d9_10.json`
+  passed `check.jl` (18.1 s), `check.jl --full` (17.4 s), and `test/runtests.jl` (9/9, 21.5 s),
+  and `check_records.jl --lean-records` + `LeaderboardCheck` `Pkg.test()` (60/60) all passed.

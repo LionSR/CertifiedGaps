@@ -6,6 +6,7 @@ Authors: CertifiedGaps contributors
 import Leaderboard.RPRing
 import Leaderboard.OddSeed.Record
 import Leaderboard.Chains.SpinOneDimerized
+import Leaderboard.Unconditional.SpinOneDimerized
 import CertifiedGaps.Models.SpinOneDimerized
 
 /-! # Records: the dimerized spin-1 Heisenberg chain (2-site cells) -/
@@ -13,6 +14,13 @@ import CertifiedGaps.Models.SpinOneDimerized
 namespace Leaderboard.Records.SpinOneDimerized
 
 open CertifiedGaps CertifiedGaps.SpinOneDimerized
+
+/-- The dimerized spin-1 Heisenberg chain, `δ = 9/10`, with its seed proved in Lean. -/
+theorem delta_9_10_unconditional :
+    Record.Unconditional (model (9 / 10)).spectrum 2 2118823e-6 (29 / 8) :=
+  (RPRing.seeded (model (9 / 10)) _ Chains.SpinOneDimerized.delta_9_10_unconditional_valid
+    (n₀ := 2) (s := 6357393e-8) (t := 12310622e-8)).unconditional
+    Unconditional.SpinOneDimerized.seedBounds_d9_10
 
 /-- The dimerized spin-1 Heisenberg chain, `δ = 9/10`. -/
 theorem delta_9_10 :

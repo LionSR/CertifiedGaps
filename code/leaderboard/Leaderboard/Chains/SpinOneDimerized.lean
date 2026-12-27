@@ -45,4 +45,19 @@ def delta_7_10 : ChainCertificate where
 
 theorem delta_7_10_valid : delta_7_10.Valid := by decide +kernel
 
+/-- `spin1-dimerized-delta-9-10-unconditional`: seed `(n₀, β₀) = (2, 29/8)` from the
+kernel-checked one-sided seed of `Leaderboard.Unconditional.SpinOneDimerized`;
+`log r / β₀ ≥ 0.207133998849`. -/
+def delta_9_10_unconditional : ChainCertificate where
+  s := [6357393e-8, 45146222e-9, 15083909e-9, 99838984e-11, 28639083e-13, 18232877e-18,
+      67194168e-29, 90311164e-50, 16312213e-91, 53217659e-175, 56642385e-342, 64167196e-676,
+      82348581e-1344, 13562578e-2679, 36788705e-5351]
+  t := [12310622e-8, 65512967e-9, 13229781e-9, 39257215e-11, 31084488e-14, 1932606e-19, 7469932e-32,
+      11159977e-57, 24909018e-107, 12409184e-206, 3079757e-404, 18969807e-802, 71970716e-1597,
+      10359568e-3185, 2146413e-6362]
+  r := 2118823e-6
+  ε := 36788705e-5351
+
+theorem delta_9_10_unconditional_valid : delta_9_10_unconditional.Valid := by decide +kernel
+
 end Leaderboard.Chains.SpinOneDimerized

@@ -58,7 +58,7 @@ spin-1 dimerized Heisenberg and XXZ chains, where it is the weak pair.
 | Cluster chain in a transverse field (free fermions) | 1 | $0.9515$, at $g = 1/2$ | even $L \ge 128$ cells | [`code/models/cluster_chain`](code/models/cluster_chain/) |
 | Spin-½ Heisenberg chain in a staggered field | 6 | $1.3021$, at $h = 1$ | even $L \ge 8$ | [`code/models/heisenberg_staggered_field`](code/models/heisenberg_staggered_field/) |
 | Spin-½ dimerized Heisenberg chain | 4 | $0.6572$, at $\delta = 1/2$ | even $L \ge 4$ | [`code/models/dimerized_heisenberg`](code/models/dimerized_heisenberg/) |
-| Spin-1 dimerized Heisenberg chain | 3 | $0.7474$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/) |
+| Spin-1 dimerized Heisenberg chain | 3 (+1 unconditional Lean) | $0.7474$, at $\delta = 9/10$ ($0.2071$ unconditional Lean) | even $L \ge 2$ | [`code/models/spin1_dimerized`](code/models/spin1_dimerized/), [`code/models/spin1_dimerized_unconditional`](code/models/spin1_dimerized_unconditional/) |
 | Dimerized $\mathrm{SU}(3)$ (purely biquadratic spin-1) chain | 7 | $2.4196$, at $\delta = 9/10$ | even $L \ge 2$ | [`code/models/su3_dimerized`](code/models/su3_dimerized/) |
 | Spin-1 Heisenberg chain with single-ion anisotropy | 4 | $0.8994$, at $D = 4$ | even $L \ge 6$ | [`code/models/spin1_largeD`](code/models/spin1_largeD/) |
 | Spin-1 XXZ chain with single-ion anisotropy | 16 | $2.2455$, at $\Delta = 3, D = 7$ | even $L \ge 6$ | [`code/models/spin1_xxz_largeD`](code/models/spin1_xxz_largeD/) |

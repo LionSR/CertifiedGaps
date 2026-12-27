@@ -37,6 +37,8 @@ const DIGITS = 8
 const KERNEL_SEEDS = Dict(
     "Leaderboard.Records.IsingLongitudinal.g_1_4_h_1_20" =>
         (big(9064) // 10^9, big(3141) // 10^8),
+    "Leaderboard.Records.SpinOneDimerized.delta_9_10_unconditional" =>
+        (big(6357393) // 10^8, big(12310622) // 10^8),
 )
 
 const HEADER = """

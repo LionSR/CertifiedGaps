@@ -785,6 +785,26 @@ records:
          method: 'seed (2, 7/2) from verified spectra of the 2- and 4-cell rings'}
       - {date: "2026-10-12", decimal: "0.528801949327", lengths: 'even L ≥ 2 cells', tier: certified, pr: 3,
          method: 'an earlier computation from the same seed'}
+  - id: spin1-dimerized-delta-9-10-unconditional
+    family: spin1-dimerized
+    parameter: '$\delta = 9/10$ (unconditional Lean 4)'
+    params: {delta: "9/10"}
+    lengths: {L0: 2}
+    bound: {r: "2118823/1000000", beta: "29/8", decimal: "0.207133998849", display: '\log(2.118823)/(29/8)'}
+    seed: {n0: 2, beta0: "29/8", text: 'Unconditional one-sided kernel seed: 81-state packed-row trace upper bound and 6,561-state integer Rayleigh quotient in the rotated $S^z$ frame'}
+    numerical_gap: "1.7627"
+    tier: lean-unconditional
+    lean: {name: Leaderboard.Records.SpinOneDimerized.delta_9_10_unconditional, r: "2118823/1000000", beta: "29/8", decimal: "0.207133998849"}
+    certificate: data/models/spin1_dimerized_unconditional/certificate_d9_10.json
+    check: code/models/spin1_dimerized_unconditional/check.jl
+    date: "2026-12-27"
+    pr: null
+    contributors: ['lm1909']
+    method: 'unconditional Lean 4 one-sided seed (rotated $S^z$ basis, 81-state trace + 6,561-state Rayleigh quotient)'
+    notes: >-
+      First unconditional Lean 4 spectral gap theorem for a spin-1 model. Both the one-sided seed
+      bounds at $(2, 29/8)$ (<code>Leaderboard.Unconditional.SpinOneDimerized</code>) and the
+      14-step doubling chain are checked inside the Lean kernel with no external hypotheses.
   - id: spin1-dimerized-delta-4-5
     family: spin1-dimerized
     parameter: '$\delta = 4/5$'
