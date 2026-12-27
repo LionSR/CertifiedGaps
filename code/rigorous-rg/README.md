@@ -49,10 +49,25 @@ variance test. The required accuracy is `E - ℓ < Δ` in total energy, not per 
 `N`, so each certificate covers a finite window of `N`. The window for the spin-1 ring is
 estimated below; statements in the thermodynamic limit need a local argument (open).
 
-**First target.** Spin-1 Heisenberg ring, `N = 72`: `Δ > 0.0729` (even `N ≥ 36`) or `0.1501`
-(even `N ≥ 56`). Floating-point estimate of the budget: `E₀(18)/18 - e_∞ ≈ 3·10⁻⁴`, so
-`t ≈ 0.02`; a matrix-product state with `σ² ≲ 10⁻⁴` would give fidelity `≥ 0.99`. Not yet
-computed.
+**First target.** Spin-1 Heisenberg ring with the explicit bond-dimension-26 integer trial state
+of the upstream certificate, gap `Δ > 0.1501` (even `N ≥ 56`). Floating-point evidence
+(`scripts/`, Float64, not certificates):
+
+- Collatz–Wielandt is tight to rounding after ~40 power iterations: `E₀(n)/n` = −1.4057963450
+  (`n = 12`), −1.4039381071 (`n = 14`), −1.4029254551 (`n = 16`); offsets from
+  `e_∞ ≈ −1.401484` are 4.3·10⁻³, 2.5·10⁻³, 1.4·10⁻³.
+- The trial state has `σ²/N ≈ 7.75·10⁻⁶`: `σ² = 4.96·10⁻⁴` at `N = 64`, `E = −89.694857`.
+- Budget at `N = 64`: `ℓ = 4 E₀(16)`, `t ≈ 0.0924 < Δ`, so `E − E₀ ≤ 8.6·10⁻³`; feeding this
+  back as a new `ℓ` gives `E − E₀ ≤ 3.3·10⁻³` and weight outside the ground state `≤ 0.022`.
+- **The certificate bootstraps along doubling**: `E₀(2N) ≥ 2 E₀(N)` turns the enclosure at `N`
+  into the branch selection at `2N`. Estimated bounds on the weight outside the ground state:
+  0.022, 0.046, 0.097, 0.22 at `N = 64, 128, 256, 512`; the induction stops near `N = 1024`
+  for this bond dimension.
+
+Remaining for a theorem: (a) Collatz–Wielandt at `n = 16` in interval arithmetic; (b) exact or
+Arb enclosures of `E`, `σ²` (the sum over separations is one power of the block-triangular
+matrix `[[T, E_h], [0, T]]`); (c) Lean: Collatz–Wielandt lemma, `E₀(kn) ≥ k E₀(n)` from
+reflection positivity, the assembled statement.
 
 **Second target.** The same for the Ising chain at `g = 1/4`, `h = 1/20`, where the gap is
 proved inside Lean, so that the whole statement is kernel-checked.
