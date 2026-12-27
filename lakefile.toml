@@ -59,3 +59,11 @@ name = "leaderboard_audit"
 srcDir = "code/leaderboard"
 root = "Leaderboard.Audit.Main"
 supportInterpreter = true
+
+# Numerical renormalization methods that prove theorems (code/rigorous-rg/README.md): certificates
+# for variational states and tensor coarse-graining. Opt-in: `lake build RigorousRG`.
+[[lean_lib]]
+name = "RigorousRG"
+srcDir = "code/rigorous-rg"
+roots = []
+globs = ["RigorousRG.+"]
