@@ -64,10 +64,36 @@ of the upstream certificate, gap `Δ > 0.1501` (even `N ≥ 56`). Floating-point
   0.022, 0.046, 0.097, 0.22 at `N = 64, 128, 256, 512`; the induction stops near `N = 1024`
   for this bond dimension.
 
-Remaining for a theorem: (a) Collatz–Wielandt at `n = 16` in interval arithmetic; (b) exact or
-Arb enclosures of `E`, `σ²` (the sum over separations is one power of the block-triangular
-matrix `[[T, E_h], [0, T]]`); (c) Lean: Collatz–Wielandt lemma, `E₀(kn) ≥ k E₀(n)` from
-reflection positivity, the assembled statement.
+**Status of the theorem** (`RigorousRG/SpinOneTrial.lean`, standard axioms). Lean proves: if
+(i) the 56-site purity seed holds, (ii) every eigenvalue of the 16-site ring is `≥ −22.446808`,
+and (iii) a vector `ψ` on `L` sites has the stated energy and variance bounds, then
+
+| `L` | `E₀(L)` lower | `E₀(L)` upper | weight of `ψ` outside the ground state `≤` |
+|---|---|---|---|
+| 56 | −78.485975 | −78.48300989 | 0.01977 |
+| 64 | −89.698244 | −89.69485728 | 0.02258 |
+| 128 | −179.396633 | −179.38970946 | 0.04616 |
+| 256 | −358.793954 | −358.77941892 | 0.09690 |
+| 512 | −717.591114 | −717.55883784 | 0.21518 |
+| 1024 | −1435.200504 | −1435.11767569 | 0.55219 |
+
+Status of the three hypotheses:
+
+- (i) is the existing computer-certified seed of `data/models/blbq_lifted_seed` (point
+  `theta_0`), a `sorry`-free hypothesis here.
+- (ii) exact-integer Collatz–Wielandt over all `3¹⁶` basis states
+  (`scripts/cw_certify_spin1.jl`); **run in progress, not yet confirmed**. The Lean hypothesis is
+  about `spectrum 16` in the Cartesian basis; the script works in the `S^z` basis after a
+  sublattice rotation. The unitary equivalence is standard but not formalized here.
+- (iii) for the bond-dimension-26 integer trial state: exact integers
+  (`results/spin1_trial_moments.json`), decimal bounds checked in exact rationals
+  (`scripts/certificate_chain.jl`). Not kernel-checked; the identification of the Lean vector
+  `ψ` with the matrix-product state is not formalized.
+
+Open on this route: kernel-check (iii); formalize the basis change in (ii); a bound on local
+observables from the weight bound; a trial state of larger bond dimension (the bounds scale as
+`σ²/Δ²` and the certified `Δ = 0.15` is well below the true gap `≈ 0.41`); the thermodynamic
+limit.
 
 **Second target.** The same for the Ising chain at `g = 1/4`, `h = 1/20`, where the gap is
 proved inside Lean, so that the whole statement is kernel-checked.
