@@ -100,7 +100,8 @@ optimization is assumed.
 | 512 | −717.5598329356 | −717.5598278263 | 5.2e-6 | 3.41e-5 |
 | 1024 | −1435.1196658712 | −1435.1196556527 | 1.1e-5 | 6.82e-5 |
 
-So the ground energy of the ring of 1024 spins is known to eleven significant digits and the
+So the ground energy of the ring of 1024 spins is known to eight significant digits (relative
+width `7e-9`) and the
 stored state has fidelity `≥ 0.99993` with the true ground state, given (i)–(iii). For every even
 `L ≥ 1024`, `E₀(L)/L ≥ −1.4014840488`; with the monotonicity of `E₀(L)/L` this is also a lower
 bound on the energy density of the infinite chain (the accepted numerical value is
@@ -115,7 +116,13 @@ bond-dimension-26 integer state the balls contain the exact rational energy and 
 by me, 18 s); the floating-point evaluator agrees to 10 digits in the energy and to `1e-5`
 relative in the variance; `--full` (all charge sectors, no use of the `c ↔ −c` symmetry) was run
 only on bond dimension 26. Run time 24 min on 4 cores for bond dimension 100. Trusted base:
-FLINT/Arb, GMP, the script. Not kernel-checked, not independently reviewed yet.
+FLINT/Arb, GMP, the script. Not kernel-checked. Independent review:
+`supplementary/rigorous-rg/review-02.md`. It read the script line by line, reproduced the
+bond-dimension-64 run bit for bit, and compared both states at `N = 6, 8, 10, 12` with an exact
+brute-force state vector that shares no code with the script (all 16 values inside the
+enclosures). It did not rerun bond dimension 100 at the production lengths. It found a wrong
+sentence in this file (corrected) and that the script's internal `norm` ball is off by a common
+power of two, which cancels in every stored ratio.
 
 **Earlier result, bond-dimension-26 integer state** (`ChainInputs.certified_64 … certified_1024`,
 `certified_56`, `energy_per_site_lower`). Hypotheses: (i) the 56-site purity seed; (ii) every
