@@ -1,0 +1,84 @@
+{
+    "energy_shift_per_bond": "round(-1.4014840 * 2^32) / 2^32 (exact dyadic)",
+    "tensor_bits_sha256": "cca67049a9d59aa92f6ec6e882f068740b8873c36e12f5112419da246928cf84",
+    "julia_version": "1.12.7",
+    "threads": 4,
+    "lengths": {
+        "64": {
+            "energy_ball_radius": 4.254768703123512e-31,
+            "e_hi": "-89.6949823341",
+            "variance_lower": "0.00000009621826",
+            "variance_ball_radius": 4.0559425317523703e-29,
+            "V": "0.00000009621827",
+            "variance_ball": "[9.62182696325941375116e-8 +/- 9.03e-29]",
+            "e_lo": "-89.6949823342",
+            "energy_ball": "[-89.694982334177790681920875286107 +/- 4.39e-31]"
+        },
+        "512": {
+            "energy_ball_radius": 8.125423039162088e-30,
+            "e_hi": "-717.5598278263",
+            "variance_lower": "0.00000076635290",
+            "variance_ball_radius": 9.60046663211035e-28,
+            "V": "0.00000076635291",
+            "variance_ball": "[7.6635290636240645060e-7 +/- 3.83e-27]",
+            "e_lo": "-717.5598278264",
+            "energy_ball": "[-717.5598278263592045642901879179 +/- 3.33e-29]"
+        },
+        "256": {
+            "energy_ball_radius": 2.604663562264244e-30,
+            "e_hi": "-358.7799139131",
+            "variance_lower": "0.00000038317645",
+            "variance_ball_radius": 2.8561568271500013e-28,
+            "V": "0.00000038317646",
+            "variance_ball": "[3.83176453181205976776e-7 +/- 2.88e-28]",
+            "e_lo": "-358.7799139132",
+            "energy_ball": "[-358.77991391317960228215693246748 +/- 2.80e-30]"
+        },
+        "1024": {
+            "energy_ball_radius": 2.7915233216321853e-29,
+            "e_hi": "-1435.1196556527",
+            "variance_lower": "0.00000153270581",
+            "variance_ball_radius": 3.539834652084294e-27,
+            "V": "0.00000153270582",
+            "variance_ball": "[1.53270581272481290119e-6 +/- 7.81e-27]",
+            "e_lo": "-1435.1196556528",
+            "energy_ball": "[-1435.1196556527184091285803758357 +/- 7.77e-29]"
+        },
+        "128": {
+            "energy_ball_radius": 9.378287652329227e-31,
+            "e_hi": "-179.3899569566",
+            "variance_lower": "0.00000019159065",
+            "variance_ball_radius": 9.479259400912317e-29,
+            "V": "0.00000019159066",
+            "variance_ball": "[1.91590652869404095514e-7 +/- 2.92e-28]",
+            "e_lo": "-179.3899569567",
+            "energy_ball": "[-179.38995695665083838185686021141 +/- 1.79e-30]"
+        },
+        "56": {
+            "energy_ball_radius": 1.267491216640708e-31,
+            "e_hi": "-78.4831217759",
+            "variance_lower": "0.00000008368640",
+            "variance_ball_radius": 1.1210419553965056e-29,
+            "V": "0.00000008368641",
+            "variance_ball": "[8.36864014774332485353e-8 +/- 2.03e-29]",
+            "e_lo": "-78.4831217760",
+            "energy_ball": "[-78.483121775928103887644756008403 +/- 4.95e-31]"
+        }
+    },
+    "precision_bits": 128,
+    "wall_time_seconds": 1431.8,
+    "arithmetic": "exact BigInt construction; FLINT/Arb ball matrix products, dot products and division; exact dyadic endpoints; outward decimal rounding",
+    "description": "Rigorous enclosures (Arb ball arithmetic) for the ring state psi(s_1..s_N) = Tr(A_{s_1}...A_{s_N}) defined by the stored binary64 tensor entries taken as exact rationals; H = sum_j S_j.S_{j+1}, spin 1, N sites. e_lo <= <H> <= e_hi and <H^2> - <H>^2 <= V for the normalized state (decimals rounded outward; variance_lower is a lower bound).",
+    "charge_rule_verified": true,
+    "script": "code/rigorous-rg/scripts/umps_moments_arb.jl",
+    "nemo_version": "0.57.0",
+    "decimal_tokens_verified_correctly_rounded": 5556,
+    "tensor_file": "spin1_umps_D100.json",
+    "D": 100,
+    "stored_entries": 5556,
+    "script_sha256": "5adfe3f6a62203a0cd2ccf910aebd86b789011b5be19acbbb48dc040968839e6",
+    "tensor_file_sha256": "a56b6f825c402474a55494d279b89739d8b1e7a5ea5f77d8d8ed80eb3989f376",
+    "tensor_bits_definition": "SHA-256 of the concatenation over stored entries, in file order for s = -1, 0, 1, of Int32(s), Int32(i), Int32(j) (native little endian) and the 8 little-endian bytes of the binary64 value",
+    "flint_jll_version": "301.600.0+0",
+    "sectors": "c >= 0, weight 2 for c > 0"
+}

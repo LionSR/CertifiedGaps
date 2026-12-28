@@ -60,9 +60,46 @@ independent review, `supplementary/rigorous-rg/review-01.md`):
   between the script's packed basis states and `Fin L → Fin 3` is by inspection.
 - `Observable.lean`: `|⟨O⟩_ψ − ⟨O⟩_{ground}| ≤ 2‖O‖(√w + w)` from the weight bound `w`.
 - `SpinOneGap.lean`: `Δ_L > 3/20` for even `L ≥ 56`, from the 56-site seed.
-- `SpinOneTrial.lean`: the numbers below.
+- `SpinOneTrial.lean`: the step lemmas and the chain for the bond-dimension-26 integer state.
+- `SpinOneTrialD100.lean`, `SpinOneTrialD64.lean`: the chains for the optimized states, written
+  by `scripts/chain_lean.jl` from the stored moment bounds (no constant typed by hand; Lean
+  rechecks every inequality with `norm_num`).
 
-**Result for the spin-1 Heisenberg ring** (`ChainInputs.certified_64 … certified_1024`,
+**Result for the spin-1 Heisenberg ring, optimized state of bond dimension 100**
+(`D100.Inputs.certified_56 … certified_1024`, `D100.Inputs.energy_per_site_lower`). Hypotheses
+(`D100.Inputs`): (i) and (ii) as below; (iii) the energy and variance bounds of one vector per
+length. The vectors are the ring states `Tr(A_{s₁}⋯A_{s_N})` of the tensor found by a
+floating-point VUMPS run (`scripts/vumps_spin1.jl`, `results/spin1_umps_D100.json`); the state is
+*defined* by the stored binary64 entries, read as exact rationals, so no property of the
+optimization is assumed.
+
+| `L` | `E₀(L) ≥` | `E₀(L) ≤` | width | weight outside the ground state `≤` |
+|---|---|---|---|---|
+| 56 | −78.4831223340 | −78.4831217759 | 5.6e-7 | 3.72e-6 |
+| 64 | −89.6949829757 | −89.6949823341 | 6.5e-7 | 4.28e-6 |
+| 128 | −179.3899582340 | −179.3899569566 | 1.3e-6 | 8.52e-6 |
+| 256 | −358.7799164678 | −358.7799139131 | 2.6e-6 | 1.71e-5 |
+| 512 | −717.5598329356 | −717.5598278263 | 5.2e-6 | 3.41e-5 |
+| 1024 | −1435.1196658712 | −1435.1196556527 | 1.1e-5 | 6.82e-5 |
+
+So the ground energy of the ring of 1024 spins is known to eleven significant digits and the
+stored state has fidelity `≥ 0.99993` with the true ground state, given (i)–(iii). For every even
+`L ≥ 1024`, `E₀(L)/L ≥ −1.4014840488`; with the monotonicity of `E₀(L)/L` this is also a lower
+bound on the energy density of the infinite chain (the accepted numerical value is
+`−1.401484039`). A matching rigorous *upper* bound in the limit needs the energy of the state at
+every length, which is not done. The bond-dimension-64 state gives the same table with weights
+`1.0e-4 … 1.9e-3` (`D64.Inputs`).
+
+Status of (iii) for these states: `scripts/umps_moments_arb.jl`, Arb ball arithmetic at 128 bits
+on exact integer transfer blocks, outward-rounded decimals in `results/spin1_umps_D100_moments.json`
+and `…_D64_moments.json` (with script and tensor hashes, package versions). Checks: on the
+bond-dimension-26 integer state the balls contain the exact rational energy and variance (rerun
+by me, 18 s); the floating-point evaluator agrees to 10 digits in the energy and to `1e-5`
+relative in the variance; `--full` (all charge sectors, no use of the `c ↔ −c` symmetry) was run
+only on bond dimension 26. Run time 24 min on 4 cores for bond dimension 100. Trusted base:
+FLINT/Arb, GMP, the script. Not kernel-checked, not independently reviewed yet.
+
+**Earlier result, bond-dimension-26 integer state** (`ChainInputs.certified_64 … certified_1024`,
 `certified_56`, `energy_per_site_lower`). Hypotheses: (i) the 56-site purity seed; (ii) every
 eigenvalue of the 16-site ring is `≥ −22.446808`; (iii) energy and variance bounds for trial
 vectors at 56 sites, at 64 sites, and at the length `L` of the conclusion.
@@ -99,12 +136,15 @@ constants were typed from the script output (the reviewer confirmed they match);
 `check.jl`.
 
 **Honest limits.** At fixed bond dimension `σ²` grows linearly with `N`, so the weight bound
-degrades (0.55 at 1024 sites says almost nothing). The bounds scale as `σ²/Δ²` and the certified
+degrades linearly in `N` (for bond dimension 26, 0.55 at 1024 sites says almost nothing; for
+bond dimension 100 the bound stays below 1 up to about `10⁷` sites, if the moments were
+computed there). The bounds scale as `σ²/Δ²` and the certified
 `Δ = 0.15` is well below the true gap `≈ 0.41`. Statements about the state in the thermodynamic
 limit need a local argument (open).
 
-**Open on this route.** A state of lower variance, ideally from an actual DMRG or VUMPS run
-(search in progress); kernel-check (iii); formalize the sublattice rotation for (ii); the Ising
+**Open on this route.** Kernel-check (iii) or formalize the transfer-matrix formula for `⟨H²⟩`;
+an independent review of `umps_moments_arb.jl`; an upper bound on the energy density in the
+limit; statements about local observables in the limit; the Ising
 chain at `g = 1/4`, `h = 1/20`, where the gap is proved inside Lean, so that the whole statement
 could be kernel-checked; floating-point diagnostics used to find the budget are in
 `scripts/collatz_wielandt_spin1.jl` and `scripts/trial_variance.jl`.
