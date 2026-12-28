@@ -60,6 +60,16 @@ independent review, `supplementary/rigorous-rg/review-01.md`):
   between the script's packed basis states and `Fin L → Fin 3` is by inspection.
 - `Observable.lean`: `|⟨O⟩_ψ − ⟨O⟩_{ground}| ≤ 2‖O‖(√w + w)` from the weight bound `w`.
 - `SpinOneGap.lean`: `Δ_L > 3/20` for even `L ≥ 56`, from the 56-site seed.
+- `SpinOneObservable.lean`, `SpinOneSzFrame.lean`, `SpinOneString.lean`: a certificate bounds
+  every ground-state expectation value (`Certified.ground_expectation`); the bridge between the
+  Cartesian basis of `hamiltonian L` and the `S^z` basis of the integer matrix `hamiltonianZ L`
+  (`trialBounds_of_sz`, the unit eigenvector `groundZ L m₀`); `S^z_a S^z_b` and the string
+  operator as diagonal matrices of norm `≤ 1` (`Certified.string_order`).
+- `RingMPS.lean`: translation-invariant ring matrix-product states `ringMPS A L` with real
+  tensors; `nsq = Tr T^L`, expectation of a diagonal product observable as the trace of a product
+  of weighted transfer matrices, and `⟨H⟩ = L·Tr(E_h T^{L−2})` for every `ringHamiltonian`. The
+  formula for `⟨H²⟩` is in progress; until it is done the trial hypotheses are about an
+  arbitrary vector and their link to the stored tensors is the script.
 - `SpinOneTrial.lean`: the step lemmas and the chain for the bond-dimension-26 integer state.
 - `SpinOneTrialD100.lean`, `SpinOneTrialD64.lean`: the chains for the optimized states, written
   by `scripts/chain_lean.jl` from the stored moment bounds (no constant typed by hand; Lean

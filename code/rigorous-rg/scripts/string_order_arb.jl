@@ -46,15 +46,6 @@ function diag_block(rows, g, I, Ip, idx)
     E
 end
 
-"X^(2^k − 1) for k = 1 … kmax: P_{k+1} = P_k² X."
-function ladder(X, kmax)
-    P = Dict(1 => X)
-    for k in 1:kmax-1
-        P[k+1] = P[k] * P[k] * X
-    end
-    P
-end
-
 function sector_traces(RR, Aint, K, q2, c, ks)
     D = length(q2)
     I, Ip = Int[], Int[]
@@ -69,13 +60,22 @@ function sector_traces(RR, Aint, K, q2, c, ks)
     blk(g) = to_arb(RR, diag_block(rows, g, I, Ip, idx), -2K)
     T, Z, U = blk([1, 1, 1]), blk([-1, 0, 1]), blk([-1, 1, -1])
     t0 = time()
-    PT, PU = ladder(T, maximum(ks)), ladder(U, maximum(ks))
+    # P = X^(2^k − 1) for k = 1, 2, …: P ← P² X. Only the current powers are kept in memory.
+    PT, PU = T, U
     out = Dict{Int,NTuple{3,ArbFieldElem}}()
-    for k in ks                       # N = 2^(k+1), r = N/2, r − 1 = N − r − 1 = 2^k − 1
-        ZT = Z * PT[k]
-        ZTt = transpose(ZT)
-        out[k] = (trace_product(PT[k] * T, transpose(PT[k] * T)),      # Tr T^N
-            trace_product(ZT, ZTt), trace_product(Z * PU[k], ZTt))
+    for k in 1:maximum(ks)
+        if k > 1
+            PT = PT * PT * T
+            PU = PU * PU * U
+            release_memory()
+        end
+        k in ks || continue           # N = 2^(k+1), r = N/2, r − 1 = N − r − 1 = 2^k − 1
+        ZTt = transpose(Z * PT)
+        TN = PT * T
+        out[k] = (trace_product(TN, transpose(TN)),                    # Tr T^N
+            trace_product(Z * PT, ZTt), trace_product(Z * PU, ZTt))
+        TN = ZTt = nothing
+        release_memory()
     end
     @printf("  sector c = %2d: n = %4d, %.1f s\n", c, length(I), time() - t0)
     flush(stdout)
