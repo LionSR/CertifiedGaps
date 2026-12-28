@@ -156,7 +156,7 @@ theorem Inputs.energy_per_site_lower (h : Inputs ψ) {L : ℕ} (hL : 1024 ≤ L)
 /-! ### String order and spin correlation at distance `L / 2`
 
 Enclosures in the trial state from `code/rigorous-rg/results/spin1_umps_D64_string_order.json`,
-SHA-256 `97ff69b850531b52fcf8a293225b22df5bf3481f5b77344b9c03bb111c4b9cea`. -/
+SHA-256 `1ceb8e78859551687c1a202b67f1096f4f8138d07b57ac58e257c20a34c8af4e`. -/
 
 /-- The inputs in the `S^z` basis: the chain inputs for the vectors `szFrame L *ᵥ φ L`, and
 enclosures of the string order parameter and of the spin correlation of `φ L` between sites

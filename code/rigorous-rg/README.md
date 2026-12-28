@@ -67,9 +67,17 @@ independent review, `supplementary/rigorous-rg/review-01.md`):
   operator as diagonal matrices of norm `≤ 1` (`Certified.string_order`).
 - `RingMPS.lean`: translation-invariant ring matrix-product states `ringMPS A L` with real
   tensors; `nsq = Tr T^L`, expectation of a diagonal product observable as the trace of a product
-  of weighted transfer matrices, and `⟨H⟩ = L·Tr(E_h T^{L−2})` for every `ringHamiltonian`. The
-  formula for `⟨H²⟩` is in progress; until it is done the trial hypotheses are about an
-  arbitrary vector and their link to the stored tensors is the script.
+  of weighted transfer matrices, and `⟨H⟩ = L·Tr(E_h T^{L−2})` for every `ringHamiltonian`.
+- `RingMPSVariance.lean`: `⟨H²⟩` of a ring matrix-product state for a real bond matrix
+  (`nsq_ringHamiltonian_mulVec_ringMPS`: same-bond, two overlapping and `L − 3` disjoint terms),
+  and `trialBounds_ringMPS`: for tensors `A` in the `S^z` basis, three inequalities between
+  traces of explicit matrices built from `A` imply `TrialBounds` for
+  `szFrame L *ᵥ ringMPS A L`. So hypothesis (iii) below is now a statement of finite matrix
+  arithmetic about the stored tensors; what the interval script checks is exactly that
+  arithmetic (the match between the script's formula and the Lean formula is by inspection, and
+  the generated chains still state (iii) for an arbitrary vector).
+- `SpinOneEnergyDensity.lean`: `energy_density_upper`, the energy of one trial vector on a ring
+  of `q` sites bounds `E₀(p)/p` from above for every even `p ≤ q`.
 - `SpinOneTrial.lean`: the step lemmas and the chain for the bond-dimension-26 integer state.
 - `SpinOneTrialD100.lean`, `SpinOneTrialD64.lean`: the chains for the optimized states, written
   by `scripts/chain_lean.jl` from the stored moment bounds (no constant typed by hand; Lean

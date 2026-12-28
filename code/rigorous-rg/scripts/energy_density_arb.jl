@@ -15,7 +15,8 @@
 # Trusted base: FLINT/Arb, GMP, Julia BigInt/Rational, this script and the included helpers.
 #
 # Usage: NEMO_THREADED=1 julia -t 4 --project=code/julia \
-#          code/rigorous-rg/scripts/energy_density_arb.jl FILE.json OUT.json K [K ...]
+#          code/rigorous-rg/scripts/energy_density_arb.jl PREC FILE.json OUT.json K [K ...]
+#   PREC: ball precision in bits; each squaring loses a few bits, so take PREC ≳ 5 K + 64.
 include(joinpath(@__DIR__, "umps_moments_arb.jl"))
 
 function sector_energy(RR, Aint, K2, q2, c, Ks, tT, tH)
@@ -49,11 +50,12 @@ function sector_energy(RR, Aint, K2, q2, c, Ks, tT, tH)
 end
 
 function main_density(args)
-    path, outpath = args[1], args[2]
-    Ks = parse.(Int, args[3:end])
+    prec = parse(Int, args[1])
+    path, outpath = args[2], args[3]
+    Ks = parse.(Int, args[4:end])
     all(>=(2), Ks) || error("K ≥ 2")
     A, q2, info = read_state_exact(path)
-    RR = ArbField(256)
+    RR = ArbField(prec)
     K2 = maximum(x -> iszero(x) ? 0 : trailing_zeros(denominator(x)), Iterators.flatten(A))
     all(x -> ispow2(denominator(x)), Iterators.flatten(A)) || error("non-dyadic entry")
     Aint = [BigInt.(a .* big(2)^K2) for a in A]
@@ -76,11 +78,12 @@ function main_density(args)
         d = 12
         rows[string(k)] = Dict("per_site_lo" => dec_string(dec_floor(lo, d), d),
             "per_site_hi" => dec_string(dec_ceil(hi, d), d), "ball" => string(e))
+        hi - lo < 1 // big(10)^d || error("ball too wide at K = $k; raise PREC")
         println("N = 2^$k: E/N ∈ [", rows[string(k)]["per_site_lo"], ", ",
             rows[string(k)]["per_site_hi"], "]")
     end
     meta = Dict("tensor_file" => basename(path), "tensor_file_sha256" => info.file_sha256,
-        "tensor_bits_sha256" => info.tensor_bits_sha256, "precision_bits" => 256,
+        "tensor_bits_sha256" => info.tensor_bits_sha256, "precision_bits" => prec,
         "script_sha256" => bytes2hex(sha256(read(@__FILE__))),
         "helpers_sha256" => bytes2hex(sha256(read(joinpath(@__DIR__, "umps_moments_arb.jl")))),
         "julia_version" => string(VERSION),
