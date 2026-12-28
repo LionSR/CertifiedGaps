@@ -49,5 +49,34 @@ theorem abs_stringDiag_le (a b : Fin L) (c : Fin L → Fin 3) : |stringDiag a b 
   rw [stringDiag, abs_neg, abs_mul, Finset.abs_prod, Finset.prod_congr rfl fun k _ ↦ abs_parity _,
     Finset.prod_const_one, mul_one]
   exact abs_zzDiag_le a b c
+open Matrix CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
+
+/-- The matrix of `S^z_a S^z_b` in the `S^z` basis. -/
+def zzOp (a b : Fin L) : Matrix (Fin L → Fin 3) (Fin L → Fin 3) ℂ :=
+  diagonal fun c ↦ (zzDiag a b c : ℂ)
+
+/-- The matrix of the string operator in the `S^z` basis. -/
+def stringOp (a b : Fin L) : Matrix (Fin L → Fin 3) (Fin L → Fin 3) ℂ :=
+  diagonal fun c ↦ (stringDiag a b c : ℂ)
+
+/-- **String order and spin correlation in the true ground state.** From a certificate of
+`szFrame L *ᵥ φ` with weight bound `w ≤ s²` and enclosures of the two expectation values in
+`φ`: the same enclosures, widened by `2 s + 2 w`, hold in a lowest eigenvector of
+`hamiltonianZ L`. -/
+theorem Certified.string_order {φ : (Fin L → Fin 3) → ℂ} {lower upper w s : ℝ} {a b : Fin L}
+    (h : Certified L (szFrame L *ᵥ φ) lower upper w) (hpos : 0 < nsq (szFrame L *ᵥ φ))
+    (hs0 : 0 ≤ s) (hs : w ≤ s ^ 2) {slo shi zlo zhi : ℝ}
+    (hslo : slo * nsq φ ≤ qform (stringOp a b) φ) (hshi : qform (stringOp a b) φ ≤ shi * nsq φ)
+    (hzlo : zlo * nsq φ ≤ qform (zzOp a b) φ) (hzhi : qform (zzOp a b) φ ≤ zhi * nsq φ) :
+    ∃ m₀, (∀ m, spectrum L m₀ ≤ spectrum L m) ∧
+      slo - (2 * s + 2 * w) ≤ qform (stringOp a b) (groundZ L m₀) ∧
+      qform (stringOp a b) (groundZ L m₀) ≤ shi + (2 * s + 2 * w) ∧
+      zlo - (2 * s + 2 * w) ≤ qform (zzOp a b) (groundZ L m₀) ∧
+      qform (zzOp a b) (groundZ L m₀) ≤ zhi + (2 * s + 2 * w) := by
+  rw [nsq_mulVec_of_unitary (szFrame_conjTranspose_mul_self L)] at hpos
+  obtain ⟨m₀, hmin, hd⟩ := h.diagonal_expectation hpos hs0 hs
+  have h1 := hd (stringDiag a b) slo shi (abs_stringDiag_le a b) hslo hshi
+  have h2 := hd (zzDiag a b) zlo zhi (abs_zzDiag_le a b) hzlo hzhi
+  exact ⟨m₀, hmin, h1.1, h1.2, h2.1, h2.2⟩
 
 end RigorousRG.SpinOneHeisenberg

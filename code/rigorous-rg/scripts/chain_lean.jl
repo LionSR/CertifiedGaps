@@ -38,11 +38,75 @@ up(x::Q) = cld(numerator(x) * big(10)^DIG, denominator(x)) // big(10)^DIG
 down(x::Q) = fld(numerator(x) * big(10)^DIG, denominator(x)) // big(10)^DIG
 lean(x::Q) = x < 0 ? "(" * dec_string(x) * ")" : dec_string(x)
 
-function main(path, name)
+"Smallest decimal s ≥ 0 with s² ≥ w."
+function sqrt_up(w::Q)
+    s = up(Q(BigFloat(w)^(1 // 2)))
+    while s^2 < w
+        s += 1 // big(10)^DIG
+    end
+    s
+end
+
+"Append the string-order theorems: enclosures in the state (`string_order_arb.jl`) widened by
+2s + 2w, s² ≥ w, hold in the true ground state (`Certified.string_order`)."
+function string_section(io, spath, weights)
+    data = JSON3.read(read(spath, String))
+    Ns = sort(parse.(Int, String.(collect(keys(data.lengths)))))
+    println(io, "\n/-! ### String order and spin correlation at distance `L / 2`\n")
+    println(io, "Enclosures in the trial state from `code/rigorous-rg/results/$(basename(spath))`,")
+    println(io, "SHA-256 `$(bytes2hex(sha256(read(spath))))`. -/\n")
+    println(io, "/-- The inputs in the `S^z` basis: the chain inputs for the vectors " *
+                "`szFrame L *ᵥ φ L`, and\nenclosures of the string order parameter and of the " *
+                "spin correlation of `φ L` between sites\n`0` and `L / 2`. -/")
+    println(io, "structure SzInputs (φ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ) : Prop where")
+    println(io, "  chain : Inputs fun L ↦ szFrame L *ᵥ φ L")
+    for N in Ns
+        r = data.lengths[Symbol(N)]
+        @assert Int(r.r) == N ÷ 2
+        for (nm, op) in (("string", "stringOp"), ("zz", "zzOp"))
+            lo, hi = getproperty(r, Symbol(nm * "_lo")), getproperty(r, Symbol(nm * "_hi"))
+            @assert parse_dec(lo) <= parse_dec(hi)
+            println(io, "  $(nm)_lo$N : ($lo : ℝ) * nsq (φ $N) ≤")
+            println(io, "    qform ($op (L := $N) ⟨0, by norm_num⟩ ⟨$(N ÷ 2), by norm_num⟩) (φ $N)")
+            println(io, "  $(nm)_hi$N : qform ($op (L := $N) ⟨0, by norm_num⟩ " *
+                        "⟨$(N ÷ 2), by norm_num⟩) (φ $N) ≤")
+            println(io, "    ($hi : ℝ) * nsq (φ $N)")
+        end
+    end
+    println(io, "\nvariable {φ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ}")
+    for N in Ns
+        r = data.lengths[Symbol(N)]
+        w = weights[N]
+        s = sqrt_up(w)
+        δ = 2s + 2w
+        slo, shi = down(parse_dec(r.string_lo) - δ), up(parse_dec(r.string_hi) + δ)
+        zlo, zhi = down(parse_dec(r.zz_lo) - δ), up(parse_dec(r.zz_hi) + δ)
+        println(io, "\n/-- **$N sites.** In a lowest eigenvector of the ring of $N sites the " *
+                    "string order parameter\nbetween sites `0` and `$(N ÷ 2)` lies in " *
+                    "`[$(dec_string(slo)), $(dec_string(shi))]` and the spin\ncorrelation in " *
+                    "`[$(dec_string(zlo)), $(dec_string(zhi))]`. -/")
+        println(io, "theorem SzInputs.string_order_$N (h : SzInputs φ) :")
+        println(io, "    ∃ m₀, (∀ m, spectrum $N m₀ ≤ spectrum $N m) ∧")
+        ops = "(L := $N) ⟨0, by norm_num⟩ ⟨$(N ÷ 2), by norm_num⟩"
+        println(io, "      ($(dec_string(slo)) : ℝ) ≤\n        qform (stringOp $ops) (groundZ $N m₀) ∧")
+        println(io, "      qform (stringOp $ops) (groundZ $N m₀) ≤\n        $(dec_string(shi)) ∧")
+        println(io, "      ($(dec_string(zlo)) : ℝ) ≤\n        qform (zzOp $ops) (groundZ $N m₀) ∧")
+        println(io, "      qform (zzOp $ops) (groundZ $N m₀) ≤\n        $(dec_string(zhi)) := by")
+        println(io, "  obtain ⟨m₀, hmin, h1, h2, h3, h4⟩ := h.chain.certified_$N.string_order")
+        println(io, "    h.chain.trial$N.pos (s := $(dec_string(s))) (by norm_num) (by norm_num)")
+        println(io, "    h.string_lo$N h.string_hi$N h.zz_lo$N h.zz_hi$N")
+        println(io, "  exact ⟨m₀, hmin, by linarith, by linarith, by linarith, by linarith⟩")
+        println("string order at N = $N: [", dec_string(slo), ", ", dec_string(shi),
+            "], zz: [", dec_string(zlo), ", ", dec_string(zhi), "]")
+    end
+end
+
+function main(path, name, spath=nothing)
     data = JSON3.read(read(path, String))
     Δ = Q(3, 20)
     a16s = "-22.446808"
     lower = Dict{Int,Q}(16 => parse_dec(a16s))
+    weights = Dict{Int,Q}()
     Ns = sort(parse.(Int, String.(collect(keys(data.lengths)))))
     @assert first(Ns) >= 56 && all(iseven, Ns)
     io = IOBuffer()
@@ -50,7 +114,7 @@ function main(path, name)
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOneTrial
+import RigorousRG.SpinOneString
 
 /-!
 # Ground-state certificates for the spin-1 Heisenberg ring: trial family `$name`
@@ -69,7 +133,7 @@ ground energy and a bound on the weight of the vector outside the ground state.
 
 namespace RigorousRG.SpinOneHeisenberg.$name
 
-open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg Leaderboard
+open Matrix CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg Leaderboard
 
 /-- The finite inputs: the seed, the ring of 16 sites, and the trial bounds at each length. -/
 structure Inputs (ψ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ) : Prop where
@@ -102,6 +166,7 @@ structure Inputs (ψ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ) : Prop where
         tf = up(e_hi - ℓ)
         w = up(V / (Δ * (Δ - tf)))
         lower[N] = ℓ
+        weights[N] = w
         println(io, "\n/-- Every eigenvalue of the ring of $N sites is at least " *
                     "`$(dec_string(ℓ))`. -/")
         println(io, "theorem Inputs.lower_$N (h : Inputs ψ) (m : Fin $N → Fin 3) :")
@@ -154,8 +219,9 @@ theorem Inputs.energy_per_site_lower (h : Inputs ψ) {L : ℕ} (hL : $Nmax ≤ L
     push_cast
     nlinarith
   exact this.trans h1
-
-end RigorousRG.SpinOneHeisenberg.$name""")
+""")
+    spath === nothing || string_section(io, spath, weights)
+    println(io, "\nend RigorousRG.SpinOneHeisenberg.$name")
     out = joinpath(@__DIR__, "..", "RigorousRG", "SpinOneTrial$name.lean")
     write(out, String(take!(io)))
     println("wrote ", normpath(out))
@@ -164,4 +230,4 @@ end RigorousRG.SpinOneHeisenberg.$name""")
     println("per-site lower bound for even L ≥ $Nmax: ", dec_string(c))
 end
 
-main(ARGS[1], ARGS[2])
+main(ARGS...)
