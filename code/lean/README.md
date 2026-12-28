@@ -273,7 +273,7 @@ lake exe cache get          # download prebuilt Mathlib oleans (never build Math
 lake build                  # build CertifiedGaps (≈4 min from scratch; only warnings are the seed sorrys)
 lake build SeedKernel       # opt-in: kernel-checked seed arithmetic (≈80 s)
 lake build SeedKernelBench  # opt-in: kernel benchmarks up to n = 12 (≈2 min, up to 4 GB RAM per file)
-lake build RigorousRG        # opt-in: variational states with certified errors
+lake build CertifiedGroundStates        # opt-in: variational states with certified errors
 ```
 
 Lean is pinned at `v4.36.0-rc1` and Mathlib at commit
@@ -499,13 +499,13 @@ spin-1 work is arithmetic only):
 | `SeedKernel/Eval/BoundaryTotals.lean`, `Eval/ThermalTotals.lean`, `Eval/ThermalTotals60.lean` | Compiled evaluation (`#guard`, not a proof; opt-in `lake build SeedKernelEval`) of the fifteen boundary integers, of the `b = 49/4` totals with `n ≤ 9`, and of the six `b = 21/2` totals with `n = 6, 8` |
 | `SeedKernel/Bench/*.lean` | Kernel performance benchmarks up to $n = 12$ (`lake build SeedKernelBench`) |
 
-## RigorousRG: variational states with certified errors
+## CertifiedGroundStates: variational states with certified errors
 
-The opt-in library `RigorousRG` (`lake build RigorousRG`) uses the gap theorems of this package to
+The opt-in library `CertifiedGroundStates` (`lake build CertifiedGroundStates`) uses the gap theorems of this package to
 turn a variational state into a theorem: a gap `Δ`, the energy `E`, the variance `σ²` and a coarse
 bound `t < Δ` on `E - E₀` give `E - σ²/(Δ - t) ≤ E₀ ≤ E` and a bound on the weight of the state
 outside the ground state. **Start with
-[`RigorousRG/MainResults.lean`](RigorousRG/MainResults.lean)**, which states all main theorems
+[`CertifiedGroundStates/MainResults.lean`](CertifiedGroundStates/MainResults.lean)**, which states all main theorems
 with one definition and one list of assumptions:
 
 | theorem | what it says | assumes |

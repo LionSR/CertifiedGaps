@@ -2,8 +2,8 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOneBiquadratic
-import RigorousRG.SpinOneWindow
+import CertifiedGroundStates.SpinOneBiquadratic
+import CertifiedGroundStates.SpinOneWindow
 
 /-!
 # The biquadratic bond expectation in the ground state of every long even ring
@@ -20,7 +20,7 @@ bond, so the bound is within `10⁻³` of it.
 
 open Matrix
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
 
@@ -53,4 +53,4 @@ theorem D100.Inputs.biquadratic_upper_decimal {ψ : ∀ L : ℕ, (Fin L → Fin 
   have hL0 : (0 : ℝ) ≤ L := Nat.cast_nonneg L
   exact mul_le_mul_of_nonneg_right (by norm_num) hL0
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

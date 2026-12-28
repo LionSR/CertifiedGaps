@@ -15,7 +15,7 @@ file bounds the logarithm: `Δ_L > 3/20` (`gapGT_three_twentieths`).
 
 open Real
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.SpinOneHeisenberg Leaderboard
 
@@ -50,4 +50,4 @@ theorem gapGT_three_twentieths
   push_cast
   convert this using 2
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

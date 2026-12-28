@@ -6,7 +6,7 @@
 # is unitarily equivalent to H_n, is a real symmetric integer matrix in the S^z basis, and has
 # nonpositive off-diagonal entries. For an entrywise positive integer vector V with
 #   b (H' V)_i ≥ a V_i   for every basis state i,
-# every eigenvalue of H_n is at least a/b (Lean: `RigorousRG.CollatzWielandt.le_quadratic`).
+# every eigenvalue of H_n is at least a/b (Lean: `CertifiedGroundStates.CollatzWielandt.le_quadratic`).
 #
 # Floating point is used only to *find* V (Lanczos and power iterations in each S^z_tot sector;
 # sectors m and -m are related by the spin flip, so only m ≥ 0 is computed). The inequality is

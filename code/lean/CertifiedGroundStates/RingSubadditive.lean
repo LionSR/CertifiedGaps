@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOneEnergyDensity
+import CertifiedGroundStates.SpinOneEnergyDensity
 import CertifiedGaps.Ring.EnergyBound
 import CertifiedGaps.Heisenberg.EnergyBound
 
@@ -39,7 +39,7 @@ The proof goes through the open chain `openChain B L`, the ring without its clos
 open Matrix
 open scoped Kronecker
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps CertifiedGaps.Spectral
 
@@ -452,4 +452,4 @@ theorem energy_density_upper_all_four {q : ℕ} (hq : 2 ≤ q) {φ : (Fin q → 
 
 end SpinOneHeisenberg
 
-end RigorousRG
+end CertifiedGroundStates

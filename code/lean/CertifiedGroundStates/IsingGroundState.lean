@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.IsingMPS
+import CertifiedGroundStates.IsingMPS
 
 /-!
 # A matrix-product ground-state theorem for the Ising ring, checked by the kernel
@@ -15,11 +15,11 @@ and the weight of `ψ_L` outside the ground state is at most `w ‖ψ_L‖²`.
 
 Inputs, all proved in Lean:
 
-* the gap, `RigorousRG.Ising.gapGT` (spacetime bootstrap, seed checked by the kernel);
+* the gap, `CertifiedGroundStates.Ising.gapGT` (spacetime bootstrap, seed checked by the kernel);
 * the lower bound `spectrum6_ge` on the ring of 6 sites, from the Collatz–Wielandt vector
   `cwVector6` and the kernel check `cw6`;
 * the trial bounds `trial_L`, from the integer moments of `ψ_L` evaluated by the kernel
-  (`RigorousRG.Ising.trialBounds_of_check`).
+  (`CertifiedGroundStates.Ising.trialBounds_of_check`).
 
 This file is written by `code/rigorous-rg/scripts/ising_ground_state_lean.jl`, which
 chooses the constants; Lean rechecks every one of them (`decide +kernel` for the integer checks,
@@ -28,7 +28,7 @@ chooses the constants; Lean rechecks every one of them (`decide +kernel` for the
 
 open Matrix
 
-namespace RigorousRG.Ising
+namespace CertifiedGroundStates.Ising
 
 open CertifiedGaps CertifiedGaps.Spectral ListMat
 
@@ -215,8 +215,8 @@ theorem ground_state_65536 :
       0 < nsq (ringMPS tensor 65536) :=
   certified_65536
 
-end RigorousRG.Ising
+end CertifiedGroundStates.Ising
 
-#print axioms RigorousRG.Ising.ground_state_64
-#print axioms RigorousRG.Ising.ground_state_1024
-#print axioms RigorousRG.Ising.ground_state_65536
+#print axioms CertifiedGroundStates.Ising.ground_state_64
+#print axioms CertifiedGroundStates.Ising.ground_state_1024
+#print axioms CertifiedGroundStates.Ising.ground_state_65536

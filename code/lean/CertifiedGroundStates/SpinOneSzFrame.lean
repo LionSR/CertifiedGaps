@@ -3,7 +3,7 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import CertifiedGaps.Heisenberg.SzBridge
-import RigorousRG.SpinOneObservable
+import CertifiedGroundStates.SpinOneObservable
 
 /-!
 # Certificates in the `S^z` basis
@@ -24,7 +24,7 @@ order parameter) live in the `S^z` basis. The two are related by the unitary `sz
 
 open Matrix
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
 
@@ -116,4 +116,4 @@ theorem Certified.diagonal_expectation {φ : (Fin L → Fin 3) → ℂ} {lower u
   have := hO (szFrame L * D * (szFrame L)ᴴ) lo hi hnorm (by rwa [hn, hq]) (by rwa [hn, hq])
   rwa [hg] at this
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

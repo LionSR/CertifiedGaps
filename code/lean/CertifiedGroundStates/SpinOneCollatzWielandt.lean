@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.CollatzWielandt
+import CertifiedGroundStates.CollatzWielandt
 import CertifiedGaps.Heisenberg.WordBand
 import CertifiedGaps.Spectral.OperatorBounds
 
@@ -16,7 +16,8 @@ ring in the `S^z` basis, `hamiltonianZ L`, into the integer matrix
 
 which is real symmetric with nonpositive off-diagonal entries. One entrywise inequality
 `ℓ v ≤ H' v` with a positive vector `v` therefore bounds the whole spectrum of the ring from
-below (`RigorousRG.CollatzWielandt.le_quadratic_complex`). The inequality is the output of
+below (`CertifiedGroundStates.CollatzWielandt.le_quadratic_complex`). The inequality is the output
+of
 `code/rigorous-rg/scripts/cw_certify_spin1.jl`.
 
 ## Main definitions
@@ -37,7 +38,7 @@ below (`RigorousRG.CollatzWielandt.le_quadratic_complex`). The inequality is the
 
 open Matrix Finset
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
 
@@ -256,4 +257,4 @@ theorem spectrum_ge_of_collatzWielandt (hLe : Even L) {ℓ : ℝ} (v : (Fin L �
   rw [qform_eigU, nsq_eigU, nsq_eq_sum] at hx
   simpa [CertifiedGaps.SpinOneHeisenberg.spectrum, Pi.single_apply, apply_ite] using hx
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

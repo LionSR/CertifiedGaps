@@ -2,8 +2,8 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.RingSubadditive
-import RigorousRG.SpinOneTrialD100
+import CertifiedGroundStates.RingSubadditive
+import CertifiedGroundStates.SpinOneTrialD100
 
 /-!
 # The ground energy per site in a window of lengths
@@ -17,7 +17,7 @@ propagated downward by the same monotonicity.
 
 open Matrix
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
 
@@ -61,4 +61,4 @@ theorem D100.Inputs.energy_density_decimal {ψ : ∀ L : ℕ, (Fin L → Fin 3) 
   have : (-1.401484033654 : ℝ) + 3 / ((2 ^ 40 : ℕ) : ℝ) ≤ -1.4014840336 := by norm_num
   exact mul_le_mul_of_nonneg_right this hL0
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

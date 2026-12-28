@@ -1,6 +1,6 @@
 # Review 04: exact rational recomputation of the constants of
-# `D100.Inputs.biquadratic_upper_decimal` (RigorousRG/SpinOneBiquadraticD100.lean) and of the
-# string-order theorems in RigorousRG/SpinOneTrialD100.lean, and a check that the decimals in the
+# `D100.Inputs.biquadratic_upper_decimal` (CertifiedGroundStates/SpinOneBiquadraticD100.lean) and of the
+# string-order theorems in CertifiedGroundStates/SpinOneTrialD100.lean, and a check that the decimals in the
 # Lean hypotheses are the outward-rounded decimals of the stored result files, and that the
 # hashes recorded in the result files are those of the present scripts and tensor files.
 #
@@ -9,7 +9,7 @@ using JSON3, SHA, Printf
 
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 res(f) = JSON3.read(read(joinpath(ROOT, "results", f), String))
-lean(f) = read(joinpath(ROOT, "..", "lean", "RigorousRG", f), String)
+lean(f) = read(joinpath(ROOT, "..", "lean", "CertifiedGroundStates", f), String)
 sha(p) = bytes2hex(sha256(read(p)))
 q(s::AbstractString) = (neg = startswith(s, "-"); t = lstrip(s, '-'); i = findfirst('.', t);
     v = parse(BigInt, replace(t, "." => "")) // big(10)^(length(t) - i); neg ? -v : v)

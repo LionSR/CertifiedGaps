@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOne
+import CertifiedGroundStates.SpinOne
 
 /-!
 # Upper bounds on the ground energy per site from a longer ring
@@ -19,7 +19,7 @@ state, so it can be astronomically large.
 
 open Matrix
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
 
@@ -52,4 +52,4 @@ theorem energy_density_upper {p q : ℕ} (hp : 2 ≤ p) (hpq : p ≤ q) (hpe : E
   rw [div_mul_eq_mul_div, le_div_iff₀ hq0]
   linarith
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

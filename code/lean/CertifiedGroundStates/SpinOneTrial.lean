@@ -2,8 +2,8 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOne
-import RigorousRG.SpinOneGap
+import CertifiedGroundStates.SpinOne
+import CertifiedGroundStates.SpinOneGap
 
 /-!
 # Ground-state certificates for the spin-1 Heisenberg ring, 56 to 1024 sites
@@ -27,7 +27,7 @@ chain that starts from the single small ring of 16 sites.
 
 open Matrix
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg Leaderboard
 
@@ -243,4 +243,4 @@ theorem ChainInputs.certified_1024 (h : ChainInputs ψ₅₆ ψ₆₄) {ψ : (Fi
       h.lower_64 m
     norm_num at this ⊢; linarith
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

@@ -7,7 +7,8 @@ import Mathlib.Tactic
 /-!
 # Energy, variance and gap alone do not determine the ground energy
 
-The certificate of `RigorousRG.certificate` uses four numbers: the energy `E` and the variance
+The certificate of `CertifiedGroundStates.certificate` uses four numbers: the energy `E` and the
+variance
 `σ²` of a state, a gap `Δ`, and an a priori lower bound on the ground energy that selects the
 lower root of `x (Δ - x) ≤ σ²`, `x = E - E₀`. The last input cannot be dropped.
 
@@ -19,7 +20,7 @@ undetermined by `Δ - 2 x` and the fidelity can be either of the two roots. The 
 shows that the bounds of the certificate are attained (`x (Δ - x) = σ²` exactly).
 -/
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 /-- **Two branches.** Two two-level systems with the same gap, and states in them with the same
 energy and variance, whose ground energies differ by `Δ - 2 x` and whose ground-state weights
@@ -45,4 +46,4 @@ theorem two_branches {Δ x : ℝ} (hx : 0 < x) (hxΔ : x < Δ) :
   · simp; field_simp
   · simp; field_simp; ring
 
-end RigorousRG
+end CertifiedGroundStates

@@ -14,9 +14,9 @@
 #      coordinate search (BigFloat);
 #   4. recompute norm, energy and variance of the integer tensor in exact rational arithmetic
 #      (`Rational{BigInt}`): these numbers are exact, and are the ones the Lean file
-#      `RigorousRG/IsingMPSData.lean` checks again in the kernel.
+#      `CertifiedGroundStates/IsingMPSData.lean` checks again in the kernel.
 #
-# The transfer blocks follow `RigorousRG/RingMPSVariance.lean`: with C_ab = Σ B[(a,b),(a',b')]
+# The transfer blocks follow `CertifiedGroundStates/RingMPSVariance.lean`: with C_ab = Σ B[(a,b),(a',b')]
 # A_a' A_b',
 #   T = Σ A_a⊗A_a, F' = Σ (A_a A_b)⊗C_ab, F = Σ C_ab⊗(A_a A_b), E₂ = Σ C_ab⊗C_ab,
 #   E₃ = Σ (C_ab A_c)⊗(A_a C_bc),

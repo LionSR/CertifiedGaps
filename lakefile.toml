@@ -60,10 +60,10 @@ srcDir = "code/leaderboard"
 root = "Leaderboard.Audit.Main"
 supportInterpreter = true
 
-# Numerical renormalization methods that prove theorems (code/rigorous-rg/README.md): certificates
-# for variational states and tensor coarse-graining. Opt-in: `lake build RigorousRG`.
+# Certified ground states: a proved gap turns the energy and variance of a variational state into
+# error bars (computations and notes in code/rigorous-rg/README.md). Opt-in: `lake build CertifiedGroundStates`.
 [[lean_lib]]
-name = "RigorousRG"
+name = "CertifiedGroundStates"
 srcDir = "code/lean"
 roots = []
-globs = ["RigorousRG.+"]
+globs = ["CertifiedGroundStates.+"]

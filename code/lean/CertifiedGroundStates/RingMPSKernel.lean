@@ -2,16 +2,18 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.RingMPSVariance
-import RigorousRG.ListMatrix
+import CertifiedGroundStates.RingMPSVariance
+import CertifiedGroundStates.ListMatrix
 
 /-!
 # Kernel evaluation of the moments of an integer ring matrix-product state
 
-`RigorousRG.ringMPS_moments` writes the norm, the energy and the second moment of the energy of
+`CertifiedGroundStates.ringMPS_moments` writes the norm, the energy and the second moment of the
+energy of
 a ring matrix-product state as traces of products of real matrices on the doubled bond space.
 For a tensor and a bond matrix with integer entries those traces are integers. This file
-computes them with the list matrices of `RigorousRG.ListMatrix`, which the kernel evaluates,
+computes them with the list matrices of `CertifiedGroundStates.ListMatrix`, which the kernel
+evaluates,
 and proves that the result is the three moments (`ringMPS_momentsZ`): no number is supplied
 from outside.
 
@@ -35,7 +37,7 @@ from outside.
 open Matrix Finset
 open scoped Kronecker
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps CertifiedGaps.Spectral ListMat
 
@@ -235,4 +237,4 @@ theorem ringMPS_momentsZ (k : ℕ) (bits : List Bool) (hbits : expOf bits = k + 
 
 end Moments
 
-end RigorousRG
+end CertifiedGroundStates

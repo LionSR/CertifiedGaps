@@ -1,7 +1,7 @@
 # CERTIFICATE GENERATOR (exact integer and rational arithmetic; the only floating-point step is
 # the starting vector of the Collatz–Wielandt bound, whose inequality is then checked exactly).
 #
-# Writes `code/lean/RigorousRG/IsingGroundState.lean`: the data and the instances of
+# Writes `code/lean/CertifiedGroundStates/IsingGroundState.lean`: the data and the instances of
 # the ground-state certificate for the Ising ring
 #   H_L = -Σ_j Z_j Z_{j+1} - (1/4) Σ_j X_j - (1/20) Σ_j Z_j
 # with the integer ring matrix-product state found by `ising_mps_search.jl`. Every number in
@@ -12,7 +12,7 @@
 #      (BigFloat power iteration, rounded) and the largest decimal a with a v ≤ H v entrywise;
 #   2. for each length L the integer moments N = ⟨ψ|ψ⟩, E = ⟨ψ|20H|ψ⟩, S = ‖20Hψ‖² of the ring
 #      state by binary powering of the pair (T^a, Σ_{i+j=a-1} T^i F' T^j), as in
-#      `RigorousRG/ListMatrix.lean`, and from them decimal bounds e_lo ≤ ⟨H⟩ ≤ e_hi, σ² ≤ V;
+#      `CertifiedGroundStates/ListMatrix.lean`, and from them decimal bounds e_lo ≤ ⟨H⟩ ≤ e_hi, σ² ≤ V;
 #   3. the certificate arithmetic with the gap Δ > 0.392: t ≥ e_hi - (L/p) a,
 #      lower ≤ e_lo - V/(Δ - t), w ≥ V/(Δ(Δ - t)).
 #
@@ -20,7 +20,7 @@
 #          MPS.json OUT.lean OUT.json L [L ...]
 using LinearAlgebra, Printf, JSON3
 
-const GAP = 392 // 1000   # Δ > 0.392, `RigorousRG.Ising.gapGT`
+const GAP = 392 // 1000   # Δ > 0.392, `CertifiedGroundStates.Ising.gapGT`
 
 # ---------------------------------------------------------------- Collatz–Wielandt, p sites
 
@@ -166,7 +166,7 @@ function main(args)
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.IsingMPS
+import CertifiedGroundStates.IsingMPS
 
 /-!
 # A matrix-product ground-state theorem for the Ising ring, checked by the kernel
@@ -179,11 +179,11 @@ and the weight of `ψ_L` outside the ground state is at most `w ‖ψ_L‖²`.
 
 Inputs, all proved in Lean:
 
-* the gap, `RigorousRG.Ising.gapGT` (spacetime bootstrap, seed checked by the kernel);
+* the gap, `CertifiedGroundStates.Ising.gapGT` (spacetime bootstrap, seed checked by the kernel);
 * the lower bound `spectrum6_ge` on the ring of 6 sites, from the Collatz–Wielandt vector
   `cwVector6` and the kernel check `cw6`;
 * the trial bounds `trial_L`, from the integer moments of `ψ_L` evaluated by the kernel
-  (`RigorousRG.Ising.trialBounds_of_check`).
+  (`CertifiedGroundStates.Ising.trialBounds_of_check`).
 
 This file is written by `code/rigorous-rg/scripts/ising_ground_state_lean.jl`, which
 chooses the constants; Lean rechecks every one of them (`decide +kernel` for the integer checks,
@@ -192,7 +192,7 @@ chooses the constants; Lean rechecks every one of them (`decide +kernel` for the
 
 open Matrix
 
-namespace RigorousRG.Ising
+namespace CertifiedGroundStates.Ising
 
 open CertifiedGaps CertifiedGaps.Spectral ListMat
 
@@ -301,9 +301,9 @@ theorem ground_state_$L :
       0 < nsq (ringMPS tensor $L) :=
   certified_$L""")
     end
-    println(io, "\nend RigorousRG.Ising\n")
+    println(io, "\nend CertifiedGroundStates.Ising\n")
     for L in Ls
-        println(io, "#print axioms RigorousRG.Ising.ground_state_$L")
+        println(io, "#print axioms CertifiedGroundStates.Ising.ground_state_$L")
     end
     write(out_lean, String(take!(io)))
     open(out_json, "w") do f

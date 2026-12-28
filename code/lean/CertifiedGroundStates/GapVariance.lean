@@ -29,7 +29,7 @@ Hermitian matrix through its eigenbasis.
 
 open Matrix Finset
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 /-! ### Weights on a finite spectrum -/
 
@@ -194,4 +194,4 @@ theorem exists_certificate_of_gapGT (hψ : nsq ψ = 1) (hΔ : 0 < Δ)
 
 end Matrix
 
-end RigorousRG
+end CertifiedGroundStates

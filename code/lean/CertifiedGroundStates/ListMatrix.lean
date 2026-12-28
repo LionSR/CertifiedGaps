@@ -29,7 +29,7 @@ exponent `a` by binary powering from the bits of `a`: `O(log a)` products of lis
 
 open Matrix Finset
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 /-! ### Powers with one insertion -/
 
@@ -198,4 +198,4 @@ theorem toMat_powBits {TL FL : ListMat} (hT : toMat e TL = T) (hF : toMat e FL =
 
 end ListMat
 
-end RigorousRG
+end CertifiedGroundStates

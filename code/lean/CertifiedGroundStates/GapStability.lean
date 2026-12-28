@@ -35,7 +35,7 @@ second eigenvalue below `E₀ + Δ + lo < E₁ + lo`.
 
 open Matrix Finset
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps CertifiedGaps.Spectral
 
@@ -156,4 +156,4 @@ theorem gapGT_add_of_abs (hP : ∀ x, |qform P x| ≤ b * nsq x) (hgap : GapGT h
 
 end Perturbation
 
-end RigorousRG
+end CertifiedGroundStates

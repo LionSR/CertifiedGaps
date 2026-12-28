@@ -2,10 +2,10 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.GapStability
-import RigorousRG.SpinOne
-import RigorousRG.SpinOneGap
-import RigorousRG.SpinOneObservable
+import CertifiedGroundStates.GapStability
+import CertifiedGroundStates.SpinOne
+import CertifiedGroundStates.SpinOneGap
+import CertifiedGroundStates.SpinOneObservable
 import Leaderboard.Models.BilinearBiquadratic
 import CertifiedGaps.Ring.EnergyBound
 
@@ -38,7 +38,7 @@ For `λ > 0` put `H^λ_L = H_L - λ B_L` (`perturbed lam L`), the ring of the bo
 * **The bound** (`biquadratic_upper`): if `E ≤ u L` and every eigenvalue of `H^λ_{L₁}` is at
   least `a`, then `⟨φ, B_L φ⟩ ≤ (u - a / L₁) / λ · L` for even `L ≥ L₁`.
 * **The lower bound at `L₁`** (`perturbedSpectrum_ge_of_certificate`): `-λ B_L` lies between
-  `-4 λ L` and `-λ L`, so by `RigorousRG.gapGT_add` a gap `Δ` of `H_L` gives the gap
+  `-4 λ L` and `-λ L`, so by `CertifiedGroundStates.gapGT_add` a gap `Δ` of `H_L` gives the gap
   `Δ' = Δ - 3 λ L` of `H^λ_L`, and a lower bound `ℓ` on the spectrum of `H_L` gives
   `ℓ - 4 λ L` on that of `H^λ_L`. With a trial vector `ψ` for `H^λ_L` (energy in
   `[e_lo, e_hi]`, variance at most `V`) and `e_hi - (ℓ - 4 λ L) ≤ t < Δ'`, the variational
@@ -50,7 +50,7 @@ For `λ > 0` put `H^λ_L = H_L - λ B_L` (`perturbed lam L`), the ring of the bo
 open Matrix Real
 open scoped Kronecker
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOne CertifiedGaps.SpinOneHeisenberg
 open Leaderboard Leaderboard.Models.BilinearBiquadratic
@@ -350,7 +350,8 @@ theorem perturbedSpectrum_ge_of_certificate (hL : 2 ≤ L) (hlam : 0 ≤ lam)
   have h0 : ℓ - 4 * lam * L ≤ e_hi :=
     le_of_mul_le_mul_right
       ((le_qform_of_le_eigenvalues (perturbed_isHermitian lam L) hℓ' ψ).trans hhi) hψ
-  obtain ⟨m₀, hmin, hlow, -, -⟩ := RigorousRG.certificate (perturbed_isHermitian lam L) hψ
+  obtain ⟨m₀, hmin, hlow, -, -⟩ := CertifiedGroundStates.certificate (perturbed_isHermitian lam L)
+    hψ
     (by linarith : 0 < Δ - 3 * lam * L) (perturbed_gapGT hL hlam hgap) hℓ' hlo hhi hV ht htΔ
   exact hlow.trans (hmin m)
 
@@ -394,4 +395,4 @@ theorem biquadratic_upper_of_seed {L₁ : ℕ} {lam u ℓ t e_lo e_hi V : ℝ}
   biquadratic_upper_ground hlam (by omega) hL₁e hL hLe hup
     (perturbedSpectrum_ge_of_seed hseed hL₁ hL₁e hlam.le hℓ hψ hlo hhi hV ht htΔ) m₀ hmin
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

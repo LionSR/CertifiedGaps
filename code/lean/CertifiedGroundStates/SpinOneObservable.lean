@@ -2,8 +2,8 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.Observable
-import RigorousRG.SpinOneTrial
+import CertifiedGroundStates.Observable
+import CertifiedGroundStates.SpinOneTrial
 
 /-!
 # Ground-state expectation values from a certificate
@@ -17,7 +17,7 @@ matrix-product state, this is an enclosure of the expectation in the true ground
 
 open Matrix
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
 
@@ -51,4 +51,4 @@ theorem Certified.ground_expectation (h : Certified L ψ lower upper w) (hψ : 0
   unfold levelVector
   constructor <;> linarith [hb.1, hb.2]
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

@@ -25,7 +25,7 @@ and both terms have a sign.
 
 open Finset
 
-namespace RigorousRG.CollatzWielandt
+namespace CertifiedGroundStates.CollatzWielandt
 
 variable {n : Type*} [Fintype n] {H : n → n → ℝ} {v : n → ℝ} {ℓ : ℝ}
 
@@ -96,4 +96,4 @@ theorem le_quadratic_complex (hH : ∀ i j, H i j = H j i) (hoff : ∀ i j, i �
   rw [hsplit, hns, mul_add]
   exact add_le_add hre him
 
-end RigorousRG.CollatzWielandt
+end CertifiedGroundStates.CollatzWielandt

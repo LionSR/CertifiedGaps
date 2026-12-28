@@ -2,8 +2,8 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.Certificate
-import RigorousRG.EnergyMonotone
+import CertifiedGroundStates.Certificate
+import CertifiedGroundStates.EnergyMonotone
 import CertifiedGaps.Heisenberg.Main
 
 /-!
@@ -24,7 +24,7 @@ bound on the whole spectrum, the form in which it enters the next, longer ring.
 
 open Matrix
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg
 
@@ -34,7 +34,8 @@ variable {p L : ℕ} {a Δ t e_lo e_hi V : ℝ} {ψ : (Fin L → Fin 3) → ℂ}
 ring. -/
 theorem mul_le_spectrum (hp : 2 ≤ p) (hpL : p ≤ L) (hpe : Even p) (hLe : Even L)
     (ha : ∀ m, a ≤ spectrum p m) (m : Fin L → Fin 3) : (L : ℝ) / p * a ≤ spectrum L m :=
-  RigorousRG.mul_le_spectrum (ι := fun L ↦ Fin L → Fin 3) hasSpatialMomentBounds (by omega) hp hpL
+  CertifiedGroundStates.mul_le_spectrum (ι := fun L ↦ Fin L → Fin 3) hasSpatialMomentBounds (by
+    omega) hp hpL
     hpe hLe ha m
 
 /-- **Variational certificate on the spin-1 Heisenberg ring.** -/
@@ -46,7 +47,7 @@ theorem certificate (hp : 2 ≤ p) (hpL : p ≤ L) (hpe : Even p) (hLe : Even L)
     ∃ m₀, (∀ m, spectrum L m₀ ≤ spectrum L m) ∧
       e_lo - V / (Δ - t) ≤ spectrum L m₀ ∧ spectrum L m₀ ≤ e_hi ∧
       nsq ψ - eigWeight (hamiltonian_isHermitian L) ψ m₀ ≤ V / (Δ * (Δ - t)) * nsq ψ :=
-  RigorousRG.certificate (hamiltonian_isHermitian L) hψ hΔ hgap
+  CertifiedGroundStates.certificate (hamiltonian_isHermitian L) hψ hΔ hgap
     (mul_le_spectrum hp hpL hpe hLe ha) hlo hhi hV ht htΔ
 
 /-- The certificate as a lower bound on the whole spectrum at length `L`. -/
@@ -59,4 +60,4 @@ theorem lowerBound_of_certificate (hp : 2 ≤ p) (hpL : p ≤ L) (hpe : Even p) 
   obtain ⟨m₀, hmin, hlow, -, -⟩ := certificate hp hpL hpe hLe hΔ hgap ha hψ hlo hhi hV ht htΔ
   exact hlow.trans (hmin m)
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg

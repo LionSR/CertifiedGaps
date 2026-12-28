@@ -1,5 +1,5 @@
 # Review 03 (independent of ising_ground_state_lean.jl; shares no code with it).
-# Floating-point and exact-integer sanity checks of RigorousRG/IsingGroundState.lean for
+# Floating-point and exact-integer sanity checks of CertifiedGroundStates/IsingGroundState.lean for
 # H_L = -Σ Z_j Z_{j+1} - (1/4) Σ X_j - (1/20) Σ Z_j on a ring. Diagnostics, not certificates
 # (parts A, B are Float64; parts C, D are exact integer arithmetic).
 #
@@ -13,7 +13,7 @@
 # Usage: julia --project=code/julia code/rigorous-rg/scripts/review/ising_ring_review03.jl
 using LinearAlgebra, Printf
 
-const LEAN = joinpath(@__DIR__, "..", "..", "..", "lean", "RigorousRG", "IsingGroundState.lean")
+const LEAN = joinpath(@__DIR__, "..", "..", "..", "lean", "CertifiedGroundStates", "IsingGroundState.lean")
 const A0 = [62865 65669; 94331 100000]      # tensorZ 0: spin up, Z = +1
 const A1 = [-31942 26837; -75164 60345]     # tensorZ 1: spin down
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.CollatzWielandt
+import CertifiedGroundStates.CollatzWielandt
 import SeedKernel.Ising.Bridge
 
 /-!
@@ -10,11 +10,11 @@ import SeedKernel.Ising.Bridge
 
 `IsingLongitudinal.model g h` is the ring `H_L = -∑ⱼ ZⱼZⱼ₊₁ - g ∑ⱼ Xⱼ - h ∑ⱼ Zⱼ`, built from a
 bond term and an on-site term. This file gives the two forms of it used by the matrix-product
-certificate of `RigorousRG.IsingGroundState`.
+certificate of `CertifiedGroundStates.IsingGroundState`.
 
 ## Bond form
 
-The transfer-matrix formulas of `RigorousRG.RingMPSVariance` are stated for
+The transfer-matrix formulas of `CertifiedGroundStates.RingMPSVariance` are stated for
 `ringHamiltonian B L = ∑ⱼ B_{j,j+1}`. On a ring of `L ≥ 2` sites the on-site term is absorbed
 in the first site of each bond (`siteSum_eq_ringHamiltonian`), so that at `g = 1/4`, `h = 1/20`
 
@@ -35,7 +35,7 @@ the Boolean `cwCheck`, evaluated by the kernel (`spectrum_ge_of_cwCheck`).
 open Matrix Finset
 open scoped Kronecker
 
-namespace RigorousRG.Ising
+namespace CertifiedGroundStates.Ising
 
 open CertifiedGaps CertifiedGaps.Spectral SeedKernel.Ising
 
@@ -259,4 +259,4 @@ theorem spectrum_ge_of_cwCheck {L : ℕ} {v : List ℤ} {lam den : ℤ} (hden : 
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   nlinarith
 
-end RigorousRG.Ising
+end CertifiedGroundStates.Ising

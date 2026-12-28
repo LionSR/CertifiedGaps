@@ -2,12 +2,13 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.GapVariance
+import CertifiedGroundStates.GapVariance
 
 /-!
 # The variational certificate with enclosed inputs
 
-`RigorousRG.exists_certificate_of_gapGT` for a state that is not normalized and whose energy and
+`CertifiedGroundStates.exists_certificate_of_gapGT` for a state that is not normalized and whose
+energy and
 variance are known only through bounds, which is how a computer delivers them:
 
 * `e_lo ‖ψ‖² ≤ ⟨ψ, H ψ⟩ ≤ e_hi ‖ψ‖²`,
@@ -25,7 +26,7 @@ propagate from scale to scale.
 
 open Matrix Finset
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps CertifiedGaps.Spectral
 
@@ -84,4 +85,4 @@ theorem certificate (hψ : 0 < nsq ψ) (hΔ : 0 < Δ) (hgap : GapGT hH.eigenvalu
       rw [hw]; field_simp
     linarith
 
-end RigorousRG
+end CertifiedGroundStates

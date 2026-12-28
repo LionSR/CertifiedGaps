@@ -14,12 +14,12 @@ hold for every reflection-positive ring, give in the limit `β → ∞`
 
 A lower bound on the ground energy of a small ring is therefore a lower bound on the ground
 energy of every longer even ring (`mul_le_spectrum`, `RPRing.mul_le_spectrum`). This is the
-a priori bound that selects the branch in `RigorousRG.exists_certificate_of_gapGT`.
+a priori bound that selects the branch in `CertifiedGroundStates.exists_certificate_of_gapGT`.
 -/
 
 open Real Finset
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps
 
@@ -77,7 +77,8 @@ theorem _root_.CertifiedGaps.RPRing.mul_le_spectrum {d ι' : Type} [Fintype d] [
     [Fintype ι'] [Nonempty d] (R : RPRing d ι') {p q : ℕ} (hp : 2 ≤ p) (hpq : p ≤ q)
     (hpe : Even p) (hqe : Even q) {a : ℝ} (ha : ∀ m, a ≤ R.spectrum p m) (m : Fin q → d) :
     (q : ℝ) / p * a ≤ R.spectrum q m :=
-  RigorousRG.mul_le_spectrum (ι := fun L ↦ Fin L → d) R.hasSpatialMomentBounds (by omega) hp hpq
+  CertifiedGroundStates.mul_le_spectrum (ι := fun L ↦ Fin L → d) R.hasSpatialMomentBounds (by
+    omega) hp hpq
     hpe hqe ha m
 
-end RigorousRG
+end CertifiedGroundStates

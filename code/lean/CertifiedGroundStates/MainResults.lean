@@ -2,8 +2,8 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.IsingGroundState
-import RigorousRG.SpinOneBiquadraticD100
+import CertifiedGroundStates.IsingGroundState
+import CertifiedGroundStates.SpinOneBiquadraticD100
 
 /-!
 # Main results: variational states with certified errors
@@ -21,7 +21,7 @@ proved gap `Δ`, and a coarse bound `ℓ ≤ E₀` with `E - ℓ ≤ t < Δ` is 
 | theorem | statement | hypotheses |
 |---|---|---|
 | `energy_and_weight_of_gap` | the two bounds above, for any Hermitian matrix | gap, coarse bound |
-| `ising_64`, `ising_1024`, `ising_65536` | explicit state = Ising ground state up to weight `9.2e-4` | **none** |
+| `ising_64`, `ising_1024`, `ising_65536` | explicit state = ground state up to weight `9.2e-4` | **none** |
 | `spinOne_56`, `spinOne_1024` | the same for the spin-1 ring, weight `6.9e-5` | `SpinOneInputs` |
 | `spinOne_energy_density` | `E₀(L) / L` to eight digits, every even `L ≥ 1024` | `SpinOneInputs` |
 | `spinOne_string_order` | string order `≥ 0.357`, spins `≤ 0.017`, `L = 1024` | `SpinOneInputs` |
@@ -38,7 +38,7 @@ unique lowest level and that every other level is more than `Δ` above it.
 
 open Matrix
 
-namespace RigorousRG.MainResults
+namespace CertifiedGroundStates.MainResults
 
 open CertifiedGaps CertifiedGaps.Spectral
 
@@ -82,7 +82,7 @@ amplitudes `Tr (A (s 0) ⋯ A (s (L - 1)))`, where `A = Ising.tensor` consists o
 
 section Ising
 
-open RigorousRG.Ising
+open CertifiedGroundStates.Ising
 
 /-- **64 sites.** -/
 theorem ising_64 : IsGroundStateUpTo (model.hamiltonian_isHermitian 64) (ringMPS tensor 64)
@@ -108,7 +108,7 @@ end Ising
 
 `H_L = ∑ⱼ Sⱼ · Sⱼ₊₁`. -/
 
-open CertifiedGaps.SpinOneHeisenberg RigorousRG.SpinOneHeisenberg
+open CertifiedGaps.SpinOneHeisenberg CertifiedGroundStates.SpinOneHeisenberg
 
 /-- **Everything the spin-1 theorems assume.** `φ L` is the trial vector on `L` sites in the `S^z`
 basis, `η` a trial vector on `2^40` sites, `χ` a trial vector on 128 sites. The computations
@@ -194,49 +194,49 @@ theorem spinOne_biquadratic (h : SpinOneInputs φ η χ) {L : ℕ} (hL : 128 ≤
 
 The build fails if one of these theorems uses `sorry`, `native_decide`, or an extra axiom. -/
 
-/-- info: 'RigorousRG.MainResults.energy_and_weight_of_gap' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.energy_and_weight_of_gap' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms energy_and_weight_of_gap
 
-/-- info: 'RigorousRG.MainResults.ising_64' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.ising_64' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ising_64
 
-/-- info: 'RigorousRG.MainResults.ising_1024' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.ising_1024' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ising_1024
 
-/-- info: 'RigorousRG.MainResults.ising_65536' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.ising_65536' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ising_65536
 
-/-- info: 'RigorousRG.MainResults.spinOne_56' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.spinOne_56' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms spinOne_56
 
-/-- info: 'RigorousRG.MainResults.spinOne_1024' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.spinOne_1024' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms spinOne_1024
 
-/-- info: 'RigorousRG.MainResults.spinOne_energy_density' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.spinOne_energy_density' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms spinOne_energy_density
 
-/-- info: 'RigorousRG.MainResults.spinOne_string_order' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.spinOne_string_order' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms spinOne_string_order
 
-/-- info: 'RigorousRG.MainResults.spinOne_biquadratic' depends on axioms:
+/-- info: 'CertifiedGroundStates.MainResults.spinOne_biquadratic' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms spinOne_biquadratic
 
-end RigorousRG.MainResults
+end CertifiedGroundStates.MainResults

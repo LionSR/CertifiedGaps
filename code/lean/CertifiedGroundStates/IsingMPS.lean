@@ -2,10 +2,10 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.Certificate
-import RigorousRG.EnergyMonotone
-import RigorousRG.IsingRing
-import RigorousRG.RingMPSKernel
+import CertifiedGroundStates.Certificate
+import CertifiedGroundStates.EnergyMonotone
+import CertifiedGroundStates.IsingRing
+import CertifiedGroundStates.RingMPSKernel
 import SeedKernel.Ising.Seed
 
 /-!
@@ -18,13 +18,14 @@ proved in Lean:
 * the gap `Δ_L > 0.392` for even `L ≥ 6` (`gapGT`), from `SeedKernel.Ising.ising_gap` (the
   spacetime bootstrap with its seed checked by the kernel) and a bound on the logarithm;
 * a lower bound on the spectrum of a short ring from a Collatz–Wielandt vector
-  (`RigorousRG.Ising.spectrum_ge_of_cwCheck`), carried to the ring of `L` sites by the
+  (`CertifiedGroundStates.Ising.spectrum_ge_of_cwCheck`), carried to the ring of `L` sites by the
   monotonicity of the ground energy per site (`RPRing.mul_le_spectrum`);
 * the norm, energy and energy variance of the state from the integer moments computed by the
   kernel (`trialBounds_of_check`).
 
 `certified_of_bounds` combines them with the variational certificate
-`RigorousRG.certificate`. The conclusion `Certified L ψ lower upper w` says: there is a level
+`CertifiedGroundStates.certificate`. The conclusion `Certified L ψ lower upper w` says: there is a
+level
 `m₀` that is separated from every other level by more than `0.392` (so it is the unique ground
 level), `lower ≤ E₀ ≤ upper`, and the weight of `ψ` outside the ground state is at most
 `w ‖ψ‖²`, with `ψ ≠ 0`.
@@ -32,7 +33,7 @@ level), `lower ≤ E₀ ≤ upper`, and the weight of `ψ` outside the ground st
 
 open Matrix Finset Real
 
-namespace RigorousRG.Ising
+namespace CertifiedGroundStates.Ising
 
 open CertifiedGaps CertifiedGaps.Spectral ListMat
 
@@ -167,4 +168,4 @@ theorem trialBounds_of_check (k : ℕ) (bits : List Bool) (hbits : expOf bits = 
 
 end Check
 
-end RigorousRG.Ising
+end CertifiedGroundStates.Ising

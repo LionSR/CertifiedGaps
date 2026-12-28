@@ -44,7 +44,7 @@ matrices on the doubled bond space `χ × χ`, whose size does not depend on `L`
 open Matrix Finset
 open scoped Kronecker
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps CertifiedGaps.Spectral
 
@@ -349,4 +349,4 @@ theorem qform_hamiltonian_ringMPS {χ : Type*} [Fintype χ] [DecidableEq χ]
       (n + 2 : ℕ) * trace (twoSiteTransfer A SpinOne.exchange * transfer A ^ n) :=
   qform_ringHamiltonian_ringMPS A n SpinOne.exchange
 
-end RigorousRG
+end CertifiedGroundStates

@@ -1,4 +1,4 @@
-# Review 03: brute-force sanity check (Float64 diagnostic) of RigorousRG/RingSubadditive.lean,
+# Review 03: brute-force sanity check (Float64 diagnostic) of CertifiedGroundStates/RingSubadditive.lean,
 #   ground_mul_le:            E₀(m q) ≤ m (E₀(q) + 3),            q ≥ 2, m ≥ 1,
 #   energy_density_upper_all: E₀(L) ≤ (u + 3/q) L, even L ≥ 2,    with u = E₀(q)/q,
 # and of the monotonicity E₀(p)/p ≤ E₀(q)/q for even p ≤ q, on the spin-1 Heisenberg ring

@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.Certificate
+import CertifiedGroundStates.Certificate
 
 /-!
 # A fidelity certificate bounds the error of every observable
@@ -18,13 +18,14 @@ the Cauchy–Schwarz inequality.
 
 For a Hermitian `H` and `φ` its eigenvector of level `m₀`, the weight `|⟨φ, ψ⟩|²` is
 `eigWeight hH ψ m₀` (`observable_bound`), and the weight bound is the last conclusion of
-`RigorousRG.certificate` (`certificate_observable`): a variational state with a small certified
+`CertifiedGroundStates.certificate` (`certificate_observable`): a variational state with a small
+certified
 energy variance reproduces every ground-state expectation value, with an explicit error.
 -/
 
 open Matrix Finset
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps CertifiedGaps.Spectral
 
@@ -189,7 +190,8 @@ theorem observable_bound {m₀ : n} (hψ : 0 < nsq ψ)
 variable {Δ ℓ t e_lo e_hi V : ℝ}
 
 /-- **Variational certificate with observables.** Under the hypotheses of
-`RigorousRG.certificate`, the ground level `m₀` moreover satisfies: every observable `O` with
+`CertifiedGroundStates.certificate`, the ground level `m₀` moreover satisfies: every observable `O`
+with
 `‖O x‖ ≤ c ‖x‖` has ground-state expectation within `2 c √w + 2 c w` of its expectation in `ψ`,
 where `w = V / (Δ (Δ - t))` is the certified weight outside the ground state. -/
 theorem certificate_observable (hψ : 0 < nsq ψ) (hΔ : 0 < Δ) (hgap : GapGT hH.eigenvalues Δ)
@@ -208,4 +210,4 @@ theorem certificate_observable (hψ : 0 < nsq ψ) (hΔ : 0 < Δ) (hgap : GapGT h
 
 end Matrix
 
-end RigorousRG
+end CertifiedGroundStates

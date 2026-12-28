@@ -10,9 +10,14 @@ Surveys of the three libraries and of the literature are in
 
 ## The Lean results at a glance
 
-**Start with [`code/lean/RigorousRG/MainResults.lean`](../lean/RigorousRG/MainResults.lean).** It states every main
+The Lean library is `CertifiedGroundStates` (named `RigorousRG` until 2026-12-28; the reviews, and the
+comments of three hash-pinned scripts, keep the old name). It certifies variational states; it contains
+no theorem about a renormalization-group map or fixed point. This directory keeps its name because it
+also records the tensor-RG attempts (Route 2).
+
+**Start with [`code/lean/CertifiedGroundStates/MainResults.lean`](../lean/CertifiedGroundStates/MainResults.lean).** It states every main
 theorem with one definition, `IsGroundStateUpTo`, and one list of assumptions, `SpinOneInputs`.
-Build it with `lake build RigorousRG.MainResults`; the build fails if a main theorem uses `sorry`,
+Build it with `lake build CertifiedGroundStates.MainResults`; the build fails if a main theorem uses `sorry`,
 `native_decide`, or an extra axiom.
 
 The idea in one line: a proved gap `Δ` turns the energy `E` and variance `σ²` of a variational
@@ -72,7 +77,7 @@ per site. The survey (`literature.md`, C) found Temple-type bounds and the lower
 et al. for matrix-product states, but no instance where a certified gap supplies `E₁`; that
 search was not exhaustive.
 
-**Lean** (`code/lean/RigorousRG/`, axioms `propext`, `Classical.choice`, `Quot.sound`; checked by an
+**Lean** (`code/lean/CertifiedGroundStates/`, axioms `propext`, `Classical.choice`, `Quot.sound`; checked by an
 independent review, `supplementary/rigorous-rg/review-01.md`):
 
 - `GapVariance.lean`, `Certificate.lean`: the displayed bounds for a Hermitian matrix with
@@ -267,8 +272,8 @@ fails; the only lower bound available at all lengths is the trivial `⟨X²⟩ �
 
 For the Ising ring `H_L = −Σ Z_j Z_{j+1} − (1/4) Σ X_j − (1/20) Σ Z_j` (not integrable because
 of the longitudinal field) every input of Route 1 is evaluated by the Lean kernel, so the
-theorems `RigorousRG.Ising.ground_state_64`, `ground_state_1024`, `ground_state_65536`
-(`code/lean/RigorousRG/IsingGroundState.lean`) have **no hypotheses** and depend only on `propext`,
+theorems `CertifiedGroundStates.Ising.ground_state_64`, `ground_state_1024`, `ground_state_65536`
+(`code/lean/CertifiedGroundStates/IsingGroundState.lean`) have **no hypotheses** and depend only on `propext`,
 `Classical.choice`, `Quot.sound` (no `native_decide`):
 
 | `L` | `E₀(L) ≥` | `E₀(L) ≤` | weight of the state outside the ground state `≤` |
@@ -289,7 +294,7 @@ file (a floating-point optimum rounded to five digits). The pieces:
   kernel (`O(log L)` products);
 - generator: `scripts/ising_ground_state_lean.jl` (chooses constants only; Lean rechecks all).
 
-`lake build RigorousRG.IsingGroundState` takes about 10 s after the one-time 2 min build of
+`lake build CertifiedGroundStates.IsingGroundState` takes about 10 s after the one-time 2 min build of
 the seed. Limits: `L = 2^20` ran out of memory in the kernel; the model is deep in a gapped
 phase (correlation length below one site), which is why bond dimension 2 suffices. Independent
 review: `supplementary/rigorous-rg/review-03.md`, no error found.
@@ -381,7 +386,7 @@ the tori `L₀×M₀`, `2L₀×M₀`, `2L₀×2M₀` would give a mass gap `log|
 transfer matrix for every even `L ≥ L₀`: a doubling step with a proved bound, applied to a 2D
 tensor network. It is not a truncating tensor RG and cannot reach a critical point.
 
-- Lean: `RigorousRG/DiscreteChain.lean` restates the chain with the moment bounds assumed only
+- Lean: `CertifiedGroundStates/DiscreteChain.lean` restates the chain with the moment bounds assumed only
   at `β₀ 2^k` (the existing theorems assume them at every real `β`) and proves
   `CertifiedGaps.Torus.massGT_of_chain` for an abstract family `Z(L, M) = Σ λ_i(L)^M`. The
   classical model itself (the torus network and its two transfer matrices) is **not** formalized.
@@ -399,7 +404,7 @@ tensor network. It is not a truncating tensor RG and cannot reach a critical poi
 
 ## Layout
 
-- `code/lean/RigorousRG/`: Lean library (`lake build RigorousRG`, opt-in).
+- `code/lean/CertifiedGroundStates/`: Lean library (`lake build CertifiedGroundStates`, opt-in).
 - `scripts/`: Julia scripts; each header says whether it is a certificate or a floating-point
   diagnostic.
 - `results/`: stored outputs of the certified computations.

@@ -11,7 +11,7 @@
 #
 # Usage: julia --project=code/julia code/rigorous-rg/scripts/chain_lean.jl MOMENTS.json NAME
 #   NAME is the Lean namespace and file suffix (for example D100); the file is written to
-#   code/lean/RigorousRG/SpinOneTrial<NAME>.lean.
+#   code/lean/CertifiedGroundStates/SpinOneTrial<NAME>.lean.
 using JSON3, SHA
 
 const Q = Rational{BigInt}
@@ -114,7 +114,7 @@ function main(path, name, spath=nothing)
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOneString
+import CertifiedGroundStates.SpinOneString
 
 /-!
 # Ground-state certificates for the spin-1 Heisenberg ring: trial family `$name`
@@ -131,7 +131,7 @@ energy variance of one vector per length (rigorous ball arithmetic,
 ground energy and a bound on the weight of the vector outside the ground state.
 -/
 
-namespace RigorousRG.SpinOneHeisenberg.$name
+namespace CertifiedGroundStates.SpinOneHeisenberg.$name
 
 open Matrix CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg Leaderboard
 
@@ -221,8 +221,8 @@ theorem Inputs.energy_per_site_lower (h : Inputs ψ) {L : ℕ} (hL : $Nmax ≤ L
   exact this.trans h1
 """)
     spath === nothing || string_section(io, spath, weights)
-    println(io, "\nend RigorousRG.SpinOneHeisenberg.$name")
-    out = joinpath(@__DIR__, "..", "..", "lean", "RigorousRG", "SpinOneTrial$name.lean")
+    println(io, "\nend CertifiedGroundStates.SpinOneHeisenberg.$name")
+    out = joinpath(@__DIR__, "..", "..", "lean", "CertifiedGroundStates", "SpinOneTrial$name.lean")
     write(out, String(take!(io)))
     println("wrote ", normpath(out))
     println("N | E0 lower | E0 upper | width | weight outside ≤ | source")

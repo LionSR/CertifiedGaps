@@ -2,8 +2,8 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.RingMPS
-import RigorousRG.SpinOneSzFrame
+import CertifiedGroundStates.RingMPS
+import CertifiedGroundStates.SpinOneSzFrame
 
 /-!
 # The second moment of the energy in a ring matrix-product state
@@ -45,7 +45,7 @@ on a ring of `L = n + 4` sites
 open Matrix Finset
 open scoped Kronecker
 
-namespace RigorousRG
+namespace CertifiedGroundStates
 
 open CertifiedGaps CertifiedGaps.Spectral
 
@@ -445,4 +445,4 @@ theorem trialBounds_ringMPS (n : ℕ) {e_lo e_hi V N E S : ℝ}
 
 end SpinOneHeisenberg
 
-end RigorousRG
+end CertifiedGroundStates

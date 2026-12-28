@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOneSzFrame
+import CertifiedGroundStates.SpinOneSzFrame
 
 /-!
 # Spin correlation and string order as diagonal observables
@@ -16,7 +16,7 @@ In the `S^z` basis (label `i : Fin 3` has `S^z = i - 1`) the operators
 are diagonal with entries of modulus at most one, so `Certified.diagonal_expectation` applies.
 -/
 
-namespace RigorousRG.SpinOneHeisenberg
+namespace CertifiedGroundStates.SpinOneHeisenberg
 
 /-- `S^z` of the basis label. -/
 def szValue (i : Fin 3) : ℝ := (i.val : ℝ) - 1
@@ -79,4 +79,4 @@ theorem Certified.string_order {φ : (Fin L → Fin 3) → ℂ} {lower upper w s
   have h2 := hd (zzDiag a b) zlo zhi (abs_zzDiag_le a b) hzlo hzhi
   exact ⟨m₀, hmin, h1.1, h1.2, h2.1, h2.2⟩
 
-end RigorousRG.SpinOneHeisenberg
+end CertifiedGroundStates.SpinOneHeisenberg
