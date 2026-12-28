@@ -285,6 +285,25 @@ form, but it is weak, and it does not reach the isotropic scheme. Making it seco
 it sees the discarded weight rather than its square root) is the real problem. Parked; route 1
 has priority.
 
+## Route 3 (feasibility only): the doubling argument on a 2D classical torus
+
+Memo: `supplementary/rigorous-rg/classical-2d-doubling.md`. For a nearest-neighbor classical
+model on an `L×M` torus with symmetric row and column transfer matrices, the two purities of
+the tori `L₀×M₀`, `2L₀×M₀`, `2L₀×2M₀` would give a mass gap `log|λ₀/λ₁| > m` of the row
+transfer matrix for every even `L ≥ L₀`: a doubling step with a proved bound, applied to a 2D
+tensor network. It is not a truncating tensor RG and cannot reach a critical point.
+
+- Lean: `RigorousRG/DiscreteChain.lean` restates the chain with the moment bounds assumed only
+  at `β₀ 2^k` (the existing theorems assume them at every real `β`) and proves
+  `CertifiedGaps.Torus.massGT_of_chain` for an abstract family `Z(L, M) = Σ λ_i(L)^M`. The
+  classical model itself (the torus network and its two transfer matrices) is **not** formalized.
+- Floating point only (`scripts/torus_doubling_ising.jl`): for 2D Ising, seeds with `L₀ ≤ 6` are
+  admissible where `ξ ≲ 2–3` (for example `K = K_c`, `h = 0.1`: seed `(6, 6)`, `m ≈ 0.66`
+  against `≈ 0.97` for the width-6 cylinder); the smallest admissible seed is about
+  `2.5ξ × 4ξ`; zero field below the critical temperature fails, as it must.
+- Not checked: whether explicit mass bounds of this kind already follow from the
+  Dobrushin–Shlosman finite-volume criteria. No certified result here.
+
 ## Foundations (30%)
 
 - Formalize Ebel–Kennedy–Rychkov Theorem 3.1 (monotone master function, Key Lemma 2.4, one
