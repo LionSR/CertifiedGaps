@@ -263,8 +263,37 @@ file (a floating-point optimum rounded to five digits). The pieces:
 
 `lake build RigorousRG.IsingGroundState` takes about 10 s after the one-time 2 min build of
 the seed. Limits: `L = 2^20` ran out of memory in the kernel; the model is deep in a gapped
-phase (correlation length below one site), which is why bond dimension 2 suffices. Not yet
-independently reviewed beyond my reading of the statements and the axiom check.
+phase (correlation length below one site), which is why bond dimension 2 suffices. Independent
+review: `supplementary/rigorous-rg/review-03.md`, no error found.
+
+## Why the argument is not circular
+
+Dependencies run one way: spectra and traces of rings of at most 14 sites → the 56-site seed →
+the gap `Δ` for every even `L ≥ 56`; the 16-site integer check → monotonicity → the coarse bound
+`t`; the tensor → `E`, `σ²`; the three together → the interval for `E₀` and the weight bound.
+Three places can look circular:
+
+1. **The seed uses a matrix-product state.** The seed (`code/models/blbq_lifted_seed`) takes from
+   its bond-dimension-40 state only the upper bound `E₀(112) < −112 · 1.401483`. That is the
+   variational principle, true for any nonzero vector; closeness of a trial state to the ground
+   state is a conclusion here and never a premise of the gap. No file of the seed refers to this
+   directory.
+2. **The certificate feeds its bound back into itself.** Each step proves: if `x ≤ t < Δ` then
+   `x ≤ σ²/(Δ − t)`. The start (`t = 0.081` at 56 sites) comes from the 16-site ring and not from
+   the variance, so this is a finite chain of implications (`h1`, then `h2` from `h1`, in
+   `Inputs.lower_56`). Assuming a small `t` without such a start would be circular.
+3. **Long rings use lower bounds of shorter rings.** The lengths strictly increase from 16.
+
+Lean excludes circularity inside the proofs, but not a conclusion hidden in a hypothesis. The
+spin-1 hypotheses are two purity bounds at the 56-site seed, one energy bound at 16 sites, and `E`
+and `σ²` of one vector per length; none mentions the ground energy of a long ring or an overlap
+with its ground state. (The string-order, energy-density and biquadratic theorems add expectation
+values of trial vectors only.)
+
+The weak points are conditionality and independence, not circularity: the spin-1 inputs are
+checked outside the Lean kernel, the identification of the hypothesis vectors with the stored
+tensors is by inspection, and the code and all four reviews were produced by AI agents, which may
+share blind spots. The Ising theorems have no hypotheses.
 
 ## Route 2 (explored, partly negative): tensor RG with a proved error per truncated step
 
@@ -347,3 +376,5 @@ tensor network. It is not a truncating tensor RG and cannot reach a critical poi
   diagnostic.
 - `results/`: stored outputs of the certified computations.
 - `README.md`: this memo.
+- `supplementary/rigorous-rg/`: working draft, reviews, literature surveys, and
+  `explainer-zh.html`, an illustrated explanation in Chinese (open in a browser).
