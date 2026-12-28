@@ -204,6 +204,37 @@ chain at `g = 1/4`, `h = 1/20`, where the gap is proved inside Lean, so that the
 could be kernel-checked; floating-point diagnostics used to find the budget are in
 `scripts/collatz_wielandt_spin1.jl` and `scripts/trial_variance.jl`.
 
+## A local observable at every length: the biquadratic bond expectation
+
+The fidelity bound degrades with `L`, but a bond expectation in the ground state can be bounded
+uniformly in `L` from energies alone. For `λ ≥ 0` the ring `H^λ_L = H_L − λ B_L`,
+`B_L = Σ_j (S_j·S_{j+1})²`, is again reflection positive, so its ground energy per site is
+monotone along even lengths, and for the ground state `φ` of `H_L`
+
+    ⟨φ, B_L φ⟩ ≤ (E₀(H_L) − E₀(H^λ_L))/λ ≤ (u − a/L₁)/λ · L      (even L ≥ L₁),
+
+with `u` an upper bound on the energy density and `a` a lower bound on the spectrum of
+`H^λ_{L₁}`. The latter comes from the same variational certificate, with the gap of `H^λ_{L₁}`
+obtained by perturbation (`GapStability.lean`: gap `≥ 3/20 − 3λL₁`). All of this is proved in
+Lean (`SpinOneBiquadratic.lean`, `biquadratic_upper_of_seed`).
+
+Instance (`SpinOneBiquadraticD100.lean`, `D100.Inputs.biquadratic_upper_decimal`): with
+`L₁ = 128`, `λ = 1/20000` and the `D = 100` state as trial vector of `H^λ_128`
+(Arb enclosure `E ∈ [−179.4051285806, −179.4051285805]`, `σ² ≤ 6.4078395e-7`,
+`results/spin1_umps_D100_biquadratic_M20000.json`),
+
+    (1/L) ⟨Σ_j (S_j·S_{j+1})²⟩_ground ≤ 2.3716      for every even L ≥ 128.
+
+The variational value in the trial state is `≈ 2.37057`, so the bound is within `10⁻³`.
+`λ = 1/10000` gives `2.3724`, `λ = 1/5000` is worse. Status: Lean theorem conditional on the
+`D100.Inputs`, the `2^40`-site energy, and the three inequalities for the trial vector of
+`H^λ_128`, which are stated as hypotheses about an arbitrary vector `χ` (certified by
+`scripts/biquadratic_moments_arb.jl`, validated against brute force at 8 sites only; not
+independently reviewed; the identification of `χ` with the ring MPS is by inspection).
+**One-sided only**: a matching lower bound would need `λ < 0`, where reflection positivity
+fails; the only lower bound available at all lengths is the trivial `⟨X²⟩ ≥ ⟨X⟩² ≈ 1.964`
+(not formalized).
+
 ## Route 1, closed loop: a matrix-product ground-state theorem with no hypotheses
 
 For the Ising ring `H_L = −Σ Z_j Z_{j+1} − (1/4) Σ X_j − (1/20) Σ Z_j` (not integrable because

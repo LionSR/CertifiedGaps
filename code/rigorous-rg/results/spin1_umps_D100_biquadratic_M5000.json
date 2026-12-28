@@ -1,0 +1,21 @@
+{
+    "julia_version": "1.12.7",
+    "tensor_bits_sha256": "cca67049a9d59aa92f6ec6e882f068740b8873c36e12f5112419da246928cf84",
+    "script_sha256": "d1a4a5cc533f51d3507be2655bd6b7ca1911d00055e01f55805b5e68859bd462",
+    "lengths": {
+        "128": {
+            "scaled_variance_ball": "[184.443922227293661972843602051928 +/- 5.10e-31]",
+            "e_hi": "-179.4506434522",
+            "variance_lower": "0.00000737775688",
+            "V": "0.00000737775689",
+            "e_lo": "-179.4506434523",
+            "scaled_energy_ball": "[-897253.217261240279441142899833935303822988 +/- 6.00e-37]"
+        }
+    },
+    "tensor_file_sha256": "a56b6f825c402474a55494d279b89739d8b1e7a5ea5f77d8d8ed80eb3989f376",
+    "precision_bits": 160,
+    "lambda": "1//5000",
+    "tensor_file": "spin1_umps_D100.json",
+    "helpers_sha256": "5adfe3f6a62203a0cd2ccf910aebd86b789011b5be19acbbb48dc040968839e6",
+    "definition": "energy and variance of H^lambda = sum_j (X - lambda X^2), X = S.S, in the ring state Tr(A_{s1}...A_{sN}); decimals rounded outward"
+}

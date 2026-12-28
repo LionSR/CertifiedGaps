@@ -64,6 +64,11 @@ deductions **[Lean]**):
 - String order at distance `L/2` in the true ground state: in `[0.3702, 0.3785]` at 64 sites
   and `[0.3577, 0.3910]` at 1024 sites, while `|⟨S^z_0 S^z_{L/2}⟩| ≤ 0.0052` and `≤ 0.0167`.
   Hidden order without conventional order, on finite rings.
+- A local observable at every length: `(1/L)⟨Σ_j (S_j·S_{j+1})²⟩ ≤ 2.3716` in the ground state
+  of every even ring of `L ≥ 128` sites (trial-state value `≈ 2.37057`). **[Lean]** from
+  `E₀(H) − E₀(H − λB) ≥ λ⟨B⟩`, reflection positivity of `H − λB` for `λ ≥ 0`, and gap
+  stability; **[certified]** moments of the `D = 100` state for `H − B/20000` at 128 sites.
+  One-sided: the lower bound would need `λ < 0`, which is not reflection positive.
 
 **Ising ring, `g = 1/4`, `h = 1/20`** **[kernel]**, no hypotheses
 (`IsingGroundState.lean`): unique ground level separated by `> 0.392`;
@@ -77,7 +82,7 @@ theorems or enclosures and corrected two overstatements in the write-up.
 
 - At fixed bond dimension `σ² ∝ L`, so the fidelity bound degrades linearly in `L`. This is the
   orthogonality catastrophe, not an artifact; statements at infinite length must be local
-  (energy density: done; local observables in the limit: open).
+  (energy density: done; one bond observable, one-sided: done; general local observables: open).
 - The bounds scale as `σ²/Δ²` with the *certified* gap, which for spin 1 is `0.15` against a
   true gap `≈ 0.41`.
 - The spin-1 theorems are conditional on certified computations that the kernel does not
