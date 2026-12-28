@@ -16,89 +16,95 @@ Surveys of the three libraries and of the literature are in
   point, no rigorous exponent. All of these avoid truncation; all numerical TRG truncates
   without a proved bound.
 - Rigorous DMRG: the algorithms of Landau–Vazirani–Vidick and Arad–Landau–Vazirani–Vidick are
-  formalized in TNLean, but they are a priori algorithms conditional on a gap. No published
-  pipeline turns the output of an ordinary DMRG run on a generic (non-frustration-free) chain
-  into a theorem about the true ground state.
+  formalized in TNLean, but they are a priori algorithms conditional on a gap. The survey found
+  no pipeline that turns a variational state of a generic (non-frustration-free) chain into a
+  theorem about the true ground state; that search was not exhaustive.
 - Meurice's roadmap (2612.06189) has no theorem and names no mechanism for its hard step.
 
-## Route 1 (active): a certified gap makes DMRG output a theorem
+## Route 1 (active): a certified gap makes a variational state a theorem
 
-**Observation.** A variational state `ψ` with energy `E` and variance `σ²`, a gap `Δ` and
-`x = E - E₀` satisfy `x (Δ - x) ≤ σ²`. The quadratic has two branches; an a priori lower bound
-`ℓ ≤ E₀` with `E - ℓ ≤ t < Δ` selects the lower one and gives
+**The inequality is Temple's.** For a state `ψ` with energy `E` and variance `σ²`, and a spectrum
+`{E₀} ∪ [E₀ + Δ, ∞)`, the excess `x = E − E₀` satisfies `x (Δ − x) ≤ σ²` (Temple, Kato). The
+quadratic has two branches; an a priori bound `ℓ ≤ E₀` with `E − ℓ ≤ t < Δ` selects the lower one:
 
-    E - σ²/(Δ - t) ≤ E₀ ≤ E,        1 - |⟨ψ₀|ψ⟩|² ≤ σ²/(Δ (Δ - t)).
+    E − σ²/(Δ − t) ≤ E₀ ≤ E,        1 − |⟨ψ₀|ψ⟩|² ≤ σ²/(Δ (Δ − t)).
 
-The three inputs come from three different places:
+What is assembled here is the supply of the three inputs for a chain that is not frustration
+free, at lengths far beyond exact diagonalization:
 
 | input | source | status |
 |---|---|---|
-| gap `Δ`, uniform in the ring length | spacetime bootstrap of this repository | proved in Lean from certified seeds |
-| branch selection `ℓ` | reflection positivity gives `E₀(kn) ≥ k E₀(n)` for even `n`; `E₀(n)` of a small ring from a Collatz–Wielandt bound (the Hamiltonian is stoquastic after a sublattice rotation, so one matrix–vector product with a positive vector bounds `E₀(n)` from below) | plan |
-| `E`, `σ²` of a matrix-product state | exact or interval contraction of `⟨H⟩`, `⟨H²⟩` | plan (integer MPS energies are already kernel-checked for the spin-1 ring) |
+| gap `Δ`, uniform in the ring length | spacetime bootstrap of this repository | Lean, from a computer-certified seed |
+| branch selection `ℓ` | `E₀(q)/q ≥ E₀(p)/p` for even `p ≤ q` on a reflection-positive ring (Lean), and a Collatz–Wielandt bound on a small ring (exact integers) | Lean + certified computation |
+| `E`, `σ²` of a matrix-product state | exact integer contraction of `⟨ψ|ψ⟩`, `⟨H⟩`, `⟨H²⟩` | certified computation |
 
-**Proved in Lean** (`RigorousRG/GapVariance.lean`, axioms `propext`, `Classical.choice`,
-`Quot.sound`): `RigorousRG.exists_certificate_of_gapGT`, the displayed bounds for any Hermitian
-matrix whose spectrum satisfies `CertifiedGaps.GapGT`.
+The purities of the bootstrap are scale free and carry no absolute energy, so the branch
+selection has to come from elsewhere; the required accuracy is `E − ℓ < Δ` in total energy, not
+per site. The survey (`literature.md`, C) found Temple-type bounds and the lower bounds of Kull
+et al. for matrix-product states, but no instance where a certified gap supplies `E₁`; that
+search was not exhaustive.
 
-**Why the branch selection is the point.** The purities of the bootstrap are scale-free: they
-carry no absolute energy. Without `ℓ` a state concentrated on excited states passes the
-variance test. The required accuracy is `E - ℓ < Δ` in total energy, not per site.
+**Lean** (`RigorousRG/`, axioms `propext`, `Classical.choice`, `Quot.sound`; checked by an
+independent review, `supplementary/rigorous-rg/review-01.md`):
 
-**Honest limit.** At fixed bond dimension `σ²` and `E - ℓ` grow linearly with the ring length
-`N`, so each certificate covers a finite window of `N`. The window for the spin-1 ring is
-estimated below; statements in the thermodynamic limit need a local argument (open).
+- `GapVariance.lean`, `Certificate.lean`: the displayed bounds for a Hermitian matrix with
+  `CertifiedGaps.GapGT`, for an unnormalized vector with enclosed energy and variance.
+- `EnergyMonotone.lean`: `E₀(q)/q ≥ E₀(p)/p` for even `p ≤ q` on every `RPRing` (no
+  divisibility needed).
+- `CollatzWielandt.lean`: for a real symmetric matrix with nonpositive off-diagonal entries and
+  a positive vector `v` with `ℓ v ≤ H v`, the quadratic form is `≥ ℓ`. **Not yet connected** to
+  `spectrum 16`: the Cartesian-to-`S^z` basis change exists (`SzBridge.conj_hamiltonian`), the
+  sublattice rotation does not.
+- `Observable.lean`: `|⟨O⟩_ψ − ⟨O⟩_{ground}| ≤ 2‖O‖(√w + w)` from the weight bound `w`.
+- `SpinOneGap.lean`: `Δ_L > 3/20` for even `L ≥ 56`, from the 56-site seed.
+- `SpinOneTrial.lean`: the numbers below.
 
-**First target.** Spin-1 Heisenberg ring with the explicit bond-dimension-26 integer trial state
-of the upstream certificate, gap `Δ > 0.1501` (even `N ≥ 56`). Floating-point evidence
-(`scripts/`, Float64, not certificates):
+**Result for the spin-1 Heisenberg ring** (`ChainInputs.certified_64 … certified_1024`,
+`certified_56`, `energy_per_site_lower`). Hypotheses: (i) the 56-site purity seed; (ii) every
+eigenvalue of the 16-site ring is `≥ −22.446808`; (iii) energy and variance bounds for trial
+vectors at 56 sites, at 64 sites, and at the length `L` of the conclusion.
 
-- Collatz–Wielandt is tight to rounding after ~40 power iterations: `E₀(n)/n` = −1.4057963450
-  (`n = 12`), −1.4039381071 (`n = 14`), −1.4029254551 (`n = 16`); offsets from
-  `e_∞ ≈ −1.401484` are 4.3·10⁻³, 2.5·10⁻³, 1.4·10⁻³.
-- The trial state has `σ²/N ≈ 7.75·10⁻⁶`: `σ² = 4.96·10⁻⁴` at `N = 64`, `E = −89.694857`.
-- Budget at `N = 64`: `ℓ = 4 E₀(16)`, `t ≈ 0.0924 < Δ`, so `E − E₀ ≤ 8.6·10⁻³`; feeding this
-  back as a new `ℓ` gives `E − E₀ ≤ 3.3·10⁻³` and weight outside the ground state `≤ 0.022`.
-- **The certificate bootstraps along doubling**: `E₀(2N) ≥ 2 E₀(N)` turns the enclosure at `N`
-  into the branch selection at `2N`. Estimated bounds on the weight outside the ground state:
-  0.022, 0.046, 0.097, 0.22 at `N = 64, 128, 256, 512`; the induction stops near `N = 1024`
-  for this bond dimension.
-
-**Status of the theorem** (`RigorousRG/SpinOneTrial.lean`, standard axioms). Lean proves: if
-(i) the 56-site purity seed holds, (ii) every eigenvalue of the 16-site ring is `≥ −22.446808`,
-and (iii) a vector `ψ` on `L` sites has the stated energy and variance bounds, then
-
-| `L` | `E₀(L)` lower | `E₀(L)` upper | weight of `ψ` outside the ground state `≤` |
+| `L` | `E₀(L) ≥` | `E₀(L) ≤` | weight of the trial vector outside the ground state `≤` |
 |---|---|---|---|
 | 56 | −78.485975 | −78.48300989 | 0.01977 |
 | 64 | −89.698244 | −89.69485728 | 0.02258 |
-| 128 | −179.396633 | −179.38970946 | 0.04616 |
-| 256 | −358.793954 | −358.77941892 | 0.09690 |
-| 512 | −717.591114 | −717.55883784 | 0.21518 |
-| 1024 | −1435.200504 | −1435.11767569 | 0.55219 |
+| 128 | −179.396488 | −179.38970946 | 0.04616 |
+| 256 | −358.792976 | −358.77941892 | 0.09690 |
+| 512 | −717.585952 | −717.55883784 | 0.21518 |
+| 1024 | −1435.171904 | −1435.11767569 | 0.55219 |
 
-Status of the three hypotheses:
+For `L ≥ 128` the lower bound on `E₀(L)` is monotonicity from 64 sites; the new information at
+those lengths is the weight bound. For every even `L ≥ 56`, `E₀(L)/L ≥ −1.4015353` (the value in
+the thermodynamic limit is `≈ −1.401484`).
 
-- (i) is the existing computer-certified seed of `data/models/blbq_lifted_seed` (point
-  `theta_0`), a `sorry`-free hypothesis here.
-- (ii) exact-integer Collatz–Wielandt over all `3¹⁶` basis states
-  (`scripts/cw_certify_spin1.jl`); completed with zero violations in all
-  sectors (`results/cw_spin1_n16.log`; floating point only proposes the positive vector, the
-  inequality is checked in `Int128` without rounding). The Lean hypothesis is
-  about `spectrum 16` in the Cartesian basis; the script works in the `S^z` basis after a
-  sublattice rotation. The unitary equivalence is standard but not formalized here.
-- (iii) for the bond-dimension-26 integer trial state: exact integers
-  (`results/spin1_trial_moments.json`), decimal bounds checked in exact rationals
-  (`scripts/certificate_chain.jl`). Not kernel-checked; the identification of the Lean vector
-  `ψ` with the matrix-product state is not formalized.
+Status of the hypotheses:
 
-Open on this route: kernel-check (iii); formalize the basis change in (ii); a bound on local
-observables from the weight bound; a trial state of larger bond dimension (the bounds scale as
-`σ²/Δ²` and the certified `Δ = 0.15` is well below the true gap `≈ 0.41`); the thermodynamic
-limit.
+- (i) existing certified seed (`data/models/blbq_lifted_seed`, point `theta_0`).
+- (ii) `scripts/cw_certify_spin1.jl`: zero violations over all `3¹⁶` basis states
+  (`results/cw_spin1_n16.log`). Floating point proposes the positive vector; the inequality is
+  checked in `Int128` without rounding. The reviewer reproduced the 8- and 12-site energies
+  independently and the `m = 0` sector at 16 sites.
+- (iii) for the bond-dimension-26 integer matrix-product state of the upstream spin-1
+  certificate (a hand-built state, **not the output of a DMRG run**): exact integers
+  (`scripts/trial_moments_exact.jl`, `results/spin1_trial_moments.json`), decimal bounds in exact
+  rationals (`scripts/certificate_chain.jl`). The reviewer matched the integers against brute
+  force for `N = 4…8`. Not kernel-checked; the Lean statements quantify over an arbitrary vector
+  with these bounds, and the identification with the matrix-product state is not formalized.
 
-**Second target.** The same for the Ising chain at `g = 1/4`, `h = 1/20`, where the gap is
-proved inside Lean, so that the whole statement is kernel-checked.
+Known weaknesses: the stored log and JSON carry no source hashes or run metadata yet; the Lean
+constants were typed from the script output (the reviewer confirmed they match); there is no
+`check.jl`.
+
+**Honest limits.** At fixed bond dimension `σ²` grows linearly with `N`, so the weight bound
+degrades (0.55 at 1024 sites says almost nothing). The bounds scale as `σ²/Δ²` and the certified
+`Δ = 0.15` is well below the true gap `≈ 0.41`. Statements about the state in the thermodynamic
+limit need a local argument (open).
+
+**Open on this route.** A state of lower variance, ideally from an actual DMRG or VUMPS run
+(search in progress); kernel-check (iii); formalize the sublattice rotation for (ii); the Ising
+chain at `g = 1/4`, `h = 1/20`, where the gap is proved inside Lean, so that the whole statement
+could be kernel-checked; floating-point diagnostics used to find the budget are in
+`scripts/collatz_wielandt_spin1.jl` and `scripts/trial_variance.jl`.
 
 ## Route 2 (explored, partly negative): tensor RG with a proved error per truncated step
 
@@ -158,4 +164,7 @@ has priority.
 ## Layout
 
 - `RigorousRG/`: Lean library (`lake build RigorousRG`, opt-in).
+- `scripts/`: Julia scripts; each header says whether it is a certificate or a floating-point
+  diagnostic.
+- `results/`: stored outputs of the certified computations.
 - `README.md`: this memo.

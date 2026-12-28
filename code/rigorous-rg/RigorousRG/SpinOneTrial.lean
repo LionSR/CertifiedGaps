@@ -169,4 +169,78 @@ theorem energy_per_site_lower {ψ : (Fin 56 → Fin 3) → ℂ} (hseed : Seed56)
     nlinarith
   exact this.trans h
 
+/-! ### The composed chain
+
+The theorems above take the lower bound at the previous length as a hypothesis. Here the chain is
+composed: the only hypotheses are the seed, the bound on the ring of 16 sites, and the trial
+bounds at 56 sites, at 64 sites, and at the length of the conclusion. The lower bound on `E₀(L)`
+for `L ≥ 128` is the one given by monotonicity from 64 sites, which is sharper than the
+variance bound at that length. -/
+
+/-- A sharper lower bound on the spectrum improves a certificate. -/
+theorem Certified.of_lower {L : ℕ} {ψ : (Fin L → Fin 3) → ℂ} {lower lower' upper w : ℝ}
+    (h : Certified L ψ lower upper w) (hl : ∀ m, lower' ≤ spectrum L m) :
+    Certified L ψ lower' upper w := by
+  obtain ⟨m₀, hmin, -, hup, hw⟩ := h
+  exact ⟨m₀, hmin, hl m₀, hup, hw⟩
+
+/-- The three inputs common to every length: the seed, the ring of 16 sites, and the trial
+bounds at 56 and 64 sites. -/
+structure ChainInputs (ψ₅₆ : (Fin 56 → Fin 3) → ℂ) (ψ₆₄ : (Fin 64 → Fin 3) → ℂ) : Prop where
+  seed : Seed56
+  ring16 : ∀ m, -22446808e-6 ≤ spectrum 16 m
+  trial56 : TrialBounds 56 ψ₅₆ (-78.48300990) (-78.48300989) 0.0004359335
+  trial64 : TrialBounds 64 ψ₆₄ (-89.69485729) (-89.69485728) 0.0004964121
+
+variable {ψ₅₆ : (Fin 56 → Fin 3) → ℂ} {ψ₆₄ : (Fin 64 → Fin 3) → ℂ}
+
+theorem ChainInputs.lower_56 (h : ChainInputs ψ₅₆ ψ₆₄) (m : Fin 56 → Fin 3) :
+    -78.485975 ≤ spectrum 56 m :=
+  SpinOneHeisenberg.lower_56 h.seed h.ring16 h.trial56 m
+
+theorem ChainInputs.lower_64 (h : ChainInputs ψ₅₆ ψ₆₄) (m : Fin 64 → Fin 3) :
+    -89.698244 ≤ spectrum 64 m :=
+  SpinOneHeisenberg.lower_64 h.seed h.lower_56 h.trial64 m
+
+/-- **64 sites, composed.** -/
+theorem ChainInputs.certified_64 (h : ChainInputs ψ₅₆ ψ₆₄) :
+    Certified 64 ψ₆₄ (-89.698244) (-89.69485728) 0.02258 :=
+  SpinOneHeisenberg.certified_64 h.seed h.lower_56 h.trial64
+
+/-- **128 sites, composed.** -/
+theorem ChainInputs.certified_128 (h : ChainInputs ψ₅₆ ψ₆₄) {ψ : (Fin 128 → Fin 3) → ℂ}
+    (hψ : TrialBounds 128 ψ (-179.38970947) (-179.38970946) 0.0009915583) :
+    Certified 128 ψ (-179.396488) (-179.38970946) 0.04616 :=
+  (SpinOneHeisenberg.certified_128 h.seed h.lower_64 hψ).of_lower fun m ↦ by
+    have := mul_le_spectrum (by norm_num) (by norm_num : 64 ≤ 128) (by decide) (by decide)
+      h.lower_64 m
+    norm_num at this ⊢; linarith
+
+/-- **256 sites, composed.** -/
+theorem ChainInputs.certified_256 (h : ChainInputs ψ₅₆ ψ₆₄) {ψ : (Fin 256 → Fin 3) → ℂ}
+    (hψ : TrialBounds 256 ψ (-358.77941893) (-358.77941892) 0.0019831166) :
+    Certified 256 ψ (-358.792976) (-358.77941892) 0.09690 :=
+  (SpinOneHeisenberg.certified_256 h.seed h.lower_64 hψ).of_lower fun m ↦ by
+    have := mul_le_spectrum (by norm_num) (by norm_num : 64 ≤ 256) (by decide) (by decide)
+      h.lower_64 m
+    norm_num at this ⊢; linarith
+
+/-- **512 sites, composed.** -/
+theorem ChainInputs.certified_512 (h : ChainInputs ψ₅₆ ψ₆₄) {ψ : (Fin 512 → Fin 3) → ℂ}
+    (hψ : TrialBounds 512 ψ (-717.55883785) (-717.55883784) 0.0039662331) :
+    Certified 512 ψ (-717.585952) (-717.55883784) 0.21518 :=
+  (SpinOneHeisenberg.certified_512 h.seed h.lower_64 hψ).of_lower fun m ↦ by
+    have := mul_le_spectrum (by norm_num) (by norm_num : 64 ≤ 512) (by decide) (by decide)
+      h.lower_64 m
+    norm_num at this ⊢; linarith
+
+/-- **1024 sites, composed.** -/
+theorem ChainInputs.certified_1024 (h : ChainInputs ψ₅₆ ψ₆₄) {ψ : (Fin 1024 → Fin 3) → ℂ}
+    (hψ : TrialBounds 1024 ψ (-1435.11767570) (-1435.11767569) 0.0079324662) :
+    Certified 1024 ψ (-1435.171904) (-1435.11767569) 0.55219 :=
+  (SpinOneHeisenberg.certified_1024 h.seed h.lower_64 hψ).of_lower fun m ↦ by
+    have := mul_le_spectrum (by norm_num) (by norm_num : 64 ≤ 1024) (by decide) (by decide)
+      h.lower_64 m
+    norm_num at this ⊢; linarith
+
 end RigorousRG.SpinOneHeisenberg
