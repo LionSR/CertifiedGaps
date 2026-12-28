@@ -61,10 +61,10 @@ deductions **[Lean]**):
 - `−1.4014840488 ≤ E₀(L)/L ≤ −1.4014840336` for every even `L ≥ 1024`. The upper bound uses a
   block decomposition, `E₀(mq) ≤ m(E₀(q) + 3)` **[Lean]** (`RingSubadditive.lean`), and the
   energy of the `D = 64` state on `2^40` sites.
-- String order at distance `L/2` in the true ground state: in `[0.3702, 0.3785]` at 64 sites
-  and `[0.3577, 0.3910]` at 1024 sites, while `|⟨S^z_0 S^z_{L/2}⟩| ≤ 0.0052` and `≤ 0.0167`.
+- String order at distance `L/2` in the true ground state: in `[0.3701, 0.3785]` at 64 sites
+  and `[0.3576, 0.3910]` at 1024 sites, while `|⟨S^z_0 S^z_{L/2}⟩| ≤ 0.0052` and `≤ 0.0167`.
   Hidden order without conventional order, on finite rings.
-- A local observable at every length: `(1/L)⟨Σ_j (S_j·S_{j+1})²⟩ ≤ 2.3716` in the ground state
+- A bond-averaged observable at every even length `L ≥ 128` (one-sided; the restriction cannot be dropped, small rings exceed the bound): `(1/L)⟨Σ_j (S_j·S_{j+1})²⟩ ≤ 2.3716` in the ground state
   of every even ring of `L ≥ 128` sites (trial-state value `≈ 2.37057`). **[Lean]** from
   `E₀(H) − E₀(H − λB) ≥ λ⟨B⟩`, reflection positivity of `H − λB` for `λ ≥ 0`, and gap
   stability; **[certified]** moments of the `D = 100` state for `H − B/20000` at 128 sites.
@@ -75,7 +75,7 @@ deductions **[Lean]**):
 `E₀(64) ∈ [−68.178931564, −68.178931213]`; an explicit integer `D = 2` state has weight
 `≤ 8.9e-7` outside the ground state; likewise at 1024 and 65536 sites.
 
-Three independent adversarial reviews (`review-01.md` to `review-03.md`) found no error in the
+Four independent adversarial reviews (`review-01.md` to `review-04.md`; the fourth covers the string-order, energy-density and biquadratic parts; the bond-dimension-100 production runs were not rerun by any reviewer) found no error in the
 theorems or enclosures and corrected two overstatements in the write-up.
 
 ## 4. Limits, stated plainly

@@ -199,12 +199,12 @@ computed there). The bounds scale as `σ²/Δ²` and the certified
 limit need a local argument (open).
 
 **Open on this route.** Kernel-check (iii) or formalize the transfer-matrix formula for `⟨H²⟩`;
-an independent review of `umps_moments_arb.jl`; statements about local observables in the limit; the Ising
+statements about local observables in the limit; the Ising
 chain at `g = 1/4`, `h = 1/20`, where the gap is proved inside Lean, so that the whole statement
 could be kernel-checked; floating-point diagnostics used to find the budget are in
 `scripts/collatz_wielandt_spin1.jl` and `scripts/trial_variance.jl`.
 
-## A local observable at every length: the biquadratic bond expectation
+## A bond-averaged observable at every even length ≥ 128: the biquadratic bond expectation (one-sided)
 
 The fidelity bound degrades with `L`, but a bond expectation in the ground state can be bounded
 uniformly in `L` from energies alone. For `λ ≥ 0` the ring `H^λ_L = H_L − λ B_L`,
@@ -225,12 +225,12 @@ Instance (`SpinOneBiquadraticD100.lean`, `D100.Inputs.biquadratic_upper_decimal`
 
     (1/L) ⟨Σ_j (S_j·S_{j+1})²⟩_ground ≤ 2.3716      for every even L ≥ 128.
 
-The variational value in the trial state is `≈ 2.37057`, so the bound is within `10⁻³`.
+The variational value in the trial state is `≈ 2.37057`, so the bound is within `10⁻³` of the trial-state value (there is no certified lower bound near it at all lengths; float exact diagonalization gives 2.444, 2.416, 2.400, 2.390 at 8–14 sites, so `L ≥ 128` cannot be dropped).
 `λ = 1/10000` gives `2.3724`, `λ = 1/5000` is worse. Status: Lean theorem conditional on the
 `D100.Inputs`, the `2^40`-site energy, and the three inequalities for the trial vector of
 `H^λ_128`, which are stated as hypotheses about an arbitrary vector `χ` (certified by
-`scripts/biquadratic_moments_arb.jl`, validated against brute force at 8 sites only; not
-independently reviewed; the identification of `χ` with the ring MPS is by inspection).
+`scripts/biquadratic_moments_arb.jl`, checked against exact brute force at 6–10 sites in `review-04.md`,
+`scripts/review/review04_bruteforce.jl`; the 128-site production run was not rerun; the identification of `χ` with the ring MPS is by inspection).
 **One-sided only**: a matching lower bound would need `λ < 0`, where reflection positivity
 fails; the only lower bound available at all lengths is the trivial `⟨X²⟩ ≥ ⟨X⟩² ≈ 1.964`
 (not formalized).
