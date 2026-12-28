@@ -9,7 +9,7 @@ using JSON3, SHA, Printf
 
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 res(f) = JSON3.read(read(joinpath(ROOT, "results", f), String))
-lean(f) = read(joinpath(ROOT, "RigorousRG", f), String)
+lean(f) = read(joinpath(ROOT, "..", "lean", "RigorousRG", f), String)
 sha(p) = bytes2hex(sha256(read(p)))
 q(s::AbstractString) = (neg = startswith(s, "-"); t = lstrip(s, '-'); i = findfirst('.', t);
     v = parse(BigInt, replace(t, "." => "")) // big(10)^(length(t) - i); neg ? -v : v)

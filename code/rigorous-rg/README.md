@@ -10,7 +10,7 @@ Surveys of the three libraries and of the literature are in
 
 ## The Lean results at a glance
 
-**Start with [`RigorousRG/MainResults.lean`](RigorousRG/MainResults.lean).** It states every main
+**Start with [`code/lean/RigorousRG/MainResults.lean`](../lean/RigorousRG/MainResults.lean).** It states every main
 theorem with one definition, `IsGroundStateUpTo`, and one list of assumptions, `SpinOneInputs`.
 Build it with `lake build RigorousRG.MainResults`; the build fails if a main theorem uses `sorry`,
 `native_decide`, or an extra axiom.
@@ -72,7 +72,7 @@ per site. The survey (`literature.md`, C) found Temple-type bounds and the lower
 et al. for matrix-product states, but no instance where a certified gap supplies `E₁`; that
 search was not exhaustive.
 
-**Lean** (`RigorousRG/`, axioms `propext`, `Classical.choice`, `Quot.sound`; checked by an
+**Lean** (`code/lean/RigorousRG/`, axioms `propext`, `Classical.choice`, `Quot.sound`; checked by an
 independent review, `supplementary/rigorous-rg/review-01.md`):
 
 - `GapVariance.lean`, `Certificate.lean`: the displayed bounds for a Hermitian matrix with
@@ -268,7 +268,7 @@ fails; the only lower bound available at all lengths is the trivial `⟨X²⟩ �
 For the Ising ring `H_L = −Σ Z_j Z_{j+1} − (1/4) Σ X_j − (1/20) Σ Z_j` (not integrable because
 of the longitudinal field) every input of Route 1 is evaluated by the Lean kernel, so the
 theorems `RigorousRG.Ising.ground_state_64`, `ground_state_1024`, `ground_state_65536`
-(`RigorousRG/IsingGroundState.lean`) have **no hypotheses** and depend only on `propext`,
+(`code/lean/RigorousRG/IsingGroundState.lean`) have **no hypotheses** and depend only on `propext`,
 `Classical.choice`, `Quot.sound` (no `native_decide`):
 
 | `L` | `E₀(L) ≥` | `E₀(L) ≤` | weight of the state outside the ground state `≤` |
@@ -399,7 +399,7 @@ tensor network. It is not a truncating tensor RG and cannot reach a critical poi
 
 ## Layout
 
-- `RigorousRG/`: Lean library (`lake build RigorousRG`, opt-in).
+- `code/lean/RigorousRG/`: Lean library (`lake build RigorousRG`, opt-in).
 - `scripts/`: Julia scripts; each header says whether it is a certificate or a floating-point
   diagnostic.
 - `results/`: stored outputs of the certified computations.

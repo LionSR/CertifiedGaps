@@ -64,6 +64,6 @@ supportInterpreter = true
 # for variational states and tensor coarse-graining. Opt-in: `lake build RigorousRG`.
 [[lean_lib]]
 name = "RigorousRG"
-srcDir = "code/rigorous-rg"
+srcDir = "code/lean"
 roots = []
 globs = ["RigorousRG.+"]

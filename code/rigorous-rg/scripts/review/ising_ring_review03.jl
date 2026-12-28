@@ -13,7 +13,7 @@
 # Usage: julia --project=code/julia code/rigorous-rg/scripts/review/ising_ring_review03.jl
 using LinearAlgebra, Printf
 
-const LEAN = joinpath(@__DIR__, "..", "..", "RigorousRG", "IsingGroundState.lean")
+const LEAN = joinpath(@__DIR__, "..", "..", "..", "lean", "RigorousRG", "IsingGroundState.lean")
 const A0 = [62865 65669; 94331 100000]      # tensorZ 0: spin up, Z = +1
 const A1 = [-31942 26837; -75164 60345]     # tensorZ 1: spin down
 

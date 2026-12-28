@@ -1,7 +1,7 @@
 # CERTIFICATE GENERATOR (exact integer and rational arithmetic; the only floating-point step is
 # the starting vector of the Collatz–Wielandt bound, whose inequality is then checked exactly).
 #
-# Writes `code/rigorous-rg/RigorousRG/IsingGroundState.lean`: the data and the instances of
+# Writes `code/lean/RigorousRG/IsingGroundState.lean`: the data and the instances of
 # the ground-state certificate for the Ising ring
 #   H_L = -Σ_j Z_j Z_{j+1} - (1/4) Σ_j X_j - (1/20) Σ_j Z_j
 # with the integer ring matrix-product state found by `ising_mps_search.jl`. Every number in

@@ -11,7 +11,7 @@
 #
 # Usage: julia --project=code/julia code/rigorous-rg/scripts/chain_lean.jl MOMENTS.json NAME
 #   NAME is the Lean namespace and file suffix (for example D100); the file is written to
-#   code/rigorous-rg/RigorousRG/SpinOneTrial<NAME>.lean.
+#   code/lean/RigorousRG/SpinOneTrial<NAME>.lean.
 using JSON3, SHA
 
 const Q = Rational{BigInt}
@@ -222,7 +222,7 @@ theorem Inputs.energy_per_site_lower (h : Inputs ψ) {L : ℕ} (hL : $Nmax ≤ L
 """)
     spath === nothing || string_section(io, spath, weights)
     println(io, "\nend RigorousRG.SpinOneHeisenberg.$name")
-    out = joinpath(@__DIR__, "..", "RigorousRG", "SpinOneTrial$name.lean")
+    out = joinpath(@__DIR__, "..", "..", "lean", "RigorousRG", "SpinOneTrial$name.lean")
     write(out, String(take!(io)))
     println("wrote ", normpath(out))
     println("N | E0 lower | E0 upper | width | weight outside ≤ | source")
