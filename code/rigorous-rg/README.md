@@ -121,6 +121,25 @@ even `L ≥ 1024`.
 The bond-dimension-64 state gives the same table with weights
 `1.0e-4 … 1.9e-3` (`D64.Inputs`).
 
+**String order in the true ground state** (`D100.SzInputs.string_order_64 … _1024`). One more
+certified input per length: enclosures of the string order parameter
+`−⟨S^z_0 e^{iπ Σ_{0<k<r} S^z_k} S^z_r⟩` and of `⟨S^z_0 S^z_r⟩` at `r = L/2` in the stored state
+(`scripts/string_order_arb.jl`, checked against a brute-force state vector at 8 sites). In a
+lowest eigenvector of `hamiltonianZ L`:
+
+| `L` | string order at `r = L/2` | `⟨S^z_0 S^z_{L/2}⟩` |
+|---|---|---|
+| 64 | [0.37017, 0.37847] | [−0.0031, 0.0052] |
+| 128 | [0.36847, 0.38018] | [−0.0059, 0.0059] |
+| 256 | [0.36603, 0.38262] | [−0.0083, 0.0083] |
+| 512 | [0.36258, 0.38607] | [−0.0118, 0.0118] |
+| 1024 | [0.35768, 0.39097] | [−0.0167, 0.0167] |
+
+The value in the stored state is `0.37432512` for `L ≥ 256`; the width is `2√w + 2w` from the
+fidelity bound. So the ground state of the ring of 1024 spins has string order at least `0.357`
+at distance 512 while the spin correlation there is at most `0.017` in modulus: hidden order
+without conventional order, on finite rings. Nothing is claimed for the infinite chain.
+
 Status of (iii) for these states: `scripts/umps_moments_arb.jl`, Arb ball arithmetic at 128 bits
 on exact integer transfer blocks, outward-rounded decimals in `results/spin1_umps_D100_moments.json`
 and `…_D64_moments.json` (with script and tensor hashes, package versions). Checks: on the

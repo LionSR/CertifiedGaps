@@ -2,7 +2,7 @@
 Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import RigorousRG.SpinOneTrial
+import RigorousRG.SpinOneString
 
 /-!
 # Ground-state certificates for the spin-1 Heisenberg ring: trial family `D100`
@@ -21,7 +21,7 @@ ground energy and a bound on the weight of the vector outside the ground state.
 
 namespace RigorousRG.SpinOneHeisenberg.D100
 
-open CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg Leaderboard
+open Matrix CertifiedGaps CertifiedGaps.Spectral CertifiedGaps.SpinOneHeisenberg Leaderboard
 
 /-- The finite inputs: the seed, the ring of 16 sites, and the trial bounds at each length. -/
 structure Inputs (ψ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ) : Prop where
@@ -149,5 +149,149 @@ theorem Inputs.energy_per_site_lower (h : Inputs ψ) {L : ℕ} (hL : 1024 ≤ L)
     push_cast
     nlinarith
   exact this.trans h1
+
+
+/-! ### String order and spin correlation at distance `L / 2`
+
+Enclosures in the trial state from `code/rigorous-rg/results/spin1_umps_D100_string_order.json`,
+SHA-256 `ac2d6c25019e2980cc9acfa1d8c6e0718fa442264ab82f50305bee503f25ecbf`. -/
+
+/-- The inputs in the `S^z` basis: the chain inputs for the vectors `szFrame L *ᵥ φ L`, and
+enclosures of the string order parameter and of the spin correlation of `φ L` between sites
+`0` and `L / 2`. -/
+structure SzInputs (φ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ) : Prop where
+  chain : Inputs fun L ↦ szFrame L *ᵥ φ L
+  string_lo64 : (0.3743211211 : ℝ) * nsq (φ 64) ≤
+    qform (stringOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (φ 64)
+  string_hi64 : qform (stringOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (φ 64) ≤
+    (0.3743211212 : ℝ) * nsq (φ 64)
+  zz_lo64 : (0.0010457833 : ℝ) * nsq (φ 64) ≤
+    qform (zzOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (φ 64)
+  zz_hi64 : qform (zzOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (φ 64) ≤
+    (0.0010457834 : ℝ) * nsq (φ 64)
+  string_lo128 : (0.3743251185 : ℝ) * nsq (φ 128) ≤
+    qform (stringOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (φ 128)
+  string_hi128 : qform (stringOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (φ 128) ≤
+    (0.3743251186 : ℝ) * nsq (φ 128)
+  zz_lo128 : (0.0000032369 : ℝ) * nsq (φ 128) ≤
+    qform (zzOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (φ 128)
+  zz_hi128 : qform (zzOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (φ 128) ≤
+    (0.0000032370 : ℝ) * nsq (φ 128)
+  string_lo256 : (0.3743251186 : ℝ) * nsq (φ 256) ≤
+    qform (stringOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (φ 256)
+  string_hi256 : qform (stringOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (φ 256) ≤
+    (0.3743251187 : ℝ) * nsq (φ 256)
+  zz_lo256 : (0.0000000000 : ℝ) * nsq (φ 256) ≤
+    qform (zzOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (φ 256)
+  zz_hi256 : qform (zzOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (φ 256) ≤
+    (0.0000000001 : ℝ) * nsq (φ 256)
+  string_lo512 : (0.3743251186 : ℝ) * nsq (φ 512) ≤
+    qform (stringOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (φ 512)
+  string_hi512 : qform (stringOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (φ 512) ≤
+    (0.3743251187 : ℝ) * nsq (φ 512)
+  zz_lo512 : (0.0000000000 : ℝ) * nsq (φ 512) ≤
+    qform (zzOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (φ 512)
+  zz_hi512 : qform (zzOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (φ 512) ≤
+    (0.0000000001 : ℝ) * nsq (φ 512)
+  string_lo1024 : (0.3743251186 : ℝ) * nsq (φ 1024) ≤
+    qform (stringOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (φ 1024)
+  string_hi1024 : qform (stringOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (φ 1024) ≤
+    (0.3743251187 : ℝ) * nsq (φ 1024)
+  zz_lo1024 : (-0.0000000001 : ℝ) * nsq (φ 1024) ≤
+    qform (zzOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (φ 1024)
+  zz_hi1024 : qform (zzOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (φ 1024) ≤
+    (0.0000000001 : ℝ) * nsq (φ 1024)
+
+variable {φ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ}
+
+/-- **64 sites.** In a lowest eigenvector of the ring of 64 sites the string order parameter
+between sites `0` and `32` lies in `[0.3701766765, 0.3784655658]` and the spin
+correlation in `[-0.0030986613, 0.0051902280]`. -/
+theorem SzInputs.string_order_64 (h : SzInputs φ) :
+    ∃ m₀, (∀ m, spectrum 64 m₀ ≤ spectrum 64 m) ∧
+      (0.3701766765 : ℝ) ≤
+        qform (stringOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (groundZ 64 m₀) ∧
+      qform (stringOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (groundZ 64 m₀) ≤
+        0.3784655658 ∧
+      (-0.0030986613 : ℝ) ≤
+        qform (zzOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (groundZ 64 m₀) ∧
+      qform (zzOp (L := 64) ⟨0, by norm_num⟩ ⟨32, by norm_num⟩) (groundZ 64 m₀) ≤
+        0.0051902280 := by
+  obtain ⟨m₀, hmin, h1, h2, h3, h4⟩ := h.chain.certified_64.string_order
+    h.chain.trial64.pos (s := 0.0020679459) (by norm_num) (by norm_num)
+    h.string_lo64 h.string_hi64 h.zz_lo64 h.zz_hi64
+  exact ⟨m₀, hmin, by linarith, by linarith, by linarith, by linarith⟩
+
+/-- **128 sites.** In a lowest eigenvector of the ring of 128 sites the string order parameter
+between sites `0` and `64` lies in `[0.3684718905, 0.3801783466]` and the spin
+correlation in `[-0.0058499911, 0.0058564650]`. -/
+theorem SzInputs.string_order_128 (h : SzInputs φ) :
+    ∃ m₀, (∀ m, spectrum 128 m₀ ≤ spectrum 128 m) ∧
+      (0.3684718905 : ℝ) ≤
+        qform (stringOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (groundZ 128 m₀) ∧
+      qform (stringOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (groundZ 128 m₀) ≤
+        0.3801783466 ∧
+      (-0.0058499911 : ℝ) ≤
+        qform (zzOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (groundZ 128 m₀) ∧
+      qform (zzOp (L := 128) ⟨0, by norm_num⟩ ⟨64, by norm_num⟩) (groundZ 128 m₀) ≤
+        0.0058564650 := by
+  obtain ⟨m₀, hmin, h1, h2, h3, h4⟩ := h.chain.certified_128.string_order
+    h.chain.trial128.pos (s := 0.0029180987) (by norm_num) (by norm_num)
+    h.string_lo128 h.string_hi128 h.zz_lo128 h.zz_hi128
+  exact ⟨m₀, hmin, by linarith, by linarith, by linarith, by linarith⟩
+
+/-- **256 sites.** In a lowest eigenvector of the ring of 256 sites the string order parameter
+between sites `0` and `128` lies in `[0.3660374766, 0.3826127607]` and the spin
+correlation in `[-0.0082876420, 0.0082876421]`. -/
+theorem SzInputs.string_order_256 (h : SzInputs φ) :
+    ∃ m₀, (∀ m, spectrum 256 m₀ ≤ spectrum 256 m) ∧
+      (0.3660374766 : ℝ) ≤
+        qform (stringOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (groundZ 256 m₀) ∧
+      qform (stringOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (groundZ 256 m₀) ≤
+        0.3826127607 ∧
+      (-0.0082876420 : ℝ) ≤
+        qform (zzOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (groundZ 256 m₀) ∧
+      qform (zzOp (L := 256) ⟨0, by norm_num⟩ ⟨128, by norm_num⟩) (groundZ 256 m₀) ≤
+        0.0082876421 := by
+  obtain ⟨m₀, hmin, h1, h2, h3, h4⟩ := h.chain.certified_256.string_order
+    h.chain.trial256.pos (s := 0.0041267906) (by norm_num) (by norm_num)
+    h.string_lo256 h.string_hi256 h.zz_lo256 h.zz_hi256
+  exact ⟨m₀, hmin, by linarith, by linarith, by linarith, by linarith⟩
+
+/-- **512 sites.** In a lowest eigenvector of the ring of 512 sites the string order parameter
+between sites `0` and `256` lies in `[0.3625845840, 0.3860656533]` and the spin
+correlation in `[-0.0117405346, 0.0117405347]`. -/
+theorem SzInputs.string_order_512 (h : SzInputs φ) :
+    ∃ m₀, (∀ m, spectrum 512 m₀ ≤ spectrum 512 m) ∧
+      (0.3625845840 : ℝ) ≤
+        qform (stringOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (groundZ 512 m₀) ∧
+      qform (stringOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (groundZ 512 m₀) ≤
+        0.3860656533 ∧
+      (-0.0117405346 : ℝ) ≤
+        qform (zzOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (groundZ 512 m₀) ∧
+      qform (zzOp (L := 512) ⟨0, by norm_num⟩ ⟨256, by norm_num⟩) (groundZ 512 m₀) ≤
+        0.0117405347 := by
+  obtain ⟨m₀, hmin, h1, h2, h3, h4⟩ := h.chain.certified_512.string_order
+    h.chain.trial512.pos (s := 0.0058362060) (by norm_num) (by norm_num)
+    h.string_lo512 h.string_hi512 h.zz_lo512 h.zz_hi512
+  exact ⟨m₀, hmin, by linarith, by linarith, by linarith, by linarith⟩
+
+/-- **1024 sites.** In a lowest eigenvector of the ring of 1024 sites the string order parameter
+between sites `0` and `512` lies in `[0.3576813068, 0.3909689305]` and the spin
+correlation in `[-0.0166438119, 0.0166438119]`. -/
+theorem SzInputs.string_order_1024 (h : SzInputs φ) :
+    ∃ m₀, (∀ m, spectrum 1024 m₀ ≤ spectrum 1024 m) ∧
+      (0.3576813068 : ℝ) ≤
+        qform (stringOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (groundZ 1024 m₀) ∧
+      qform (stringOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (groundZ 1024 m₀) ≤
+        0.3909689305 ∧
+      (-0.0166438119 : ℝ) ≤
+        qform (zzOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (groundZ 1024 m₀) ∧
+      qform (zzOp (L := 1024) ⟨0, by norm_num⟩ ⟨512, by norm_num⟩) (groundZ 1024 m₀) ≤
+        0.0166438119 := by
+  obtain ⟨m₀, hmin, h1, h2, h3, h4⟩ := h.chain.certified_1024.string_order
+    h.chain.trial1024.pos (s := 0.0082537810) (by norm_num) (by norm_num)
+    h.string_lo1024 h.string_hi1024 h.zz_lo1024 h.zz_hi1024
+  exact ⟨m₀, hmin, by linarith, by linarith, by linarith, by linarith⟩
 
 end RigorousRG.SpinOneHeisenberg.D100

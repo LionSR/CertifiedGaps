@@ -61,9 +61,9 @@ deductions **[Lean]**):
 - `−1.4014840488 ≤ E₀(L)/L ≤ −1.4014840336` for every even `L ≥ 1024`. The upper bound uses a
   block decomposition, `E₀(mq) ≤ m(E₀(q) + 3)` **[Lean]** (`RingSubadditive.lean`), and the
   energy of the `D = 64` state on `2^40` sites.
-- String order and spin correlation at distance `L/2` in the true ground state: see the README
-  table (for `D = 64`: string order in `[0.3525, 0.3961]` at 64 sites, `|⟨S^z S^z⟩| ≤ 0.023`).
-  Hidden order with vanishing conventional order, on finite rings.
+- String order at distance `L/2` in the true ground state: in `[0.3702, 0.3785]` at 64 sites
+  and `[0.3577, 0.3910]` at 1024 sites, while `|⟨S^z_0 S^z_{L/2}⟩| ≤ 0.0052` and `≤ 0.0167`.
+  Hidden order without conventional order, on finite rings.
 
 **Ising ring, `g = 1/4`, `h = 1/20`** **[kernel]**, no hypotheses
 (`IsingGroundState.lean`): unique ground level separated by `> 0.392`;
