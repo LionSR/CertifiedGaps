@@ -174,6 +174,37 @@ chain at `g = 1/4`, `h = 1/20`, where the gap is proved inside Lean, so that the
 could be kernel-checked; floating-point diagnostics used to find the budget are in
 `scripts/collatz_wielandt_spin1.jl` and `scripts/trial_variance.jl`.
 
+## Route 1, closed loop: a matrix-product ground-state theorem with no hypotheses
+
+For the Ising ring `H_L = −Σ Z_j Z_{j+1} − (1/4) Σ X_j − (1/20) Σ Z_j` (not integrable because
+of the longitudinal field) every input of Route 1 is evaluated by the Lean kernel, so the
+theorems `RigorousRG.Ising.ground_state_64`, `ground_state_1024`, `ground_state_65536`
+(`RigorousRG/IsingGroundState.lean`) have **no hypotheses** and depend only on `propext`,
+`Classical.choice`, `Quot.sound` (no `native_decide`):
+
+| `L` | `E₀(L) ≥` | `E₀(L) ≤` | weight of the state outside the ground state `≤` |
+|---|---|---|---|
+| 64 | −68.178931564 | −68.178931213 | 8.923e-7 |
+| 1024 | −1090.862905011 | −1090.862899413 | 1.428e-5 |
+| 65536 | −69815.225920708 | −69815.225562487 | 9.139e-4 |
+
+Each theorem also states that the ground level is more than `0.392` below every other level.
+The state is `ringMPS tensor L` with bond dimension 2 and the eight integer entries in the
+file (a floating-point optimum rounded to five digits). The pieces:
+
+- gap: `SeedKernel.Ising.ising_gap` (already in the repository; seed checked by the kernel);
+- branch selection: Collatz–Wielandt on the ring of 6 sites, a 64-entry integer vector checked
+  by `decide +kernel` (`IsingRing.lean`), then monotonicity of `E₀(L)/L`;
+- moments: `RingMPSVariance.lean` reduces norm, `⟨H⟩`, `⟨H²⟩` to traces; `ListMatrix.lean` and
+  `RingMPSKernel.lean` evaluate them on integer 4×4 matrices by binary powering inside the
+  kernel (`O(log L)` products);
+- generator: `scripts/ising_ground_state_lean.jl` (chooses constants only; Lean rechecks all).
+
+`lake build RigorousRG.IsingGroundState` takes about 10 s after the one-time 2 min build of
+the seed. Limits: `L = 2^20` ran out of memory in the kernel; the model is deep in a gapped
+phase (correlation length below one site), which is why bond dimension 2 suffices. Not yet
+independently reviewed beyond my reading of the statements and the axiom check.
+
 ## Route 2 (explored, partly negative): tensor RG with a proved error per truncated step
 
 **Setting.** Stack a tensor `A[l,r,u,d]` on itself vertically into `B`, truncate the doubled
