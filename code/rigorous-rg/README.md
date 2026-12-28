@@ -8,6 +8,34 @@ Surveys of the three libraries and of the literature are in
 `supplementary/rigorous-rg/survey/` (`certifiedgaps.md`, `tnlean.md`, `lgtlean.md`,
 `literature.md`).
 
+## The Lean results at a glance
+
+**Start with [`RigorousRG/MainResults.lean`](RigorousRG/MainResults.lean).** It states every main
+theorem with one definition, `IsGroundStateUpTo`, and one list of assumptions, `SpinOneInputs`.
+Build it with `lake build RigorousRG.MainResults`; the build fails if a main theorem uses `sorry`,
+`native_decide`, or an extra axiom.
+
+The idea in one line: a proved gap `Δ` turns the energy `E` and variance `σ²` of a variational
+state into error bars, `E − σ²/(Δ − t) ≤ E₀ ≤ E`, where `t < Δ` is a coarse bound on `E − E₀`.
+
+| theorem | what it says | assumes |
+|---|---|---|
+| `energy_and_weight_of_gap` | the error bars, and weight outside the ground state `≤ σ²/(Δ(Δ − t))`, for any Hermitian matrix | gap, coarse bound |
+| `ising_64`, `ising_1024`, `ising_65536` | eight explicit integers give the Ising ground state up to weight `9.0e-7`, `1.5e-5`, `9.2e-4` | **nothing** |
+| `spinOne_56`, `spinOne_1024` | spin-1 Heisenberg ring: `E₀` within `1.1e-5`, weight `≤ 6.9e-5` | `SpinOneInputs` |
+| `spinOne_energy_density` | `−1.4014840488 ≤ E₀(L)/L ≤ −1.4014840336`, every even `L ≥ 1024` | `SpinOneInputs` |
+| `spinOne_string_order` | 1024 spins: string order `≥ 0.357`, spin correlation `≤ 0.017` in modulus, at distance 512 | `SpinOneInputs` |
+| `spinOne_biquadratic` | `⟨(S·S)²⟩` per bond `≤ 2.3716`, every even `L ≥ 128`; upper bound only | `SpinOneInputs` |
+
+`SpinOneInputs` is a list of inequalities certified by computer outside Lean: two purities at 56
+sites, one energy bound at 16 sites, and energies, variances and correlations of trial vectors.
+None mentions the ground state of a long ring. If one of them were wrong, the spin-1 theorems
+would say nothing; the Ising theorems do not have this caveat.
+
+Reading order after that: `Certificate.lean` (the inequality), `EnergyMonotone.lean` (the coarse
+bound for long rings), `RingMPSVariance.lean` (`⟨H²⟩` of a matrix-product state),
+`RingSubadditive.lean` (energy density), `SpinOneBiquadratic.lean` (bond average).
+
 ## Where the literature stands (checked 2026-12-27, see `literature.md`)
 
 - Rigorous tensor RG exists only near trivial fixed points: high temperature (Kennedy–Rychkov
