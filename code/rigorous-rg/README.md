@@ -52,9 +52,12 @@ independent review, `supplementary/rigorous-rg/review-01.md`):
 - `EnergyMonotone.lean`: `E₀(q)/q ≥ E₀(p)/p` for even `p ≤ q` on every `RPRing` (no
   divisibility needed).
 - `CollatzWielandt.lean`: for a real symmetric matrix with nonpositive off-diagonal entries and
-  a positive vector `v` with `ℓ v ≤ H v`, the quadratic form is `≥ ℓ`. **Not yet connected** to
-  `spectrum 16`: the Cartesian-to-`S^z` basis change exists (`SzBridge.conj_hamiltonian`), the
-  sublattice rotation does not.
+  a positive vector `v` with `ℓ v ≤ H v`, the quadratic form is `≥ ℓ`.
+- `SpinOneCollatzWielandt.lean`: `spectrum_ge_of_collatzWielandt`, for even `L`: a positive
+  vector `v` with `ℓ v ≤ H′ v` entrywise, `H′ = rotated L` the sublattice-rotated integer
+  matrix (`rotatedZ_apply` gives its entries), implies `ℓ ≤ spectrum L m` for every `m`. So
+  hypothesis (ii) below reduces to the entrywise inequality that the script checks; the match
+  between the script's packed basis states and `Fin L → Fin 3` is by inspection.
 - `Observable.lean`: `|⟨O⟩_ψ − ⟨O⟩_{ground}| ≤ 2‖O‖(√w + w)` from the weight bound `w`.
 - `SpinOneGap.lean`: `Δ_L > 3/20` for even `L ≥ 56`, from the 56-site seed.
 - `SpinOneTrial.lean`: the numbers below.
