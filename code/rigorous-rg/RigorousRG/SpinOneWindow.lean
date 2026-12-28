@@ -45,5 +45,20 @@ theorem D100.Inputs.energy_density {ψ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ}
       (-1.4014840488 : ℝ) * L ≤ spectrum L m₀ ∧ spectrum L m₀ ≤ (u + 3 / q) * L := by
   obtain ⟨m₀, hmin, hup⟩ := energy_density_upper_all hq hpos hφ (by omega : 2 ≤ L) hLe
   exact ⟨m₀, hmin, h.energy_per_site_lower hL hLe m₀, hup⟩
+/-- **The energy density of the spin-1 Heisenberg chain to eight digits.** Under the inputs of
+the bond-dimension-100 chain and the energy per site of one trial vector on a ring of `2^40`
+sites (`results/spin1_umps_D64_energy_density.json`), every even ring of `L ≥ 1024` sites has
+`-1.4014840488 L ≤ E₀(L) ≤ -1.4014840336 L`. -/
+theorem D100.Inputs.energy_density_decimal {ψ : ∀ L : ℕ, (Fin L → Fin 3) → ℂ}
+    (h : D100.Inputs ψ) {φ : (Fin (2 ^ 40) → Fin 3) → ℂ} (hpos : 0 < nsq φ)
+    (hφ : qform (hamiltonian (2 ^ 40)) φ ≤ (-1.401484033654) * (2 ^ 40 : ℕ) * nsq φ) {L : ℕ}
+    (hL : 1024 ≤ L) (hLe : Even L) :
+    ∃ m₀, (∀ m, spectrum L m₀ ≤ spectrum L m) ∧
+      (-1.4014840488 : ℝ) * L ≤ spectrum L m₀ ∧ spectrum L m₀ ≤ (-1.4014840336 : ℝ) * L := by
+  obtain ⟨m₀, hmin, hlo, hup⟩ := h.energy_density (by norm_num) hpos hφ hL hLe
+  refine ⟨m₀, hmin, hlo, hup.trans ?_⟩
+  have hL0 : (0 : ℝ) ≤ L := Nat.cast_nonneg L
+  have : (-1.401484033654 : ℝ) + 3 / ((2 ^ 40 : ℕ) : ℝ) ≤ -1.4014840336 := by norm_num
+  exact mul_le_mul_of_nonneg_right this hL0
 
 end RigorousRG.SpinOneHeisenberg

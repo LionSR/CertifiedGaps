@@ -102,11 +102,23 @@ optimization is assumed.
 
 So the ground energy of the ring of 1024 spins is known to eight significant digits (relative
 width `7e-9`) and the
-stored state has fidelity `≥ 0.99993` with the true ground state, given (i)–(iii). For every even
-`L ≥ 1024`, `E₀(L)/L ≥ −1.4014840488`; with the monotonicity of `E₀(L)/L` this is also a lower
-bound on the energy density of the infinite chain (the accepted numerical value is
-`−1.401484039`). A matching rigorous *upper* bound in the limit needs the energy of the state at
-every length, which is not done. The bond-dimension-64 state gives the same table with weights
+stored state has fidelity `≥ 0.99993` with the true ground state, given (i)–(iii). 
+**Energy density, every length** (`D100.Inputs.energy_density_decimal`, `SpinOneWindow.lean`).
+For every even `L ≥ 1024`:
+
+    −1.4014840488 ≤ E₀(L)/L ≤ −1.4014840336,
+
+so the energy density of the infinite chain lies in this interval of width `1.5e-8` (the
+accepted numerical value is `−1.401484039`). Lower bound: the variance bound at 1024 sites and
+monotonicity of `E₀(L)/L`. Upper bound: the energy per site `≤ −1.401484033654` of the
+bond-dimension-64 state on a ring of `q = 2^40` sites (one more certified input,
+`scripts/energy_density_arb.jl`, 256-bit balls, 39 squarings per sector, 10 min); a ring of
+`L q` sites is cut into `L` blocks at a cost of at most `3` per block
+(`RingSubadditive.lean`, `energy_density_upper_all`, any Hermitian bond), and monotonicity
+brings the bound down to `L`. The limit itself is not defined in Lean; the statement is for all
+even `L ≥ 1024`.
+
+The bond-dimension-64 state gives the same table with weights
 `1.0e-4 … 1.9e-3` (`D64.Inputs`).
 
 Status of (iii) for these states: `scripts/umps_moments_arb.jl`, Arb ball arithmetic at 128 bits
@@ -168,8 +180,7 @@ computed there). The bounds scale as `σ²/Δ²` and the certified
 limit need a local argument (open).
 
 **Open on this route.** Kernel-check (iii) or formalize the transfer-matrix formula for `⟨H²⟩`;
-an independent review of `umps_moments_arb.jl`; an upper bound on the energy density in the
-limit; statements about local observables in the limit; the Ising
+an independent review of `umps_moments_arb.jl`; statements about local observables in the limit; the Ising
 chain at `g = 1/4`, `h = 1/20`, where the gap is proved inside Lean, so that the whole statement
 could be kernel-checked; floating-point diagnostics used to find the budget are in
 `scripts/collatz_wielandt_spin1.jl` and `scripts/trial_variance.jl`.

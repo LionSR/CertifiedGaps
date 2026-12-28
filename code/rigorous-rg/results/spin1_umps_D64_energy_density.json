@@ -1,0 +1,27 @@
+{
+    "julia_version": "1.12.7",
+    "tensor_bits_sha256": "dcf90af616e00acbef01d898cdd7becc3e271f998c7afcc7d2af24966f1772d0",
+    "script_sha256": "a68871ee77d30990961c0b3afc7d5cc2ef7bc80ad216535bb35c494753a92cf3",
+    "tensor_file_sha256": "8db57f5c3ba9719553df3cd7f48af3bd94543e9e3d0ca8130078b0a6ab023565",
+    "precision_bits": 256,
+    "log2_lengths": {
+        "40": {
+            "per_site_lo": "-1.401484033655",
+            "ball": "[-1.4014840336545936909292798708903 +/- 4.25e-32]",
+            "per_site_hi": "-1.401484033654"
+        },
+        "20": {
+            "per_site_lo": "-1.401484033655",
+            "ball": "[-1.401484033654593690929279870890265163517977622868261769 +/- 7.49e-55]",
+            "per_site_hi": "-1.401484033654"
+        },
+        "10": {
+            "per_site_lo": "-1.401484033655",
+            "ball": "[-1.40148403365459369092927987089026516351797762286826176948329570336 +/- 1.91e-66]",
+            "per_site_hi": "-1.401484033654"
+        }
+    },
+    "tensor_file": "spin1_umps_D64.json",
+    "helpers_sha256": "5adfe3f6a62203a0cd2ccf910aebd86b789011b5be19acbbb48dc040968839e6",
+    "definition": "energy per site <H>/N of the ring state at N = 2^K sites; decimals rounded outward"
+}
