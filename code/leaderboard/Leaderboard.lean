@@ -10,6 +10,7 @@ import Leaderboard.LanePacked
 import Leaderboard.LanePackedRing
 import Leaderboard.LanePackedTotals
 import Leaderboard.LanePackedBeta3
+import Leaderboard.FiniteBridge
 import Leaderboard.OddSeed.Moment
 import Leaderboard.OddSeed.Criterion
 import Leaderboard.OddSeed.Dimerized
