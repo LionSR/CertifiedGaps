@@ -31,4 +31,20 @@ theorem delta_1_4 :
   RPRing.seeded (model (1 / 4)) _ Chains.DimerizedHeisenberg.delta_1_4_valid
     |>.congr (by decide) fun _ hL _ ↦ (physicalSpectrum_eq (by norm_num) (by omega)).symm
 
+/-- The dimerized spin-½ Heisenberg chain, `δ = 1/10`, from the seed at 20 cells that
+`code/models/dimerized_lifted_seed` bounds from twisted traces on rings of at most 10 cells. -/
+theorem delta_1_10 :
+    Record.Seeded (physicalSpectrum (1 / 10)) 20 86684271e-6 (99 / 4) 20 22778258e-10
+      43505263e-10 :=
+  RPRing.seeded (model (1 / 10)) _ Chains.DimerizedHeisenberg.delta_1_10_valid
+    |>.congr (by decide) fun _ hL _ ↦ (physicalSpectrum_eq (by norm_num) (by omega)).symm
+
+/-- The dimerized spin-½ Heisenberg chain, `δ = 1/20`, from the seed at 40 cells that
+`code/models/dimerized_lifted_seed` bounds from twisted traces on rings of at most 10 cells. -/
+theorem delta_1_20 :
+    Record.Seeded (physicalSpectrum (1 / 20)) 40 62967537e-6 (105 / 2) 40 29513271e-10
+      60884793e-10 :=
+  RPRing.seeded (model (1 / 20)) _ Chains.DimerizedHeisenberg.delta_1_20_valid
+    |>.congr (by decide) fun _ hL _ ↦ (physicalSpectrum_eq (by norm_num) (by omega)).symm
+
 end Leaderboard.Records.DimerizedHeisenberg

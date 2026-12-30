@@ -59,4 +59,32 @@ def delta_1_4 : ChainCertificate where
 
 theorem delta_1_4_valid : delta_1_4.Valid := by decide +kernel
 
+/-- `dimerized-delta-1-10`: seed `(n₀, β₀) = (20, 99/4)` from
+`data/models/dimerized_lifted_seed/certificate_delta_1_10.json`; `log r / β₀ ≥ 0.180293`. -/
+def delta_1_10 : ChainCertificate where
+  s := [22778258e-10, 40147744e-12, 70820701e-16, 14726191e-23, 48826406e-39, 48313175e-70,
+      4669132e-131, 43601589e-256, 38021972e-504, 28913408e-1000, 16719704e-1992, 55909701e-3977,
+      62517894e-7946, 78169742e-15884, 12221018e-31759]
+  t := [43505263e-10, 38708262e-12, 29975555e-16, 17970679e-24, 64589061e-41, 83434937e-74,
+      13922778e-139, 3876875e-270, 3006032e-533, 18072457e-1060, 65322741e-2113, 8534121e-4217,
+      14566245e-8427, 42435099e-16847, 36014753e-33686]
+  r := 86684271e-6
+  ε := 12221018e-31759
+
+theorem delta_1_10_valid : delta_1_10.Valid := by decide +kernel
+
+/-- `dimerized-delta-1-20`: seed `(n₀, β₀) = (40, 105/2)` from
+`data/models/dimerized_lifted_seed/certificate_delta_1_20.json`; `log r / β₀ ≥ 0.078907`. -/
+def delta_1_20 : ChainCertificate where
+  s := [29513271e-10, 7309594e-11, 24786013e-15, 18763569e-22, 81039475e-37, 13377834e-65,
+      35805212e-123, 25640267e-238, 13148466e-468, 34576432e-929, 23910593e-1850, 1143433e-3691,
+      26148781e-7377, 13675175e-14746, 37402083e-29485]
+  t := [60884793e-10, 76422833e-12, 11687368e-15, 2731892e-22, 14926468e-38, 4455989e-68,
+      39711676e-130, 31540345e-252, 19895868e-496, 79169113e-985, 12535497e-1961, 31427738e-3915,
+      19754055e-7822, 78044538e-15637, 121819e-31263]
+  r := 62967537e-6
+  ε := 37402083e-29485
+
+theorem delta_1_20_valid : delta_1_20.Valid := by decide +kernel
+
 end Leaderboard.Chains.DimerizedHeisenberg
