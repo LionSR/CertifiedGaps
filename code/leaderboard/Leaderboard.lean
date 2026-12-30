@@ -11,6 +11,13 @@ import Leaderboard.LanePackedRing
 import Leaderboard.LanePackedTotals
 import Leaderboard.LanePackedBeta3
 import Leaderboard.FiniteBridge
+import Leaderboard.TailEnclosure
+import Leaderboard.NextLength
+import Leaderboard.LevelEnclosure
+import Leaderboard.SpinOneShortTable
+import Leaderboard.FixedEnclosure
+import Leaderboard.SpinOneTraceChain
+import Leaderboard.SpinOneLevelSeed
 import Leaderboard.OddSeed.Moment
 import Leaderboard.OddSeed.Criterion
 import Leaderboard.OddSeed.Dimerized

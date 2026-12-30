@@ -17,6 +17,8 @@ certificate contents or recompute numerical results.
 | `models/blbq_lifted_seed/` | Gap certificates at $\theta = 0$ (spin-1 Heisenberg), $-1/20$ and $-1/10$, enclosed low levels of the twisted rings, and the trial tensor |
 | `models/heisenberg_ladder_lifted_seed/` | Gap certificates of the two-leg Heisenberg ladder at $J_\perp = 1$ (seeds at 24 and 48 rungs) and $2$, enclosed low levels of the twisted rings (complete for 8 rungs), and the trial tensors |
 | `models/dimerized_lifted_seed/` | Gap certificates of the dimerized spin-1/2 Heisenberg chain at $\delta = 1/10$ and $1/20$, enclosed low levels of the twisted rings (complete for 8 cells), and the trial tensors |
+| `models/spin1_short_table/` | Rational data of the Lean reduction of the spin-1 trace table at $\beta = 21/2$ to rings of at most eight sites at $\beta' = 3$, with verified trace bounds and eigenvalue window counts; no new gap certificate; checked by `code/models/spin1_short_table/check.jl` |
+| `models/spin1_level_seed/` | Integer and rational data of the Lean reduction of the spin-1 seed at $(56, 667/32)$ to eigenvalue windows of rings of at most 14 sites: windows with verified counts, filters, caps, trace bounds and enclosures; no new gap certificate; checked by `code/models/spin1_level_seed/check.jl` |
 | `models/aklt/` | Local, regenerable pilot outputs; no gap certificate and no shipped numerical dataset |
 | `references/` | External evidence and paper sources; see below |
 
