@@ -680,6 +680,12 @@ one `decide +kernel`: `SeedKernel.Ising.ring_gap_of_check` and
 | `Transfer/SigmaProductMeasurable.lean`, `HistoryCollision.lean` | Joint measurability on countable history components and null cross-history collisions |
 | `Transfer/MergedHistory.lean` | Actual merged chronological kernel, measurability, bound, symmetry, and empty/collision values |
 | `Transfer/SpinOneKernel.lean`, `SpinOneKernelAudit.lean` | Concrete complex-L² `K` and normalized `X`, Hilbert–Schmidt bounds, compactness, self-adjointness, and audits |
+| `Transfer/AtomlessTimeOrdering.lean` | Atomless time laws and factorial chamber mass |
+| `Transfer/AtomlessHistoryShuffle.lean` | Finite-family chronological integrals |
+| `Transfer/WeightedPoissonHistory.lean` | Weighted measures, Poisson laws, and exponential bounds |
+| `Transfer/WeightedProductPoissonHistory.lean` | Absolutely convergent weighted shuffle expansion |
+| `Transfer/WeightedPoissonHistoryAudit.lean` | Degenerate, unequal-weight, and adapter regressions |
+| `Transfer/WeightedHistoryAudit.lean` | Independent shuffle, finite-domain, and axiom audits |
 | `Transfer/ProductLimit.lean` | Lie–Trotter product formula: $\lim_{M\to\infty} (\prod_k (1 + (c/M) h_k))^M = e^{c \sum_k h_k}$ |
 | `Transfer/PolynomialFilter.lean` | Polynomial filters: eigenvalue caps from finitely many moments (`CapCheck`, `momentBound`, one-sided `pairingBound`), checked by `decide` |
 | `Transfer/MatrixLemmas.lean` | Traces of powers, block matrices `blockOf` by a key, and reindexing invariance |
