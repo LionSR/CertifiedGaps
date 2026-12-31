@@ -56,8 +56,8 @@ end
     b = [[1 0; 0 2], [0 -1; 0 0], zeros(Int, 2, 2)]
     input = ([Float64.(v) for v in a], [Float64.(v) for v in b], [0, 1])
     shift = Q(5, 4)
-    t = M.correlations(input, shift, [4, 6])
-    for n in (4, 6)
+    t = M.correlations(input, shift, 4:7)
+    for n in 4:7
         weights, energies = direct_correlations(a, b, n)
         for i in 1:n÷2+1
             u, v = t[n][1][i], t[n][2][i]
@@ -65,14 +65,35 @@ end
             @test inf(v) <= energies[i] + shift*n*weights[i] <= sup(v)
             @test max(radius(u), radius(v)) < 1e-5
         end
-        for l in 1:n÷2-1
-            # At these lengths twice every cosine is integral.
-            c = round.(Int, [2cospi((1 + 2l / n) * d) for d in 0:n-1])
-            z = dot(c, energies) // dot(c, weights) + n * shift
+        for l in 1:(n-1)÷2
+            # Use every separation, and frequencies labeled from zero.
+            m = n ÷ 2 + l
+            c = [cospi(C.ball(2m*d // n)) for d in 0:n-1]
+            z = sum(c .* energies) / sum(c .* weights) + C.ball(n * shift)
             y = M.rayleigh(t, n, l)
-            @test inf(y) <= z <= sup(y)
+            @test inf(y) <= inf(z) <= sup(z) <= sup(y)
+            @test radius(y) < 1e-6
         end
     end
     @test_throws ErrorException M.rayleigh(t, 6, 0)
     @test_throws ErrorException M.rayleigh(t, 6, 3)
+end
+
+@testset "unmarked five-site ground trial in the product basis" begin
+    data = read_exact_json(M.PATH)
+    t = reshape(parse.(BigInt, data["A"]), 24, 3, 24)
+    a = [t[:, s, :] for s in 1:3]
+    aa = [u * v for u in a, v in a]
+    aaa = [p * v for p in aa, v in a]
+    # Rows are the last two sites. The spin exchange is invariant under
+    # reversal of the order of the two sites.
+    psi = [dot(p', q) for p in vec(aa), q in vec(aaa)]
+    scale = big(2)^(2 * 5 * M.BITS)
+    norm = dot(psi, psi) // scale
+    energy = 5 * (dot(psi, M.integer_bond() * psi) // scale + S.SHIFT * norm)
+    g = Dict(5 => (Ref(C.ball(0)), Ref(C.ball(0))))
+    M.correlations(M.read_trial(), S.SHIFT, [5]; ground = g)
+    w, e = g[5]
+    @test 0 < Q(inf(w[])) <= norm <= Q(sup(w[]))
+    @test Q(inf(e[])) <= energy <= Q(sup(e[]))
 end

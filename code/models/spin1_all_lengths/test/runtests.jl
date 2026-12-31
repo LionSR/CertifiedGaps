@@ -9,6 +9,7 @@ const Q = S.Q
 const M = S.Momenta
 include("momenta.jl")
 include("spatial.jl")
+include("odd.jl")
 
 @testset "power sums with an excited multiplet" begin
     # Exhaust both sides of the minimum of c^r + (X-c)^r / m^(r-1), including
@@ -86,7 +87,9 @@ end
     mktempdir() do dir
         path = joinpath(dir, "bad.json")
         for (field, value) in (("gap_lower_bound", "1"), ("input_sha256", Dict()),
-                ("length_grid", ["30"]), ("seed", Dict("n0" => "2")))
+                ("length_grid", ["30"]), ("seed", Dict("n0" => "2")),
+                ("rotation", Dict("L0" => "2")), ("odd", Dict("grid_start" => "11")),
+                ("lengths", Dict("L0" => "1")))
             write_result(path, merge(d, Dict(field => value)))
             @test_throws ErrorException S.check(; path)
         end
@@ -98,5 +101,8 @@ end
         v[1][1]["radius"] = "-1"
         write_result(path, v)
         @test_throws ErrorException S.Sixteen.read_levels(path)
+        odd = read_exact_json(S.OddMoments.PATH)
+        append!(odd["11"][1], odd["11"][1][1:1])
+        @test_throws KeyError S.OddMoments.decode(odd, 11, 1)
     end
 end
