@@ -14,6 +14,23 @@ use these estimates to include **odd periodic rings** and to allow **any
 spin rotation on the closing bond** for every length from 328 onward.
 Neither extension assumes a triplet at the gap on the additional rings.
 
+### Reading the checker
+
+The [driver](src/SpinOneExcitations.jl) recomputes the following inequalities.
+The numerical search only supplies witnesses. The grid lengths and temperatures
+and the rational rate vectors appear in the certificate. No transfer spectrum
+or thermodynamic energy density is an input.
+
+| What must hold | Where to check it | Sections |
+|---|---|---|
+| Shifted traces have the proposed upper bounds | `inputs`, `anchor`, `base_row` | 1, 2, 9 |
+| The end-ring trial beats the shift | `verify_trials`, `centered_trace` | 2 |
+| Trial levels have the required weights | [Momenta.jl](src/Momenta.jl) | 6, 7 |
+| Both lists of rates pass strict comparison | [Comparison.jl](src/Comparison.jl) | 3, 4, 8 |
+| The rectangle implies the even-ring gap | `verify_seed`, `chain_bound`, `verify_trials` | 5 |
+| The short odd powers obey the trace bound | [OddMoments.jl](src/OddMoments.jl) | 9, 10 |
+| A low excitation would exceed the trace | [Interpolation.jl](src/Interpolation.jl) | 10–12 |
+
 ## 1. Two directions
 
 Write $`Z_n(t)=\mathrm{Tr}\,e^{-tH_n}`$ and $E_n=\min\mathrm{spec}(H_n)$ for the
@@ -820,7 +837,7 @@ on the entire interval, including both parities.
 ## 12. All lengths beyond the seed with arbitrary rotations
 
 We use the usual even periodic recurrence from
-[the paper](../../../paper/sections/main.tex) at lengths $n$ and $2n$
+[the paper](../../../paper/sections/main.tex), `eq:core-update`, at lengths $n$ and $2n$
 and inverse temperature $t$. Write $p,q$ for the current spatial and
 thermal defect bounds. Define
 
