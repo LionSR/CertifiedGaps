@@ -9,6 +9,11 @@ of the energy density in the thermodynamic limit. A second trial tensor
 guarantees contributions to the excited mass at selected momenta. This
 prevents charging the entire band to the lowest triplet.
 
+Sections 1–8 prove the bound for **even periodic rings**. Sections 9–12
+use these estimates to include **odd periodic rings** and to allow **any
+spin rotation on the closing bond** for every length from 328 onward.
+Neither extension assumes a triplet at the gap on the additional rings.
+
 ## 1. Two directions
 
 Write $`Z_n(t)=\mathrm{Tr}\,e^{-tH_n}`$ and $E_n=\min\mathrm{spec}(H_n)$ for the
@@ -619,3 +624,237 @@ singlet. Thus equality holds. Since every multiplet contains a
 sector-zero state, the second eigenvalue overall occurs at least three
 times. The spatial inequality now follows by applying Section 3 to the
 finite power sums of $T^2$ and passing to the limit at fixed lengths.
+
+## 9. A signed spatial trace
+
+In this section let $R\in\mathrm{SO}(3)$ and replace the last term of the
+Hamiltonian by $\mathbf S_L\cdot R\mathbf S_1$. Write $Z_L^R(t)$ for the
+partition function. We need a single self-adjoint transfer operator whose
+powers work at **both** parities. The bond-history construction in
+[the companion note](../../../paper/thermal-mpo-gap-note.tex), `eq:local`,
+gives precisely this.
+
+Use the disjoint union of ordered time simplices in $(0,t)$ with a Cartesian
+label per time. Include the empty history. Give this space Lebesgue measure
+on each simplex and counting measure on the labels, for total mass $e^{3t}$.
+The kernel $X_t(b,c)$ is the trace of the time-ordered product of the
+generators $G_\alpha$ from the two histories merged in time order. Ties
+between events have measure zero. The kernel is real and symmetric, and
+its absolute value is at most 3 since each generator has norm one. In
+particular $X_t$ is Hilbert-Schmidt. On each simplex let $U_R$ act by
+the tensor power of the orthogonal rotation on the labels. Covariance
+of the generators under conjugation makes $X_t$ commute with $U_R$.
+
+Expanding the exponential of the sum of bonds, each event selects a bond
+and a generator label, shared between its two ends. Sorting by time gives
+the simplex integral for each term. Grouping by bond and taking each
+site trace gives the cyclic product of these kernels. Rotating one end
+of the last bond inserts precisely the rotation on each label of its
+history, with the inverse rotation if we reverse the index convention.
+The two rotations give the same partition function by conjugacy. Hence
+
+```math
+Z_L^R(t)=\mathrm{Tr}(U_R X_t^L),\qquad L\ge2.
+```
+
+Absolute convergence follows from the kernel bound and finite measure,
+and $X_t^L$ is trace class. A shift per site just rescales $X_t$ by a
+positive scalar. Each nonzero eigenspace is a finite-dimensional real
+rotation representation. Restricting to the tetrahedral group gives the
+same three real sectors and character table as in Section 2, also at odd
+lengths. The two conjugate nontrivial one-dimensional complex characters
+pair to form the real sector of dimension two.
+
+For any $R$, the absolute sum $\sum_i|\lambda_i|^L$ bounds the trace above.
+If the leading eigenvalue in absolute value is simple, it is positive.
+Otherwise its negative contribution at large odd powers would dominate
+all the others, contradicting $Z_L^I(t)>0$ for the identity rotation.
+Indeed the relative remainder tends to zero by square summability and
+strict separation of the leading modulus. Its real line is fixed pointwise
+by all rotations, by continuity and connectedness. Thus the leading term
+is positive with coefficient one, and subtracting the absolute sum of
+the remaining terms gives a lower bound uniform in $R$.
+
+For context, [Goel, Section 8](https://hexagonmath.org/pdf/2612.05411v2)
+discusses convergence of the gap for odd rings and with twists. Here we
+need explicit estimates at finite lengths.
+
+## 10. Detecting a small gap on an odd ring
+
+In any fixed energy normalization suppose the trace is at most $1+p$
+and its largest thermal weight $g$ is at least $1-e>0$. If
+$1+p<2(1-e)$ the ground state is unique. For a periodic ring it must
+therefore be a singlet. Put $h=(1-e)e^{-7t/20}$. A gap at most $7/20$
+would require an excited weight at least $h$.
+
+For odd periodic $n$, use Section 7 with
+$k=\pi+(2l-1)\pi/n$, $1\le l\le\lceil n/20\rceil$.
+The Fourier sum now ends at $\lfloor n/2\rfloor$, with coefficient two
+on each nonzero separation before the cosine. As before, each pair
+of opposite momenta supplies six equal excited weights, each at least
+some $b_l$. The pairs are disjoint and avoid zero. There is no need to
+identify the spin or momentum of the lowest excitation. Check
+
+```math
+6 b_l\le5h\quad\text{for each }l,\qquad
+p+e-6\sum_l b_l<h .
+```
+
+If a weight of size at least $h$ lies outside the selected states, the
+excited mass is at least $h+6\sum_l b_l$. If it is among them, all six
+in that group have weight at least $h$, so their excess above the
+allowance is at least $6(h-b_l)\ge h$. Both contradict the test.
+With no selected states, the test also applies to a rotated closing bond,
+without spin or translation symmetry.
+
+### Direct bounds at lengths below 97
+
+At $n=3,5,7,9$ the checker encloses the complete spectra. It counts
+exactly one eigenvalue index with lower endpoint at most $7/20$ above
+the minimum upper endpoint of the untwisted spectrum. For the other
+odd lengths through 95 take $t=10$. Use the same twisted sector moments
+in the shift $\kappa$ as in Section 2, including odd powers from Section 9.
+
+For $n=11,13$ use partial spectra and bound the omitted weights first
+at $u=3,4$ respectively. For each sector we already have intervals for
+every moment from 4 through $n+1$ except $n$ itself. Put $a'=(n-1)/2$.
+Sum the nonnegative polynomial
+
+```math
+\left(x^{a'+1}\pm2x^{a'}+\sum_{j=2}^{a'-1}c_j x^j\right)^2
+```
+
+over the sector eigenvalues. The coefficient at degree $n$ is $\pm4$.
+An upper bound on the other terms therefore gives a lower bound on
+the missing moment with the plus sign and an upper bound with the minus
+sign. The coefficients from a midpoint solve are only proposals.
+`OddMoments.next_bounds` checks both inequalities by rational arithmetic.
+Undo the character table to bound each twisted trace above, subtract
+the lower bound of its listed mass and lift the unlisted budget to
+time 10 as in Section 2.
+
+At time 10 the leading sector cap is $1.001763$, using Section 2 with
+
+```math
+10^9 f(z)=-1250243+72080775z^2-558687595z^4+10^9z^6.
+```
+
+For the other sectors use `best_cap`. Given the cap $v$ and a monic
+polynomial $q$ of degree five with real roots, take the remainder $r$
+of $x^n$ modulo $x^4(x-v)q(x)^2$. For odd $n\ge15$ and $x\le v$,
+
+```math
+x^n-r(x)=\binom{n}{15}\xi^{n-15}x^4(x-v)q(x)^2\le0 .
+```
+
+This is the Hermite interpolation remainder. Away from the nodes, subtract
+a multiple of the modulus from the error to make it vanish at $x$ too.
+Repeated Rolle gives a zero $\xi$ of the fifteenth derivative, counting
+the prescribed multiplicities. At the nodes the error is zero. The sign
+uses the even exponent $n-15$. The remainder uses only degrees 4 through
+14. `OddMoments.majorant` uses the five integers in each row of `NODES`
+divided by 1000 as roots. Summing the remainder against the moments and
+including the sector multiplicities bounds the shifted trace from above.
+
+Finally convert the upper trace bound to shift $s$ by multiplying by
+$e^{(\kappa-s)nt}$, giving $1+p$. Use the unmarked tensor $A$ of Section 7
+for a ground trial. Its squared norm and shifted energy numerator are
+$\mathrm{Tr}(P_n)$ and $n\,\mathrm{Tr}(K_{OO}P_{n-2})$. The checker
+requires positive norm. The exponential of $-t$ times the quotient gives
+a lower bound $1-e$ on the leading weight. Use $b_l=e^{-t u_l}$ for
+the charged trials. These estimates allow either sign for $p$ or $e$.
+
+## 11. Interpolation with signs and rotations
+
+Return to the shift $a$ of Section 1. We bound $F_R(L,t)=e^{-aLt}Z_L^R(t)$
+for every integer $L\in[l,h]$ with $h\le N$. Use two grid entries $(n,t)$
+and $(m,u)$ with $n,m\le l$, $m<N$ and $t<u$. Since $n$ is even, Section 9
+and monotonicity of power-sum norms give
+
+```math
+F_R(L,t)\le (1+A(n,t))^{h/n}=1+p.
+```
+
+At time $u$ let $v$ be the leading absolute eigenvalue to the power $m$
+and put $q=A(m,u)$. The even ring of length $N$ has a term equal to one,
+so $1\le F(N,u)\le v^{(N-m)/m}(1+q)$. It follows that
+
+```math
+v\ge(1+q)^{-m/(N-m)}\ge1-\frac{qm}{N-m}.
+```
+
+The sum of all other absolute $m$-th powers is at most
+$w=qN/(N-m)$. The checker requires $w<1/2$, which makes the leading
+modulus simple. By Section 9 its contribution at $L$ is at least
+$(1+q)^{-L/(N-m)}\ge1-qh/(N-m)$. Thus
+
+```math
+F_R(L,u)\ge1-d,\qquad d=\frac{qh}{N-m}+w^{l/m}.
+```
+
+Let $r=u/t>1$ and let $g$ be the leading **thermal** weight at time $t$.
+We have $1-d\le g^{r-1}(1+p)$. The checker requires
+$2^{1-r}(1+p)^r<1-d$, so $g>(1+p)/2$. The remaining thermal mass is
+at most $1+p-g$. Consequently
+
+```math
+1-d\le g^r+(1+p-g)^r.
+```
+
+The right side increases strictly above the midpoint. Take an upper bound
+$e$ on $d+(2p)^r$, checking $e\le p$. If $1-e$ exceeds the midpoint,
+substituting $1-e$ for $g$ gives at most $1-e+(2p)^r\le1-d$.
+In either case $g\ge1-e$. All these steps use outward bounds, including
+the comparisons with the midpoint.
+
+For odd lengths from 97 through 327 take $l=h=L$ and the identity rotation.
+To use the trials of Section 10, observe that
+$e^{(a-s)Nt_0}\le1+\mathrm{base}[N]$, the upper bound in shift $s$
+at the last length. This follows by keeping the ground term alone.
+The checker verifies $a-s\le1/50000$. Thus
+$b_l=\exp[-t(u_l+L/50000)]$ in the notation of Section 10 is safe in
+the shift $a$. For the adjacent grid intervals from 328 to 8200 use no
+trial subtractions. Section 10 now proves the gap for every rotation
+on the entire interval, including both parities.
+
+## 12. All lengths beyond the seed with arbitrary rotations
+
+We use the usual even periodic recurrence from
+[the paper](../../../paper/sections/main.tex) at lengths $n$ and $2n$
+and inverse temperature $t$. Write $p,q$ for the current spatial and
+thermal defect bounds. Define
+
+```math
+z=1-(1-p)^2(1-q),\qquad B=Z_n(t),\qquad
+w_i=|\lambda_i(2t)|^n/B^2 .
+```
+
+Here the eigenvalues are spatial. The thermal purity gives
+$\sum_i w_i\le1$ and the product of the two seed inequalities gives
+$\sum_i w_i^2\ge1-z$. Suppose $z\le3/100$. The maximum $m$ of the
+$w_i$ is at least $1-z$ and simple, and the remaining sum is at most
+$1-m\le z$. Hence $m^2\ge1-z-z^2$ and
+$1-m\le(z+z^2)/(2-z)\le0.53z$.
+
+For $n\le L\le 2n$, Section 9 gives $Z_L^R(t)\le B^{L/n}$ and
+
+```math
+\frac{Z_L^R(2t)}{B^{2L/n}}
+\ge m^{L/n}-(1-m)^{L/n}
+\ge m^2-(1-m)\ge 1-\tfrac85 z.
+```
+
+Thus the thermal defect is at most $f=8z/5$. The largest normalized
+thermal weight is at least the purity and the second is at most $f$.
+This proves uniqueness and $e^{-t\Delta_L^R}\le f/(1-f)$. At the
+seed `Interpolation.check_tail` verifies $f(1+e^{7t/20})<1$.
+
+The ordinary even recurrence advances to $(2n,2t)$ by
+$p'=D(z)$ and $q'=D(1-(1-q)^2(1-p'))$, where
+$D(v)=v^2/(2(1-v)^2)$. For $u=\max(p,q)\le1/100$ we have $z\le3u$,
+$p'\le5u^2\le u$, and likewise $q'\le5u^2$ since $2q+p'\le3u$.
+Thus $f/(1-f)\le6u$ and $6\max(p',q')\le(6u)^2$.
+The checker evaluates the first doubling exactly and verifies
+$u_1\le1/100$ and $6u_1 e^{(7/20)2\beta_0}<1$. Iteration proves the
+claim on every later interval. Only the even **untwisted** inputs are
+doubled.

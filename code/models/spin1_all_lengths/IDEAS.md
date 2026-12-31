@@ -10,7 +10,7 @@ every momentum to the lowest triplet.
 
 1. Tighten the spatial cap. Try moment filters that also use odd lengths of the
    self-adjoint one-site transfer operator. Odd lengths can constrain its spectrum
-   even though the gap conclusion is for even lengths only. Try the next even
+   even in a proof for even lengths alone. Try the next even
    length with a small number of certified low levels and a tail from the shorter
    lengths. The expensive part grows exponentially in the longest *input* ring,
    independently of the seed size. The filters are small polynomial calculations.
@@ -62,6 +62,12 @@ might be a singlet. A factor of three cannot be assumed there.
 
 ## Outcome
 
-The preliminary even bound uses all three ingredients above, with partial spectra
-through length 16, a charged insertion of bond dimension 24 and spatial triplet
-counting from a rotated Trotter network. The all-length extension is in progress.
+The [certificate](README.md) gives $7/20$ on every periodic ring from two
+sites onward. The even calculation uses partial spectra through length 16,
+a charged insertion of bond dimension 24 and spatial triplet counting from
+a rotated Trotter network. Odd moments through 13 and one-sided Hermite
+interpolation suffice for the short odd rings. Above 95 sites the even
+pressure estimates give both an upper bound on the trace and a lower
+bound on the ground weight. From 328 sites onward no momentum trials on
+the target ring are needed, and the proof works uniformly in a rotation
+of the closing bond. See [Sections 9–12](METHOD.md) for the signed estimates.
