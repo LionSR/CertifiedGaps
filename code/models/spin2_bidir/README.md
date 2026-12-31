@@ -1,10 +1,9 @@
-# Spin-2 Heisenberg chain with auxiliary spatial trials
+# Projected trace calculations for the spin-2 Heisenberg chain
 
-**No certificate.** This pilot studies the spatial steps of the
-[projected trace](../spin2/METHOD.md#paper-v-projected-trace) on even rings.
-It constructs trial functions from the dimension-295 tensor in this repository
-and uses the spin-2 angular code without requiring the Paper V trial archive.
-The thermal steps and the initial projected trace remain assumptions.
+**No certificate.** This pilot studies the periodic spin-2 Heisenberg
+gap at unit exchange. It computes a projected trace bound using rings
+of at most eight sites, then alternates thermal and spatial steps.
+The input tensor for both directions comes from this repository.
 
 ## Model
 
@@ -32,27 +31,65 @@ and the Casimir in an orthogonal rational basis with its exact Gram matrix.
 ## Result
 
 The [conditional Lean theorem](../spin2/README.md#result) for even $L\ge512$
-gives a gap above $1/100$ under numerical and spectral hypotheses. This study
-addresses only spatial inputs. Each length step assumes a ceiling on the
-incoming projected trace at the stated inverse temperature. Neither a projected
-trace estimate at the start of the chain nor the ordinary seed purities of
-the spacetime bootstrap follow from the auxiliary spectra alone.
+gives a gap above $1/100$ under numerical and spectral hypotheses. Here
+$F(n,\beta)$ denotes the **projected** trace at shift 4.761248 per site
+in that argument. The calculation is independent of the trial archive
+described in the [sibling study](../spin2/METHOD.md#julia-replay).
+The trace at length 256 and the low-temperature comparisons needed for
+the theorem remain open here.
 
-Each row assumes the incoming ceiling from the
-[scalar path](../spin2/scripts/paper_v/scalar/tables.jl). The outgoing
-column is a rational upper bound on the projected trace at the new length
-and the same inverse temperature, at shift 4.761248 per site. The last
-column is the corresponding reference ceiling. A thermal step, which
-remains unverified here, separates consecutive rows.
+For $\beta=3$ the three eighth moments and their stored enclosures are
 
-| $\beta$ | Sites | Incoming | Outgoing | Reference |
-|---:|:---:|---:|---:|---:|
-| 5 | 16 to 24 | 3.1320857 | 2.69606154019068 | 2.7490799 |
-| 7 | 24 to 36 | 2.7306938 | 2.42313299627958 | 2.4433044 |
-| 10 | 36 to 54 | 2.3043140 | 2.12663956724623 | 2.1265296 |
+| Sector | Lower | Upper |
+|:---|---:|---:|
+| Trivial | 1.602347389 | 1.602347508 |
+| Nontrivial one-dimensional | 0.258884383 | 0.258884469 |
+| Odd, with a half turn | 0.270947770 | 0.270947834 |
 
-The last row misses its target when the variance and mass bounds
-are used separately.
+Squaring these upper bounds with multiplicities 1, 2 and 6 gives
+$F(16,3)\le3.14203625$. Applying quartic filters to all moments of
+orders two through eight gives $F(16,3)\le2.80968490$. We use the
+weaker rational ceiling $28097/10000$ to start the comparisons.
+
+The checker passes the actual output of each step to the next one.
+Here are upper bounds for the periodic chain from the short spectra
+and stored trial contractions, alongside the
+[reference ceilings](../spin2/scripts/paper_v/scalar/tables.jl).
+
+| Sites | $\beta$ | Projected trace upper bound | Reference |
+|---:|---:|---:|---:|
+| 16 | 5 | 2.88954377984676 | 3.1320857 |
+| 24 | 5 | 2.50058714265137 | 2.7490799 |
+| 24 | 7 | 2.56858337252819 | 2.7306938 |
+| 36 | 7 | 2.31288477934109 | 2.4433044 |
+
+The thermal trials use the comparison shift 4.761248. The last three
+columns are energy upper bounds, first for the spin-two sector and
+then for the two odd translation labels of the ring with a half turn.
+
+| Sites | Singlet energy | Variance at most | Spin two | $k=n+1$ | $k=1$ |
+|---:|:---|---:|---:|---:|---:|
+| 16 | [-0.19588965, -0.19588962] | 0.00018122 | 0.73204582 | 0.89098195 | 1.13796608 |
+| 24 | [-0.11974208, -0.11974204] | 0.00162070 | 0.56038744 | 0.59490583 | 0.81909948 |
+
+The 24-site trial would give 2.78159234359379 from the reference
+ceiling 2.7490799. Using the sharper preceding bound is essential
+for this trial. At 36 sites a further exploratory trial gave a variance
+upper bound of 0.01174396. This leaves the step to $\beta=10$ open.
+
+### Individual length steps
+
+Each row here **assumes** the incoming reference ceiling, independently
+of the preceding rows. The separate estimate uses the variance only to
+cap the leading weight. The coupled estimate retains the second singlet
+weight forced by that same variance when maximizing over the remaining
+mass. This closes the last length step under its stated assumption.
+
+| $\beta$ | Sites | Incoming | Separate | Coupled | Reference |
+|---:|:---:|---:|---:|---:|---:|
+| 5 | 16 to 24 | 3.1320857 | 2.69606154019068 | 2.69398453612885 | 2.7490799 |
+| 7 | 24 to 36 | 2.7306938 | 2.42313299627958 | 2.42011646287331 | 2.4433044 |
+| 10 | 36 to 54 | 2.3043140 | 2.12663956724623 | 2.1188383765585 | 2.1265296 |
 
 The auxiliary inputs below use the spatial shift 4.7612463. The last three
 columns give lower bounds on the static quintet quotient and the magnitudes
@@ -67,20 +104,30 @@ are for the specific stored trials.
 
 ## Reproduce
 
-From the repository root with Julia 1.12 and one BLAS thread, run
+From the repository root with Julia 1.12, run
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
-julia --project=code/julia code/models/spin2_bidir/check.jl
-julia --project=code/julia code/models/spin2_bidir/check.jl --full
-julia --project=code/julia code/models/spin2_bidir/test/runtests.jl
+d=code/models/spin2_bidir
+julia --project=code/julia "$d/check.jl"
+julia --project=code/julia "$d/check.jl" --full
+julia --project=code/julia "$d/test/runtests.jl"
 ```
 
-For fresh proposals and a separate replay, choose a writable scratch directory.
-The optimization does not need to reproduce the same dyadic parameters.
+For new inputs choose a writable scratch directory. The generator
+rebuilds the projected moment enclosures from the Hamiltonian.
+The searches propose dyadics, which can vary with platform. To check a
+stored trial instead, use its study file as input to `measure_time.jl`
+or supply the `trial` object alone to `measure.jl`.
 
 ```sh
-d=code/models/spin2_bidir
+julia --project=code/julia "$d/scripts/seed.jl" "$TMPDIR/moments.json"
+for n in 16 24 36
+do
+    julia --project=code/julia "$d/scripts/search_time.jl" "$n" "$TMPDIR/mps$n.json"
+    julia --project=code/julia "$d/scripts/measure_time.jl" \
+        "$TMPDIR/mps$n.json" "$TMPDIR/time$n.json"
+done
 julia --project=code/julia "$d/scripts/search.jl" 18 140 5 "$TMPDIR/proposal5.json"
 julia --project=code/julia "$d/scripts/search.jl" 27 150 7 "$TMPDIR/proposal7.json"
 julia --project=code/julia "$d/scripts/search.jl" 27 120 10 "$TMPDIR/proposal10.json"
@@ -91,43 +138,56 @@ do
 done
 ```
 
-On a shared Linux aarch64 worker with Julia 1.12 the searches took 156 s,
-820 s and 482 s. Enclosing the resulting proposals took 90 s, 395 s and
-288 s. The test suite took 98 s and the fast checker took 13 s.
-These times exclude queueing.
+On a shared Linux aarch64 worker the initial spectral computation took
+818 s, plus 24 s for widening and storing the moments. The 16-site
+search took 219 s and the replay of this proposal took 51 s. The two
+larger thermal searches together with their enclosures took 482 s
+in one Julia process. The spatial searches took 156 s, 820 s and
+482 s. Enclosing the original spatial proposals took 90 s, 395 s and
+288 s. These times exclude queueing.
+The quick check took 33 s and the tests took 107 s. The full check
+includes the spectral computation and all five trial enclosures.
 
 ## What is rigorous
 
-The fast checker verifies the exact reflection-positivity identity, the local
-source hashes, trial and bound fingerprints, and the rational comparisons.
-The full checker also recomputes the enclosed auxiliary heat traces and
-insertion quotients on the dyadic inputs. See [METHOD.md](METHOD.md) for
-the reduction, its hypotheses, the polar-factor estimate and the treatment
-of omitted eigenvalues.
+The fast checker verifies the exact reflection-positivity identity, the
+local source hashes, input fingerprints and scalar comparisons. It uses
+the saved moment enclosures and variational bounds. The full checker
+also reconstructs the short-ring spectra, checks the thermal trials and
+recomputes the enclosed auxiliary heat traces and insertion quotients.
+See [METHOD.md](METHOD.md) for the transfer representation, polynomial
+filters, multiplicity arguments and error bounds.
 
-The arithmetic uses exact integers and rationals, interval arithmetic, and
-IEEE binary64 with round-to-nearest, gradual underflow and the standard
-dot-product error bound, allowing arbitrary summation order and FMA.
-Floating-point optimization, gradients and mode selection are diagnostics
-only. Numerical proposals can vary with platform. No part of this pilot is a
-Lean proof of the spin-2 seed inequalities.
+The arithmetic uses exact integers and rationals, integer balls with
+Frobenius radii, interval arithmetic, and IEEE binary64 with
+round-to-nearest, gradual underflow and the standard dot-product error
+bound, allowing arbitrary summation order and FMA. The code checks
+both the retained eigenvalues and an upper bound on the omitted heat
+trace. Trial optimization, gradients and mode selection are floating-point
+diagnostics. No part of this pilot is a Lean proof of the spin-2 inputs.
 
 ## Layout
 
-- [IDEAS.md](IDEAS.md) and [METHOD.md](METHOD.md) describe the alternatives
-  and the mathematical argument.
+- [IDEAS.md](IDEAS.md) and [METHOD.md](METHOD.md) give the route analysis
+  and proof. [Reflection.jl](src/Reflection.jl) checks the local identity.
+- [Initial.jl](src/Initial.jl) replays the projected moments using the
+  [short-ring verifier](../spin2/scripts/paper_v/seed/).
 - [HalfChain.jl](src/HalfChain.jl), [Search.jl](src/Search.jl) and
-  [Modes.jl](src/Modes.jl) construct trial proposals.
-- [Spatial.jl](src/Spatial.jl) uses the angular conventions of the sibling
+  [Modes.jl](src/Modes.jl) construct spatial trial proposals.
+  [Spatial.jl](src/Spatial.jl) uses the angular conventions of the sibling
   [transfer code](../spin2/scripts/paper_v/transfer/).
 - [TraceBounds.jl](src/TraceBounds.jl) and [ModeBounds.jl](src/ModeBounds.jl)
   check auxiliary spectra and insertions.
-- [Pilot.jl](src/Pilot.jl) uses the [scalar arithmetic](../spin2/scripts/paper_v/scalar/)
-  to evaluate each conditional comparison.
+- [ThermalSearch.jl](src/ThermalSearch.jl) and
+  [ChargedSearch.jl](src/ChargedSearch.jl) construct periodic trials.
+  [Temporal.jl](src/Temporal.jl) checks them with the
+  [cluster code](../spin2/scripts/paper_v/trials/) and charged verifier.
+- [Pilot.jl](src/Pilot.jl) and [Coupled.jl](src/Coupled.jl) use the
+  [scalar arithmetic](../spin2/scripts/paper_v/scalar/) to bound the trace.
 - [scripts/](scripts/) holds the trial and enclosure drivers. [results/](results/)
   links to the stored study data. [check.jl](check.jl) replays the comparisons.
   The files in `src/` and `scripts/`, together with `check.jl`, are pinned by
-  their SHA-256 hashes. The sibling code, initial tensor and core hashes
-  are recorded separately for provenance.
-- [test/](test/) includes independent product-basis checks and deliberately
-  incomplete trial eigenspaces.
+  their SHA-256 hashes. The sibling code and core hashes are recorded
+  separately for provenance, as is the starting tensor for the proposals.
+- [test/](test/) includes independent product-basis checks, finite differences,
+  synthetic spectra and deliberately incomplete trial eigenspaces.

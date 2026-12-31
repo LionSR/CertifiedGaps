@@ -64,6 +64,29 @@ verification cost in absolute error scales with the size of the tensor
 entries. See [METHOD.md](METHOD.md) for the calculation and [the study
 results](README.md#result) for the individual length steps.
 
+The first three length steps use dimensions 78, 115 and 115. At
+$\beta=10$ the original use of the variance misses the reference
+ceiling by about 0.00011. Keeping the second weight forced by the
+variance in the convex maximization closes that step with the **same**
+trial and spectral enclosures.
+
+For the other axis, balance the transfer of the tracked tensor and
+truncate to virtual dimension 96. Use the derivative of its finite-ring
+transfer power to optimize the singlet. For each charged state start
+from dimension 24 and vary both the tensor and the charged insertions.
+The cost for a singlet evaluation is cubic in the block sizes and
+logarithmic in length using binary powering. Charged trials also need
+the convolution of ket and bra insertion counts. Their verification
+requires only an energy estimate. For the singlet, the variance is
+important.
+
+The 24-site trial by itself does not meet the thermal target when
+starting with the printed ceiling. The stronger initial moment bound
+and the improved comparisons along the preceding path make it work.
+At 36 sites the unfiltered variance upper bound 0.01174396 is still
+too large. The next option is a quadratic filter from six moments,
+using the existing connected-cluster recurrence.
+
 At $\beta=22$, dimension 104 gave variance about 0.000227. Applying the
 transfer operator once improved this to about 0.000016 in a truncated
 spectral calculation. The target in Paper V is 0.000006111. Even this
