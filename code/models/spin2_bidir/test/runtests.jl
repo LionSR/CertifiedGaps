@@ -92,3 +92,18 @@ end
     @test exp(-7*first(S.loss(S.geometry(t.s), t.x, 7))) ≈
         1.0180720642*exp(7*1.7e-6) atol = 1e-8
 end
+
+@testset "spin-two reflection positivity" begin
+    (; L, D) = S.reflection()
+    @test eltype(first(L)) == Rational{BigInt}
+    @test length(L) == 3 && size(D) == (5, 5)
+    X = Diagonal(sqrt.(Float64.(diag(D))))
+    G = [X*Float64.(u)/X for u in L]
+    @test all(g -> g ≈ -g', G)
+    h = -sum(kron(g, g) for g in G)
+    levels = [-6.0, -5, -3, 0, 4]
+    @test eigvals(Symmetric(h)) ≈ levels[
+        vcat([fill(j, 2j-1) for j in 1:5]...)] atol = 1e-12
+end
+
+include("trace_bounds.jl")
