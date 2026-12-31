@@ -49,6 +49,10 @@ remains unverified here, separates consecutive rows.
 |---:|:---:|---:|---:|---:|
 | 5 | 16 to 24 | 3.1320857 | 2.69606154019068 | 2.7490799 |
 | 7 | 24 to 36 | 2.7306938 | 2.42313299627958 | 2.4433044 |
+| 10 | 36 to 54 | 2.3043140 | 2.12663956724623 | 2.1265296 |
+
+The last row misses its target when the variance and mass bounds
+are used separately.
 
 The auxiliary inputs below use the spatial shift 4.7612463. The last three
 columns give lower bounds on the static quintet quotient and the magnitudes
@@ -59,6 +63,7 @@ are for the specific stored trials.
 |---:|---:|:---|---:|---:|---:|---:|
 | 5 | 78 | [1.03053159, 1.03053162] | 0.00000852 | 0.87580536 | 0.86486197 | 0.81725014 |
 | 7 | 115 | [1.01971655, 1.01971658] | 0.00000609 | 0.89865873 | 0.90164971 | 0.86003049 |
+| 10 | 115 | [1.01180032, 1.01180035] | 0.00002131 | 0.91676195 | 0.92964356 | 0.89103071 |
 
 ## Reproduce
 
@@ -78,16 +83,18 @@ The optimization does not need to reproduce the same dyadic parameters.
 d=code/models/spin2_bidir
 julia --project=code/julia "$d/scripts/search.jl" 18 140 5 "$TMPDIR/proposal5.json"
 julia --project=code/julia "$d/scripts/search.jl" 27 150 7 "$TMPDIR/proposal7.json"
-for b in 5 7
+julia --project=code/julia "$d/scripts/search.jl" 27 120 10 "$TMPDIR/proposal10.json"
+for b in 5 7 10
 do
     julia --project=code/julia "$d/scripts/measure.jl" \
         "$TMPDIR/proposal$b.json" "$TMPDIR/step$b.json"
 done
 ```
 
-On a shared Linux aarch64 worker with Julia 1.12 the searches took 156 s
-and 820 s for the two rows. Enclosing the resulting proposals took 90 s
-and 395 s. The test suite took 98 s. These times exclude queueing.
+On a shared Linux aarch64 worker with Julia 1.12 the searches took 156 s,
+820 s and 482 s. Enclosing the resulting proposals took 90 s, 395 s and
+288 s. The test suite took 98 s and the fast checker took 13 s.
+These times exclude queueing.
 
 ## What is rigorous
 
@@ -119,5 +126,8 @@ Lean proof of the spin-2 seed inequalities.
   to evaluate each conditional comparison.
 - [scripts/](scripts/) holds the trial and enclosure drivers. [results/](results/)
   links to the stored study data. [check.jl](check.jl) replays the comparisons.
+  The files in `src/` and `scripts/`, together with `check.jl`, are pinned by
+  their SHA-256 hashes. The sibling code, initial tensor and core hashes
+  are recorded separately for provenance.
 - [test/](test/) includes independent product-basis checks and deliberately
   incomplete trial eigenspaces.

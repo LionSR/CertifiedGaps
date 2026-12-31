@@ -357,3 +357,52 @@ to one of the groups or to one extra state. Maximizing over the
 singlet interval likewise uses only endpoints. This argument also
 covers residual coefficients at least one, since concentrating their
 whole mass in a single unit coefficient can only increase the result.
+
+### Keeping the mass required by the variance estimate
+
+The preceding comparison uses the variance to restrict the first
+eigenvalue, then makes the entire residual available to a charged group.
+The same variance argument also forces a second singlet weight when
+the first eigenvalue exceeds the trial interval. Keeping this weight
+can reduce the final maximum.
+
+Suppose the displacement test excludes $x\ge u+d$. Split the range up
+to this threshold into intervals of width $d/k$. In the first interval
+include all $x\le u+d/k$ and use the old lower bound $l^n$. In an
+interval $u+a\le x\le u+b$ with $a>0$, require
+
+```math
+(u+a)^n\le x^n\le(u+b)^n,\qquad
+w\ge \max(0,l-v/a)^n .
+```
+
+Here $w$ is the weight of the second singlet at the incoming length.
+To see the last inequality, apply the variance bound with $x-r\ge a$.
+If $l-v/a$ is nonpositive the lower bound is zero, so a missing second
+state makes no difference. Otherwise the spectrum contains a positive
+second eigenvalue at least this large, disjoint from the charged states.
+
+Give the free group of multiplicity one this lower bound on $w$. It
+can still absorb *all* extra weights. Indeed for any nonnegative $s,t$
+and $p=m/n>1$ one has $(s+t)^p\ge s^p+t^p$. In particular the score
+after combining unassigned mass with this group dominates leaving
+it in additional uncharged states. After subtracting the required
+weights, skip an interval only if their sum exceeds the ceiling.
+The same endpoint and convexity argument applies within each interval.
+Take the maximum of the resulting upper bounds. The implementation uses
+eight intervals. All lower bounds are rounded down and upper bounds up.
+
+The argument applies also to a thermal step from $\beta$ to $\gamma$.
+For energy mean in $[l,u]$ and variance at most $v$, suppose the least
+singlet energy is $E$ and $\beta(l-E)$ lies in $[a,b]$ with $a>0$.
+The second energy is at most $u+\beta v/a$, by the same quadratic
+inequality for the negative Hamiltonian. Hence the required weights are
+
+```math
+ e^{-\beta l +a}\le e^{-\beta E}\le e^{-\beta l+b},\qquad
+ w\ge e^{-\beta u-\beta^2 v/a}.
+```
+
+This time use $p=\gamma/\beta$ and $e^{-\beta u}$ as the first-interval
+lower bound. The scalar argument requires input enclosures for the
+thermal trial and its charged groups.
