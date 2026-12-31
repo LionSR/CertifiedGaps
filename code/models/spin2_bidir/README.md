@@ -38,6 +38,28 @@ incoming projected trace at the stated inverse temperature. Neither a projected
 trace estimate at the start of the chain nor the ordinary seed purities of
 the spacetime bootstrap follow from the auxiliary spectra alone.
 
+Each row assumes the incoming ceiling from the
+[scalar path](../spin2/scripts/paper_v/scalar/tables.jl). The outgoing
+column is a rational upper bound on the projected trace at the new length
+and the same inverse temperature, at shift 4.761248 per site. The last
+column is the corresponding reference ceiling. A thermal step, which
+remains unverified here, separates consecutive rows.
+
+| $\beta$ | Sites | Incoming | Outgoing | Reference |
+|---:|:---:|---:|---:|---:|
+| 5 | 16 to 24 | 3.1320857 | 2.69606154019068 | 2.7490799 |
+| 7 | 24 to 36 | 2.7306938 | 2.42313299627958 | 2.4433044 |
+
+The auxiliary inputs below use the spatial shift 4.7612463. The last three
+columns give lower bounds on the static quintet quotient and the magnitudes
+of the negative and positive twisted quotients. The intervals and bounds
+are for the specific stored trials.
+
+| $\beta$ | Dimension | Rayleigh interval | Variance at most | Quintet | Negative | Positive |
+|---:|---:|:---|---:|---:|---:|---:|
+| 5 | 78 | [1.03053159, 1.03053162] | 0.00000852 | 0.87580536 | 0.86486197 | 0.81725014 |
+| 7 | 115 | [1.01971655, 1.01971658] | 0.00000609 | 0.89865873 | 0.90164971 | 0.86003049 |
+
 ## Reproduce
 
 From the repository root with Julia 1.12 and one BLAS thread, run
@@ -48,6 +70,24 @@ julia --project=code/julia code/models/spin2_bidir/check.jl
 julia --project=code/julia code/models/spin2_bidir/check.jl --full
 julia --project=code/julia code/models/spin2_bidir/test/runtests.jl
 ```
+
+For fresh proposals and a separate replay, choose a writable scratch directory.
+The optimization does not need to reproduce the same dyadic parameters.
+
+```sh
+d=code/models/spin2_bidir
+julia --project=code/julia "$d/scripts/search.jl" 18 140 5 "$TMPDIR/proposal5.json"
+julia --project=code/julia "$d/scripts/search.jl" 27 150 7 "$TMPDIR/proposal7.json"
+for b in 5 7
+do
+    julia --project=code/julia "$d/scripts/measure.jl" \
+        "$TMPDIR/proposal$b.json" "$TMPDIR/step$b.json"
+done
+```
+
+On a shared Linux aarch64 worker with Julia 1.12 the searches took 156 s
+and 820 s for the two rows. Enclosing the resulting proposals took 90 s
+and 395 s. The test suite took 98 s. These times exclude queueing.
 
 ## What is rigorous
 
