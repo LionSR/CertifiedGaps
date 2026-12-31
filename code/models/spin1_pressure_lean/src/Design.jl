@@ -164,6 +164,10 @@ function verify_rules(D)
     chain_valid(c) || error("the chain is not valid")
     rateOk(RATE_P, RATE_Q, RATE_K, c.r[1] * big(10)^c.r[2]) || error("rateOk fails")
     Q(RATE_K * RATE_P, RATE_Q) == Q(SEED.beta) * Q(CLAIM...) || error("the rate exponent is wrong")
+    rateOk(CHAIN_RATE_P, CHAIN_RATE_Q, CHAIN_RATE_K, c.r[1] * big(10)^c.r[2]) ||
+        error("rateOk fails for the decimal bound of the chain")
+    Q(CHAIN_RATE_K * CHAIN_RATE_P, CHAIN_RATE_Q) == Q(SEED.beta) * Q(CHAIN_CLAIM...) ||
+        error("the rate exponent of the decimal bound is wrong")
     return true
 end
 
@@ -219,10 +223,15 @@ function chain_valid(c)
            end
 end
 
-"The decimal lower bound `log r / β₀` of the chain, rounded down to six digits."
+"""
+    chain_bound(c)
+
+The decimal lower bound `CHAIN_CLAIM` on `log r / β₀`, as the Lean theorem `chain_rate_ge`
+states it. Throws unless the integer check `rateOk` behind that theorem holds.
+"""
 function chain_bound(c)
-    b = setprecision(BigFloat, 256) do
-        (log(BigFloat(c.r[1])) + c.r[2] * log(BigFloat(10))) / SEED.beta
-    end
-    return floor(Int, b * 10^6) // 10^6
+    rateOk(CHAIN_RATE_P, CHAIN_RATE_Q, CHAIN_RATE_K, c.r[1] * big(10)^c.r[2]) &&
+        Q(CHAIN_RATE_K * CHAIN_RATE_P, CHAIN_RATE_Q) == Q(SEED.beta) * Q(CHAIN_CLAIM...) ||
+        error("the decimal bound of the chain fails")
+    return Q(CHAIN_CLAIM...)
 end

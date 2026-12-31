@@ -53,6 +53,9 @@ const CHAIN_STEPS = 6
 const CHAIN_DIGITS = 8
 "`e^{RATE_K · RATE_P / RATE_Q} = e^{1685 · 7/20}` is compared with the rate of the chain."
 const RATE_P, RATE_Q, RATE_K = 2359, 64, 16
+"The decimal bound of the chain and the same comparison for `e^{1685 · 0.350209}`."
+const CHAIN_CLAIM = (350209, 1000000)
+const CHAIN_RATE_P, CHAIN_RATE_Q, CHAIN_RATE_K = 118020433, 12800000, 64
 
 include("Design.jl")
 include("LeanData.jl")

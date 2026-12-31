@@ -124,9 +124,9 @@ Some modules are not records: they shrink the hypotheses of a conditional theore
 * `Leaderboard/SpinOnePressure.lean`: the finite comparison of partition functions behind the
   spin-1 bound `7/20` of `code/models/spin1_all_lengths` (its `METHOD.md`, Sections 3–5).
   `Pressure.SpinOne.seedBounds` proves the seed inequalities at `(8200, 1685)` with defects
-  `10⁻²⁵⁷` and `2·10⁻²⁵⁷`, `gap_of_inputs` the gap `log(1.8975966·10²⁵⁶)/1685 > 0.350209` for even
-  `L ≥ 8200` (a chain of six doublings), and `gap_even_of_inputs` the gap `7/20` for even
-  `L ≥ 40`. The hypotheses are `Pressure.Inputs` (the ground energy at 16402 sites, bounds on 81
+  `10⁻²⁵⁷` and `2·10⁻²⁵⁷`, `gap_of_inputs` the gap `log(1.8975966·10²⁵⁶)/1685` for even `L ≥ 8200`
+  (a chain of six doublings; `gap_gt_of_inputs` is its decimal form `0.350209`), and
+  `gap_even_of_inputs` the gap `7/20` for even `L ≥ 40`. The hypotheses are `Pressure.Inputs` (the ground energy at 16402 sites, bounds on 81
   traces at the inverse temperature `29/2`, three levels below all others after the lowest at
   the 81 lengths, six levels per trial energy on 18 rings, and the capped spatial inequality with
   multiplicity three) and `TripletFirst` at the even lengths from 40 to 8200. They are certified

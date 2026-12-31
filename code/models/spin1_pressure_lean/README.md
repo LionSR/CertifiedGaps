@@ -5,14 +5,14 @@ The finite comparison of partition functions behind the bound $\Delta_L\ge 7/20$
 inequalities, the maximum argument on the grid of 81 lengths and 65 inverse temperatures, the
 passage to the seed purities and the interpolation to every even length from 40 sites. The
 5184 moves of the comparison are checked by the Lean kernel in integer arithmetic. The result
-is a Lean theorem that is **conditional** on five finite statements about the spectra, listed
-below, which `spin1_all_lengths` certifies by computer and proves on paper. This directory
+is a Lean theorem that is **conditional** on five statements about the spectra of finite rings,
+listed below, which `spin1_all_lengths` certifies by computer and proves on paper. This directory
 generates and checks the integer data of that theorem. It gives no new bound.
 
 | parameter | seed (n₀, β₀) | certified gap ≥ | lengths covered |
 |---|---|---:|---|
 | $J=1$, periodic, from the hypotheses below | $(8200,1685)$ | $7/20=0.35$ | even $L\ge40$ |
-| the same, bound of the Lean chain | $(8200,1685)$ | $0.350209$ | even $L\ge8200$ |
+| the same, from the chain of six doublings | $(8200,1685)$ | $0.350209$ | even $L\ge8200$ |
 
 ## Model
 
@@ -61,13 +61,14 @@ even $40\le L\le8200$.
 - `seedBounds`: from the hypotheses,
   $`1-P_{\mathrm{s}}(8200,1685)\le10^{-257}`$ and $`1-P_\tau(16400,1685)\le2\cdot10^{-257}`$.
 - `gap_of_inputs`: for every even $L\ge8200$ the lowest level is nondegenerate and
-  $\Delta_L>\log(1.8975966\cdot10^{256})/1685>0.350209$, by a chain of six doublings
-  (`chain_valid`, checked by the kernel).
+  $\Delta_L>\log(1.8975966\cdot10^{256})/1685$, by a chain of six doublings (`chain_valid`,
+  checked by the kernel). `gap_gt_of_inputs` is the decimal form $\Delta_L>0.350209$
+  (`chain_rate_ge`, also from a kernel check).
 - `gap_even_of_inputs`: with `TripletFirst`, $\Delta_L>7/20$ for every even $L\ge40$.
 
 The kernel-checked bounds at the seed are $A(8200,1685)\le2.1202\cdot10^{-258}$ and
-$A(16400,1685)\le4.2404\cdot10^{-258}$, where $1+A$ bounds $e^{-anL\beta}Z$ with
-$a=-E_0(N)/N$.
+$A(16400,1685)\le4.2404\cdot10^{-258}$, where $1+A(n,\beta)$ bounds $e^{-an\beta}Z_n(\beta)$
+with $a=-E_0(N)/N$.
 
 Where the hypotheses come from in `spin1_all_lengths`:
 
@@ -79,9 +80,14 @@ Where the hypotheses come from in `spin1_all_lengths`:
 | 4 | `trial_data`, `Momenta` for the energies; the count of levels on paper | Sections 6 and 7 |
 | 5 | none: a proof on paper | Sections 3 and 8 |
 
-`check.jl --full` recomputes the numbers of 1, 2 and 4 with that code and tests that the data of
-the Lean theorem are at least as large. Hypothesis 5 with the factor 3 replaced by 1 holds for
-every reflection-positive ring and is proved in Lean
+Both check modes verify that the certificate of `spin1_all_lengths` belongs to its current
+sources and input files. `check.jl --full` then recomputes the numbers of 1, 2 and 4 with that
+code, including its partial spectra through 16 sites, and tests that the data of the Lean
+theorem are at least as large. The shift $s$ is the constant `SHIFT` of that code; the Lean
+theorem holds for any real $s$ that satisfies the hypotheses.
+
+Hypothesis 5 with the factor 3 replaced by 1 holds for every reflection-positive ring and is
+proved in Lean
 (`CertifiedGaps.RPRing.hasSpatialCaps`, `Leaderboard.Pressure.inputs_of_caps`); the finite
 comparison with that weaker inequality does not reach $7/20$ ([IDEAS.md](IDEAS.md)).
 
@@ -98,10 +104,11 @@ lake build Leaderboard.SpinOnePressure Leaderboard.PressureSpace
 ```
 
 On a shared aarch64 machine with two cores, Julia 1.12.7 and correctly rounded interval
-functions, generation took 196–382 s, the default check 72–102 s, the full check 193–390 s and the
-tests 33 s. With Mathlib and `CertifiedGaps` already built, the Lean build of the nine modules
-took about 10 minutes, of which 154 s for the kernel checks of the data module and 171 s for
-`SpinOnePressure`; peak memory was about 1.1 GB.
+functions, generation took 196–382 s, the default check 72–102 s, the full check 1019 s (it
+recomputes the partial spectra of `spin1_all_lengths` through 16 sites) and the tests 28–36 s.
+These times include queueing. With Mathlib and `CertifiedGaps` already built, the Lean build of
+the nine modules took about 10 minutes, of which 154 s for the kernel checks of the data module;
+peak memory was about 1.1 GB.
 
 `certify.jl` rewrites `code/leaderboard/Leaderboard/PressureSpinOneData.lean`. It must reproduce
 the committed file byte for byte; the checker compares the two.

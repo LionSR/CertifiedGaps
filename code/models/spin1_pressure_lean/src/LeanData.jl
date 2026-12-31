@@ -157,9 +157,11 @@ function lean_data(D)
     return String(take!(io))
 end
 
-"The Lean literals of the chain, as they stand in `Leaderboard/SpinOnePressure.lean`."
+"The Lean literals of the chain and of its bound, as in `Leaderboard/SpinOnePressure.lean`."
 function chain_literals(c)
     lit(p) = "$(p[1])e-$(p[2])"
     return ["s := [" * join(lit.(c.s), ", ") * "]", "t := [" * join(lit.(c.t), ", ") * "]",
-        "r := $(c.r[1])e$(c.r[2])", "ε := $(lit(c.ε))"]
+        "r := $(c.r[1])e$(c.r[2])", "ε := $(lit(c.ε))",
+        "rateOk $CHAIN_RATE_P $CHAIN_RATE_Q $CHAIN_RATE_K chainRate = true",
+        "($(CHAIN_CLAIM[1]) : ℝ) / $(CHAIN_CLAIM[2]) ≤"]
 end

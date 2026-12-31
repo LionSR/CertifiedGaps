@@ -95,7 +95,11 @@ end
     @test c.s[1] == (1, 257) && c.t[1] == (2, 257)
     # the next rate with eight digits is not valid
     @test !P.chain_valid((; c..., r = (c.r[1] + 1, c.r[2])))
-    @test P.chain_bound(c) > 7 // 20
+    @test P.chain_bound(c) == 350209 // 1000000 > 7 // 20
+    @test P.decstr((big(5), 3)) == "5//1000"
+    @test P.parse_rational(P.decstr(c.s[1])) == 1 // big10(257)
+    # 0.350210 is beyond the rate of the chain
+    @test !rateOk(P.CHAIN_RATE_P + 337, P.CHAIN_RATE_Q, P.CHAIN_RATE_K, c.r[1] * big10(c.r[2]))
     @test rateOk(P.RATE_P, P.RATE_Q, P.RATE_K, c.r[1] * big10(c.r[2]))
     setprecision(BigFloat, 512) do
         @test exp(BigFloat(P.SEED.beta) * 7 / 20) <= c.r[1] * BigFloat(10)^c.r[2]
@@ -109,6 +113,9 @@ end
     @test P.verify_rules(D)
     @test P.lean_data(D) == read(P.LEAN_DATA, String)
     @test P.encode(D) == Dict(k => cert[k] for k in keys(P.encode(D)))
+    @test P.parse_rational(string(cert["chain"]["s"][1])) == 1 // big10(257)
+    @test P.parse_rational(string(cert["seed"]["excess_n0"])) < 1 // (2 * big10(257))
+    @test P.verify_upstream()
     i, i′, j = P.seed_indices(D)
     @test (i, i′, j) == (69, 79, 62)
     # the checks reject modified data

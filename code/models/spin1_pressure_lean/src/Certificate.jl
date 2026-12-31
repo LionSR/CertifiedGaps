@@ -2,10 +2,13 @@
 
 const FORMAT = "spin-1 pressure comparison as integers for the Lean kernel v1"
 const THEOREMS = ["Leaderboard.Pressure.SpinOne.gap_of_inputs",
+    "Leaderboard.Pressure.SpinOne.gap_gt_of_inputs",
     "Leaderboard.Pressure.SpinOne.gap_even_of_inputs"]
 
 strs(v) = collect(string.(v))
 frac((p, q)) = "$p//$q"
+"The decimal `(m, e) = m / 10^e` as an exact rational string."
+decstr((m, e)) = "$m//$(big(10)^e)"
 
 function encode(D)
     return Dict{String,Any}(
@@ -38,15 +41,37 @@ end
 input_hashes() = Dict("spin1_all_lengths/certificate.json" => sha256_file(Upstream.CERTIFICATE))
 
 """
+    verify_upstream()
+
+The stored certificate of `spin1_all_lengths` belongs to its current sources and inputs: its
+model-local source hashes, the hashes of the level files, trial tensors and momentum data it
+records, and its seed, which is the seed of the Lean theorem.
+"""
+function verify_upstream()
+    U = Upstream
+    up = read_exact_json(U.CERTIFICATE)
+    verify_model_metadata(up["metadata"], U.MODEL; dirs = U.SOURCES)
+    x, y = parse_rational.(up["thermal_rates"]), parse_rational.(up["spatial_rates"])
+    up["input_sha256"] == U.fields(x, y, Q(0))["input_sha256"] ||
+        error("an input file of spin1_all_lengths differs from its stored hash")
+    seed = up["seed"]
+    (string(seed["n0"]), string(seed["beta0"])) == (string(SEED.n), string(SEED.beta)) &&
+        parse_rational(string(seed["eps_s"])) == 1 // big(10)^SEED.k &&
+        parse_rational(string(seed["eps_t"])) == 2 // big(10)^SEED.k ||
+        error("the seed of spin1_all_lengths differs")
+    return true
+end
+
+"""
     verify_hypotheses(D, inp)
 
 The numerical hypotheses of the Lean theorem follow from what `spin1_all_lengths` certifies:
-the same grid and shift, each bound of the first column at least its bound `base`, and each
-trial energy at least its verified upper bound, with the same number of trial energies.
+the same grid, each bound of the first column at least its bound `base`, and each trial energy
+at least its verified upper bound, with the same number of trial energies. The shift is the
+constant `SHIFT` of `spin1_all_lengths` on both sides.
 """
 function verify_hypotheses(D, inp)
     D.ns == inp.lengths && D.hs == [Int(2t) for t in inp.times] || error("the grids differ")
-    inp.shift == Q(Upstream.SHIFT) || error("the shifts differ")
     for (i, n) in enumerate(D.ns)
         inp.base[i] <= decval(D.tbl[i][1]) || error("the first bound at $n sites is too small")
         e = get(inp.energies, n, Q[])
@@ -64,6 +89,7 @@ Take the inputs from `spin1_all_lengths`, build and check the data, and write th
 and the Lean data file.
 """
 function certify(; lean = LEAN_DATA, path = CERTIFICATE)
+    verify_upstream()
     inp = upstream_inputs()
     D = design(inp)
     verify_hypotheses(D, inp)
@@ -72,6 +98,8 @@ function certify(; lean = LEAN_DATA, path = CERTIFICATE)
     i, i′, j = seed_indices(D)
     cert = encode(D)
     cert["format"] = FORMAT
+    cert["result"] = "no new gap bound: integer data of a Lean theorem that is conditional on " *
+                     "the hypotheses Pressure.Inputs and TripletFirst"
     cert["parameters"] = Dict("shift" => string(inp.shift), "base_time" => string(inp.times[1]),
         "weight_scale" => string(WSC), "table_digits" => TABLE_DIGITS,
         "rate_digits" => RATE_DIGITS, "energy_scale" => string(ENERGY_SCALE),
@@ -79,9 +107,9 @@ function certify(; lean = LEAN_DATA, path = CERTIFICATE)
     cert["seed"] = Dict("n0" => SEED.n, "beta0" => SEED.beta,
         "eps_s" => "1//" * string(big(10)^SEED.k), "eps_t" => "2//" * string(big(10)^SEED.k),
         "rows" => [i, i′], "column" => j,
-        "excess_n0" => frac(D.tbl[i+1][j+1]), "excess_2n0" => frac(D.tbl[i′+1][j+1]))
-    cert["chain"] = Dict("s" => [frac(v) for v in c.s], "t" => [frac(v) for v in c.t],
-        "epsilon" => frac(c.ε), "r" => "$(c.r[1])e$(c.r[2])",
+        "excess_n0" => decstr(D.tbl[i+1][j+1]), "excess_2n0" => decstr(D.tbl[i′+1][j+1]))
+    cert["chain"] = Dict("s" => decstr.(c.s), "t" => decstr.(c.t),
+        "epsilon" => decstr(c.ε), "r" => string(c.r[1] * big(10)^c.r[2]),
         "gap_lower_bound" => string(chain_bound(c)))
     cert["interpolation"] = Dict("gap" => "$(CLAIM[1])//$(CLAIM[2])", "from" => D.ns[1],
         "to" => SEED.n)
@@ -135,15 +163,27 @@ function check(; full = false, lean = LEAN_DATA, path = CERTIFICATE)
     squeeze(s) = replace(s, r"\s+" => " ")
     all(occursin(squeeze(l), squeeze(theorem_text)) for l in chain_literals(c)) ||
         error("the chain of the Lean theorem file differs")
-    cert["chain"]["r"] == "$(c.r[1])e$(c.r[2])" || error("the stored chain differs")
-    up = read_exact_json(Upstream.CERTIFICATE)
-    seed = up["seed"]
+    i, i′, j = seed_indices(D)
+    stored = cert["chain"]
+    string.(stored["s"]) == decstr.(c.s) && string.(stored["t"]) == decstr.(c.t) &&
+        string(stored["epsilon"]) == decstr(c.ε) &&
+        string(stored["r"]) == string(c.r[1] * big(10)^c.r[2]) &&
+        string(stored["gap_lower_bound"]) == string(chain_bound(c)) ||
+        error("the stored chain differs")
+    seed = cert["seed"]
     (string(seed["n0"]), string(seed["beta0"])) == (string(SEED.n), string(SEED.beta)) &&
-        parse_rational(string(seed["eps_s"])) == 1 // big(10)^SEED.k &&
-        parse_rational(string(seed["eps_t"])) == 2 // big(10)^SEED.k ||
-        error("the seed of spin1_all_lengths differs")
+        string(seed["eps_s"]) == "1//" * string(big(10)^SEED.k) &&
+        string(seed["eps_t"]) == "2//" * string(big(10)^SEED.k) &&
+        string(seed["excess_n0"]) == decstr(D.tbl[i+1][j+1]) &&
+        string(seed["excess_2n0"]) == decstr(D.tbl[i′+1][j+1]) ||
+        error("the stored seed differs")
+    par = cert["parameters"]
+    string(par["shift"]) == string(Q(Upstream.SHIFT)) &&
+        string(par["base_time"]) == string(Q(Upstream.BASE)) &&
+        Q(D.hs[1], 2) == Q(Upstream.BASE) || error("the shift or the first time differs")
+    verify_upstream()
     if full
-        verify_hypotheses(D, upstream_inputs())
+        verify_hypotheses(D, upstream_inputs(; full))
     end
     summary(D)
     println("ok ($files sources): Lean data file reproduced, integer conditions of ",
