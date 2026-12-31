@@ -34,7 +34,8 @@ No larger bound is sought. The value $7/20$ is the one of `spin1_all_lengths`.
 Route 2 has a fixed cost in the grid: 5184 moves, each with a few enclosures of exponentials
 and two logarithm witnesses, plus 121 trial weights on 18 rows. With fixed-point
 exponentials of 30 digits (one halving and a Taylor polynomial of degree 40 in integers) the
-kernel needs about two seconds per row; the cost does not depend on $n_0$ or $\beta_0$ beyond the grid.
+kernel needs about two seconds per row; the cost does not depend on $n_0$ or $\beta_0$
+beyond the grid.
 The bounds $A_{ij}$ fall to $10^{-258}$, so they are stored as decimals with 30 significant
 digits and the comparisons are relative: the checker tests
 $`u\le10^{k}e^{l/W}`$ with a witness $(k,l)$ and then compares exponents with enclosures of
