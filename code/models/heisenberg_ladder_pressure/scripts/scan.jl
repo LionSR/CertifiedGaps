@@ -1,12 +1,14 @@
 # Floating-point scan of the pressure comparison (diagnostic only, not part of the certificate):
-# for several base inverse temperatures it prints the decay rate of the trace excess at the seed,
-# the weakest interpolated gap, and the gap that each ring below the grid supports.
+# for several base inverse temperatures it prints the decay rate of the trace excess at the seed
+# (with the momentum trials of the point, if it has any), the weakest interpolated gap, and the
+# gap that each ring below the grid supports. The arguments after the point are twice the base
+# inverse temperatures.
 #
 #     OPENBLAS_NUM_THREADS=1 julia --project=code/julia \
 #         code/models/heisenberg_ladder_pressure/scripts/scan.jl Jperp_1 28 29 32
 include(joinpath(@__DIR__, "..", "src", "LadderPressure.jl"))
 using .LadderPressure: POINTS, Setup, Comparison, Source, Q, anchor, base_row, grid, inputs,
-    shifted_trace, source, prepare_trial, ring_energy, lowest_upper, PAD
+    shifted_trace, source, prepare_trial, ring_energy, lowest_upper, trial_data, PAD
 using IntervalArithmetic
 
 function scan(id, bases)
@@ -17,12 +19,13 @@ function scan(id, bases)
     println("stored rings: ", sort!(collect(keys(stored)))); flush(stdout)
     for t0 in bases
         p = Setup(p0.source, p0.shift, Q(t0), p0.bridge, p0.start, p0.long, p0.seed, p0.beta,
-            p0.tmax, p0.claim, p0.defects)
+            p0.tmax, p0.claim, p0.defects, p0.band, p0.per)
         g = grid(p)
         a0 = anchor(data, κ, p.base)
         base = Float64.(base_row(a0, p, g.lengths))
-        x, y = Comparison.search(g, base)
-        a, _ = Comparison.propose_steps(g, base, Float64.(x), Float64.(y))
+        band = Float64.(mid.(trial_data(id, p, g).weights))
+        x, y = Comparison.search(g, base, band)
+        a, _ = Comparison.propose_steps(g, base, band, Float64.(x), Float64.(y))
         e1, e2 = Comparison.seed_excess(g, a)
         times = Float64.(g.times)
         worst, at = Inf, 0

@@ -8,8 +8,9 @@ the trial tensors of `code/models/heisenberg_ladder_lifted_seed`; no new spectru
 1. `inputs`, `anchor`: upper bounds on the shifted traces at one inverse temperature for every
    ring length, from the twisted traces of the rings of at most 12 rungs and the sector caps.
 2. `prepare_trial`, `centered_trace`: the trial state on the end ring has energy below −N s.
-3. `Comparison`: the two lists of rates and the upper bounds on the whole grid.
-4. `Comparison.interpolate`, `short_rings`, `chain_bound`: the gap on every even ring.
+3. `Momenta`, `trial_data`: lower bounds on the weights of one-magnon states at other momenta.
+4. `Comparison`: the two lists of rates and the upper bounds on the whole grid.
+5. `Comparison.interpolate`, `short_rings`, `chain_bound`: the gap on every even ring.
 """
 module LadderPressure
 
@@ -31,6 +32,7 @@ using .Source.TrialEnergy: Ball, trace_product, kron_sum
 using .Source.LiftedSeed: propose_filters
 
 include("Comparison.jl")
+include("Momenta.jl")
 using .Comparison: Grid, ball
 
 """
@@ -39,8 +41,9 @@ using .Comparison: Grid, ball
 One certified point: the point `source` of `heisenberg_ladder_lifted_seed` whose levels and trial
 tensor are used, the shift `s` per rung proved by the trial state on the end ring, the inverse
 temperature `base` of the initial trace bounds, the inverse temperatures `bridge` tried for the
-rings below the grid, the grid (`start`, `long`, `seed`, `beta`, `tmax`), the claimed gap and the
-two seed defects.
+rings below the grid, the grid (`start`, `long`, `seed`, `beta`, `tmax`), the claimed gap, the
+two seed defects, and the momentum trials: the grid lengths `band[1]` to `band[2]` use the momenta
+π + 2πl/n with 1 ≤ l ≤ ⌈n/`per`⌉ (no trials if the range is empty).
 """
 struct Setup
     source::String
@@ -54,6 +57,8 @@ struct Setup
     tmax::Int
     claim::Q
     defects::NTuple{2,Q}
+    band::NTuple{2,Int}
+    per::Int
 end
 const PAD = 8
 end_ring(p::Setup) = p.long + 2PAD + 2
@@ -63,6 +68,7 @@ source(p::Setup) = Source.POINTS[p.source]
 include("points.jl")
 
 certificate_path(id; dir = RESULTS) = joinpath(dir, "certificate_$id.json")
+magnon_path(id; dir = RESULTS) = joinpath(dir, "magnon_$id.json")
 
 # ------------------------------------------------------------------ trace bounds
 "The rings of the source point with their tail bounds, from the stored or recomputed levels."
@@ -202,6 +208,34 @@ function verify_end_ring(t::Trial, p::Setup)
     return true
 end
 
+# ------------------------------------------------------------------ momentum trials
+"""
+    trial_data(id, p, g; dir = RESULTS)
+
+For the grid lengths n of the band range and 1 ≤ l ≤ ⌈n/per⌉: upper bounds u on the Rayleigh
+quotient of H_n + n s at the momentum π + 2πl/n in the sector of magnetization one, and the
+enclosures `weights[i, j]` of 6 Σ_l e^{−t_j u}. The numbers u are used as exact binary numbers.
+"""
+function trial_data(id, p::Setup, g::Grid; dir = RESULTS)
+    weights = fill(ball(0), length(g.lengths), length(g.times))
+    energies = Dict{Int,Vector{BigFloat}}()
+    ns = filter(n -> p.band[1] <= n <= p.band[2], g.lengths)
+    isempty(ns) && return (; weights, energies)
+    c = Source.couplings(source(p).coupling)
+    c.bond_error == 0 || error("expected an exact bond matrix")
+    trial = Momenta.read_trial(magnon_path(id; dir), c.cell.charge)
+    t = Momenta.correlations(trial, c.h, p.shift, ns)
+    for (i, n) in enumerate(g.lengths)
+        n in ns || continue
+        cld(n, p.per) < n ÷ 2 || error("too many momenta at length $n")
+        energies[n] = [sup(Momenta.rayleigh(t, n, l)) for l in 1:cld(n, p.per)]
+        for (j, b) in enumerate(g.times)
+            weights[i, j] = 6 * sum(exp(-ball(b) * ball(e)) for e in energies[n])
+        end
+    end
+    return (; weights, energies)
+end
+
 # ------------------------------------------------------------------ rings below the grid
 "Upper bound on the lowest eigenvalue from the listed levels of the untwisted ring."
 lowest_upper(r::RingData) = minimum(Q(x) + l.radius for l in r.levels[1] for x in l.center)
@@ -248,9 +282,10 @@ function short_rings(data, t::Trial, p::Setup)
 end
 
 # ------------------------------------------------------------------ grid and seed
-function verify_grid(g::Grid, base, x, y, p::Setup)
-    _, steps = Comparison.propose_steps(g, Float64.(base), Float64.(x), Float64.(y))
-    a = Comparison.verify(g, base, x, y, steps)
+function verify_grid(g::Grid, base, band, x, y, p::Setup)
+    _, steps = Comparison.propose_steps(g, Float64.(base), Float64.(mid.(band)), Float64.(x),
+        Float64.(y))
+    a = Comparison.verify(g, base, band, x, y, steps)
     excess = Comparison.seed_excess(g, a)
     for s in 1:2
         sup(2 * ball(excess[s])) <= p.defects[s] ||
@@ -278,6 +313,9 @@ function fields(id, p::Setup, x, y, chain)
     names = [basename(Source.level_path(p.source, n, k))
              for n in (Source.STORED_FULL..., Source.partial_rings(q)...) for k in 1:3]
     push!(names, basename(Source.trial_path(p.source)))
+    hashes = Dict(f => sha256_file(joinpath(Source.RESULTS, f)) for f in names)
+    isempty(filter(n -> p.band[1] <= n <= p.band[2], g.lengths)) ||
+        (hashes[basename(magnon_path(id))] = sha256_file(magnon_path(id)))
     return Dict{String,Any}(
         "format" => "CertifiedGaps ring gap certificate v1 (pressure comparison)",
         "model" => Dict("name" => "two-leg spin-1/2 Heisenberg ladder",
@@ -300,7 +338,9 @@ function fields(id, p::Setup, x, y, chain)
         "length_grid" => string.(g.lengths), "beta_grid" => string.(g.times),
         "thermal_rates" => string.(x), "spatial_rates" => string.(y),
         "source_point" => p.source,
-        "input_sha256" => Dict(f => sha256_file(joinpath(Source.RESULTS, f)) for f in names))
+        "momentum_trials" => Dict("first_length" => string(p.band[1]),
+            "last_length" => string(p.band[2]), "per" => string(p.per)),
+        "input_sha256" => hashes)
 end
 
 const SOURCES = ("src", "scripts")
@@ -314,11 +354,13 @@ function certify(id; dir = RESULTS)
     p = POINTS[id]
     println("$id:"); flush(stdout)
     data, g = inputs(p), grid(p)
+    base = base_row(anchor(data, source(p).κ, p.base), p, g.lengths)
+    band = trial_data(id, p, g; dir).weights
+    x, y = Comparison.search(g, Float64.(base), Float64.(mid.(band)))
+    verify_grid(g, base, band, x, y, p)
+    GC.gc()                                  # the transfer matrices of the end ring are large
     trial = read_trial(p)
     verify_end_ring(trial, p)
-    base = base_row(anchor(data, source(p).κ, p.base), p, g.lengths)
-    x, y = Comparison.search(g, Float64.(base))
-    verify_grid(g, base, x, y, p)
     short_rings(data, trial, p)
     cert = fields(id, p, x, y, chain_bound(p))
     cert["metadata"] = model_metadata(MODEL, "point $id"; dirs = SOURCES,
@@ -345,10 +387,11 @@ function check(id; full = false, dir = RESULTS)
     d == fields(id, p, x, y, chain_bound(p)) ||
         error("the certificate fields or the input hashes differ")
     data, g = inputs(p; full), grid(p)
+    base = base_row(anchor(data, source(p).κ, p.base), p, g.lengths)
+    verify_grid(g, base, trial_data(id, p, g; dir).weights, x, y, p)
+    GC.gc()                                  # the transfer matrices of the end ring are large
     trial = read_trial(p)
     verify_end_ring(trial, p)
-    base = base_row(anchor(data, source(p).κ, p.base), p, g.lengths)
-    verify_grid(g, base, x, y, p)
     short_rings(data, trial, p)
     println("$id: ok ($files sources); gap >= $(p.claim) = $(Float64(p.claim)) for every even ",
         "L >= 4", full ? ", spectra recomputed" : "")

@@ -2,16 +2,19 @@
 
 This document proves the bound of [`README.md`](README.md). The argument is the finite pressure
 comparison of [`spin1_all_lengths`](../spin1_all_lengths/METHOD.md) (Sections 1 to 5 there),
-written for a ring of cells with an internal reflection, without momentum trials, and with
-multiplicity one in the spatial direction. Lengths count rungs and every ring has an even number
+written for a ring of cells with an internal reflection, with its momentum trials (Sections 6 and
+7 there), and with multiplicity one in the spatial direction. The point $J_\perp = 2$ uses no
+momentum trials. Lengths count rungs and every ring has an even number
 of rungs. The inputs are those of
 [`heisenberg_ladder_lifted_seed`](../heisenberg_ladder_lifted_seed/METHOD.md): enclosed levels of
-the twisted rings of at most 12 rungs and one matrix-product trial tensor.
+the twisted rings of at most 12 rungs and one matrix-product trial tensor. The momentum trials
+add two tensors of bond dimension 24 (`results/magnon_Jperp_1.json`).
 
 | What must hold | Where it is checked | Section |
 |---|---|---|
 | Shifted traces at $t_0$ have the stated upper bounds | `inputs`, `anchor`, `shifted_trace`, `base_row` | 3 |
 | The trial state on the end ring has energy below $-Ns$ | `centered_trace`, `verify_end_ring` | 3 |
+| The momentum trials have the stated energies | `Momenta`, `trial_data` | 7 |
 | Both lists of rates pass the strict comparison | `Comparison.verify` | 2, 4 |
 | The grid implies the gap for even $L \ge$ `start` | `verify_grid`, `Comparison.interpolate`, `chain_bound` | 5 |
 | The rings below the grid | `short_rings` | 5 |
@@ -30,8 +33,8 @@ $F = \sigma^y \otimes \sigma^y$ of the rung enters only through that frame.
 
 **Time.** For fixed even $n \ge 2$, $Z_n(t) = \sum_i e^{-tE_i}$ is a power sum in $t$. The largest
 weight is simple, and the next one occurs at least three times: the ground state is a unique
-singlet and the first excited energy is attained by a triplet. Section 6 gives the source and the
-hypotheses.
+singlet and the first excited energy is attained by a triplet with momentum $\pi$. Section 6 gives
+the source and the hypotheses.
 
 Both facts are unchanged by a shift of the energy by a constant per rung. For power sums of
 nonnegative weights, $(\sum_i w_i^r)^{1/r}$ is nonincreasing in $r$, so $\log Z_n(t)/n$ is
@@ -71,7 +74,30 @@ The certificate uses $m = 3$ in time (the triplet) and $m = 1$ in space. In spac
 applied to the approximating weights and the bound passes to the limit $\delta \to 0$, because its
 right-hand side is continuous and nondecreasing in $S$ and $C$.
 
-The spin-1 certificate has $m = 3$ in space as well, from an argument for the strand network of the
+**Lemma 2** (subtracting lower bounds on other weights). *Let $w_j \ge 0$ have sum at most $dS$ with
+$S \le 4$ and $0 < d \le 1$. Let the largest entry $g$ satisfy $d \le g \le C$, let three further entries
+equal the maximum $u$ of the entries other than $g$, and let distinct entries other than these four
+be at least $d b_i$ for given $b_i \ge 0$. With $B = \sum_i b_i$ and $r \ge 1$,*
+
+```math
+\sum_j w_j^r \le C^r + 3\Bigl(\frac{(S - B - C)_+}{3}\Bigr)^r + \sum_i b_i^r .
+```
+
+*Proof.* Extend the $b_i$ by zeros to all entries $o_k$ outside the four, and put $R = d(S - B)$.
+Since $o_k \ge d b_k$, $R \ge g + 3u + \sum_k (o_k - d b_k) \ge g + 3u$. Between $d b_k$ and $o_k \le u$ the
+derivative of $x^r$ is at most $r u^{r-1}$, so
+
+```math
+\sum_j w_j^r \le g^r + \sum_i (d b_i)^r + 3u^r + r u^{r-1}(R - g - 3u)
+\le g^r + \sum_i (d b_i)^r + 3\Bigl(\frac{R - g}{3}\Bigr)^r ,
+```
+
+the second step being the tangent inequality for the convex function $x \mapsto 3(x/3)^r$ at
+$x = 3u$. The function $g \mapsto g^r + 3^{1-r}(R - g)_+^r$ is nondecreasing for $g \ge R/4$, and
+$g \ge d \ge R/4$ because $S \le 4$; so $g$ may be replaced by $C$. Finally $d \le 1$ gives
+$(R - C)_+ \le (S - B - C)_+$ and $(d b_i)^r \le b_i^r$. $\square$
+
+This is the lemma of Section 3 of the spin-1 method. The spin-1 certificate has $m = 3$ in space as well, from an argument for the strand network of the
 spin-1 chain. No such statement is proved for the ladder, and none is used.
 
 ## 3. Initial upper bounds and the end ring
@@ -158,6 +184,28 @@ $D(N) - x_N = 0$. If $\mu = D(n) - x_n$, then $G(n,t) \ge e^{nt(D(n) - \mu)} = e
 against the first requirement. If $\mu = P(t) - y_t$, then by (1)
 $\log G(n,t)/(nt) \ge P(t) - \mu = y_t$ for every grid length $n$, against the second. $\square$
 
+**Time moves from $t_0$ with momentum trials.** At the grid lengths with momentum trials
+(the grid lengths from 42 to 390 rungs at $J_\perp = 1$) a time move from $t_0$ uses Lemma 2 instead, with
+
+```math
+S = e^{-(s - \kappa) n t_0}\, U_n(t_0), \qquad d = e^{-(a + \mu - s) n t_0} .
+```
+
+Then $0 < d \le 1$ and $G(n, t_0) \le dS$. The ground weight of $G$ is
+$g = d\,e^{-t_0(E_n + ns)} \ge d$, because $-E_n/n \ge a \ge s$, and $g \le C = e^{n t_0 x_n}$ as before. The
+three further entries are the triplet at the gap, which has momentum $\pi$ (Section 6). For each
+$l$ of Section 7 six other eigenstates have shifted energy at most $\bar u_l$, so their weights in
+$G$ are at least $d\,e^{-t_0 \bar u_l}$: six copies of $b_l = e^{-t_0 \bar u_l}$. Lemma 2 with $r = t/t_0$ gives
+
+```math
+A(n,t) = e^{ntx_n} - 1 + 3\Bigl(\frac{(A' - (C - 1) - B)_+}{3}\Bigr)^{t/t_0} + 6\sum_l e^{-t \bar u_l},
+\qquad B = 6\sum_l e^{-t_0 \bar u_l} ,
+```
+
+with $A' = S - 1$ the base bound. The checker uses a lower bound for $B$ and an upper bound for the
+last sum, both with the same numbers $\bar u_l$ (upper endpoints, used as exact binary numbers), and
+requires $S \le 4$ at these lengths.
+
 Hence the bounds $A(n,t)$ hold for $F$ itself. Nothing is assumed about the search.
 
 ## 5. From the grid to every even length
@@ -229,11 +277,75 @@ $\epsilon_{0,2} \ge (\epsilon_{-1} + \epsilon_1)/2 = \epsilon_1$. The gates of a
 rung bond differ only in the constant $c$ ($J_\perp$ times the time step for a rung), and the graph
 of exchanges on the ladder ring is connected.
 
+**Momentum.** Let $T$ translate the ladder by one rung, and let $\Sigma = (-1)^k$ be the sign
+change, $k$ the number of up spins on one sublattice. $T$ exchanges the sublattices, so
+$T \Sigma T^{-1} = (-1)^{K} \Sigma$ with $K$ the total number of up spins, which is $n + 1$ in the
+sector $S^z_{\mathrm{tot}} = 1$ of the ring of $n$ rungs. The signed Hamiltonian
+$\Sigma H \Sigma$ has nonpositive off-diagonal entries and is irreducible in that sector, so its
+lowest vector there is unique and positive; $T$ permutes the configurations and commutes with
+$\Sigma H \Sigma$ on the sector, so it fixes that vector. Undoing the sign, the lowest state of the
+sector has $T = (-1)^{n+1} = -1$ for even $n$: momentum $\pi$. Translations commute with the spin
+rotations, so its whole multiplet has momentum $\pi$, and three of its states are the three
+entries at the gap reserved in Lemma 2.
+
 This section is the one input that is neither computed nor formalized here. The note is a
 working note, and the argument was written out and checked by hand for the spin-1 ring in the
 spin-1 method, not separately for the ladder beyond the remarks above.
 
-## 7. Arithmetic
+## 7. Momentum trials
+
+The trial states are those of Section 7 of the spin-1 method, for a cell with four states. The
+file `results/magnon_Jperp_1.json` holds real matrices $A^s, B^s$ of size 24 ($s$ runs over the
+four states of a rung in the physical $S^z$ basis, with charges $m_s = 1, 0, 0, -1$) and integer
+virtual charges $q_i$. `Momenta.read_trial` checks on every entry that
+
+```math
+A^s_{ij} = 0 \ \text{unless}\ m_s = q_i - q_j, \qquad B^s_{ij} = 0 \ \text{unless}\ m_s = q_i - q_j + 1 .
+```
+
+Let $|j\rangle$ be the periodic matrix-product state with $B$ at rung $j$ and $A$ elsewhere. Its
+amplitudes are traces of ordered products, so by telescoping every nonzero amplitude has total
+magnetization one, and $T|j\rangle = |j+1\rangle$. For $k = \pi + 2\pi l/n$ with $0 < l < n/2$ the
+state $\sum_j e^{-ikj}|j\rangle$ has momentum $k$. Its squared norm and its expectation of
+$H_n + ns$, each divided by $n$, are
+
+```math
+\sum_{d=0}^{n/2} (2 - \delta_{d0} - \delta_{d,n/2}) \cos(kd)\, \langle 0|O|d\rangle, \qquad O = 1,\ H_n + ns ,
+```
+
+by translation invariance, reality, and the symmetry $d \to n - d$. `Momenta.correlations`
+encloses the numbers $\langle 0|O|d\rangle$ and `Momenta.rayleigh` requires a positive lower
+endpoint for the norm and returns an enclosure of the quotient; $\bar u_l$ is its upper endpoint.
+So the sector of magnetization one and momentum $k$ contains an eigenvalue $E$ with
+$E + ns \le \bar u_l$. In a basis of simultaneous eigenvectors of the energy, the total spin, the
+magnetization and the translation, this state lies in a multiplet of spin at least one, which has
+three states at momentum $k$; complex conjugation (the Hamiltonian and $T$ are real in the $S^z$
+basis) gives three states at $-k$. For $0 < l < n/2$ the momenta $\pm k$ are distinct, differ
+from $\pi$, and differ for different $l$. Hence each $l$ gives six eigenstates, different from the
+ground state (a singlet) and from the triplet at momentum $\pi$ reserved at the gap, with weights
+at least $e^{-t_0 \bar u_l}$ in the normalization with the shift $s$.
+
+The certificate uses $1 \le l \le \lceil n/10 \rceil$ at the 30 grid lengths in $[40, 420]$ (42 to 390
+rungs).
+
+**Contractions.** The overlaps and the matrix elements are sums of traces of products of the
+double-layer transfer matrices $T_X = \sum_s U^s \otimes V^s$ and bond insertions
+$K_{XY} = \sum (h + s)_{ab,cd}\, U^a W^b \otimes V^c D^d$ for the pairs of tensors
+$(A,A), (B,A), (A,B), (B,B)$, by the recursions of the spin-1 method (its Section 7, "Finite
+contractions"), which `Momenta.segment`, `marked`, `diagonal!` and `join!` implement unchanged. The
+two-cell term $h$ contains the leg bonds and half of the rung term of either rung, so the sum over
+the bonds of the ring is $H_n$. The difference of the two virtual charges is conserved by the
+transfer matrices of $(A,A)$ and $(B,B)$ and changes by $\pm 1$ across the mixed ones, and the
+contractions are done block by block.
+
+**Arithmetic.** The tensor entries are integers in units of $2^{-30}$, exact in binary64. The
+entries of $T$ and $K$ are evaluated in interval arithmetic; each block is then a binary64 center
+with a Frobenius radius, and products of blocks use the ball product of `TrialEnergy` (for
+centers of norm at most $p, q$ and radii $u, v$: $pv + uq + uv$ plus $\gamma_{k+2}\,pq$ and an
+underflow term for inner dimension $k$). Sums of balls add $\gamma_1$ times the norms. The search
+for the tensors (`scripts/magnon.jl`) is floating point and is not trusted.
+
+## 8. Arithmetic
 
 - **Exact:** the reflection-positivity identities, the filters and caps, the grid, the stored rates,
   the defects, and the rational chain.

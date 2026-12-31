@@ -5,7 +5,7 @@ The finite pressure comparison of `METHOD.md`, Sections 2–4, on a grid of ring
 inverse temperatures. The binary64 search proposes the two lists of rates and a predecessor for
 every grid entry; `verify` recomputes every accepted step in interval arithmetic and checks the
 strict comparisons. The argument and the layout follow `code/models/spin1_all_lengths`
-(`src/Comparison.jl` there), without momentum trials and with multiplicity one in space.
+(`src/Comparison.jl` there), with multiplicity one in space.
 """
 module Comparison
 
@@ -45,7 +45,7 @@ end
 
 # If an earlier sum is ≤ 1 + a and its largest weight ≤ 1 + c, the r-th power sum is at most
 # (1 + c)^r + m (max(0, a − c)/m)^r when the second weight occurs m times (METHOD.md, Section 2).
-function propose_steps(g::Grid, base, x, y)
+function propose_steps(g::Grid, base, band, x, y)
     M, K = length(g.lengths), length(g.times)
     steps = fill((0, 0), M, K)
     a = fill(Inf, M, K)
@@ -55,8 +55,9 @@ function propose_steps(g::Grid, base, x, y)
         c = expm1(n * b * x[i])
         for h in 1:j-1
             t = Float64(g.times[h])
-            residual = max(0.0, a[i, h] - expm1(n * t * x[i]))
-            z = c + THERMAL * (residual / THERMAL)^(b / t)
+            debit = h == 1 ? band[i, 1] : 0.0
+            residual = max(0.0, a[i, h] - debit - expm1(n * t * x[i]))
+            z = c + THERMAL * (residual / THERMAL)^(b / t) + (h == 1 ? band[i, j] : 0.0)
             if z < a[i, j]
                 a[i, j], steps[i, j] = z, (i, h)
             end
@@ -76,14 +77,14 @@ function propose_steps(g::Grid, base, x, y)
 end
 
 "Search in binary64 for strict upper bounds on the two lists of pressures."
-function search(g::Grid, base)
+function search(g::Grid, base, band)
     slack = 1.0001
     x = slack .* log1p.(base) ./ (Float64(g.times[1]) .* g.lengths)
     x[end] = 0.0
     y = fill(x[end-1], length(g.times))
     area = g.lengths * transpose(Float64.(g.times))
     for _ in 1:2000
-        a, _ = propose_steps(g, base, x, y)
+        a, _ = propose_steps(g, base, band, x, y)
         rates = slack .* log1p.(a) ./ area
         xx = min.(x, vec(minimum(rates; dims = 2)))
         yy = min.(y, vec(minimum(rates; dims = 1)))
@@ -104,16 +105,23 @@ function tail(a, c, r, m)
 end
 
 """
-    verify(g, base, x, y, steps) -> Matrix{BigFloat}
+    verify(g, base, band, x, y, steps) -> Matrix{BigFloat}
 
 Recompute the upper bounds `a[i, j]` on F(n_i, t_j) − 1 along the proposed predecessors and
-check the strict comparison of both lists of rates. Throws on any failure.
+check the strict comparison of both lists of rates. `band[i, j]` encloses the weight at t_j of
+the momentum trials of length n_i (zero without trials); it is subtracted on a time step from
+the base and added back at the new time (METHOD.md, Lemma 2). Throws on any failure.
 """
-function verify(g::Grid, base, x, y, steps)
+function verify(g::Grid, base, band, x, y, steps)
     M, K = length(g.lengths), length(g.times)
     length(x) == M && length(y) == K && length(base) == M || error("wrong grid dimensions")
     all(>=(0), x) && all(>=(0), y) && x[end] == 0 || error("invalid pressure caps")
     all(>=(0), base) || error("invalid base row")
+    size(band) == (M, K) || error("invalid band table")
+    for i in 1:M
+        # Lemma 2 needs a base mass of at most four where weights are subtracted.
+        iszero(sup(band[i, 1])) || base[i] <= 3 || error("base mass above four")
+    end
     a = zeros(BigFloat, M, K)
     a[:, 1] = base
     for j in 2:K, i in 1:M
@@ -127,7 +135,10 @@ function verify(g::Grid, base, x, y, steps)
             error("invalid predecessor at ($n, $b)")
         end
         c = offset(rate, g.lengths[h], g.times[k])
-        a[i, j] = sup(offset(rate, n, b) + tail(a[h, k], c, r, m))
+        direct = h == i && k == 1
+        direct && (c += band[i, 1])
+        extra = direct ? band[i, j] : ball(0)
+        a[i, j] = sup(offset(rate, n, b) + tail(a[h, k], c, r, m) + extra)
     end
     # After a hypothetical common excess is removed, a pressure that attains it would lie
     # strictly below its own cap. The cap of the end ring is exact by definition.

@@ -41,3 +41,29 @@ Route 2 with the stored levels and trial tensors of `heisenberg_ladder_lifted_se
 
 ## Outcome
 
+Route 2 works at both couplings, and route 3 at $J_\perp = 1$.
+
+- **Comparison without momentum trials.** The floating-point run on the stored trace table gave a
+  decay rate of the trace excess near $0.356$ at $J_\perp = 1$ (base inverse temperature
+  $t_0 = 29/2$; $0.350$ at $t_0 = 13$, $0.346$ at $16$, $0.315$ at $18$) and near $1.018$ at $J_\perp = 2$
+  ($t_0 = 9$). Both were certified: $0.355$ and $1.015$ on every even ring of at least four rungs.
+  With multiplicity three in space the rate at $J_\perp = 1$ would be about $0.354$ at $t_0 = 16$
+  instead of $0.346$, so the missing spatial triplet statement costs little.
+- **Momentum trials at $J_\perp = 1$.** A background tensor of bond dimension 24 (the leading
+  Schmidt multiplets of the stored tensor of bond dimension 64, energy per rung $-1.1560836$) and
+  one insertion optimized at the momentum $\pi + 0.2$ give Rayleigh quotients from $0.504$ (390
+  rungs, $l = 1$) upward. With them the best base inverse temperature moves down to $t_0 = 12$ and
+  the rate rises to about $0.4215$ ($0.4177$ at $t_0 = 13$, $0.4123$ at $11$, $0.395$ at $29/2$).
+  Certified: $\Delta_L \ge 0.42$ for every even $L \ge 4$. The range of trial lengths and the number of
+  momenta matter little beyond 60 to 224 rungs and $\lceil n/20 \rceil$ ($0.4165$ against $0.4215$).
+  Bond dimension 32 lowers the background energy by $1.9 \times 10^{-6}$ per rung and leaves the
+  excitation energy at $\pi + 0.2$ unchanged ($0.59355$); it was not used.
+- **What limits the bound.** The trace bounds at $t_0$ come from rings of at most 12 rungs, and
+  they degrade for $t_0 > 15$ (the cap of the leading sector and the tails of the partial
+  spectra), while the loss of the comparison scales like $1/t_0$. Every doubling of the ring
+  length in the cascade costs about $\log 2 / t$ in the rate at the current inverse temperature
+  $t$, because the excited mass of a ring grows with its length and is charged to three levels.
+  Rings of 14 rungs or more levels on the rings of 10 and 12 rungs would allow a larger $t_0$.
+- **Not done.** Momentum trials at $J_\perp = 2$ (the bound there is $79\%$ of the gap of the
+  10-rung ring already); a Lean formalization; odd rings (the triplet statement needs a bipartite
+  ring, and the spin-1 method for odd lengths was not ported).

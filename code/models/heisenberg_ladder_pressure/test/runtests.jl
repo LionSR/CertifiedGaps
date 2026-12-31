@@ -2,7 +2,7 @@
 #
 #     OPENBLAS_NUM_THREADS=1 julia --project=code/julia \
 #         code/models/heisenberg_ladder_pressure/test/runtests.jl
-using Random, Test, IntervalArithmetic
+using LinearAlgebra, Random, Test, IntervalArithmetic
 include(joinpath(@__DIR__, "..", "src", "LadderPressure.jl"))
 const P = LadderPressure
 using .LadderPressure: Comparison, Q
@@ -42,9 +42,11 @@ end
     g = Grid(8, 400, 100, 60, Q(6), 80)
     exact(n, t) = expm1(n * log1p(3 * exp(-BigFloat(t) * Δ)))
     base = [exact(n, g.times[1]) * (1 + big"1e-30") for n in g.lengths]
-    x, y = Comparison.search(g, Float64.(base))
-    _, steps = Comparison.propose_steps(g, Float64.(base), Float64.(x), Float64.(y))
-    a = Comparison.verify(g, base, x, y, steps)
+    none = zeros(length(g.lengths), length(g.times))
+    band = fill(Comparison.ball(0), size(none))
+    x, y = Comparison.search(g, Float64.(base), none)
+    _, steps = Comparison.propose_steps(g, Float64.(base), none, Float64.(x), Float64.(y))
+    a = Comparison.verify(g, base, band, x, y, steps)
     @test all(a[i, j] >= exact(g.lengths[i], g.times[j])
         for i in eachindex(g.lengths), j in eachindex(g.times))
     @test all(y[j] * g.times[j] >= log1p(3 * exp(-BigFloat(g.times[j]) * Δ))
@@ -56,13 +58,78 @@ end
     @test_throws ErrorException Comparison.interpolate(g, a, Q(21, 10))
     # Lowered rates and foreign predecessors are rejected.
     k = length(y) ÷ 2
-    @test_throws ErrorException Comparison.verify(g, base, x, [y[1:k-1]; y[k] / 2; y[k+1:end]],
-        steps)
+    @test_throws ErrorException Comparison.verify(g, base, band, x,
+        [y[1:k-1]; y[k] / 2; y[k+1:end]], steps)
     bad = copy(steps)
     bad[3, 4] = (2, 3)
-    @test_throws ErrorException Comparison.verify(g, base, x, y, bad)
-    @test_throws ErrorException Comparison.verify(g, base, [x[1:end-1]; x[end-1]], y, steps)
-    @test_throws ErrorException Comparison.verify(g, -base, x, y, steps)
+    @test_throws ErrorException Comparison.verify(g, base, band, x, y, bad)
+    @test_throws ErrorException Comparison.verify(g, base, band, [x[1:end-1]; x[end-1]], y,
+        steps)
+    @test_throws ErrorException Comparison.verify(g, -base, band, x, y, steps)
+end
+
+# Lemma 2 of METHOD.md on random lists: a ground weight, a triplet, and further weights with
+# lower bounds, in a normalization that is off by an unknown factor d ≤ 1.
+@testset "subtracted lower bounds" begin
+    rng = MersenneTwister(4)
+    for _ in 1:4000
+        d = rand(rng, (1.0, rand(rng)))
+        u = 0.3 * rand(rng)
+        lower = u .* rand(rng, rand(rng, 0:5)) .* rand(rng, (0.0, 1.0))
+        others = lower .+ (u .- lower) .* rand(rng, length(lower))
+        g = 1 + rand(rng)
+        w = d .* [g; u; u; u; others]
+        S = sum(w) / d * (1 + rand(rng, (0.0, 0.2)) * rand(rng))
+        S <= 4 || continue
+        C = d * g * (1 + rand(rng, (0.0, 0.2)) * rand(rng))
+        r = 1 + 3rand(rng)
+        bound = C^r + 3 * (max(0.0, S - sum(lower) - C) / 3)^r + sum(lower .^ r; init = 0.0)
+        @test sum(w .^ r) <= bound * (1 + 1e-12)
+    end
+end
+
+# The state with one insertion at momentum π + 2πl/n, built amplitude by amplitude on rings of
+# four and six rungs, against the enclosures of `Momenta`.
+@testset "momentum trials against dense vectors" begin
+    c = P.Source.couplings(3 // 2)
+    m, d = c.cell.charge, 4
+    q = [0, 1, -1, 0, 1]
+    w = length(q)
+    rng = MersenneTwister(3)
+    entry() = round(randn(rng) * 2^10) / 2^10
+    A = [[m[s] == q[i] - q[j] ? entry() : 0.0 for i in 1:w, j in 1:w] for s in 1:d]
+    B = [[m[s] == q[i] - q[j] + 1 ? entry() : 0.0 for i in 1:w, j in 1:w] for s in 1:d]
+    shift = Q(1, 4)
+    for n in (4, 6)
+        t = P.Momenta.correlations((A, B, q), c.h, shift, [n])
+        cells(x) = [(x ÷ d^(j - 1)) % d + 1 for j in 1:n]
+        code(s) = sum((s[j] - 1) * d^(j - 1) for j in 1:n)
+        H = zeros(d^n, d^n)
+        for x in 0:d^n-1, j in 1:n
+            s, k = cells(x), mod1(j + 1, n)
+            for a in 1:d, b in 1:d
+                v = c.h[d*(a-1)+b, d*(s[j]-1)+s[k]]
+                v == 0 && continue
+                s2 = copy(s)
+                s2[j], s2[k] = a, b
+                H[code(s2)+1, x+1] += v
+            end
+        end
+        amplitude(j, x) = (s = cells(x); tr(prod(k == j ? B[s[k]] : A[s[k]] for k in 1:n)))
+        states = [[amplitude(j, x) for x in 0:d^n-1] for j in 1:n]
+        @test all(x -> states[1][x+1] == 0 || sum(m[cells(x)]) == 1, 0:d^n-1)
+        low = eigvals(Symmetric(H))
+        for l in 1:(n÷2-1)
+            ψ = sum(cis(-(π + 2π * l / n) * (j - 1)) * states[j] for j in 1:n)
+            e = real(dot(ψ, H * ψ)) / real(dot(ψ, ψ)) + n * Float64(shift)
+            r = P.Momenta.rayleigh(t, n, l)
+            @test inf(r) - 1e-9 <= e <= sup(r) + 1e-9
+            @test diam(r) < 1e-8
+            @test sup(r) >= low[1] + n * Float64(shift)
+        end
+        @test_throws ErrorException P.Momenta.rayleigh(t, n, n ÷ 2)
+    end
+    @test_throws Exception P.Momenta.read_trial(P.magnon_path("missing"), m)
 end
 
 @testset "grid" begin
