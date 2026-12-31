@@ -8049,6 +8049,12 @@ theorem consts_ok : constsOk = true := by decide +kernel
 
 theorem frame_ok : frameOk data = true := by decide +kernel
 
+theorem grid_ok : gridOk data = true := by decide +kernel
+
+/-- At 8200 and 16400 sites and inverse temperature 1685, the bounds are at most
+`10 ^ -257 / 2` and `10 ^ -257`. -/
+theorem seed_ok : seedOk data 69 79 62 8200 3370 257 = true := by decide +kernel
+
 theorem row_0 : rowOk true data 0 = true := by decide +kernel
 theorem row_1 : rowOk true data 1 = true := by decide +kernel
 theorem row_2 : rowOk true data 2 = true := by decide +kernel

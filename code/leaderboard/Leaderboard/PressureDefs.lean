@@ -155,10 +155,16 @@ def eNegHi (p q : Nat) : Nat × Nat :=
 /-- The decimal exponent of the denominators of `bandHi`. -/
 def bandExp : Nat := 1000
 
-/-- `∑ 6 e^{-(h/2) u} ≤ bandHi h us / (wsc · 10 ^ bandExp)`. -/
+/-- A power of ten. -/
+def p10 (k : Nat) : Nat := 10 ^ k
+
+/-- The denominator of `bandHi`. -/
+def bandW : Nat := wsc * p10 bandExp
+
+/-- `∑ 6 e^{-(h/2) u} ≤ bandHi h us / bandW`. -/
 def bandHi (h : Nat) (us : List (Nat × Nat)) : Nat :=
   (us.map fun u =>
-    6 * ((eNegHi (h * u.1) (2 * u.2)).2 * 10 ^ (bandExp - (eNegHi (h * u.1) (2 * u.2)).1))).sum
+    6 * ((eNegHi (h * u.1) (2 * u.2)).2 * p10 (bandExp - (eNegHi (h * u.1) (2 * u.2)).1))).sum
 
 /-- A move in time. -/
 def timeOk (D : Data) (i j : Nat) : Bool :=
@@ -188,7 +194,7 @@ def trialOk (D : Data) (i j : Nat) : Bool :=
   let an := D.a i j
   let bl := bandLo (D.h 0) (D.u i)
   let bh := bandHi (D.h j) (D.u i)
-  let w := wsc * 10 ^ bandExp
+  let w := bandW
   !(D.u i).isEmpty && (D.u i).all (fun u => decide (0 < u.2)) && em1Ok pj q && em1Ok p0 q &&
     powOk true
       ((sb.m * wsc * lo.2 : Nat) - (bl * 10 ^ sb.e * lo.2 : Nat) - (lo.1 * 10 ^ sb.e * wsc : Nat))
@@ -248,6 +254,22 @@ def frameOk (D : Data) : Bool :=
     ((List.range D.hs.length).all fun j => decide (0 < D.h j) && decide (0 < (D.y j).2)) &&
     ((List.range (D.ns.length - 1)).all fun i => thermalOk D i) &&
     ((List.range D.hs.length).all fun j => spatialOk D j)
+
+/-- The grid is increasing, the lengths are even, and the first bound is at most 3 at a length
+with trial energies. -/
+def gridOk (D : Data) : Bool :=
+  ((List.range (D.ns.length - 1)).all fun i => decide (D.n i < D.n (i + 1))) &&
+    ((List.range (D.hs.length - 1)).all fun j => decide (D.h j < D.h (j + 1))) &&
+    ((List.range D.ns.length).all fun i => decide (D.n i % 2 = 0) &&
+      ((D.u i).isEmpty || decide ((D.a i 0).m ≤ 3 * 10 ^ (D.a i 0).e)))
+
+/-- The bounds at the seed: row `i` has length `n` and row `i'` length `2 n`, column `j` is the
+inverse temperature `h / 2`, and `2 A i j ≤ 10 ^ -k`, `A i' j ≤ 10 ^ -k`. -/
+def seedOk (D : Data) (i i' j n h k : Nat) : Bool :=
+  decide (i < D.ns.length) && decide (i' < D.ns.length) && decide (j < D.hs.length) &&
+    decide (D.n i = n) && decide (D.n i' = 2 * n) && decide (D.h j = h) &&
+    decide (2 * (D.a i j).m * 10 ^ k ≤ 10 ^ (D.a i j).e) &&
+    decide ((D.a i' j).m * 10 ^ k ≤ 10 ^ (D.a i' j).e)
 
 /-- The whole certificate. -/
 def check (ms3 : Bool) (D : Data) : Bool :=
