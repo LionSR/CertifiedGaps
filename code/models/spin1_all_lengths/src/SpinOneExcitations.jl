@@ -24,6 +24,7 @@ using .BLBQLiftedSeed.TraceTable: MULTIPLICITY, RingData, set_tail!, trace_bound
     filter_poly, pairing_upper, cap_valid
 
 include("Sixteen.jl")
+include("OddMoments.jl")
 include("Momenta.jl")
 include("Comparison.jl")
 using .Comparison: ball, BASE, SHIFT, N, SEED, BETA, LENGTHS, TIMES, DEFECTS, START
