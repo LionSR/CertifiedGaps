@@ -12,7 +12,7 @@ const T = TraceTable
 const PATH = joinpath(dirname(@__DIR__), "results", "odd.json")
 const PARTIAL = (11, 13)
 const COMPLETE = (3, 5, 7, 9)
-const SHORT_TIME = Q(9)
+const SHORT_TIME = Q(10)
 
 function spectra(n, g)
     counts = n == 11 ? (16, 16, 12, 8) : (9, 9, 6)
@@ -87,6 +87,40 @@ function rings(even, shift; full = false)
         push!(data, r)
     end
     return data
+end
+
+# The remainder of x^n modulo x^4 (x-v) q(x)^2 majorizes x^n for all
+# x <= v when n is odd. Real roots are required for the interpolation
+# argument. Approximate roots are only used to select the exact nodes.
+const NODES = ((-468, -233, 122, 484, 848), (-450, -244, 58, 364, 620),
+    (-824, -518, -162, 236, 588))
+
+"Return coefficients of a one-sided polynomial bound for a signed power."
+function majorant(n, v, nodes)
+    n >= 15 && isodd(n) && length(nodes) == 5 || error("expected an odd length >= 15")
+    q = Q[1]
+    for node in nodes
+        q = [0; q] - Q(node, 1000) * [q; 0]
+    end
+    p = filter_poly(2, q)
+    modulus = [0; p] - v * [p; 0]
+    # Reduce x^15, x^16, ... one at a time in the monomial basis.
+    r = -modulus[1:15]
+    for _ in 16:n
+        r = [0; r[1:14]] - r[15] * modulus[1:15]
+    end
+    return r
+end
+
+"Bound a signed trace by interpolating separately on the three spatial sectors."
+function signed_trace(table, caps, n)
+    result = Q(0)
+    for s in 1:3
+        r = majorant(n, caps[s], NODES[s])
+        m = Dict(i => z[s] for (i, z) in table)
+        result += MULTIPLICITY[s] * pairing_upper(r, m)
+    end
+    return result
 end
 
 end

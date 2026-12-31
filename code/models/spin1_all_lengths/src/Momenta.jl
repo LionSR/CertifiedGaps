@@ -132,9 +132,9 @@ function join!(traces, x, y, o, h, rows, cols, a, b)
 end
 
 "Contract overlaps and matrix elements of H + n * shift at all separations."
-function correlations(trial, shift, lengths)
+function correlations(trial, shift, lengths; ground = nothing)
     A, B, q = trial
-    all(n -> iseven(n) && n >= 4, lengths) || error("need even rings of length >= 4")
+    all(>=(4), lengths) || error("need rings of length >= 4")
     arrays(n) = fill(interval(BigFloat, 0), 1 + n ÷ 2)
     traces = Dict(n => (arrays(n), arrays(n)) for n in lengths)
     a, b = map(t -> map(x -> interval.(x), t), (A, B))
@@ -149,6 +149,13 @@ function correlations(trial, shift, lengths)
         isempty(rows) && continue
         p = segment(o, h, rows, maximum(lengths) - 1)
         diagonal!(traces, z, o, h, rows, p)
+        if ground !== nothing
+            for (n, (w, e)) in ground
+                # Cut after the first site or the first bond, respectively.
+                w[] += contract(p.p[2], p.p[n])
+                e[] += n * contract(p.b[3], p.p[n-1])
+            end
+        end
         # A bond joining the two marked sites preserves the outer charge even
         # when the intermediate charge r+1 has no states.
         both = bond(x, y, h, rows, rows)
@@ -162,11 +169,12 @@ function correlations(trial, shift, lengths)
     return traces
 end
 
-"Enclose the shifted Rayleigh quotient at momentum pi + 2 pi l/n."
+"Enclose the shifted Rayleigh quotient at momentum pi + (2l - (n mod 2)) pi/n."
 function rayleigh(traces, n, l)
-    0 < l < n ÷ 2 || error("use one representative of an opposite momentum pair")
+    0 < 2l - n % 2 < n || error("use one representative of an opposite momentum pair")
     a, b = traces[n]
-    c = [(-1)^d * (d == 0 || 2d == n ? 1 : 2) * cospi(interval(BigFloat, 2d*l // n))
+    c = [(-1)^d * (d == 0 || 2d == n ? 1 : 2) *
+        cospi(interval(BigFloat, d * (2l - n % 2) // n))
         for d in 0:n÷2]
     weight = sum(c .* a)
     inf(weight) > 0 || error("trial state not proved nonzero")

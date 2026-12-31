@@ -14,6 +14,9 @@ const POINT = "theta_0"
 const CLAIM = Q(7, 20)
 const LONG = 16384
 const PAD = 8
+const ODD_START = 97
+const ROTATED_START = 328
+const SHIFT_ERROR = Q(1, 50000)
 
 include(joinpath(MODEL, "..", "blbq_all_even", "src", "BLBQAllEven.jl"))
 using .BLBQAllEven: prepare_trial, energy_upper_fast, short_ring_gap
@@ -27,6 +30,7 @@ include("Sixteen.jl")
 include("OddMoments.jl")
 include("Momenta.jl")
 include("Comparison.jl")
+include("Interpolation.jl")
 using .Comparison: ball, BASE, SHIFT, N, SEED, BETA, LENGTHS, TIMES, DEFECTS, START
 
 # Rebuild the shorter trace bounds, including the missing mass at each length.
@@ -51,13 +55,18 @@ function anchor(data, time)
     traces = Dict(d.n => trace_bounds(d, time, p.κ) for d in data)
     table = sector_table(traces)
     caps = map(x -> x.v, propose_filters(table))
-    if time == BASE
+    if time == BASE || time == OddMoments.SHORT_TIME
         # An even polynomial optimized near the leading eigenvalue. Check its
         # exact inequality, independent of how the coefficients were selected.
-        q = Q[-787334, 0, 67206027, 0, -559284808, 0, 10^9] ./ 10^9
+        if time == BASE
+            q = Q[-787334, 0, 67206027, 0, -559284808, 0, 10^9] ./ 10^9
+            v = Q(10002506, 10^7)
+        else
+            q = Q[-1250243, 0, 72080775, 0, -558687595, 0, 10^9] ./ 10^9
+            v = Q(1001763, 10^6)
+        end
         poly = filter_poly(2, q)
         bound = pairing_upper(poly, Dict(n => s[1] for (n, s) in table))
-        v = Q(10002506, 10^7)
         cap_valid(poly, v, bound) || error("leading sector cap fails")
         caps = (v, caps[2], caps[3])
     end
@@ -126,18 +135,21 @@ end
 
 # The unknown common shift is handled in the direct power-sum inequality.
 # Work with trial energies relative to -n*SHIFT, a fixed exact reference.
-function band_table()
-    ns = filter(n -> 60 <= n <= 224, LENGTHS)
-    t = Momenta.correlations(Momenta.read_trial(), SHIFT, ns)
+function trial_data()
+    even = filter(n -> 60 <= n <= 224, LENGTHS)
+    ns = sort(union(even, 11:2:ROTATED_START-1))
+    ground = Dict(n => (Ref(ball(0)), Ref(ball(0))) for n in 11:2:ODD_START-2)
+    t = Momenta.correlations(Momenta.read_trial(), SHIFT, ns; ground)
+    energies = Dict(n => [sup(Momenta.rayleigh(t, n, l)) for l in 1:cld(n, 20)]
+        for n in ns)
     weights = fill(ball(0), length(LENGTHS), length(TIMES))
     for (i, n) in enumerate(LENGTHS)
-        n in ns || continue
-        energies = [sup(Momenta.rayleigh(t, n, l)) for l in 1:cld(n, 20)]
+        n in even || continue
         for (j, b) in enumerate(TIMES)
-            weights[i, j] = 6 * sum(exp(-ball(b) * ball(e)) for e in energies)
+            weights[i, j] = 6 * sum(exp(-ball(b) * ball(e)) for e in energies[n])
         end
     end
-    return weights
+    return (; weights, ground, energies)
 end
 
 function verify_grid(base, band, x, y)
@@ -149,7 +161,59 @@ function verify_grid(base, band, x, y)
         i, j = only(findall(==(n), LENGTHS)), only(findall(==(BETA), TIMES))
         println("trace excess upper bound at L=$n, beta=$BETA ≈ ", Float64(a[i, j]))
     end
+    return a
+end
+
+function short_odd(even, trials; full = false)
+    time = OddMoments.SHORT_TIME
+    info = anchor(even, time)
+    shift = info.p.κ
+    data = OddMoments.rings(even, shift; full)
+    traces = Dict(d.n => trace_bounds(d, time, shift) for d in data)
+    table = sector_table(traces)
+    worst = zero(BigFloat)
+    for n in 3:2:ODD_START-2
+        if n <= 9
+            # Use the complete untwisted spectrum already computed for the traces.
+            levels = only(d for d in data if d.n == n).levels[1]
+            sum(l.multiplicity * length(l.center) for l in levels) == 3^n ||
+                error("incomplete spectrum")
+            first = minimum(Q(x) + l.radius for l in levels for x in l.center)
+            count_low = sum(l.multiplicity * count(x -> Q(x) - l.radius <= first + CLAIM,
+                l.center) for l in levels)
+            count_low == 1 || error("short odd spectrum fails at $n")
+            continue
+        end
+        mass = n <= 13 ? traces[n][1][2] : OddMoments.signed_trace(table, info.caps, n)
+        excess = ball(mass) * exp(ball((shift - SHIFT) * time * n)) - 1
+        w, e = trials.ground[n]
+        inf(w[]) > 0 || error("trial norm not positive")
+        deficit = -expm1(-ball(time) * (e[] / w[]))
+        ratio = Interpolation.gap_test(excess, deficit, ball(time), CLAIM, trials.energies[n])
+        ratio < 1 || error("short odd test fails at $n with ratio $ratio")
+        worst = max(worst, ratio)
+    end
+    println("odd short-ring test ratio at most ", Float64(worst), " (approx.)")
     return true
+end
+
+function interpolate(a, base, trials)
+    # A single end-ring estimate controls the normalization of every trial.
+    sup(log1p(ball(base[end]))) <= inf(ball(SHIFT_ERROR * BASE * N)) ||
+        error("shift uncertainty too large")
+    approx = Float64.(a)
+    worst = maximum(ODD_START:2:ROTATED_START-1) do n
+        upper = [sup(ball(e) + ball(n * SHIFT_ERROR)) for e in trials.energies[n]]
+        Interpolation.check_range(a, approx, n, n, CLAIM, upper)
+    end
+    println("odd grid test ratio at most ", Float64(worst), " (approx.)")
+    first = only(findall(==(ROTATED_START), LENGTHS))
+    last = only(findall(==(SEED), LENGTHS))
+    worst = maximum(first:last-1) do i
+        Interpolation.check_range(a, approx, LENGTHS[i], LENGTHS[i+1], CLAIM)
+    end
+    println("uniform rotation test ratio at most ", Float64(worst), " (approx.)")
+    return Interpolation.check_tail(CLAIM)
 end
 
 function chain_bound()
@@ -165,14 +229,17 @@ end
 # Pin every stored input used in a fast check. The rate vectors are witnesses
 # verified by inequalities. Reconstruct the remaining fields independently.
 function fields(x, y, q)
-    files = [BLBQLiftedSeed.trial_path(POINT), Sixteen.PATH, Momenta.PATH]
+    files = [BLBQLiftedSeed.trial_path(POINT), Sixteen.PATH, Momenta.PATH, OddMoments.PATH]
     append!(files, [BLBQLiftedSeed.level_path(POINT, n, g) for n in (10, 12, 14) for g in 1:3])
     return Dict{String,Any}(
         "format" => "CertifiedGaps ring gap certificate v1 (momentum trials)",
         "model" => "periodic spin-1 Heisenberg chain, one site per cell",
         "params" => Dict("J" => "1"),
         "rp" => "G = i S in the Cartesian basis, -h = sum G tensor G, o = 0",
-        "lengths" => Dict("L0" => "2", "parity" => "even", "boundary" => "periodic"),
+        "lengths" => Dict("L0" => "2", "parity" => "all", "boundary" => "periodic"),
+        "odd" => Dict("direct_beta" => string(OddMoments.SHORT_TIME),
+            "grid_start" => string(ODD_START), "shift_error" => string(SHIFT_ERROR)),
+        "rotation" => Dict("group" => "SO(3)", "L0" => string(ROTATED_START)),
         "seed" => Dict("n0" => string(SEED), "beta0" => string(BETA),
             "eps_s" => string(DEFECTS[1]), "eps_t" => string(DEFECTS[2])),
         "gap_lower_bound" => string(CLAIM),
@@ -191,9 +258,11 @@ const SOURCES = ("src", "scripts")
 function certify()
     data = inputs()
     verify_trials(anchor(data, Q(11)))
-    base, band = base_row(anchor(data, BASE)), band_table()
-    x, y = Comparison.search(Float64.(base), Float64.(mid.(band)))
-    verify_grid(base, band, x, y)
+    base, trials = base_row(anchor(data, BASE)), trial_data()
+    x, y = Comparison.search(Float64.(base), Float64.(mid.(trials.weights)))
+    a = verify_grid(base, trials.weights, x, y)
+    interpolate(a, base, trials)
+    short_odd(data, trials)
     cert = fields(x, y, chain_bound())
     cert["metadata"] = model_metadata(MODEL, "spin-1 pressure comparison with momentum trials";
         dirs = SOURCES, packages = (IntervalArithmetic, KrylovKit), certified = true)
@@ -209,9 +278,13 @@ function check(; full = false, path = CERTIFICATE)
     y = parse_rational.(d["spatial_rates"])
     d == fields(x, y, chain_bound()) || error("certificate fields or input hashes differ")
     data = inputs(; full)
-    verify_grid(base_row(anchor(data, BASE)), band_table(), x, y)
+    base, trials = base_row(anchor(data, BASE)), trial_data()
+    a = verify_grid(base, trials.weights, x, y)
+    interpolate(a, base, trials)
+    short_odd(data, trials; full)
     verify_trials(anchor(data, Q(11)))
-    println("periodic spin-1 Heisenberg gap >= $CLAIM for all even L >= 2")
+    println("periodic spin-1 Heisenberg gap >= $CLAIM for all L >= 2")
+    println("same bound for every SO(3) seam rotation at all L >= $ROTATED_START")
     return true
 end
 
