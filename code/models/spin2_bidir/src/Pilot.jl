@@ -15,7 +15,11 @@ const FILES = ("check.jl",)
 const NAMES = ("spins", "q", "T", "X2", "W", "Wp")
 const DELTA = big(1)//10^8
 const SHIFT = Scalar.SHIFT
-const FORMAT = "spin-2 auxiliary trial v1"
+const FORMAT = "spin-2 auxiliary trial v2"
+include("Coupled.jl")
+include("Initial.jl")
+include("Temporal.jl")
+include("ThermalSearch.jl")
 
 function parameters(t)
     b = parse(Int, t["beta"])
@@ -61,12 +65,13 @@ end
 
 # Reuse Paper V's scalar arithmetic, with explicit replacement of the spatial
 # inputs. The incoming trace ceiling is an assumption, even on a full replay.
-function comparison(b, row)
+function comparison(b, row; incoming = nothing)
     lo, hi, v, r, s, w = row
     @assert 0 < lo <= hi && v >= 0 && min(r, s, w) > 0
     i = only(i for i in 2:length(Scalar.PATH) if
              Scalar.PATH[i-1][2] == b == Scalar.PATH[i][2])
     n, _, _, total = Scalar.PATH[i-1]
+    isnothing(incoming) || (total = incoming)
     m, _, _, target = Scalar.PATH[i]
     a, h = Scalar.exponential((Spatial.EXACT_SHIFT-SHIFT)*b)
     groups = [(1, RationalBig(0))]
@@ -76,20 +81,13 @@ function comparison(b, row)
     l, u = Scalar.down(lo*a), Scalar.up(hi*h)
     room = total-Scalar.mass(groups)
     @assert 0 < l^n <= room < 2*l^n
-    ok(z) = (u+z)^n+max(0, l-v/z)^n > room
-    z = Scalar.displacement(ok)
-    cap = isnothing(z) ? room : Scalar.up((u+z)^n)
-    result = Scalar.lift(total, m//n, Scalar.down(l^n), cap, groups, Scalar.GRID)
-    return (; n, m, total, target, result)
+    head(z) = ((u+z)^n, Scalar.up((u+z)^n))
+    forced(z) = max(0, l-v/z)^n
+    lift = coupled_lift(total, m//n, Scalar.down(l^n), groups, head, forced)
+    return (; n, m, total, target, result = lift.separate, coupled = lift.coupled)
 end
 
-"""Save the dyadic proposal and outward rational bounds for an auxiliary step."""
-function record(t, path)
-    @assert isfile(joinpath(ROOT, "check.jl"))
-    p = parameters(t)
-    row = bounds(measure(t))
-    step = comparison(p.b, row)
-    config = Dict("beta" => string(p.b), "shift" => string(Spatial.EXACT_SHIFT))
+function study_metadata(config)
     meta = model_metadata(ROOT, config; dirs = DIRS, files = FILES,
                           packages = (JSON3, IntervalArithmetic))
     # Sibling sources and the starting tensor are provenance only. Replay
@@ -104,10 +102,22 @@ function record(t, path)
     for k in ("julia_threads", "blas_threads")
         meta[k] = string(meta[k])
     end
+    return meta
+end
+
+"""Save the dyadic proposal and outward rational bounds for an auxiliary step."""
+function record(t, path)
+    @assert isfile(joinpath(ROOT, "check.jl"))
+    p = parameters(t)
+    row = bounds(measure(t))
+    step = comparison(p.b, row)
+    config = Dict("beta" => string(p.b), "shift" => string(Spatial.EXACT_SHIFT))
+    meta = study_metadata(config)
     data = Dict(
         "format" => FORMAT, "metadata" => meta, "trial" => t,
         "payload_sha256" => fingerprint(t, row), "bounds" => string.(row),
         "conditional_upper" => string(step.result),
+        "coupled_upper" => string(step.coupled),
     )
     write_result(path, data)
     return step
@@ -127,6 +137,7 @@ function check(path, beta; full = false)
     @assert parameters(t).b == beta && data["payload_sha256"] == fingerprint(t, row)
     step = comparison(beta, row)
     @assert step.result == parse_rational(data["conditional_upper"])
+    @assert step.coupled == parse_rational(data["coupled_upper"])
     if full
         encloses(row, measure(t)) || error("auxiliary spectral bound fails")
     end

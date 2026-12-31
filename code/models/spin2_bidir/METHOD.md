@@ -1,11 +1,12 @@
-# Spatial trials from a compressed half chain
+# Projected trace bounds for the spin-2 Heisenberg chain
 
-The physical interaction is the unit-exchange spin-2 Heisenberg bond. The
-quantities below concern the spatial axis of the
-[projected trace](../spin2/METHOD.md#paper-v-projected-trace).
-They do not give seed bounds by themselves.
+Use the [projected trace](../spin2/METHOD.md#paper-v-projected-trace) with
+unit exchange. A length step uses auxiliary heat traces. A thermal step
+uses periodic matrix product states. Both use a variance estimate on
+a singlet together with lower bounds on charged spectral weights. The
+initial ceiling comes from diagonalization on at most eight sites.
 
-## Which finite matrices are needed?
+## Which finite matrices are needed for a length step?
 
 Take an auxiliary rotation representation $V$, a scalar $Q$ and a vector of
 Hermitian operators $C$ on $V$. We use real reduced matrix elements, with the
@@ -277,8 +278,8 @@ integral with interval arithmetic.
 
 ## Interpretation for the projected trace
 
-This section specifies the hypotheses of each scalar comparison. In
-particular, **no incoming trace bound is established here**. Use the
+Each length step assumes a ceiling on the incoming trace. The short-ring
+and thermal calculations below supply the first such inputs. Use the
 shift $a=4.761248$ for this part. In the history representation, write
 $X$ for the bulk kernel at this shift and $X_z$ for the kernel with a
 half turn inserted in the trace at time zero. Use the corresponding
@@ -406,3 +407,200 @@ inequality for the negative Hamiltonian. Hence the required weights are
 This time use $p=\gamma/\beta$ and $e^{-\beta u}$ as the first-interval
 lower bound. The scalar argument requires input enclosures for the
 thermal trial and its charged groups.
+
+## Short projected moments at inverse temperature three
+
+This step uses the [Julia seed code](../spin2/scripts/paper_v/seed/)
+in the sibling model. It only needs spin configurations and phases.
+All traces in this section use the shift 4.761248. For a spatial seam
+$g$ and an insertion $h$ at time zero write $Z(g,h)$ for the shifted
+trace on the ring. Let $z$ be a half turn and $C$ a rotation through
+$2\pi/3$. For each length $n$ from 2 through 8 form
+
+```math
+\begin{aligned}
+A_n &= (Z(1,1)+3Z(z,1)+8Z(C,1))/12,\\
+B_n &= (Z(1,1)+3Z(z,1)-4Z(C,1))/12,\\
+X_n &= (Z(1,z)-Z(z,z))/8.
+\end{aligned}
+```
+
+All three sequences are power sums with unit weights, including on
+odd rings where signs matter. For $A$ project the ordinary transfer
+onto the trivial representation of the tetrahedral rotation group.
+There are three half turns and eight rotations through $\pm 2\pi/3$.
+For $B$ use either nontrivial one-dimensional character of the cyclic
+quotient by the four coordinate rotations. The two classes of order
+three have four elements each, and their character values add to
+$-1$. Their traces are equal by rotation invariance. The projectors
+commute with the self-adjoint transfer so the powers restrict to the
+projected spaces.
+
+For $X$ project the half-turned transfer onto odd magnetic weights.
+The trace difference is twice the projected power sum. Each nonzero
+eigenvalue occurs in groups of four by the weight and frequency
+symmetries above, so division by eight leaves integer multiplicities.
+Indeed the time translation through $\beta$ equals the half turn,
+hence acts by $-1$ on this space. On every nonzero finite-dimensional
+eigenspace the Fourier labels are odd multiples of $\pi/\beta$. Neither
+the magnetic label nor the frequency can vanish. Taking one copy per
+quartet works simultaneously for every power. Absolute convergence
+for powers at least two follows from the Hilbert–Schmidt bound.
+
+The combination $A_n+2B_n+6X_n$ is exactly the projected trace.
+At length 16 simply squaring the eighth moments is an upper bound.
+The polynomial argument gives a stronger bound. For each
+sequence the code checks two real quartics $q$ with zero constant
+coefficient. On the chosen ray $s x\ge u$ with $s=\pm1$, all Taylor
+coefficients of $q(s(u+t))$ in $t$ are nonnegative. It checks
+
+```math
+q(su)^2 > \sum_i q(x_i)^2
+```
+
+by expanding the right hand side in moments two through eight. This
+excludes every eigenvalue on the ray. Both signs therefore give
+$x_i^8\le u^8$. Writing $b$ for the upper eighth moment and checking
+$u^8\le b\le 2u^8$ gives the sixteenth moment upper bound
+$u^{16}+(b-u^8)^2$ by convexity.
+
+### Computing the moments
+
+Rotate the magnetic basis at site $j$ around the third axis by an angle
+linear in $j$, distributing a seam angle $\theta$ into equal phases
+$e^{\pm i\theta/n}$ on all exchange terms. In the fixed-magnetization
+basis, use translation orbits of size $d$ and their normalized Fourier
+sums at momenta $2\pi k/n$ for which $kd$ is divisible by $n$.
+One exchange on a source representative, with target obtained by
+a translation of a second representative, has the phase of that
+translation multiplied by the seam phase. The $d$ translated sources
+give the normalization $\sqrt{d/d'}$ for target orbit size $d'$.
+Reflection followed by complex conjugation preserves the block.
+For a reflected orbit pair exchanged with phase $e^{i\phi}$ use their
+normalized sum and difference with this relative phase, multiplying
+the difference by $i$. For a fixed orbit use the half phase. The
+resulting matrix is real. The code accumulates real parts for one
+orientation and adds its transpose. Conjugation followed by spin
+reversal pairs positive and negative magnetizations. Inserting $z$
+multiplies the trace at magnetization $m$ by $(-1)^m$.
+
+The angular grid has step $\pi/(60n)$ and reduces cosine arguments to
+$[0,\pi/2]$. The alternating Machin sums err by less than $10^{-26}$.
+Rounding the angle on the $10^{-22}$ grid costs less than $10^{-21}$.
+Through degree 32 the cosine remainder is below $10^{-30}$ and the
+sum of all term rounding errors is less than $10^{-20}$. The square
+roots are truncated on a $10^{-17}$ grid. Allowing binary64 conversion
+and products, an individual term of magnitude at most nine has
+absolute error below $10^{-13}$. The checked row count is at most 128
+before the diagonal shift. A dot-product allowance $\gamma_{132}$ on
+the absolute row sum, including the shift, puts the operator error
+below $10^{-10}$ by symmetry.
+
+For small blocks the core verifies every eigenvalue. For large blocks
+the [spectrum checker](../spin2/scripts/paper_v/seed/spectrum.jl)
+bounds the Gram and eigenvector residuals by $1.2\cdot10^{-11}$
+and $1.1\cdot10^{-9}$ with pairwise Gram summation and sparse
+matrix products. It checks a Cholesky witness for the complement
+starting above 12.99. The polar argument used above and rounding
+to the $10^{-9}$ grid give the stated $12\cdot10^{-9}$ energy radii.
+The omitted states use a lower cutoff 12.94, including any discarded
+proposals above 12.95. All signed sums and the final comparisons
+use integer and rational arithmetic.
+
+## Thermal trial functions
+
+At a fixed even length $n$ use a rotationally invariant periodic matrix
+product state for the singlet. As for the spatial proposals, start from
+the tracked dimension-295 tensor and truncate its virtual multiplets.
+Balance it by a diagonal similarity using the fourth root of its
+stationary density. The proposal minimizes the finite-ring energy in
+the reduced coefficients. With the ordinary transfer $M$ and the
+two-site transfer $B$ of one bond including a constant $c$, the
+objective is
+
+```math
+n\frac{\mathrm{Tr}(B M^{n-2})}{\mathrm{Tr}(M^n)}.
+```
+In the derivative with respect to $M$, the matrix multiplying $dM$
+inside the numerator trace is the coefficient of $t$ in
+$(M+tB)^{n-2}$. Binary powering modulo $t^2$ gives this coefficient.
+The search can omit large angular momenta. Its quantized output must
+be checked on **all** sectors.
+
+### The second moment
+
+Use the [cluster constructor](../spin2/scripts/paper_v/trials/clusters.jl)
+with bond shift $19/4$. Here $M$ is the zero-degree channel and $B$ is
+the first bond insertion. Denote the connected degree-two channels on
+two and three sites by $C$ and $D$. They already include the division
+by $2!$. Write $R$ for the coefficient of $t$ in $(M+tB)^{n-3}$.
+For $n\ge4$ the unnormalized second moment is
+
+```math
+n\,\mathrm{Tr}\big(BR + 2 C M^{n-2} + 2 D M^{n-3}\big).
+```
+Indeed the ordered pair of bonds is either disjoint, equal, or
+overlapping. For disjoint bonds there are $n-3$ positions for the
+second bond after fixing the first. These give exactly the terms of
+$R$. The remaining terms are the square of a single bond and the sum
+of the two orderings on a pair of adjacent bonds. Translation gives
+the factor $n$. Trace each angular block with multiplicity $2J+1$.
+Use integer centers with the Frobenius radii of
+[the ball arithmetic](../spin2/scripts/paper_v/trials/arithmetic.jl).
+The energy is shifted to $c=4.761248$ after normalizing. The variance
+is unchanged by this shift.
+
+### Charged trials
+
+Let $P_s,B_s,C_s$ be real matrices except that the twisted trials
+allow complex $B_s$. A nonzero entry in these three matrices has
+row minus column magnetic charge $s$, $s+1$, $s+2$, respectively.
+For the ordinary trial take the coefficient of $t^2$ in
+
+```math
+\mathrm{Tr}\prod_{a=0}^{n-1}
+\left(P_{s_a}+(-1)^a t B_{s_a}+t^2 C_{s_a}\right).
+```
+This is in the magnetization $-2$ sector. On an even bipartite ring
+its minimum energy is attained at spin two. To see this, change signs
+on one sublattice by $(-1)^{2-m}$. The exchange moves now have negative
+matrix elements and connect every configuration at fixed magnetization
+by transport of spin units around the ring. The minimum vector has
+strictly positive coefficients by Perron–Frobenius. It has definite
+total spin because it is simple in this magnetization sector.
+
+To identify that spin, realize each site as four symmetrized spin halves.
+Form singlet pairs across the sublattices, leaving two unpaired halves on
+each sublattice, all pointing down. After the sign change all coefficients
+have a common sign, which survives the local symmetrizations. The vector
+is nonzero, has total spin two and overlaps the minimum vector. Thus the
+trial upper bounds a spin-two energy, contributing two fixed components
+under the group of coordinate half turns.
+
+For the half-turned bond use the coefficient of $t$ in
+
+```math
+\mathrm{Tr}\left(\prod_{a=0}^{n-1}
+ \left(P_{s_a}+e^{i\pi k a/n}t B_{s_a}\right) U\right),\qquad
+U_{jj}=(-1)^{m_j},\qquad k\in\{1,n+1\}.
+```
+It has magnetization $-1$. Translation moving the spin past the seam
+includes a half turn on that spin and commutes with the twisted
+Hamiltonian. Moving a tensor past $U$ introduces $(-1)^s$ on $P_s$
+and $(-1)^{s+1}$ on $B_s$. The first factor cancels the spin rotation,
+and the extra minus sign compensates $e^{i\pi k}=-1$ at the wrap.
+Thus translation selects one eigenphase $e^{\pm i\pi k/n}$, with the
+sign depending on the direction convention. Complex conjugation
+reverses this phase. A perpendicular half turn reverses magnetization
+and preserves the phase. These give four distinct sectors for each
+$k$, disjoint for $n\ge4$. Each energy upper bound supplies four
+weights with projection coefficient $3/2$ apiece.
+
+In both constructions, the two-site bond expectation times $n$ is the
+energy by translation symmetry. The
+[charged verifier](../spin2/scripts/paper_v/seed/charged.jl) convolves
+the powers of the insertion variable in the ket and bra independently.
+Its inputs are integer magnetic charges and dyadic matrices. It tracks
+matrix multiplication errors in Frobenius norm, using four real
+products per complex product. It requires a strictly positive lower
+bound on the norm before forming the energy ratio.

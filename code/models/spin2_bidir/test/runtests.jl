@@ -109,3 +109,9 @@ end
 include("trace_bounds.jl")
 
 include("comparison.jl")
+
+include("coupled.jl")
+include("initial.jl")
+include("directcharged.jl")
+include("thermal.jl")
+include("thermal_search.jl")

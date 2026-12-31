@@ -40,7 +40,7 @@ function pair_error(t, u, A, beta, c)
     e = second+(1+h)*first+(h+k+h*k)*a+rounding
     w = a+rounding
     d = interval(max(t.delta, u.delta))
-    f = exp(beta*(interval(max(last(t.w), last(u.w)))-interval(c)))
+    f = exp(beta*(interval(max(maximum(t.w), maximum(u.w)))-interval(c)))
     return sup(beta*f*(e*(2w+e)+beta*d*exp(beta*d)*w^2))
 end
 
@@ -71,7 +71,7 @@ function kubo(K, t, u, beta, c, twist)
 end
 
 function inserted(tabs, x, beta, l, twist)
-    c = maximum(last(t.w) for t in tabs)
+    c = maximum(maximum(t.w) for t in tabs)
     z = interval(0.0)
     for t in tabs, u in tabs
         T, W = t.T, u.T

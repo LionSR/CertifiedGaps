@@ -66,3 +66,14 @@ end
     @test_throws ErrorException S.bounded_modes([1], [0], [n], beta, ([0], x[2], x[3]))
     @test inf(interval(Float64, pi)) < big(pi) < sup(interval(Float64, pi))
 end
+
+@testset "insertion error does not assume sorted proposals" begin
+    s = [1, 1]
+    b = (; s, t = S.R.tensors(s, 1, [0, 0, 0]), q = [0, -(1<<42)])
+    sectors = S.checked_sectors(b, 0)
+    t = first(x for x in sectors if length(x.w) > 1)
+    reversed = S.CheckedSector(t.T, reverse(t.w), reverse(t.V; dims = 2), t.eta, t.delta)
+    A = spdiagm(ones(length(t.w)))
+    @test maximum(t.w) > minimum(t.w)
+    @test S.pair_error(t, t, A, 3, 0.0) == S.pair_error(reversed, reversed, A, 3, 0.0)
+end
