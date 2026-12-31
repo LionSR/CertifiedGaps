@@ -104,6 +104,8 @@ in Lean and is not included in the Lean leaderboard.
 
 The [spin-2 Heisenberg chain](code/models/spin2/#result) has a conditional Lean bound
 of $E_1(L)-E_0(L)>1/100$ for even $L\ge512$. The numerical and spectral hypotheses remain open.
+A [spatial trial study](code/models/spin2_bidir/) examines individual length steps in
+the projected trace calculation using auxiliary heat traces.
 Other pilot studies without a gap certificate include the
 [bilinear–biquadratic chain with complete spectra](code/models/blbq_haldane/) and
 [honeycomb AKLT](code/models/aklt/). The

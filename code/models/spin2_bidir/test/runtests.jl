@@ -107,3 +107,5 @@ end
 end
 
 include("trace_bounds.jl")
+
+include("comparison.jl")
