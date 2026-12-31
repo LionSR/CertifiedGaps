@@ -72,8 +72,9 @@ julia --project=code/julia code/models/spin1_all_lengths/check.jl --full
 julia --project=code/julia code/models/spin1_all_lengths/test/runtests.jl
 ```
 
-Generation took 180 s on a shared aarch64 machine with Julia 1.12.7 and
-correctly rounded interval functions, including queue time.
+On a shared aarch64 machine with Julia 1.12.7 and correctly rounded interval
+functions, generation took 180 s, the default check 177 s, full spectral
+replay 656 s and the tests 59 s. These times include queueing.
 Generating the 16-site levels separately took 277 s and the odd levels
 70 s. The optional variational search took 71 s.
 
