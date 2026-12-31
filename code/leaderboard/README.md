@@ -141,7 +141,9 @@ Some modules are not records: they shrink the hypotheses of a conditional theore
   `decide +kernel` per row of the grid, 5184 moves). `PressureSpace.lean` proves the capped
   spatial inequality with multiplicity one for every `RPRing` (`RPRing.hasSpatialCaps`,
   `inputs_of_caps`); with it in place of multiplicity three the comparison reaches only about
-  `0.34` in floating point, so the multiplicity three stays a hypothesis. The data module builds
+  `0.34` in floating point, so the multiplicity three stays a hypothesis. `inputs_of_triplets`
+  derives that hypothesis from `HasSpatialTriplets`: the traces at each `β` are limits of power
+  sums `∑ᵢ μᵢ^L` whose largest weight is followed by three equal weights. The data module builds
   in about `2.5` min and `SpinOnePressure.lean` in about `3` min on one shared ARM core (peak
   `1.1` GB); `Leaderboard.lean` imports them.
 

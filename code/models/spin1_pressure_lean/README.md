@@ -90,6 +90,11 @@ Hypothesis 5 with the factor 3 replaced by 1 holds for every reflection-positive
 proved in Lean
 (`CertifiedGaps.RPRing.hasSpatialCaps`, `Leaderboard.Pressure.inputs_of_caps`); the finite
 comparison with that weaker inequality does not reach $7/20$ ([IDEAS.md](IDEAS.md)).
+Hypothesis 5 as stated follows in Lean (`inputs_of_triplets`) from `HasSpatialTriplets`: at
+every $\beta>0$ the traces $L\mapsto Z_L(\beta)$ on even $L\ge40$ are limits of power sums
+$\sum_i\mu_i^L$ with $\mu_0\ge\mu_1=\mu_2=\mu_3\ge\mu_i\ge0$. This is the spectral content
+of Section 8 of `spin1_all_lengths`, a threefold second level of its spatial transfer
+operator along the Trotter limit; it is not proved in Lean.
 
 ## Reproduce
 
