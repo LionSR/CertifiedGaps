@@ -121,8 +121,8 @@ function design(inp)
         margin(i, j, r) = begin
             p, q = r[1] * ns[i] * hs[j], 2 * r[2]
             lo = em1Lo(p, q)
-            em1Ok(p, q) && lo[1] > 0 ? Float64(BigFloat(lo[1] // lo[2]) / BigFloat(decval(A[i, j]))) :
-            -Inf
+            em1Ok(p, q) && lo[1] > 0 || return -Inf
+            Float64(BigFloat(lo[1] // lo[2]) / BigFloat(decval(A[i, j])))
         end
         tw = [argmax(j -> margin(i, j, xs[i]), 1:K) - 1 for i in 1:M-1]
         sw = [argmax(i -> margin(i, j, ys[j]), 1:M) - 1 for j in 1:K]
@@ -206,7 +206,7 @@ function chain()
     return (; s, t, ε, r = (lo, e))
 end
 
-"The conditions of `CertifiedGaps.ChainCertificate.Valid` (code/lean/CertifiedGaps/ChainCheck.lean)."
+"The conditions of `CertifiedGaps.ChainCertificate.Valid` (`CertifiedGaps/ChainCheck.lean`)."
 function chain_valid(c)
     J = length(c.s) - 1
     s, t, ε, r = decval.(c.s), decval.(c.t), decval(c.ε), c.r[1] * big(10)^c.r[2] // 1

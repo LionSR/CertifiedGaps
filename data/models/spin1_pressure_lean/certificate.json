@@ -410,14 +410,14 @@
         "16402"
     ],
     "parameters": {
-        "rate_digits": "22",
+        "base_time": "29//2",
         "table_digits": "30",
         "thermal_multiplicity": "3",
         "weight_scale": "1000000000000000000000000000000",
         "shift": "14014839//10000000",
         "energy_scale": "10000000000000000000000000",
         "spatial_multiplicity": "3",
-        "base_time": "29//2"
+        "rate_digits": "22"
     },
     "trial_energies": [
         [
@@ -63720,26 +63720,26 @@
         "eps_t": "2//100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
         "column": "62",
         "eps_s": "1//100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "n0": "8200",
+        "beta0": "1685",
         "rows": [
             "69",
             "79"
         ],
         "excess_n0": "212015886723827744661981714211//287",
-        "beta0": "1685"
+        "n0": "8200"
     },
     "metadata": {
         "julia_threads": 1,
         "julia": "1.12.7",
         "status": "certified",
         "config": "pressure comparison as integers for Lean",
-        "created_utc": "2026-12-31T18:18:04.815",
+        "created_utc": "2026-12-31T18:32:37.851",
         "certified": true,
         "source_sha256": {
             "models/spin1_pressure_lean/certify.jl": "c031c42ebfad3c6ae71e9e98f093ce8447f9807800f2d39de0a351cd3bb1ba48",
             "models/spin1_pressure_lean/src/LeanData.jl": "f4d098dc5c030f2fa4f7981cb2a30f4360a49fb2f55e0f78aaa006234e749e4f",
             "models/spin1_pressure_lean/check.jl": "a2c8f81685d43bed6da18d4a5fec3dff37ce2c1d374bcb1e6d7bccdd94933564",
-            "models/spin1_pressure_lean/src/Design.jl": "967aa9be553184cb03ac790efcc436168afe83e4ae10b9671879292d08c846fc",
+            "models/spin1_pressure_lean/src/Design.jl": "2b78f1a73ef59deefce6ea8fe1666b91b623217afd2d198c05664e44d51c75ec",
             "models/spin1_pressure_lean/src/Certificate.jl": "f9d79e5418e356b7f6b4b1b218216da14b6aeae0e7916de87e57e2b367df2882",
             "models/spin1_pressure_lean/src/Rules.jl": "7738df339e084c85d8baf0aafa6d8047c6d0c604995b42ee88edd0ca00cf659d",
             "models/spin1_pressure_lean/src/PressureLean.jl": "fd7a5a4f51dbd5c092bc7cecce61e8801b03ab0acb55d262ae2d27c0e4333572"
