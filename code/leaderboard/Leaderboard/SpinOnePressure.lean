@@ -3,7 +3,7 @@ Copyright (c) 2026 CertifiedGaps contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
-import Leaderboard.PressureBridge
+import Leaderboard.PressureInterp
 import Leaderboard.PressureSpinOneData
 import Leaderboard.RPRing
 import CertifiedGaps.Heisenberg.Main
@@ -66,5 +66,37 @@ a nondegenerate lowest level and `Δ_L > log(1.8975966 · 10²⁵⁶) / 1685 > 0
 theorem gap_of_inputs {σ : ℝ} (hI : Inputs spectrum data true σ) :
     UniformGap spectrum 8200 18975966e249 1685 :=
   seeded.2 (seedBounds hI)
+
+/-- The bound of the chain is at least `7/20`. -/
+theorem rate_ge : (7 : ℝ) / 20 ≤ Real.log ((18975966e249 : ℚ) : ℝ) / ((1685 : ℚ) : ℝ) := by
+  have h := exp_le_of_rateOk rate_ok
+  have hr : ((18975966e249 : ℚ) : ℝ) = (chainRate : ℝ) := by
+    have e1 : (18975966e249 : ℚ) = 18975966 * 10 ^ 249 := by norm_num
+    rw [e1]
+    unfold chainRate
+    rw [Nat.cast_mul, p10_cast, Rat.cast_mul, Rat.cast_pow]
+    norm_num
+  have hpos : (0 : ℝ) < chainRate := (Real.exp_pos _).trans_le h
+  have e : (7 : ℝ) / 20 * ((1685 : ℚ) : ℝ) =
+      ((16 : ℕ) : ℝ) * (((2359 : ℕ) : ℝ) / ((64 : ℕ) : ℝ)) := by
+    norm_num
+  rw [hr, le_div_iff₀ (by norm_num), Real.le_log_iff_exp_le hpos, e]
+  exact h
+
+/-- **Every even length from 40 sites.** With the finite inputs, and three levels below every
+level other than the lowest on the even rings of 40 to 8200 sites, the spin-1 Heisenberg ring
+of every even length `L ≥ 40` has a nondegenerate lowest level and `Δ_L > 7/20`. -/
+theorem gap_even_of_inputs {σ : ℝ} (hI : Inputs spectrum data true σ)
+    (hT : ∀ L, Even L → 40 ≤ L → L ≤ 8200 → TripletFirst (spectrum L)) (L : ℕ) (hLe : Even L)
+    (hL : 40 ≤ L) : GapGT (spectrum L) (7 / 20) := by
+  by_cases h : L ≤ 8200
+  · have key := gap_below (cn := 7) (cd := 20) consts_ok frame_ok grid_ok rows_ok momentBounds hI
+      interp_ok (by norm_num) (by rw [length_ns]; norm_num) hLe (by rw [n_zero]; exact hL)
+      (by rw [n_seed]; exact h) (hT L hLe hL h)
+    have e : ((7 : ℕ) : ℝ) / ((20 : ℕ) : ℝ) = 7 / 20 := by norm_num
+    rw [e] at key
+    exact key
+  · obtain ⟨m₀, hm⟩ := gap_of_inputs hI L (by omega) hLe
+    exact ⟨m₀, fun m hne ↦ by linarith [hm m hne, rate_ge]⟩
 
 end Leaderboard.Pressure.SpinOne

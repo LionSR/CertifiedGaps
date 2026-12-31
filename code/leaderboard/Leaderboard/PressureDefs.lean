@@ -271,6 +271,32 @@ def seedOk (D : Data) (i i' j n h k : Nat) : Bool :=
     decide (2 * (D.a i j).m * 10 ^ k ≤ 10 ^ (D.a i j).e) &&
     decide ((D.a i' j).m * 10 ^ k ≤ 10 ^ (D.a i' j).e)
 
+/-- `e^{-p/q} ≥ c / (wsc · 10 ^ k)` for the pair `(k, c)`. -/
+def eNegLo (p q : Nat) : Nat × Nat :=
+  let k := p * wsc / (q * ln10Lo) + 1
+  (k, eLo false (k * (q * ln10Lo) - p * wsc) (q * wsc))
+
+/-- Interpolation between the lengths `l = n i` and `h = n (i + 1) ≤ 2 l` at column `j`, for
+the gap `cn / cd`: with `A = A i j` and `w = (h / l) A + (h / l - 1) A²`, which bounds
+`(1 + A) ^ (h / l) - 1`, the check is `w < 3 e^{-(cn / cd) h j / 2}`. -/
+def interpOk (D : Data) (cn cd i j : Nat) : Bool :=
+  let l := D.n i
+  let h := D.n (i + 1)
+  let m := (D.a i j).m
+  let e := (D.a i j).e
+  let lo := eNegLo (cn * D.h j) (2 * cd)
+  decide (j < D.hs.length) && decide (0 < cd) && decide (l ≤ h) && decide (h ≤ 2 * l) &&
+    decide ((h * m * 10 ^ e + (h - l) * m * m) * (wsc * 10 ^ lo.1) <
+      3 * lo.2 * (l * 10 ^ e * 10 ^ e))
+
+/-- The interpolation checks of the rows below `top`, at the columns `cols`. -/
+def interpAll (D : Data) (cn cd top : Nat) (cols : List Nat) : Bool :=
+  (List.range top).all fun i => interpOk D cn cd i (cols.getD i 0)
+
+/-- `e^{k p / q} ≤ N`, by `k`-th powers of the fixed-point exponential. -/
+def rateOk (p q k N : Nat) : Bool :=
+  decide (0 < q) && decide (p ≤ 40 * q) && decide (eHi false p q ^ k ≤ N * wsc ^ k)
+
 /-- The whole certificate. -/
 def check (ms3 : Bool) (D : Data) : Bool :=
   constsOk && frameOk D && (List.range D.ns.length).all fun i => rowOk ms3 D i

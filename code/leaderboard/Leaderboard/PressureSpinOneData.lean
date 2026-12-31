@@ -8043,6 +8043,13 @@ noncomputable def data : Data where
     52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 66, 80
   ]
 
+/-- The columns of the interpolation checks. -/
+def interpCols : List Nat := [
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 12, 12, 13, 13,
+    14, 14, 15, 15, 16, 16, 17, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 26, 27, 28, 29, 30, 31, 31,
+    32, 33, 34, 34, 35, 36, 36, 37, 38, 38, 39, 39, 40, 41, 41, 42
+  ]
+
 set_option Elab.async false
 
 theorem consts_ok : constsOk = true := by decide +kernel
@@ -8223,6 +8230,19 @@ theorem rows : ∀ i, i < 81 → rowOk true data i = true
   | n + 81, h => absurd h (by omega)
 
 theorem length_ns : data.ns.length = 81 := by decide +kernel
+
+theorem n_zero : data.n 0 = 40 := by decide +kernel
+
+theorem n_seed : data.n 69 = 8200 := by decide +kernel
+
+/-- Between adjacent lengths from 40 to 8200 sites the bounds exclude a gap `≤ 7/20`. -/
+theorem interp_ok : interpAll data 7 20 69 interpCols = true := by decide +kernel
+
+/-- The rate of the chain from the seed at 8200 sites. -/
+def chainRate : Nat := 18975966 * p10 249
+
+/-- `e^{16 · 2359 / 64} = e^{1685 · 7 / 20} ≤ chainRate`. -/
+theorem rate_ok : rateOk 2359 64 16 chainRate = true := by decide +kernel
 
 theorem two_le : 2 ≤ data.n 0 := by decide +kernel
 
