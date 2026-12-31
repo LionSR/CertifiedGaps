@@ -1,0 +1,245 @@
+# Method: a finite pressure comparison for the ladder
+
+This document proves the bound of [`README.md`](README.md). The argument is the finite pressure
+comparison of [`spin1_all_lengths`](../spin1_all_lengths/METHOD.md) (Sections 1 to 5 there),
+written for a ring of cells with an internal reflection, without momentum trials, and with
+multiplicity one in the spatial direction. Lengths count rungs and every ring has an even number
+of rungs. The inputs are those of
+[`heisenberg_ladder_lifted_seed`](../heisenberg_ladder_lifted_seed/METHOD.md): enclosed levels of
+the twisted rings of at most 12 rungs and one matrix-product trial tensor.
+
+| What must hold | Where it is checked | Section |
+|---|---|---|
+| Shifted traces at $t_0$ have the stated upper bounds | `inputs`, `anchor`, `shifted_trace`, `base_row` | 3 |
+| The trial state on the end ring has energy below $-Ns$ | `centered_trace`, `verify_end_ring` | 3 |
+| Both lists of rates pass the strict comparison | `Comparison.verify` | 2, 4 |
+| The grid implies the gap for even $L \ge$ `start` | `verify_grid`, `Comparison.interpolate`, `chain_bound` | 5 |
+| The rings below the grid | `short_rings` | 5 |
+
+## 1. Two directions
+
+Write $`Z_n(t) = \mathrm{Tr}\,e^{-tH_n}`$ and $E_n = \min \mathrm{spec}(H_n)$ for the periodic ladder of $n$
+rungs with rung coupling $J_\perp > 0$ and unit leg coupling. Two facts are used.
+
+**Space.** For fixed $t > 0$, every finite set of even lengths and every $\delta > 0$ there are
+finitely many weights $w_i \ge 0$ with $`|Z_n(t) - \sum_i w_i^{n/2}| \le \delta`$ on that set. This is
+Proposition 1 of the lifted-seed method at the trivial twist: in the reflection-positive frame the
+Trotter approximation of the trace is $`\mathrm{Tr}\,(K^{\mathsf T} K)^{n/2}`$ with a real matrix $K$, and
+the $w_i$ are the eigenvalues of $K^{\mathsf T} K$. The internal reflection
+$F = \sigma^y \otimes \sigma^y$ of the rung enters only through that frame.
+
+**Time.** For fixed even $n \ge 2$, $Z_n(t) = \sum_i e^{-tE_i}$ is a power sum in $t$. The largest
+weight is simple, and the next one occurs at least three times: the ground state is a unique
+singlet and the first excited energy is attained by a triplet. Section 6 gives the source and the
+hypotheses.
+
+Both facts are unchanged by a shift of the energy by a constant per rung. For power sums of
+nonnegative weights, $(\sum_i w_i^r)^{1/r}$ is nonincreasing in $r$, so $\log Z_n(t)/n$ is
+nonincreasing in even $n$ (through the limit $\delta \to 0$). Dividing by $t$ and letting $t \to \infty$
+gives $E_n/n \le E_N/N$ for even $n \le N$. Fix the end ring $N$ (16402 rungs), put $a = -E_N/N$ and
+
+```math
+F(n,t) = e^{-ant} Z_n(t), \qquad D(n) = -E_n/n - a, \qquad P(t) = \frac{\log F(N,t)}{Nt} .
+```
+
+Then $D(n) \ge 0$ for $n \le N$, $D(N) = 0$, and $F(n,t) \ge e^{ntD(n)} \ge 1$. The largest thermal
+weight of $F(n,t)$ is $e^{ntD(n)}$. In the approximating sums every spatial weight of $F(n,t)$, that
+is $(w_i e^{-2at})^{n/2}$, is at most $F(N,t)^{n/N} + o(1) = e^{ntP(t)} + o(1)$ as $\delta \to 0$, and for
+every even $n \le N$
+
+```math
+\max\bigl(D(n), P(t)\bigr) \le \frac{\log F(n,t)}{nt} . \tag{1}
+```
+
+## 2. Capped power sums
+
+**Lemma 1.** *Let $w_i \ge 0$ have sum at most $S$ and largest entry $g \le C$. If the largest of the
+other entries occurs at least $m$ times among them, or if $m = 1$, then for $r \ge 1$*
+
+```math
+\sum_i w_i^r \le C^r + m^{1-r} (S - C)_+^r .
+```
+
+*Proof.* If $C \ge S$ the sum is at most $S^r \le C^r$. Otherwise the other entries are at most
+$(S - g)/m$ and sum to at most $S - g$, so their $r$-th powers sum to at most
+$(S-g)\,((S-g)/m)^{r-1}$, and the whole sum is at most $f(g) = g^r + m^{1-r}(S-g)^r$. The function $f$ is
+convex with its minimum at $g = S/(m+1)$, so $f(g) \le f(C)$ if $g \ge S/(m+1)$. If $g < S/(m+1)$,
+every entry is at most $g$ and the sum is at most $S g^{r-1} \le S (S/(m+1))^{r-1} = f(S/(m+1)) \le f(C)$.
+$\square$
+
+The certificate uses $m = 3$ in time (the triplet) and $m = 1$ in space. In space the lemma is
+applied to the approximating weights and the bound passes to the limit $\delta \to 0$, because its
+right-hand side is continuous and nondecreasing in $S$ and $C$.
+
+The spin-1 certificate has $m = 3$ in space as well, from an argument for the strand network of the
+spin-1 chain. No such statement is proved for the ladder, and none is used.
+
+## 3. Initial upper bounds and the end ring
+
+**Trace table.** For a shift $\kappa$ per rung and an inverse temperature $u$, `anchor` rebuilds the
+bounds of the lifted-seed method on $`e^{-\kappa nu}\,\mathrm{Tr}\,e^{-uH_n(g)}`$ for the three twists and
+the rings of 4 to $q$ rungs ($q = 12$ at $J_\perp = 1$, $q = 10$ at $J_\perp = 2$): complete verified
+spectra for 4, 6, 8 rungs, and for the longer rings the enclosed levels plus the bound on the
+weight of all other levels (its Lemma 2), raised from $\beta'$ to $u \ge \beta'$. The three
+combinations of the twisted traces bound the sector moments $I_n, O_n, N_n$ of its Proposition 1,
+which enter the untwisted trace with the multiplicities $1, 2, 3$. For each sector a polynomial
+filter proves a cap $v$ on the numbers $\lambda$ of that sector. `anchor` rechecks the exact
+inequality of every filter (`cap_valid`).
+
+**Longer rings.** In one sector let $M$ bound the moment at $q$ and write $M = j v^q + b$ with an
+integer $j \ge 0$ and $0 \le b < v^q$. The numbers $\lambda^q$ are nonnegative, at most $v^q$, and sum to
+at most $M$, so they are majorized by $j$ copies of $v^q$ and one entry $b$. For even $n \ge q$ the
+convex function $x \mapsto x^{n/q}$ gives
+
+```math
+\sum_\lambda \lambda^n \le j v^n + b^{n/q} .
+```
+
+Summing the three sectors with their multiplicities gives $`U_n(u) \ge e^{-\kappa nu} Z_n(u)`$
+(`shifted_trace`); for $n \le q$ it is the bound of the table.
+
+**End ring.** The trial tensor $A$ of the lifted seed has the norm transfer matrix
+$E = \sum_s A^s \otimes A^s$ and the bond insertion $E_h$. On $N = 16384 + 2 \cdot 8 + 2$ rungs the
+expectation of $H_N + sN$ in the unnormalized periodic matrix-product state, divided by $N$, is
+
+```math
+\mathrm{Tr}\bigl(E^8 (E_h + sE^2) E^8\, E^{16384}\bigr) .
+```
+
+`centered_trace` encloses it and `verify_end_ring` requires a negative upper endpoint. Then the
+state is nonzero and $E_N < -Ns$, that is $a > s$, and since $s \ge \kappa$
+
+```math
+F(n, t_0) \le e^{-(s - \kappa) n t_0}\, U_n(t_0) \qquad (\texttt{base\_row}).
+```
+
+The insertion is centered (the term $sE^2$ is added) before the long power is contracted, as in
+the spin-1 certificate: the error of $E^{16384}$ then multiplies the norm of the padded, centered
+insertion. For centers $H, B$ of $E_h, E^2$ with radii $r_H, r_B$ the centered insertion is
+enclosed with the radius $`r_H + s r_B + \gamma_4(\|H\|_F + s\|B\|_F) + 10 d^2\,\mathrm{TINY}`$,
+$d = \chi^2$: the conversion of $s$ to binary64 is checked to be within $\gamma_1 s$, and the rounded
+product and sum cost at most $\gamma_4$ on the absolute values, plus underflow. All other products
+are the ball products of `TrialEnergy` (Frobenius radii, the bound $\gamma_{k+2}$ for inner dimension
+$k$).
+
+## 4. The finite comparison
+
+Take a grid of even lengths $n_1 < \dots < n_M = N$ and of inverse temperatures
+$t_0 = t_1 < \dots < t_K$. The certificate stores rates $x_n \ge 0$ with $x_N = 0$ and $y_t \ge 0$.
+The claim is $D(n) \le x_n$ and $P(t) \le y_t$. Put
+
+```math
+\mu = \max\Bigl(0,\ \max_n (D(n) - x_n),\ \max_t (P(t) - y_t)\Bigr), \qquad G(n,t) = e^{-\mu nt} F(n,t) .
+```
+
+$G$ is $F$ for the energy shifted by $\mu$ per rung, so both facts of Section 1 hold for it. By the
+definition of $\mu$ its largest thermal weight $e^{nt(D(n) - \mu)}$ is at most $e^{ntx_n}$, and its
+spatial weights are at most $e^{nt(P(t) - \mu)} \le e^{nty_t}$ in the limit. Its values at $t_0$ are at
+most the bounds of Section 3, because $\mu \ge 0$. The checker builds upper bounds $1 + A(n,t)$ on
+$G(n,t)$, in increasing $t$ and then increasing $n$, each from one earlier entry by Lemma 1:
+
+| Move | Earlier entry | Exponent $r$ | Cap $C$ at the earlier entry | $m$ |
+|---|---|---|---|---|
+| time | $(n, u)$, $u < t$ | $t/u$ | $e^{nux_n}$ | 3 |
+| space | $(l, t)$, $l < n$ | $n/l$ | $e^{lty_t}$ | 1 |
+
+With the earlier bound $A'$ the lemma gives $A(n,t) = C^r - 1 + m^{1-r}(A' - (C - 1))_+^r$, rounded
+up, where $C^r$ is $e^{ntx_n}$ or $e^{nty_t}$. This also holds if $G < 1$. The binary64 search only
+selects the earlier entry; `Comparison.verify` recomputes every step in interval arithmetic with
+a lower bound for $C - 1$ in the subtraction.
+
+The checker then requires, with strict inequalities,
+
+- for every $n < N$ some grid time $t$ with $1 + A(n,t) < e^{ntx_n}$;
+- for every grid time $t$ some grid length $n$ with $1 + A(n,t) < e^{nty_t}$.
+
+**Claim.** $\mu = 0$. Suppose $\mu > 0$. The maximum is attained, and not at $n = N$ since
+$D(N) - x_N = 0$. If $\mu = D(n) - x_n$, then $G(n,t) \ge e^{nt(D(n) - \mu)} = e^{ntx_n}$ for every $t$,
+against the first requirement. If $\mu = P(t) - y_t$, then by (1)
+$\log G(n,t)/(nt) \ge P(t) - \mu = y_t$ for every grid length $n$, against the second. $\square$
+
+Hence the bounds $A(n,t)$ hold for $F$ itself. Nothing is assumed about the search.
+
+## 5. From the grid to every even length
+
+**Seed.** At $n_0 = 8200$ and the grid time $\beta_0$, both $n_0$ and $2n_0$ are grid lengths at most
+$N$, so $F \ge 1$ there and
+
+```math
+1 - P_{\mathrm s}(n_0, \beta_0) = 1 - \frac{F(2n_0,\beta_0)}{F(n_0,\beta_0)^2} \le 2A(n_0,\beta_0), \qquad
+1 - P_\tau(2n_0, \beta_0) = 1 - \frac{F(2n_0,2\beta_0)}{F(2n_0,\beta_0)^2} \le 2A(2n_0,\beta_0),
+```
+
+by $1 - (1+z)^{-2} \le 2z$. The checker compares twice the unrounded upper endpoints with the stored
+defects, and the two-purity doubling criterion (the ladder is a reflection-positive ring,
+`verify_rp`) gives the gap for every even $L \ge n_0$: `certified_gap_bound` in interval arithmetic,
+and an exact rational chain of two steps on the grid $10^{-1100}$ followed by the uniform tail
+estimate (`rational_gap_chain`).
+
+**Between grid lengths.** For adjacent grid lengths $l < h \le n_0$ and even $l \le L \le h$, the
+ground state and the triplet of the ring of $L$ rungs and the spatial monotonicity give, for every
+grid time $t$,
+
+```math
+1 + 3e^{-t\Delta_L} \le e^{-LtD(L)} F(L,t) \le F(L,t) \le F(l,t)^{L/l} \le (1 + A(l,t))^{h/l} .
+```
+
+`Comparison.interpolate` finds for each pair a grid time with $(1 + A(l,t))^{h/l} - 1 < 3e^{-t\gamma}$,
+where $\gamma$ is the claimed bound. This covers the even $L$ from the first grid length to $n_0$.
+
+**Below the grid.** For 4, 6, 8 rungs the complete verified spectrum of the untwisted ring has
+exactly one eigenvalue enclosure that reaches below $\bar E + \gamma$, where $\bar E$ is the smallest
+upper endpoint. For the other even $L$ below the grid let $e \ge E_L$: the smallest upper endpoint
+of the enclosed levels for 10 and 12 rungs (each enclosure contains an eigenvalue), and the energy
+of the trial state on the ring of $L$ rungs beyond (`ring_energy`). For an inverse temperature $u$
+of the short list `bridge`,
+
+```math
+1 + 3e^{-u\Delta_L} \le e^{uE_L} Z_L(u) \le e^{u(e + \kappa L)}\, U_L(u) ,
+```
+
+and `short_rings` requires the right-hand side to be less than $1 + 3e^{-u\gamma}$ for one such $u$.
+
+**Unique ground state.** Uniqueness holds on every even ring by Section 6, and also follows from
+each of the three tests.
+
+## 6. The triplet at the gap
+
+The even ladder ring is a connected bipartite graph (the sublattices are the two checkerboard
+colors), every coupling is positive, and the two sublattices carry the same total spin. These are
+the hypotheses of Theorem 1 (Triplet first) of
+[the general-spin note](../../../supplementary/general-spin/general-spin-gap.tex), which follows
+the argument of Yuan, Li, Jiang and Qi for the spin-2 ring
+([repository](https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture)):
+the ground state is a unique singlet, and the second eigenvalue in the sector $S^z_{\mathrm{tot}} = 0$ is
+at least the lowest eigenvalue in the sector $S^z_{\mathrm{tot}} = 1$. So the first excited energy is
+attained in a multiplet of spin at least one, which has at least three states.
+
+Section 6 of the spin-1 method writes the proof out for the spin-1 ring. For the ladder it
+simplifies: every spin is one strand, the embedding $W$ is the identity, and no pair symmetrizer
+occurs. The steps are the same: after the sign change $(-1)^{k}$, $k$ the number of up spins on one
+sublattice, the heat kernel is a limit of products of the gates $I + c\,|\psi\rangle\langle\psi|$,
+$\psi = |10\rangle + |01\rangle$, $c > 0$, one per bond, whose symbols
+$(x+u)(y+v) + c(x+y)(u+v)$ are stable; stability passes to products and limits; the stable
+quadratic in two free spins gives
+$`0 \le d_A d_{A'} - b^2 \le 2\sqrt{d_B d_I d_A d_{A'}}`$ for the kernel entries of two configurations
+$A, A'$ that differ by one exchange; and Perron–Frobenius in each sector together with a nonzero
+two-by-two minor of the two lowest vectors of the sector zero gives
+$\epsilon_{0,2} \ge (\epsilon_{-1} + \epsilon_1)/2 = \epsilon_1$. The gates of a leg bond and of a
+rung bond differ only in the constant $c$ ($J_\perp$ times the time step for a rung), and the graph
+of exchanges on the ladder ring is connected.
+
+This section is the one input that is neither computed nor formalized here. The note is a
+working note, and the argument was written out and checked by hand for the spin-1 ring in the
+spin-1 method, not separately for the ladder beyond the remarks above.
+
+## 7. Arithmetic
+
+- **Exact:** the reflection-positivity identities, the filters and caps, the grid, the stored rates,
+  the defects, and the rational chain.
+- **Interval arithmetic (`BigFloat` endpoints):** the base row, every step of the comparison, the
+  strict comparisons, the seed excess, the interpolation, and the tests of the short rings.
+- **IEEE binary64 with a priori rounding bounds:** the spectra (as in the lifted seed) and the
+  ball products of the trial transfer matrices.
+- **Witnesses, not trusted:** the two lists of rates, the predecessors, the trial tensor, the
+  Lanczos vectors. `scripts/scan.jl` is a floating-point diagnostic.
