@@ -50,7 +50,27 @@ and performing a full comparison.
 
 ## Outcome
 
-This is a plan. The spatial and thermal inputs remain open.
+Choosing multiplets by the lowest compressed boundary energy worked
+poorly. At $\beta=7$ and auxiliary dimension 82 the Rayleigh estimate
+was about 0.921 with variance 0.101. Retaining the largest Schmidt
+weights at dimension 78 gave 1.018 and 0.00147. Preconditioning BFGS
+by the mixed derivative of the zero-site log trace then brought the
+variance to about 0.000046 at the same dimension. These are exploratory
+floating-point values.
+
+Optimizing each charged insertion for the **margin** in its quotient
+inequality avoids directions with small norm. This matters because the
+verification cost in absolute error scales with the size of the tensor
+entries. See [METHOD.md](METHOD.md) for the calculation and [the study
+results](README.md#result) for the individual length steps.
+
+At $\beta=22$, dimension 104 gave variance about 0.000227. Applying the
+transfer operator once improved this to about 0.000016 in a truncated
+spectral calculation. The target in Paper V is 0.000006111. Even this
+test now needs heat traces with up to four physical sites between the
+auxiliary ends. A sparse complement bound would be needed to verify
+the omitted spectrum on this scale. The full projected path, including
+the thermal steps, remains open.
 
 [yuan]: https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture
 [later]: https://github.com/lefttosolve2/open-math-agents/pull/416097
