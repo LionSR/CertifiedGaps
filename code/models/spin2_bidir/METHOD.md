@@ -192,3 +192,168 @@ For each product also charge the number of output entries times the
 index of $\gamma$ times $2^{-1021}$ for underflow. The allowance covers
 the power-of-two coefficient 64 as well. Use exact rational arithmetic
 for combining norm bounds and interval arithmetic for heat traces.
+
+## Checking insertion integrals
+
+For the rank $l$ insertion let $M$ be its reduced matrix from sector
+$(K,r)$ to sector $(J,p)$. Here $p,r$ are exchange parities. The other
+end contributes the same matrix after reflection, times $pr$. With the
+time-reversal factor $(-1)^l$ the untwisted angular weight is thus
+$(-1)^l pr$, with the common normalization of all components omitted.
+For the odd harmonic use a magnetic component of weight one and a
+diagonal half turn in the trace. Equal-spin transitions cancel in the
+magnetic sum. For $|J-K|=1$ the angular weight acquires the factor
+
+```math
+\frac{(-1)^J(1+\min(J,K))}{(2J+1)(2K+1)}.
+```
+
+This is the convention in `Transfer.gridvalues`. For example, when
+$K=J+1$, the squared coefficient at outgoing magnetic index $m$ is
+proportional to $(J+2-m)(J+1-m)$. The proportionality constant is
+$1/(2(J+1)(2J+1)(2J+3))$. Summing with $(-1)^m$ gives the displayed
+factor. The reverse transition gives the opposite sign by shifting the
+magnetic index by one. For $J=K$ the map $m\mapsto 1-m$ pairs terms
+of equal weight and opposite sign.
+
+### Error in one pair of sectors
+
+Write $A,B$ for the two exact blocks of the negative Hamiltonian,
+centered by a common scalar. For either cosine the reduced integral has
+the form
+
+```math
+\int_0^\beta\cos(\omega t)\,
+\mathrm{Tr}\left(e^{tA} M e^{(\beta-t)B} M^\top\right)dt .
+```
+
+For these blocks we check **complete** eigenspaces. Use the orthogonal
+polar factors in the retained-eigenspace estimate. If the two proposed
+diagonals are bounded above by $c$ after centering and the replacement
+costs are both at most $d$, the error of replacing the generators is at
+most
+
+```math
+\beta^2 d e^{\beta(c+d)}\lVert M\rVert_F^2 .
+```
+
+Indeed interpolate linearly from the replacements to the exact
+generators. The Duhamel derivative of each exponential costs its
+duration times $d$ and the same exponential majorant. The two
+durations add to $\beta$. Use Cauchy–Schwarz on the two matrix
+insertions. This argument requires no gap inside either block.
+
+In the two polar bases compute the insertion as $V^\top(M_0 W)$ using
+the proposed eigenvectors $V,W$ and the dyadic center $M_0$. With
+block dimensions $n,m$, there are at most two orientations of each
+coupled state at either end of a matrix entry. Thus
+
+```math
+\lVert M-M_0\rVert_F\le 2^{-44}\sqrt{nm}.
+```
+
+For Gram errors $h,k$ the polar distances are at most $h,k$. Their
+contribution to the product error is at most
+$(h+k+hk)\lVert M_0\rVert_F$. Bound the two product errors with
+$\gamma_{\max(n,m)+8}$ times the Frobenius norms of the operands.
+In bounding the second operand of the outer product, use the spectral
+norm $1+k$ for $W$ and include the first rounding error. Propagate
+the first error with factor $1+h$. For these block sizes the added
+$2^{-900}$ per product also covers gradual underflow.
+
+If $e$ bounds the resulting total Frobenius error and $w$ bounds
+$\lVert M\rVert_F$, perturbing the two insertions in the integral
+costs at most $\beta e^{\beta c} e(2w+e)$. All scalar summations and
+divisions use interval arithmetic. For coincident or nearly coincident
+eigenvalues, bound the periodic divided difference by the range of
+the derivative on the intervening interval.
+
+For speed the sum over entries skips pairs for which both upper
+Boltzmann factors are at most $2^{-64}$. All intermediate exponential
+weights are geometric interpolates of these two factors. An allowance
+of $\beta 2^{-64}\lVert K\rVert_F^2$ covers all skipped terms in
+the computed product $K$. Every other entry uses the closed form
+integral with interval arithmetic.
+
+## Interpretation for the projected trace
+
+This section specifies the hypotheses of each scalar comparison. In
+particular, **no incoming trace bound is established here**. Use the
+shift $a=4.761248$ for this part. In the history representation, write
+$X$ for the bulk kernel at this shift and $X_z$ for the kernel with a
+half turn inserted in the trace at time zero. Use the corresponding
+half turn in the auxiliary trace when testing $X_z$. The two kernels
+are self-adjoint and Hilbert–Schmidt by the same norm and simplex
+bounds as before. In a cyclic product of $n$ kernels, placing a rotation
+on the history index of the last bond rotates one spin on that bond.
+An internal half turn at time zero inserts the product of those half
+turns in the thermal trace. These statements follow term by term in
+the Duhamel expansion. Expanding the projections on the two axes
+therefore gives the four traces of
+[Paper V](../spin2/METHOD.md#paper-v-projected-trace) in either order.
+
+For the spatial comparison, let $P_D$ average the identity and the
+three coordinate half turns. On the untwisted history space retain
+$P_D$. On the half-turned space retain odd magnetic weights, with trace
+coefficient $3/2$. This gives the following groups for even powers.
+
+- The uncharged trial is rotationally invariant. Test the singlet
+  sector with its Rayleigh quotient and variance.
+- A static insertion transforming as spin two gives a rank-two
+  multiplet. The map taking a tensor component to the corresponding
+  history function is equivariant, so a nonzero norm gives the whole
+  irreducible copy. The dimension fixed by $P_D$ is
+  $(5+3\cdot1)/4=2$. This yields two weights.
+- Insert a rank-one tensor of magnetic weight one and integrate
+  its time $u$ against $e^{i\pi u/\beta}$. Moving the insertion through
+  the half turn changes its sign. Translating all times modulo $\beta$
+  and applying the half turn to each label passing the seam is a
+  unitary group commuting with $X_z$. The time integral thus selects
+  an odd frequency, distinct from its negative. A perpendicular
+  coordinate half turn reverses magnetic weight and commutes with
+  the time translations. Complex conjugation reverses both quantum
+  numbers. Every signed Rayleigh estimate in this subspace therefore
+  gives four spectral weights of the same sign, with total coefficient
+  $4\cdot 3/2=6$. Estimates of opposite signs refer to disjoint
+  eigenspaces.
+
+For the insertion calculation, the complex conjugate auxiliary trace
+has the time-reversed tensor. This is $(-1)^l$ times its adjoint in
+the real reduced convention. The two insertion times give a factor
+$\beta$ times an integral in their difference, since the antiperiodic
+boundary condition cancels the sign of the odd Fourier harmonic.
+Taking the real part gives the cosine integral above. The common
+factor $\beta$ and the fixed component normalization cancel in the
+quotient. Multiplying the Rayleigh quotients by $e^{(c-a)\beta}$
+converts to the scalar comparison shift. The variance multiplier is
+the square of this factor and is below one.
+
+### One comparison
+
+At even incoming length $n$, suppose the total is at most $S$.
+Subtract the lower bounds for the three charged groups, raised to
+the power $n$ with multiplicities $2,6,6$, to leave room $R$.
+Let $[l,u]$ enclose the shifted singlet Rayleigh quotient and $v$
+bound its variance. Require $0<l^n\le R<2l^n$. The singlet operator
+has a positive largest eigenvalue at least $l$ and every remaining
+eigenvalue has smaller modulus by the room bound.
+
+If the largest eigenvalue were at least $u+d$ for $d>0$, the supremum
+of the remaining singlet spectrum would be at least $l-v/d$.
+Indeed, for the two largest spectral values $x,y$ and trial mean $r$,
+the expectation of $(X-x)(X-y)$ is nonnegative. It follows that
+$v\ge(x-r)(r-y)$. Thus
+
+```math
+(u+d)^n+\max(0,l-v/d)^n>R
+```
+
+excludes that possibility. The checker uses the rational displacement
+search and power bounds of
+[the scalar replay](../spin2/scripts/paper_v/scalar/finite.jl).
+For the step to $m>n$, raise the weights to $m/n$. For fixed singlet
+weight, convexity maximizes the sum by assigning the remaining mass
+to one of the groups or to one extra state. Maximizing over the
+singlet interval likewise uses only endpoints. This argument also
+covers residual coefficients at least one, since concentrating their
+whole mass in a single unit coefficient can only increase the result.

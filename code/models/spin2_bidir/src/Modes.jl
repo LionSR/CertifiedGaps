@@ -121,3 +121,36 @@ function modes(trial, beta; tol = 1e-7)
     quintet = extremes(forms(a, beta, 2), forms(d, beta, 2), 1, beta, tol)
     return (; triplet, first, third, quintet)
 end
+
+# Optimize the margin at a given threshold. The ordinary generalized eigenvector
+# can have a tiny norm in the history space, amplifying verification errors.
+function slack(A, B, mode, beta, target)
+    M = Symmetric(A.m[:, :, mode])
+    N = Symmetric(B.m[:, :, mode])
+    f = exp(beta*(B.c-A.c-SHIFT))
+    loss(z) = Symmetric(sign(target)*f*N-z*M)
+    threshold = abs(target)
+    d, V = eigen(loss(threshold))
+    if last(d) < 1e-7
+        # A failed target should still produce a meaningful diagnostic.
+        r = extremes(A, B, mode, beta, 1e-6)
+        best = target > 0 ? r.high.value : -r.low.value
+        d, V = eigen(loss(min(best-0.001, threshold-0.0001)))
+    end
+    x = V[:, end]
+    return (; x, value = f*dot(x, N*x)/dot(x, M*x), margin = last(d))
+end
+
+"""Propose unit-norm dyadic insertion coefficients against the Paper V thresholds."""
+function proposals(trial, beta)
+    targets = parse.(Float64, split(R.limits[beta]))[4:6]
+    b = dyadic(trial)
+    a = eigenspaces(b, 0)
+    d = eigenspaces(b, 1)
+    A = forms(a, beta, 1)
+    B = forms(d, beta, 1)
+    p = slack(A, B, 2, beta, -targets[2])
+    q = slack(A, B, 2, beta, targets[3])
+    t = slack(forms(a, beta, 2), forms(d, beta, 2), 1, beta, targets[1])
+    return (t, p, q)
+end

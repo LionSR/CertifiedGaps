@@ -1,5 +1,6 @@
 # Floating-point proposals only. No output of the optimization is trusted.
 using Printf
+using CertifiedGaps.Results: write_result
 include(joinpath(@__DIR__, "..", "src", "Spatial.jl"))
 
 function progress(i, r, d)
@@ -9,20 +10,30 @@ function progress(i, r, d)
 end
 
 function main(args)
-    n, steps, betas... = parse.(Int, args)
-    isempty(betas) && error("usage: search.jl MULTIPLETS STEPS BETA [BETA ...]")
+    length(args) == 4 || error("usage: search.jl MULTIPLETS STEPS BETA OUTPUT")
+    n, steps, beta = parse.(Int, args[1:3])
+    path = args[4]
     h = Spatial.HalfChain.boundary()
     x = Spatial.initial(Spatial.HalfChain.truncate_boundary(h, n))
-    for beta in betas
-        println("Float64, D = ", sum(2x.s .+ 1), ", beta = ", beta)
-        y = Spatial.optimize(x, beta, steps; report = progress)
-        r = Spatial.moments(y, beta)
-        @printf("Rayleigh %.10f, variance %.9g\n", r.rayleigh, r.variance)
-        for (name, m) in pairs(Spatial.modes(y, beta))
-            @printf("%s %.10f %.10f\n", name, m.low.value, m.high.value)
-        end
-        flush(stdout)
+    println("Float64, D = ", sum(2x.s .+ 1), ", beta = ", beta)
+    y = Spatial.optimize(x, beta, steps; report = progress)
+    modes = Spatial.proposals(y, beta)
+    for (name, m) in zip(("quintet", "negative", "positive"), modes)
+        @printf("%s %.10f, margin %.5g\n", name, m.value, m.margin)
     end
+    dyad(v) = string.(round.(Int, v .* 2.0^42))
+    trial = Dict(
+        "beta" => string(beta),
+        "multiplets" => string(n),
+        "steps" => string(steps),
+        "spins" => string.(y.s),
+        "q" => dyad(y.x[1:n]),
+        "T" => dyad(y.x[(n+1):end]),
+        "X2" => dyad(modes[1].x),
+        "W" => dyad(modes[2].x),
+        "Wp" => dyad(modes[3].x),
+    )
+    write_result(path, trial)
 end
 
 main(ARGS)

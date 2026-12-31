@@ -51,3 +51,18 @@ end
     @test_throws AssertionError S.bounded_moments([1], [0], [n], 0)
     @test_throws AssertionError S.bounded_moments([1], [128<<42], [n], 1)
 end
+
+@testset "insertions in the direct product basis" begin
+    beta = 1
+    n = round(Int, sqrt(6.0)*2.0^42)
+    x = ([1<<42], [1<<42], [1<<42])
+    r = S.bounded_modes([1], [0], [n], beta, x)
+    a, b = direct(0, beta), direct(1, beta)
+    for (q, l, k) in ((r.quintet, 2, 0), (r.positive, 1, 1), (r.negative, 1, 1))
+        v = exp(-beta*S.SHIFT)*b.mode(l, k)/a.mode(l, k)
+        @test inf(q) <= v <= sup(q)
+        @test sup(q)-inf(q) < 1e-7
+    end
+    @test_throws ErrorException S.bounded_modes([1], [0], [n], beta, ([0], x[2], x[3]))
+    @test inf(interval(Float64, pi)) < big(pi) < sup(interval(Float64, pi))
+end

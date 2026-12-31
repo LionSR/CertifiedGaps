@@ -19,7 +19,8 @@ axes without access to the trial archive of the projected proof.
    for very long rings. The main obstacle is cooling using only the
    finite-size gap $2/L$. Many excited states can be assigned to that
    threshold.
-2. **Projected trace.** Use the [four traces of Paper V](../spin2/METHOD.md#paper-v-projected-trace).
+2. **Projected trace.** Use the
+   [four traces of Paper V](../spin2/METHOD.md#paper-v-projected-trace).
    Both axes admit a scalar contribution and groups of twisted weights.
    This suppresses the low triplets of the ordinary trace. The obstacle
    is the variance of the leading trial and how much of the remaining
