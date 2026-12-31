@@ -4,16 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: CertifiedGaps contributors
 -/
 import Leaderboard.PressureCheck
-import CertifiedGaps.PurityCriterion
+import Leaderboard.Record
 
 /-!
 # From a pressure-comparison certificate to the two seed purities
 
 For spectra `E L` with partition functions `Z_L(β)`, the hypotheses `Inputs E D ms3 s` state what
-the finite comparison uses about the model, for the grid of the certificate `D` (lengths `n i`,
-inverse temperatures `τ j`, last length `N`) and an energy shift `s` per site:
+the finite comparison uses about the model beyond the moment inequalities of the spatial
+direction (`HasSpatialMomentBounds`, of which only `Z_q ≤ Z_p^{q/p}` is used), for the grid of
+the certificate `D` (lengths `n i`, inverse temperatures `τ j`, last length `N`) and an energy
+shift `s` per site:
 
-* `moment`: the moment inequalities of the spatial direction (only `Z_q ≤ Z_p^{q/p}` is used);
 * `energy`: the ground energy of the ring of `N` sites is at most `-s N`;
 * `base`: the input bounds `e^{-s n τ₀} Z_n(τ₀) ≤ 1 + A i 0` at the first inverse temperature;
 * `levels`: at each length the lowest level, three further levels that lie below every other
@@ -24,7 +25,8 @@ inverse temperatures `τ j`, last length `N`) and an energy shift `s` per site:
 With a certificate accepted by the checker, `le_of_inputs` bounds the shifted traces
 `e^{-a n τ} Z_n(τ) ≤ 1 + A i j`, `a = -E₀(N) / N`, on the whole grid, and `seedBounds_of_inputs`
 turns two entries into the seed inequalities `P_s(n, β) ≥ 1 - s₀`, `P_τ(2n, β) ≥ 1 - t₀` of
-`Leaderboard.SeedBounds`.
+`Leaderboard.SeedBounds`. The numerators of both purities are at least one after the shift,
+by the moment inequalities at every temperature.
 -/
 
 namespace Leaderboard.Pressure
@@ -87,10 +89,11 @@ theorem time_move (e : κ → ℝ) {m₀ : κ} {T : Finset κ} (h0 : ∀ m, e m�
 
 omit [Fintype κ] in
 /-- A sum over the values of an injective map. -/
-theorem sum_extend {α : Type*} [Fintype α] [DecidableEq κ] {f : α → κ}
+theorem sum_extend {α : Type*} [Fintype α] {f : α → κ}
     (hf : Function.Injective f) (g : α → ℝ) (φ : ℝ → ℝ) (hφ : φ 0 = 0) {Q : Finset κ}
     (hQ : ∀ x, f x ∈ Q) :
     ∑ m ∈ Q, φ (Function.extend f g 0 m) = ∑ x, φ (g x) := by
+  classical
   have h1 : ∑ m ∈ univ.image f, φ (Function.extend f g 0 m) =
       ∑ m ∈ Q, φ (Function.extend f g 0 m) := by
     apply Finset.sum_subset
@@ -136,7 +139,7 @@ theorem trial_move {α : Type*} [Fintype α] (e : κ → ℝ) {m₀ : κ} {T : F
     congr 1
     ring
   have hδg : δ ≤ w m₀ := by
-    show δ ≤ exp (-(c * t)) * exp (-(t * e m₀))
+    change δ ≤ exp (-(c * t)) * exp (-(t * e m₀))
     rw [hsplit]
     have h1 : (1 : ℝ) ≤ exp (-(t * (e m₀ + σ))) := by
       rw [Real.one_le_exp_iff]
@@ -150,7 +153,7 @@ theorem trial_move {α : Type*} [Fintype α] (e : κ → ℝ) {m₀ : κ} {T : F
     · obtain ⟨x, rfl⟩ := h
       rw [hb, hf.extend_apply]
       refine ⟨(exp_pos _).le, ?_⟩
-      show δ * exp (-(t * ub x)) ≤ exp (-(c * t)) * exp (-(t * e (f x)))
+      change δ * exp (-(t * ub x)) ≤ exp (-(c * t)) * exp (-(t * e (f x)))
       rw [hsplit]
       refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (exp_pos _).le
       nlinarith [mul_nonneg ht (sub_nonneg.mpr (hfb x).2.2)]
@@ -160,7 +163,7 @@ theorem trial_move {α : Type*} [Fintype α] (e : κ → ℝ) {m₀ : κ} {T : F
     have e2 : ∑ m, w m = δ * (exp (-(σ * t)) * ∑ m, exp (-(t * e m))) := by
       rw [← mul_assoc, Finset.mul_sum]
       refine Finset.sum_congr rfl fun m _ ↦ ?_
-      show exp (-(c * t)) * exp (-(t * e m)) =
+      change exp (-(c * t)) * exp (-(t * e m)) =
         exp (-((c - σ) * t)) * exp (-(σ * t)) * exp (-(t * e m))
       rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
       congr 1
@@ -234,7 +237,7 @@ theorem ground_le_of_press (E : (L : ℕ) → ι L → ℝ) {n N : ℕ} (hN : 0 
   set K : ℝ := ((Fintype.card (ι n) : ℕ) : ℝ) with hK
   have hK1 : (1 : ℝ) ≤ K := by
     have : 1 ≤ Fintype.card (ι n) := Fintype.card_pos
-    show (1 : ℝ) ≤ ((Fintype.card (ι n) : ℕ) : ℝ)
+    change (1 : ℝ) ≤ ((Fintype.card (ι n) : ℕ) : ℝ)
     exact_mod_cast this
   set β := K / c with hβ
   have hβ0 : 0 < β := div_pos (by linarith) hc0
@@ -331,8 +334,6 @@ variable {ι : ℕ → Type*} [∀ L, Fintype (ι L)] [∀ L, Nonempty (ι L)]
 /-- What the finite comparison uses about the spectra `E`, on the grid of `D`, with the energy
 shift `s` per site of the input bounds. -/
 structure Inputs (E : (L : ℕ) → ι L → ℝ) (D : Data) (ms3 : Bool) (s : ℝ) : Prop where
-  /-- The moment inequalities of the spatial direction. -/
-  moment : ∀ β : ℝ, 0 < β → SpatialMomentBounds (fun L ↦ partitionFunction E L β) (D.n 0)
   /-- The ground energy of the longest ring is at most `-s N`. -/
   energy : ground E D.N ≤ -(s * D.N)
   /-- The input bounds at the first inverse temperature. -/
@@ -388,13 +389,14 @@ theorem rate_mul_N (hf : frameOk D = true) : rate E D * D.N = -(ground E D.N) :=
   field_simp
 
 /-- Pressure monotonicity towards the last length. -/
-theorem press (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inputs E D ms3 s) {i : ℕ}
+theorem press (hf : frameOk D = true) (hg : gridOk D = true)
+    (hZ : HasSpatialMomentBounds E (D.n 0)) {i : ℕ}
     (hi : i < D.ns.length) {β : ℝ} (hβ : 0 < β) :
     partitionFunction E D.N β ^ ((D.n i : ℝ) / D.N) ≤ partitionFunction E (D.n i) β := by
   obtain ⟨hmono, -, heven, -⟩ := grid_facts hg
   have hM := (frame_pos hf).1
   have hlast : D.ns.length - 1 < D.ns.length := Nat.sub_lt hM Nat.one_pos
-  have h := (hI.moment β hβ).le_rpow (D.n i) D.N (hmono 0 i (Nat.zero_le _) hi)
+  have h := (hZ β hβ).le_rpow (D.n i) D.N (hmono 0 i (Nat.zero_le _) hi)
     (hmono i _ (by omega) hlast) (heven i hi) (heven _ hlast)
   have hn : (0 : ℝ) < D.n i := by exact_mod_cast n_pos hf hi
   have hN : (0 : ℝ) < D.N := by exact_mod_cast N_pos hf
@@ -411,21 +413,23 @@ theorem shift_le_rate (hf : frameOk D = true) (hI : Inputs E D ms3 s) : s ≤ ra
   linarith [hI.energy]
 
 /-- The ground energy of each grid length, after the shift, is at most zero. -/
-theorem ground_add_le (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inputs E D ms3 s)
+theorem ground_add_le (hf : frameOk D = true) (hg : gridOk D = true)
+    (hZ : HasSpatialMomentBounds E (D.n 0))
     {i : ℕ} (hi : i < D.ns.length) : ground E (D.n i) + rate E D * D.n i ≤ 0 := by
   have hN : (0 : ℝ) < D.N := by exact_mod_cast N_pos hf
-  have h := ground_le_of_press E (N_pos hf) fun β hβ ↦ press hf hg hI hi hβ
+  have h := ground_le_of_press E (N_pos hf) fun β hβ ↦ press hf hg hZ hi hβ
   have e : (D.n i : ℝ) / D.N * ground E D.N = -(rate E D * D.n i) := by
     rw [rate]
     field_simp
   linarith
 
 /-- Every shifted trace is at least one, at every temperature. -/
-theorem one_le_shifted (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inputs E D ms3 s)
+theorem one_le_shifted (hf : frameOk D = true) (hg : gridOk D = true)
+    (hZ : HasSpatialMomentBounds E (D.n 0))
     {i : ℕ} (hi : i < D.ns.length) {β : ℝ} (hβ : 0 < β) :
     1 ≤ exp (-(rate E D * D.n i * β)) * partitionFunction E (D.n i) β := by
   have hN : (0 : ℝ) < D.N := by exact_mod_cast N_pos hf
-  have h1 := press hf hg hI hi hβ
+  have h1 := press hf hg hZ hi hβ
   have h2 : exp (-(β * ground E D.N)) ^ ((D.n i : ℝ) / D.N) ≤
       partitionFunction E D.N β ^ ((D.n i : ℝ) / D.N) :=
     Real.rpow_le_rpow (exp_pos _).le (exp_ground_le E D.N β) (by positivity)
@@ -442,7 +446,8 @@ theorem one_le_shifted (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inpu
 
 /-- **The structure of the shifted traces.** The hypotheses give the power-sum structure
 `Sums` used by the finite comparison. -/
-theorem sums_of_inputs (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inputs E D ms3 s) :
+theorem sums_of_inputs (hf : frameOk D = true) (hg : gridOk D = true)
+    (hZ : HasSpatialMomentBounds E (D.n 0)) (hI : Inputs E D ms3 s) :
     Sums (fun i : Fin D.ns.length ↦ D.νr i) (fun j : Fin D.hs.length ↦ D.τr j)
       ⟨D.ns.length - 1, Nat.sub_lt (frame_pos hf).1 Nat.one_pos⟩ ⟨0, (frame_pos hf).2.1⟩
       3 (mult ms3) (fun i ↦ D.u i ≠ []) (fun i ↦ D.Ar i 0)
@@ -465,7 +470,7 @@ theorem sums_of_inputs (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inpu
       (exp_ground_le E (D.n i) (D.τr j)) (exp_pos _).le
   · -- pressure monotonicity
     intro i j
-    have h := press hf hg hI i.isLt (τr_pos hf j)
+    have h := press hf hg hZ i.isLt (τr_pos hf j)
     change shifted E D (D.ns.length - 1) j ^ (D.νr i / D.νr (D.ns.length - 1)) ≤ shifted E D i j
     unfold shifted
     have eN : D.νr (D.ns.length - 1) = D.N := rfl
@@ -534,7 +539,7 @@ theorem sums_of_inputs (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inpu
       rw [ground_eq E h0, ← gweight_rpow]
       exact hC
     have hg0 : E (D.n i) m₀ + s * D.n i ≤ 0 := by
-      have := ground_add_le hf hg hI i.isLt
+      have := ground_add_le hf hg hZ i.isLt
       rw [ground_eq E h0]
       nlinarith [mul_nonneg (sub_nonneg.mpr hsa) hn]
     have hS4 : 1 + D.Ar i 0 ≤ 4 := by linarith [hbase3 i i.isLt hne]
@@ -548,9 +553,10 @@ theorem sums_of_inputs (hf : frameOk D = true) (hg : gridOk D = true) (hI : Inpu
 /-- **The bounds on the grid.** With the hypotheses on the model and a certificate accepted by
 the checker, `e^{-a n τ} Z_n(τ) ≤ 1 + A i j` at every grid point. -/
 theorem le_of_inputs (hc : constsOk = true) (hf : frameOk D = true) (hg : gridOk D = true)
-    (hr : ∀ i, i < D.ns.length → rowOk ms3 D i = true) (hI : Inputs E D ms3 s) {i j : ℕ}
+    (hr : ∀ i, i < D.ns.length → rowOk ms3 D i = true)
+    (hZ : HasSpatialMomentBounds E (D.n 0)) (hI : Inputs E D ms3 s) {i j : ℕ}
     (hi : i < D.ns.length) (hj : j < D.hs.length) : shifted E D i j ≤ 1 + D.Ar i j := by
-  have hS := sums_of_inputs hf hg hI
+  have hS := sums_of_inputs hf hg hZ hI
   have hlast : gweight E D (D.ns.length - 1) = 1 := by
     have e : D.νr (D.ns.length - 1) = D.N := rfl
     rw [gweight, e, rate_mul_N hf]
@@ -565,17 +571,18 @@ theorem one_sub_le_inv_sq {z : ℝ} (hz : 0 ≤ z) : 1 - 2 * z ≤ 1 / (1 + z) ^
 /-- **The seed purities.** If row `i` has length `n`, row `i'` length `2 n` and column `j`
 inverse temperature `β`, then `P_s(n, β) ≥ 1 - 2 A i j` and `P_τ(2n, β) ≥ 1 - 2 A i' j`. -/
 theorem purities_of_inputs (hc : constsOk = true) (hf : frameOk D = true) (hg : gridOk D = true)
-    (hr : ∀ i, i < D.ns.length → rowOk ms3 D i = true) (hI : Inputs E D ms3 s) {i i' j : ℕ}
+    (hr : ∀ i, i < D.ns.length → rowOk ms3 D i = true)
+    (hZ : HasSpatialMomentBounds E (D.n 0)) (hI : Inputs E D ms3 s) {i i' j : ℕ}
     (hi : i < D.ns.length) (hi' : i' < D.ns.length) (hj : j < D.hs.length)
     (h2 : D.n i' = 2 * D.n i) :
     1 - 2 * D.Ar i j ≤ spatialPurity E (D.n i) (D.τr j) ∧
       1 - 2 * D.Ar i' j ≤ thermalPurity E (2 * D.n i) (D.τr j) := by
   have hτ := τ_pos hf hj
-  have hA := le_of_inputs hc hf hg hr hI hi hj
-  have hA' := le_of_inputs hc hf hg hr hI hi' hj
-  have h1 := one_le_shifted hf hg hI hi hτ
-  have h1' := one_le_shifted hf hg hI hi' hτ
-  have h1'' := one_le_shifted hf hg hI hi' (β := 2 * D.τr j) (by positivity)
+  have hA := le_of_inputs hc hf hg hr hZ hI hi hj
+  have hA' := le_of_inputs hc hf hg hr hZ hI hi' hj
+  have h1 := one_le_shifted hf hg hZ hi hτ
+  have h1' := one_le_shifted hf hg hZ hi' hτ
+  have h1'' := one_le_shifted hf hg hZ hi' (β := 2 * D.τr j) (by positivity)
   unfold shifted Data.νr at hA hA'
   have hz : 0 ≤ D.Ar i j := by linarith
   have hz' : 0 ≤ D.Ar i' j := by linarith
@@ -624,5 +631,37 @@ theorem purities_of_inputs (hc : constsOk = true) (hf : frameOk D = true) (hg : 
             (partitionFunction_pos _ _ _).le
 
 end Inputs
+
+/-- **The seed inequalities.** With the entries checked by `seedOk` (length `n`, inverse
+temperature `h / 2`, bounds `10 ^ -k / 2` and `10 ^ -k`), the hypotheses on the model give the
+seeds `P_s(n, β) ≥ 1 - 10 ^ -k` and `P_τ(2n, β) ≥ 1 - 2 · 10 ^ -k`. -/
+theorem seedBounds_of_inputs {d : Type*} [Fintype d] [DecidableEq d] [Nonempty d]
+    {spectrum : (L : ℕ) → (Fin L → d) → ℝ} {D : Data} {ms3 : Bool} {σ : ℝ} {i i' j n h k : ℕ}
+    (hc : constsOk = true) (hf : frameOk D = true) (hg : gridOk D = true)
+    (hr : ∀ i, i < D.ns.length → rowOk ms3 D i = true) (hseed : seedOk D i i' j n h k = true)
+    (hZ : HasSpatialMomentBounds spectrum (D.n 0)) (hI : Inputs spectrum D ms3 σ) {β s t : ℚ}
+    (hβ : β = (h : ℚ) / 2) (hs : s = 1 / 10 ^ k) (ht : t = 2 / 10 ^ k) :
+    SeedBounds spectrum n β s t := by
+  have hβ : (β : ℝ) = (h : ℝ) / 2 := by
+    simp only [hβ, Rat.cast_div, Rat.cast_natCast, Rat.cast_ofNat]
+  have hs : (s : ℝ) = 1 / 10 ^ k := by
+    simp only [hs, Rat.cast_div, Rat.cast_one, Rat.cast_pow, Rat.cast_ofNat]
+  have ht : (t : ℝ) = 2 / 10 ^ k := by
+    simp only [ht, Rat.cast_div, Rat.cast_pow, Rat.cast_ofNat]
+  simp only [seedOk, Bool.and_eq_true, decide_eq_true_eq] at hseed
+  obtain ⟨⟨⟨⟨⟨⟨⟨hi, hi'⟩, hj⟩, hn⟩, hn'⟩, hh⟩, h1⟩, h2⟩ := hseed
+  have hp := purities_of_inputs hc hf hg hr hZ hI hi hi' hj (by rw [hn', hn])
+  have hτ : D.τr j = β := by rw [hβ, Data.τr, hh]
+  rw [hn, hτ] at hp
+  have hA : 2 * D.Ar i j ≤ 1 / 10 ^ k := by
+    unfold Data.Ar
+    rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+    exact_mod_cast h1
+  have hA' : D.Ar i' j ≤ 1 / 10 ^ k := by
+    unfold Data.Ar
+    rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+    exact_mod_cast h2
+  have e : (2 : ℝ) / 10 ^ k = 2 * (1 / 10 ^ k) := by ring
+  exact ⟨by rw [hs]; linarith [hp.1], by rw [ht, e]; linarith [hp.2]⟩
 
 end Leaderboard.Pressure

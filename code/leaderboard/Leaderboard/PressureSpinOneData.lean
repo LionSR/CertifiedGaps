@@ -8222,4 +8222,12 @@ theorem rows : ∀ i, i < 81 → rowOk true data i = true
   | 80, _ => row_80
   | n + 81, h => absurd h (by omega)
 
+theorem length_ns : data.ns.length = 81 := by decide +kernel
+
+theorem two_le : 2 ≤ data.n 0 := by decide +kernel
+
+/-- The kernel accepts the moves of every row of the grid. -/
+theorem rows_ok (i : Nat) (h : i < data.ns.length) : rowOk true data i = true :=
+  rows i (length_ns ▸ h)
+
 end Leaderboard.Pressure.SpinOne
