@@ -550,6 +550,47 @@ Use integer centers with the Frobenius radii of
 The energy is shifted to $c=4.761248$ after normalizing. The variance
 is unchanged by this shift.
 
+### Filtering a thermal singlet
+
+At 36 sites replace the singlet $v$ by $f(G)v$ for a quadratic $f$ and
+$G=H+19n/4$. The scalar operator $G$ preserves total spin. To evaluate
+this trial, the [moment recurrence](../spin2/scripts/paper_v/trials/moments.jl)
+uses the connected cluster transfers $K_{l,j}$ with $l$ bonds and
+$j$ insertions of shifted bond terms. They sum all ordered words on
+the cluster that use every bond at least once, divided by $j!$.
+The transfer consumes $l+1$ sites. Also take $K_{0,0}=M$.
+
+For a line of $r$ sites, set $R_{0,0}=I$, with out-of-range coefficients
+zero. Decomposition at the first connected component gives
+
+```math
+R_{r,d}=\sum_{l,j}K_{l,j}R_{r-l-1,d-j}.
+```
+
+Disjoint components act on disjoint sites. The factorials account for
+all interleavings. For the ring and $1\le d\le6$, this gives
+
+```math
+\langle v,G^d v\rangle
+=n(d-1)!\sum_{l,j>0}j\,\mathrm{Tr}(K_{l,j}R_{n-l-1,d-j}).
+```
+
+In fact each word has $d$ choices of a marked insertion. Fix the
+start of the component containing the mark, multiply by $n$ for its
+translations and by $j$ for the choices of the mark in the component.
+There is an unused bond since $n>d$. Removing the marked component
+leaves the line in the formula. Its degree never exceeds five.
+
+If $m_i$ denote the moments, the numerator for the filtered expectation
+of $G^r$ is $\sum_{i,j=0}^2 f_i f_j m_{r+i+j}$ for $r=0,1,2$.
+The checker selects rational coefficients from the moment centers
+and verifies the lower bound on the new norm is strictly positive.
+It bounds the variance by the second moment centered at the estimated
+mean, which dominates the variance even with an inexact center.
+The test on eight sites compares all six normalized moments, filtered
+mean and variance against a direct calculation with integer amplitudes.
+
+
 ### Charged trials
 
 Let $P_s,B_s,C_s$ be real matrices except that the twisted trials

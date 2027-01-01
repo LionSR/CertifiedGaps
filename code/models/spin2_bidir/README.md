@@ -62,6 +62,8 @@ and stored trial contractions, alongside the
 | 24 | 5 | 2.50058714265137 | 2.7490799 |
 | 24 | 7 | 2.56858337252819 | 2.7306938 |
 | 36 | 7 | 2.31288477934109 | 2.4433044 |
+| 36 | 10 | 2.25409961786127 | 2.3043140 |
+| 54 | 10 | 2.0898941549791 | 2.1265296 |
 
 The thermal trials use the comparison shift 4.761248. The last three
 columns are energy upper bounds, first for the spin-two sector and
@@ -71,11 +73,14 @@ then for the two odd translation labels of the ring with a half turn.
 |---:|:---|---:|---:|---:|---:|
 | 16 | [-0.19588965, -0.19588962] | 0.00018122 | 0.73204582 | 0.89098195 | 1.13796608 |
 | 24 | [-0.11974208, -0.11974204] | 0.00162070 | 0.56038744 | 0.59490583 | 0.81909948 |
+| 36 | [-0.06993220, -0.06993216] | 0.00045099 | 0.44215371 | 0.41357559 | 0.64144361 |
 
 The 24-site trial would give 2.78159234359379 from the reference
 ceiling 2.7490799. Using the sharper preceding bound is essential
-for this trial. At 36 sites a further exploratory trial gave a variance
-upper bound of 0.01174396. This leaves the step to $\beta=10$ open.
+for this trial. At 36 sites the raw trial gives variance at most
+0.01174396 and an insufficient trace bound of 2.47250817113551 at
+$\beta=10$. The table uses a quadratic filter of the same singlet,
+evaluated using moments through degree six.
 
 ### Individual length steps
 
@@ -125,6 +130,13 @@ julia --project=code/julia "$d/scripts/seed.jl" "$TMPDIR/moments.json"
 for n in 16 24 36
 do
     julia --project=code/julia "$d/scripts/search_time.jl" "$n" "$TMPDIR/mps$n.json"
+    if [ "$n" = 36 ]; then
+        julia --project=code/julia -e '
+            using CertifiedGaps.Results: read_result, write_result
+            t = read_result(ARGS[1])
+            t[2] = "6"
+            write_result(ARGS[1], t)' "$TMPDIR/mps$n.json"
+    fi
     julia --project=code/julia "$d/scripts/measure_time.jl" \
         "$TMPDIR/mps$n.json" "$TMPDIR/time$n.json"
 done
@@ -142,11 +154,12 @@ On a shared Linux aarch64 worker the initial spectral computation took
 818 s, plus 24 s for widening and storing the moments. The 16-site
 search took 219 s and the replay of this proposal took 51 s. The two
 larger thermal searches together with their enclosures took 482 s
-in one Julia process. The spatial searches took 156 s, 820 s and
+in one Julia process. The filtered 36-site replay, including the
+preceding scalar comparisons, took 257 s. The spatial searches took 156 s, 820 s and
 482 s. Enclosing the original spatial proposals took 90 s, 395 s and
 288 s. These times exclude queueing.
-The quick check took 33 s and the tests took 107 s. The full check
-includes the spectral computation and all five trial enclosures.
+The quick check took 35 s and the tests took 132 s. The full check
+includes the spectral computation and all six trial enclosures.
 
 ## What is rigorous
 

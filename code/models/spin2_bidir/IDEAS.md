@@ -83,9 +83,10 @@ important.
 The 24-site trial by itself does not meet the thermal target when
 starting with the printed ceiling. The stronger initial moment bound
 and the improved comparisons along the preceding path make it work.
-At 36 sites the unfiltered variance upper bound 0.01174396 is still
-too large. The next option is a quadratic filter from six moments,
-using the existing connected-cluster recurrence.
+At 36 sites the unfiltered variance upper bound 0.01174396 is too
+large. A quadratic filter using moments through degree six reduces
+it to 0.00045099. This suffices for the next thermal step and
+connects the calculation to the spatial estimate at 54 sites.
 
 At $\beta=22$, dimension 104 gave variance about 0.000227. Applying the
 transfer operator once improved this to about 0.000016 in a truncated

@@ -29,3 +29,61 @@
     @test Float64(l)-1e-12 <= e+6*4.761248 <= Float64(u)+1e-12
     @test variance-1e-11 <= cap <= variance+1e-6
 end
+
+# Use integer amplitudes in the binomial gauge. A single spin-one
+# virtual multiplet leaves just one common scale in the wave function.
+function direct_moments()
+    p = [Int128.(a) for a in S.HalfChain.Trials.intertwiner(1, 1)]
+    @assert maximum(a -> maximum(abs, a), p) <= 16
+    words = [x for x in Iterators.product(ntuple(i -> 0:4, 8)...) if sum(x) == 16]
+    ids = Dict(x => j for (j, x) in enumerate(words))
+    initial = [tr(prod(p[k+1] for k in x)) for x in words]
+    dual = [big(w)*prod(binomial(4, k) for k in x) for (x, w) in zip(words, initial)]
+    # Each step applies 4H+19n. A row sums to at most 8*(35+2*32)
+    # in absolute value, so (3*16)^8 * 792^6 fits Int128.
+    a = initial
+    weights = BigInt[dot(dual, initial)]
+    for _ in 1:6
+        b = zero(a)
+        for (r, x) in enumerate(words), i in 1:8
+            j = mod1(i+1, 8)
+            b[r] += (19+4*(x[i]-2)*(x[j]-2))*a[r]
+            for (u, v) in ((i, j), (j, i))
+                x[u] > 0 && x[v] < 4 || continue
+                y = Base.setindex(Base.setindex(x, x[u]-1, u), x[v]+1, v)
+                b[r] += 2x[u]*(4-x[v])*a[ids[y]]
+            end
+        end
+        a = b
+        push!(weights, dot(dual, a))
+    end
+    return [w//4^(j-1) for (j, w) in enumerate(weights)]
+end
+
+@testset "quadratic filter against exact eight-site moments" begin
+    P = Pilot.PaperVTrials
+    m = [1, 1]
+    t = S.HalfChain.Trials.templates([0, 1])
+    X = P.trial(m, [i == j == 2 ? 2^47 : 0 for (i, j) in t.pairs])
+    clusters = P.clusters(m, X, 6)
+    moments = fill((zero(P.F), zero(P.F)), 7)
+    for j in 0:2
+        blocks = Dict(k => P.channel(m, j, v, k[2]) for (k, v) in clusters)
+        row = P.short_moments(blocks, 8)
+        for i in eachindex(row)
+            moments[i] = moments[i] .+ (2j+1) .* row[i]
+        end
+    end
+    exact = direct_moments()
+    z, r = moments[1]
+    @test z > r
+    for (i, (x, e)) in enumerate(moments)
+        y = exact[i]/exact[1]
+        @test abs(x-z*y) <= e+r*abs(y)
+    end
+    q, e, err, variance = P.filter_trial(moments, 8, 2, false)
+    f = P.convolution(q, q)
+    raw(k) = dot(f, exact[(1+k):(5+k)])/dot(f, exact[1:5])
+    @test abs(raw(1)-38-e) <= err
+    @test raw(2)-raw(1)^2 <= variance
+end

@@ -109,7 +109,7 @@ at shift $4.761248$ per site. This finite calculation gives no gap certificate.
 
 | Model | Projected trace upper bound | Sites | Inverse temperature | Directory |
 |---|---:|---:|---:|---|
-| Spin-2 Heisenberg | $2.31288477934109$ | 36 | 7 | [Study](code/models/spin2_bidir/) |
+| Spin-2 Heisenberg | $2.0898941549791$ | 54 | 10 | [Study](code/models/spin2_bidir/) |
 
 Other pilot studies without a gap certificate include the
 [bilinear–biquadratic chain with complete spectra](code/models/blbq_haldane/) and
