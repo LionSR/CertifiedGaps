@@ -105,12 +105,12 @@ Measured on a shared two-core aarch64 machine under load:
 | `test/runtests.jl` | 38 s | 40 s | 1.0 GB |
 | `certify.jl` (both points) | 354 s | 6 min 15 s | 2.6 GB |
 | `check.jl --full Jperp_2` | 483 s | 8 min 42 s | 2.0 GB |
+| `check.jl --full Jperp_1` | 1881 s | 43 min 53 s | 3.2 GB |
 
 `check.jl` accepts the names of points. The full replay recomputes the levels of the rings of 8,
 10 and 12 rungs of `heisenberg_ladder_lifted_seed` (the same computation as its own `--full`).
 The long power of the $4096 \times 4096$ trial transfer matrix dominates the default check at
-$J_\perp = 1$. The full replay at $J_\perp = 1$, which recomputes the levels of the 12-rung
-rings, is longer and has not been timed here.
+$J_\perp = 1$.
 
 ## What is rigorous
 
