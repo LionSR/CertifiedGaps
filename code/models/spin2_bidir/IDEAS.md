@@ -39,6 +39,16 @@ axes without access to the trial archive of the projected proof.
    compression that optimizes an energy need not give a good estimate
    of a finite-temperature spatial eigenvector.
 
+4. **Bulk energy.** The limiting negative ground energy per site must
+   reach 4.76124820. A large periodic trial needs traces of high powers
+   of a transfer matrix. Instead join one-site amplitudes with exactly
+   matching left and right densities and compare the resulting local
+   state to a trial with a small transfer residual. The cost of the
+   exact contraction is cubic in the largest multiplicity for a fixed
+   list of spins, independent of length and inverse temperature. The
+   challenge is to avoid amplification of the residual by the inverse
+   of the smallest Schmidt weight. A trace inequality does this.
+
 ## Choice
 
 Test the third route for supplying the spatial inputs of the second.
