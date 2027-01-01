@@ -1454,6 +1454,54 @@ records:
       Same calculation as at $J_\perp = 1$, with complete verified spectra on 4, 6, 8 rungs and
       partial spectra on 10 rungs. Seeds of 2 and 4 rungs fail at this coupling (proved), and the
       coupled 6-rung seed fails as well.
+  - id: ladder-Jperp-1-all-even
+    family: heisenberg-ladder
+    parameter: '$J_\perp = 1$'
+    params: {Jperp: "1"}
+    lengths: {L0: 4}
+    bound: {value: "21/50", decimal: "0.42"}
+    seed:
+      n0: 8200
+      beta0: "1500"
+      text: 'Finite pressure comparison from twisted traces on even rings of $n \le 12$ rungs at $t_0 = 12$, momentum trials on 42 to 390 rungs, and a matrix-product state on 16402 rungs'
+    numerical_gap: "0.51478"
+    gap_source: '12-rung ring, Lanczos'
+    tier: certified
+    method: 'pressure comparison with momentum trials'
+    certificate: data/models/heisenberg_ladder_pressure/certificate_Jperp_1.json
+    check: code/models/heisenberg_ladder_pressure/check.jl
+    date: "2027-01-01"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      The isotropic ladder on every even ring of at least four rungs, from the levels and the
+      trial tensor of `ladder-Jperp-1-L48` and no new spectrum. The finite pressure comparison of
+      `spin1-all-even` is applied to a ring of cells with an internal reflection, with
+      multiplicity three in time (the triplet at the gap, with momentum $\pi$) and one in space.
+      The comparison, the sector decomposition and the triplet statement are proved on paper
+      (`METHOD.md` of the model); there is no Lean theorem for this bound.
+  - id: ladder-Jperp-2-all-even
+    family: heisenberg-ladder
+    parameter: '$J_\perp = 2$'
+    params: {Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "229/200", decimal: "1.145"}
+    seed:
+      n0: 8200
+      beta0: "520"
+      text: 'Finite pressure comparison from twisted traces on even rings of $n \le 10$ rungs at $t_0 = 8$, momentum trials on 20 to 390 rungs, and a matrix-product state on 16402 rungs'
+    numerical_gap: "1.2820"
+    gap_source: '10-rung ring, Lanczos'
+    tier: certified
+    method: 'pressure comparison with momentum trials'
+    certificate: data/models/heisenberg_ladder_pressure/certificate_Jperp_2.json
+    check: code/models/heisenberg_ladder_pressure/check.jl
+    date: "2027-01-01"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      Same calculation as `ladder-Jperp-1-all-even`, from the levels and the trial tensor of
+      `ladder-Jperp-2`. The rings of 26 to 40 rungs limit the uniform bound.
   # ---------------------------------------------------------------- two-leg-tfim
   - id: two-leg-tfim-g-11-4
     family: two-leg-tfim

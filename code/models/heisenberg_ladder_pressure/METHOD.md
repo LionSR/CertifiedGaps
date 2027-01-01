@@ -3,12 +3,12 @@
 This document proves the bound of [`README.md`](README.md). The argument is the finite pressure
 comparison of [`spin1_all_lengths`](../spin1_all_lengths/METHOD.md) (Sections 1 to 5 there),
 written for a ring of cells with an internal reflection, with its momentum trials (Sections 6 and
-7 there), and with multiplicity one in the spatial direction. The point $J_\perp = 2$ uses no
-momentum trials. Lengths count rungs and every ring has an even number
-of rungs. The inputs are those of
+7 there), and with multiplicity one in the spatial direction. Lengths count rungs and every ring
+has an even number of rungs. The inputs are those of
 [`heisenberg_ladder_lifted_seed`](../heisenberg_ladder_lifted_seed/METHOD.md): enclosed levels of
 the twisted rings of at most 12 rungs and one matrix-product trial tensor. The momentum trials
-add two tensors of bond dimension 24 (`results/magnon_Jperp_1.json`).
+add two tensors per coupling, of bond dimension 24 at $J_\perp = 1$ and 16 at $J_\perp = 2$
+(`results/magnon_<id>.json`).
 
 | What must hold | Where it is checked | Section |
 |---|---|---|
@@ -97,8 +97,9 @@ $x = 3u$. The function $g \mapsto g^r + 3^{1-r}(R - g)_+^r$ is nondecreasing for
 $g \ge d \ge R/4$ because $S \le 4$; so $g$ may be replaced by $C$. Finally $d \le 1$ gives
 $(R - C)_+ \le (S - B - C)_+$ and $(d b_i)^r \le b_i^r$. $\square$
 
-This is the lemma of Section 3 of the spin-1 method. The spin-1 certificate has $m = 3$ in space as well, from an argument for the strand network of the
-spin-1 chain. No such statement is proved for the ladder, and none is used.
+These are the two lemmas of Section 3 of the spin-1 method. The spin-1 certificate has $m = 3$ in
+space as well, from an argument for the strand network of the spin-1 chain. No such statement is
+proved for the ladder, and none is used.
 
 ## 3. Initial upper bounds and the end ring
 
@@ -185,7 +186,8 @@ against the first requirement. If $\mu = P(t) - y_t$, then by (1)
 $\log G(n,t)/(nt) \ge P(t) - \mu = y_t$ for every grid length $n$, against the second. $\square$
 
 **Time moves from $t_0$ with momentum trials.** At the grid lengths with momentum trials
-(the grid lengths from 42 to 390 rungs at $J_\perp = 1$) a time move from $t_0$ uses Lemma 2 instead, with
+(the grid lengths from 42 to 390 rungs at $J_\perp = 1$, from 20 to 390 at $J_\perp = 2$) a time
+move from $t_0$ uses Lemma 2 instead, with
 
 ```math
 S = e^{-(s - \kappa) n t_0}\, U_n(t_0), \qquad d = e^{-(a + \mu - s) n t_0} .
@@ -295,7 +297,7 @@ spin-1 method, not separately for the ladder beyond the remarks above.
 ## 7. Momentum trials
 
 The trial states are those of Section 7 of the spin-1 method, for a cell with four states. The
-file `results/magnon_Jperp_1.json` holds real matrices $A^s, B^s$ of size 24 ($s$ runs over the
+file `results/magnon_<id>.json` holds real matrices $A^s, B^s$ of size 24 or 16 ($s$ runs over the
 four states of a rung in the physical $S^z$ basis, with charges $m_s = 1, 0, 0, -1$) and integer
 virtual charges $q_i$. `Momenta.read_trial` checks on every entry that
 
@@ -325,8 +327,9 @@ from $\pi$, and differ for different $l$. Hence each $l$ gives six eigenstates, 
 ground state (a singlet) and from the triplet at momentum $\pi$ reserved at the gap, with weights
 at least $e^{-t_0 \bar u_l}$ in the normalization with the shift $s$.
 
-The certificate uses $1 \le l \le \lceil n/10 \rceil$ at the 30 grid lengths in $[40, 420]$ (42 to 390
-rungs).
+At $J_\perp = 1$ the certificate uses $1 \le l \le \lceil n/10 \rceil$ at the 30 grid lengths in
+$[40, 420]$ (42 to 390 rungs); at $J_\perp = 2$, $1 \le l \le \lceil n/4 \rceil$ at the grid lengths in
+$[20, 420]$ (20 to 390 rungs). In both cases $\lceil n/\mathrm{per} \rceil < n/2$ is checked.
 
 **Contractions.** The overlaps and the matrix elements are sums of traces of products of the
 double-layer transfer matrices $T_X = \sum_s U^s \otimes V^s$ and bond insertions

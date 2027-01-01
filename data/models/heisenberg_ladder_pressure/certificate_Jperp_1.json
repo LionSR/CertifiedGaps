@@ -380,7 +380,7 @@
         "source_sha256": {
             "models/heisenberg_ladder_pressure/check.jl": "e78eb959b7b345f8d22845d7fc695f9d612675374f36d99138692f9547c273a7",
             "models/heisenberg_ladder_pressure/scripts/scan.jl": "fe25b1314f8e9469fec094ad2eb9d94b54006c222952d7bc3acc5a6a631ec153",
-            "models/heisenberg_ladder_pressure/src/points.jl": "b530640f7eff9c33f1fc255e70a563d48b1ff32bba5912485ef8aa1baeebd099",
+            "models/heisenberg_ladder_pressure/src/points.jl": "70102d30a27c1658fc0a6a42fbc9ee488369b855666792fdd0561730045bd765",
             "models/heisenberg_ladder_pressure/certify.jl": "f52068e79c78550a0d072fb1aee56f253b87e67ec41a0e3b8aabd31838ecd098",
             "models/heisenberg_ladder_pressure/scripts/magnon.jl": "b391283d2ddbf1274bc275260cc0ee99454c48735a1f0d59cf90e01f9caebc3d",
             "models/heisenberg_ladder_pressure/src/Momenta.jl": "df5e53878030a496ad229e27e8e7eb464f770c56a268f45e54e2e8da15c8eedc",
@@ -426,7 +426,7 @@
         "certified": true,
         "blas_threads": 1,
         "config": "point Jperp_1",
-        "created_utc": "2026-12-31T23:29:10.693",
+        "created_utc": "2026-12-31T23:55:49.904",
         "julia_threads": 1,
         "julia": "1.12.7",
         "IntervalArithmetic": "1.0.12"

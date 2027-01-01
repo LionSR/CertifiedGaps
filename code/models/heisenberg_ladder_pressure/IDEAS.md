@@ -41,12 +41,13 @@ Route 2 with the stored levels and trial tensors of `heisenberg_ladder_lifted_se
 
 ## Outcome
 
-Route 2 works at both couplings, and route 3 at $J_\perp = 1$.
+Routes 2 and 3 work at both couplings.
 
 - **Comparison without momentum trials.** The floating-point run on the stored trace table gave a
   decay rate of the trace excess near $0.356$ at $J_\perp = 1$ (base inverse temperature
   $t_0 = 29/2$; $0.350$ at $t_0 = 13$, $0.346$ at $16$, $0.315$ at $18$) and near $1.018$ at $J_\perp = 2$
-  ($t_0 = 9$). Both were certified: $0.355$ and $1.015$ on every even ring of at least four rungs.
+  ($t_0 = 9$). The generator verified $0.355$ and $1.015$ on every even ring of at least four rungs
+  with these parameters (commit `6f810d6` of the branch; superseded below).
   With multiplicity three in space the rate at $J_\perp = 1$ would be about $0.354$ at $t_0 = 16$
   instead of $0.346$, so the missing spatial triplet statement costs little.
 - **Momentum trials at $J_\perp = 1$.** A background tensor of bond dimension 24 (the leading
@@ -64,6 +65,18 @@ Route 2 works at both couplings, and route 3 at $J_\perp = 1$.
   length in the cascade costs about $\log 2 / t$ in the rate at the current inverse temperature
   $t$, because the excited mass of a ring grows with its length and is charged to three levels.
   Rings of 14 rungs or more levels on the rings of 10 and 12 rungs would allow a larger $t_0$.
-- **Not done.** Momentum trials at $J_\perp = 2$ (the bound there is $79\%$ of the gap of the
-  10-rung ring already); a Lean formalization; odd rings (the triplet statement needs a bipartite
+- **Momentum trials at $J_\perp = 2$.** Bond dimension 16 (energy per rung $-1.71869165$), the
+  insertion optimized at $\pi + 0.2$ (excitation energy $1.32493$ there). The best base inverse
+  temperature is $t_0 = 7$, and more momenta help here: the rate is $1.157$ with
+  $l \le \lceil n/10 \rceil$ on 40 to 420 rungs, $1.184$ with $\lceil n/6 \rceil$ from 20 rungs, $1.186$ with
+  $\lceil n/4 \rceil$ ($1.172$ at $t_0 = 15/2$, $1.186$ at $13/2$, $1.167$ at $6$, $1.149$ at $8$). The
+  rate of the seed is not the uniform bound, however: the interpolation between grid lengths
+  (`Comparison.interpolate`) counts only the triplet, and on the rings of 26 to 40 rungs it gives
+  $1.124$ at $t_0 = 7$, $1.139$ at $15/2$, $1.147$ at $8$, $1.091$ at $9$ (there limited near the
+  seed length). A first run of the generator at $t_0 = 7$ with the claim $1.18$ failed there
+  (`interpolation fails on [20, 22]`). The best common value is at $t_0 = 8$. Certified:
+  $\Delta_L \ge 1.145$ for every even $L \ge 4$. Subtracting the momentum-trial weights in the
+  interpolation as well would need a two-sided bound on the shift (the spin-1 method has one
+  for its odd lengths); it was not ported.
+- **Not done.** A Lean formalization; odd rings (the triplet statement needs a bipartite
   ring, and the spin-1 method for odd lengths was not ported).
