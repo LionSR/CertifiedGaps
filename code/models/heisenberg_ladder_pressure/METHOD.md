@@ -292,7 +292,10 @@ entries at the gap reserved in Lemma 2.
 
 This section is the one input that is neither computed nor formalized here. The note is a
 working note, and the argument was written out and checked by hand for the spin-1 ring in the
-spin-1 method, not separately for the ladder beyond the remarks above.
+spin-1 method, not separately for the ladder beyond the remarks above. `test/runtests.jl`
+diagonalizes the rings of four and six rungs at both couplings in floating point and finds a
+singlet ground state with momentum zero and a threefold first excited level with momentum $\pi$;
+this illustrates the statement and proves nothing for longer rings.
 
 ## 7. Momentum trials
 

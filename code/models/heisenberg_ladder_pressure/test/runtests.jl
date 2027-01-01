@@ -132,6 +132,47 @@ end
     @test_throws Exception P.Momenta.read_trial(P.magnon_path("missing"), m)
 end
 
+# Floating-point illustration of Section 6 of METHOD.md on rings of four and six rungs: the
+# ground state is a singlet with momentum zero, and the first excited level is a triplet with
+# momentum π. The certificate relies on the proof, not on this test.
+@testset "triplet at the gap has momentum π (dense, floating point)" begin
+    d = 4
+    for J in (1, 2), n in (4, 6)
+        c = P.Source.couplings(J)
+        m = c.cell.charge
+        cells(x) = [(x ÷ d^(j - 1)) % d + 1 for j in 1:n]
+        code(s) = sum((s[j] - 1) * d^(j - 1) for j in 1:n)
+        H = zeros(d^n, d^n)
+        for x in 0:d^n-1, j in 1:n
+            s, k = cells(x), mod1(j + 1, n)
+            for a in 1:d, b in 1:d
+                v = c.h[d*(a-1)+b, d*(s[j]-1)+s[k]]
+                v == 0 && continue
+                s2 = copy(s)
+                s2[j], s2[k] = a, b
+                H[code(s2)+1, x+1] += v
+            end
+        end
+        shifted = [code(circshift(cells(x), 1)) + 1 for x in 0:d^n-1]
+        translate(ψ) = (φ = similar(ψ); φ[shifted] = ψ; φ)
+        charge = [sum(m[cells(x)]) for x in 0:d^n-1]
+        F = eigen(Symmetric(H))
+        E, V = F.values, F.vectors
+        @test E[2] - E[1] > 1e-3
+        @test maximum(abs, E[2:4] .- E[2]) < 1e-9 && E[5] - E[2] > 1e-6
+        ground = V[:, 1]
+        @test dot(ground, translate(ground)) ≈ 1 atol = 1e-9
+        @test all(x -> abs(ground[x]) < 1e-9 || charge[x] == 0, eachindex(ground))
+        sector = findall(==(1), charge)
+        G = eigen(Symmetric(H[sector, sector]))
+        @test G.values[1] ≈ E[2] atol = 1e-9
+        @test G.values[2] - G.values[1] > 1e-6
+        ψ = zeros(d^n)
+        ψ[sector] = G.vectors[:, 1]
+        @test dot(ψ, translate(ψ)) ≈ -1 atol = 1e-9
+    end
+end
+
 @testset "grid" begin
     for (id, p) in P.POINTS
         g = P.grid(p)

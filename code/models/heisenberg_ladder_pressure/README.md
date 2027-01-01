@@ -102,7 +102,7 @@ Measured on a shared two-core aarch64 machine under load:
 | command | processor time | wall time | peak memory |
 |---|---:|---:|---:|
 | `check.jl` (both points) | 331 s | 5 min 48 s | 2.7 GB |
-| `test/runtests.jl` | 38 s | 40 s | 1.0 GB |
+| `test/runtests.jl` | 108 s | 3 min 14 s | 1.1 GB |
 | `certify.jl` (both points) | 354 s | 6 min 15 s | 2.6 GB |
 | `check.jl --full Jperp_2` | 483 s | 8 min 42 s | 2.0 GB |
 | `check.jl --full Jperp_1` | 1881 s | 43 min 53 s | 3.2 GB |
