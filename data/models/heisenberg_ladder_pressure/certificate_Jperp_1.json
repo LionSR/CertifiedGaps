@@ -385,7 +385,7 @@
             "models/heisenberg_ladder_pressure/scripts/magnon.jl": "b391283d2ddbf1274bc275260cc0ee99454c48735a1f0d59cf90e01f9caebc3d",
             "models/heisenberg_ladder_pressure/src/Momenta.jl": "df5e53878030a496ad229e27e8e7eb464f770c56a268f45e54e2e8da15c8eedc",
             "models/heisenberg_ladder_pressure/src/Comparison.jl": "8cf44985f76e99049d3d5e0ed70698adfb4da2454be7e8af06bb4840debb242b",
-            "models/heisenberg_ladder_pressure/src/LadderPressure.jl": "80c04c0a073f299ef97727b3d3591e0d17ccadf3aab4045bc5bfeec850a8f75d"
+            "models/heisenberg_ladder_pressure/src/LadderPressure.jl": "a29a8e58ff76576c93b44764601f1cb599ee02240ecc94975ca46fe2e8a2c99d"
         },
         "KrylovKit": "0.10.4",
         "core_sha256": {
@@ -426,7 +426,7 @@
         "certified": true,
         "blas_threads": 1,
         "config": "point Jperp_1",
-        "created_utc": "2026-12-31T23:55:49.904",
+        "created_utc": "2027-01-01T02:10:46.556",
         "julia_threads": 1,
         "julia": "1.12.7",
         "IntervalArithmetic": "1.0.12"

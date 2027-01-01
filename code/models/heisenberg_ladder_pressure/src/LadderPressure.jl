@@ -266,6 +266,9 @@ function short_rings(data, t::Trial, p::Setup)
         end
     end
     stored = Dict(r.n => r for r in data)
+    # The loop below starts at 10 rungs: the shorter rings must be among the complete spectra.
+    all(n -> haskey(stored, n) && complete(stored[n]), 4:2:8) ||
+        error("the rings of 4, 6, 8 rungs must be stored with complete spectra")
     worst = zero(BigFloat)
     for n in 10:2:p.start-2
         haskey(stored, n) && complete(stored[n]) && continue
