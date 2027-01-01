@@ -134,7 +134,7 @@ expectation of $H_N + sN$ in the unnormalized periodic matrix-product state, div
 ```
 
 `centered_trace` encloses it and `verify_end_ring` requires a negative upper endpoint. Then the
-state is nonzero and $E_N < -Ns$, that is $a > s$, and since $s \ge \kappa$
+state is nonzero and $E_N < -Ns$, that is $a > s$, and for either sign of $s - \kappa$
 
 ```math
 F(n, t_0) \le e^{-(s - \kappa) n t_0}\, U_n(t_0) \qquad (\texttt{base\_row}).
@@ -195,7 +195,9 @@ S = e^{-(s - \kappa) n t_0}\, U_n(t_0), \qquad d = e^{-(a + \mu - s) n t_0} .
 
 Then $0 < d \le 1$ and $G(n, t_0) \le dS$. The ground weight of $G$ is
 $g = d\,e^{-t_0(E_n + ns)} \ge d$, because $-E_n/n \ge a \ge s$, and $g \le C = e^{n t_0 x_n}$ as before. The
-three further entries are the triplet at the gap, which has momentum $\pi$ (Section 6). For each
+three further entries are the triplet at the gap: by Section 6 the first excited energy is the
+lowest energy of the sector $S^z_{\mathrm{tot}} = 1$, so these three weights equal the maximum of
+the weights other than $g$, and the triplet has momentum $\pi$. For each
 $l$ of Section 7 six other eigenstates have shifted energy at most $\bar u_l$, so their weights in
 $G$ are at least $d\,e^{-t_0 \bar u_l}$: six copies of $b_l = e^{-t_0 \bar u_l}$. Lemma 2 with $r = t/t_0$ gives
 
@@ -240,8 +242,9 @@ where $\gamma$ is the claimed bound. This covers the even $L$ from the first gri
 **Below the grid.** For 4, 6, 8 rungs the complete verified spectrum of the untwisted ring has
 exactly one eigenvalue enclosure that reaches below $\bar E + \gamma$, where $\bar E$ is the smallest
 upper endpoint. For the other even $L$ below the grid let $e \ge E_L$: the smallest upper endpoint
-of the enclosed levels for 10 and 12 rungs (each enclosure contains an eigenvalue), and the energy
-of the trial state on the ring of $L$ rungs beyond (`ring_energy`). For an inverse temperature $u$
+of the enclosed levels where levels are stored (10 and 12 rungs at $J_\perp = 1$, 10 rungs at
+$J_\perp = 2$; each enclosure contains an eigenvalue), and the energy of the trial state on the ring
+of $L$ rungs beyond (`ring_energy`). For an inverse temperature $u$
 of the short list `bridge`,
 
 ```math

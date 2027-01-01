@@ -118,7 +118,8 @@ $J_\perp = 1$.
   stored rates, the seed defects, and the rational doubling chain.
 - **Interval arithmetic:** the initial trace bounds, every step of the comparison and its strict
   comparisons, the interpolation between grid lengths, the tests of the short rings, the
-  momentum-trial energies and weights, and `certified_gap_bound`.
+  Rayleigh quotients and weights of the momentum trials (from the enclosed contractions), and
+  `certified_gap_bound`.
 - **IEEE binary64 with a priori rounding bounds:** the spectra (`verified_eigen` of the core for
   complete blocks, `enclose_levels` for the Lanczos levels), the trial energy on the end ring and
   on the short rings, and the products of transfer-matrix blocks of the momentum trials. This is
