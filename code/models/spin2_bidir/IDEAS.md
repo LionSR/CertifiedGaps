@@ -159,6 +159,24 @@ The ordinary quintets are less sensitive. A separate dimension-24
 ansatz gave estimated shifted energies of 0.3660 and 0.3391 at 54
 and 80 sites. These search values are floating-point diagnostics.
 
+For a power iteration, each auxiliary problem has up to four spin-two
+sites, or $625D^2$ basis states before symmetry reduction. Use the
+Schur split from [the sibling code](../spin2/scripts/paper_v/transfer/schur.jl)
+to make the size manageable. The split diagonalizes each half before
+inserting the central bond. Checking positivity on the complement
+reduces to a small matrix of overlaps with approximate solutions of
+sparse linear systems. At fixed cutoff this costs one sparse matrix
+product per iteration with as many columns as free pairs above the
+split threshold. It avoids storing a dense matrix on the full sector.
+
+At $\beta=22$ the exploratory dimension-144 singlet gave variance near
+$3.38\cdot10^{-6}$ after the iteration. For the charged insertions
+the same boundary exceeded the angular code's cap of 1024 terms per
+row. The comparison only uses the norms and Rayleigh quotients of
+those trials, so a separate dimension-104 boundary suffices there.
+The four-site auxiliary tests keep the same cutoff convention and
+compare with diagonalization by physical magnetization.
+
 [petkov]: https://github.com/lefttosolve2/open-math-agents/pull/329863
 
 [yuan]: https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture

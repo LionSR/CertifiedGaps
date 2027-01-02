@@ -1233,3 +1233,152 @@ A perpendicular half turn reverses magnetic weight. These give
 four orthogonal states at $e'$, contributing six times its
 Boltzmann weight. This establishes the required alternative at
 all positive temperatures independently of the link trials.
+
+## Verifying the spatial trial after one power iteration
+
+At inverse temperatures 15 and 22 approximate the leading singlet by applying
+the spatial transfer once to the trial boundary. It is still a singlet.
+Its squared norm is the previous second moment. Extend the definition
+of $H_k$ by putting three or four physical sites between the auxiliary
+ends with unit exchange between neighbors. Then
+
+```math
+ y=M_3/M_2,\qquad v=M_4/M_2-y^2 .
+```
+
+At 15 use the original boundary for the charged insertions. At 22 use
+a smaller one with the same symmetry. The comparisons
+only need the singlet and the three charged groups separately.
+Use depths 24 and 26 respectively, subtracting the depth divided by
+the inverse temperature from a proposed leading eigenvalue to set
+the cutoff in each auxiliary problem.
+The power iteration requires much larger auxiliary problems than
+the insertion integrals. We use the
+[angular basis and split](../spin2/scripts/paper_v/transfer/schur.jl)
+of the sibling code and check the large sparse spectra in Julia.
+
+### Free halves
+
+Grow each end by one or two spins, so the two halves have nearly equal
+length. Couple the new spin to the total angular momentum of its half.
+On coupling spins $i,2$ to $j$ the exchange of a reduced vector at the
+old end with the new spin has the scalar coefficient
+$-\sqrt{30}$ times the signed square root in $\mathrm{dotcoef}$
+for the negative Hamiltonian. For the new end use the reduced
+matrix of the spin on the new site, with reduced element $\sqrt{30}$
+before recoupling. This gives the `growhalf` rules by the
+same recoupling formula as for the two-site construction.
+Finally couple both halves to spin $J$ and insert the bond between
+the two central physical sites. Every sector is counted $2J+1$ times.
+
+Let $A$ be the resulting dyadic matrix of the negative Hamiltonian
+without the energy shift. Each angular product before applying any
+boundary amplitude is evaluated by an integer square root of the
+signed square, truncated to 100 fractional bits. The largest possible
+boundary factor is 128. Final rounding to 46 fractional bits therefore
+costs less than $2^{-46}$ per term including the square root error.
+At a given row there are at most 64 choices for the first coupling
+on each side and at most three changes of coupled spin for the
+second. The central bond has at most nine choices. Thus a row
+sum bound $2^{-36}$ covers the full operator error. The same
+allowance applies to each isolated half. The dyadic conversion
+checks symmetry, 53-bit entries, row sums below 256 and no more
+than 256 entries in a row.
+
+Write $D$ for the free sum of the half energies, computed in
+orthonormalized half eigenbases with computed eigenvalues.
+The retained-eigenspace estimate above is used on the complete
+basis for each half, requiring both the eigenbasis error in
+the Hamiltonian and the Gram defect below $10^{-8}$.
+Consequently
+
+```math
+ A\ \preceq\ D+(6+3\cdot10^{-8})I.
+```
+
+Indeed the central interaction has norm six. The two half residuals
+and all dyadic matrix errors fit in the additional allowance. Given
+a binary64 cutoff $b$, at most as many eigenvalues of $A$ can
+exceed $b-1$ as there are free pairs with computed
+$d=x+y+6-b>-1.00001$. This is the count in `splitbasis`,
+where $x,y$ denote the two half eigenvalues. The numerical slack
+also covers forming $d$ with $|x|,|y|,|b|\le256$.
+
+### A positive shift on a small subspace
+
+In the orthonormalized product basis, adding diagonal entries
+$\max(0,d+0.3)$ makes $bI-A$ bounded below by
+$(0.3-3\cdot10^{-8})I$. Store only pairs with computed
+$d+0.3>10^{-7}$. Form the corresponding rows $Y$ from the
+*computed* tensor products multiplied by $\sqrt{d+0.3}$.
+
+Here is an error budget for this substitution.
+
+* The scalar error in evaluating $d+0.3$ is below $10^{-12}$.
+  Dropping the small pairs costs at most $1.01\cdot10^{-7}$
+  in operator norm. The retained diagonal entries are below 32.
+* Each half basis differs in operator norm from its polar factor
+  by at most $10^{-8}$. For the tensor product use $3\cdot10^{-8}$,
+  also after row selection. Hence the error in the positive update
+  from this change of basis is at most
+  $32(2+3\cdot10^{-8})\,3\cdot10^{-8}$.
+* Square root and product rounding add at most $10^{-12}$ in
+  Frobenius norm to $Y$. Indeed there are at most 400 rows of norm
+  below six with three roundings per entry. Gradual underflow is
+  negligible with at most 400000 columns.
+  This changes the update by less than $2\cdot10^{-11}$.
+
+Thus for arbitrary proposed eigenvectors stored as rows of $V$,
+
+```math
+ P=bI-A+Y^\top Y+4V^\top V \succeq 0.299 I .
+```
+
+When $Y$ has no rows, no solve or retained eigenvectors are needed.
+Otherwise it suffices to check $\lambda_{\max}(YP^{-1}Y^\top)<1$.
+Indeed $P-Y^\top Y$ is then positive definite, and restriction to
+the orthogonal complement of the rows of $V$ proves the desired
+compression bound $A\preceq b I$ on that subspace.
+
+### Checking the Schur complement
+
+Use conjugate gradients to propose $X$ and set $Z=XP-Y$. The identity
+
+```math
+ YP^{-1}Y^\top = XY^\top-XZ^\top+ZP^{-1}Z^\top
+```
+
+bounds the last term by $\lVert Z\rVert_F^2/0.299$. The first two
+terms together are symmetric. Symmetrize their computed difference
+and use the shared verified eigensolver on this small matrix.
+
+With $n$ columns and $h$ rows of $Y$, let $x,y,z,c$ be upper
+Frobenius bounds on $X,Y,\widehat Z,V$ respectively. The residual
+error is bounded by
+
+```math
+ e=\gamma_{2n+2h+1000}
+ \left((|b|+256+y^2+4c^2)x+y\right)+2^{-800}.
+```
+
+Use the column and row sum bounds for the sparse product with $|A|$
+and Frobenius bounds for the two low-rank updates. The index covers
+the two products in each update, the sparse accumulation and
+subtractions, since $V$ has at most 80 rows. The symmetrized
+matrix then needs an additional allowance
+$\gamma_{n+8}x(y+z)+xe+2^{-800}$. For the last term use
+$(z+e)^2/0.299$. The absolute floors cover gradual underflow with
+all four norms bounded by $10^6$ and the dimensions above.
+
+Finally use the retained-subspace residual estimate and include
+the angular error. Before applying the resulting exponential error
+factor, discarded mass in each spin block is bounded above by
+
+```math
+ e^{\beta b}\left(\mathrm{count}+ n e^{-\beta}\right),
+```
+
+by interlacing of the complementary compression with $A$ and the
+free-pair count above. This test needs neither a lower bound on
+the gaps between retained eigenvalues nor convergence of the
+linear solves.
