@@ -590,7 +590,6 @@ mean, which dominates the variance even with an inexact center.
 The test on eight sites compares all six normalized moments, filtered
 mean and variance against a direct calculation with integer amplitudes.
 
-
 ### Charged trials
 
 Let $P_s,B_s,C_s$ be real matrices except that the twisted trials
@@ -645,3 +644,328 @@ Its inputs are integer magnetic charges and dyadic matrices. It tracks
 matrix multiplication errors in Frobenius norm, using four real
 products per complex product. It requires a strictly positive lower
 bound on the norm before forming the energy ratio.
+
+## A local trial for the bulk energy
+
+Write $a=-\lim_{L\to\infty} E_0(L)/L$. This limit exists because
+the open-chain ground energies plus 6 are subadditive and closing one
+bond changes the energy by at most 6. Indeed the bond $h$ has eigenvalues
+$-6,-5,-3,0,4$. A separate application of reflection positivity gives
+$E_0(L)+aL\le0$ on even rings with $L\ge4$. For each positive
+$\beta$, the ordinary $Z_L(\beta)^{1/L}$ is nonincreasing at even
+lengths by the power-sum representation of the spatial transfer
+operator. Equivalently one can take the Trotter limit of this
+inequality for the two-site Gram matrix of the paper. Compare two
+fixed lengths, take logs and divide by $\beta$, then send $\beta$
+to infinity and the larger length to infinity in that order.
+
+### Matching the virtual densities
+
+Take real square matrices $A_s$ with
+$A_s^\top=(-1)^s A_{-s}$ for $s=-2,\ldots,2$, and a positive
+diagonal matrix $X$. Set
+
+```math
+T(X)=\sum_s A_s X A_s^\top=Z,\qquad
+B_s=X^{1/2}A_s X^{1/2},\qquad Y=X^{1/2}ZX^{1/2}.
+```
+
+The left and right densities $\sum_s B_s B_s^\top$ and
+$\sum_s B_s^\top B_s$ both equal $Y$. Each $B_s$ therefore vanishes
+on the kernel of $Y$ from either side. Use $R=Y^{-1/2}$ on the support
+and zero on the kernel. A trial on $L$ sites has matrix amplitudes
+
+```math
+B_{s_1}R B_{s_2}R\cdots R B_{s_L}.
+```
+
+Trace over both free matrix indices, or equivalently take the mixture
+of the corresponding unnormalized vectors. Summing out one end site
+inserts $RYR$, the identity on the required support. Consequently the
+squared norm is $t=\mathrm{Tr}\,Y$ for all lengths, and the two-site
+density on every open bond is the Gram matrix of
+$W_{su}=B_s R B_u$, divided by $t$. We check $t>0$.
+The expectation on the closing bond contributes $O(1/L)$ per site,
+so the negative expectation on this common open bond is a lower
+bound on $a$.
+
+The inverse in $R$ could be very ill-conditioned. Instead compute with
+$V_{su}=B_s X^{-1}B_u=X^{1/2}A_s A_u X^{1/2}$. With the Frobenius
+inner product summed over both physical indices,
+
+```math
+\begin{aligned}
+ \lVert W\rVert^2&=t=\mathrm{Tr}(XZ),&
+ \lVert V\rVert^2&=\mathrm{Tr}(Z^2)=z_2,\\
+ \langle W,V\rangle&=\mathrm{Tr}(Y^{3/2}X^{-1}),&
+ \lVert W-V\rVert^2&\le \lVert Z-X\rVert_F^2.
+\end{aligned}
+```
+
+For the inequality write $x_2=\mathrm{Tr}(X^2)$. In the two
+eigenbases of $Y$ and $X$, sum $3y\le x^2+2y^{3/2}/x$ over pairs
+of eigenvalues, weighted by the squared overlaps. This gives
+$3t\le x_2+2\langle W,V\rangle$, including when $Y$ is singular.
+No spectral gap of $T$, lower bound on $X$ beyond positivity or
+commutation of $X$ and $Y$ is needed.
+
+Put $g=-\langle V,h V\rangle$ and $d=x_2+z_2-2t$.
+Cauchy–Schwarz bounds the change in the bond numerator by
+$6\sqrt d(\sqrt t+\sqrt{z_2})$. Thus $a>b$ follows from the
+two rational inequalities
+
+```math
+ g-bt>0,\qquad (g-bt)^2>72d(t+z_2).
+```
+
+### Exact contractions
+
+For a physical matrix $M$ put
+$T_M(X)=\sum_{s,u}M_{us}A_s X A_u^\top$.
+By the transpose rule $T_z^*=-T_z$ and $T_+^*=-T_-$ for the
+insertions $S^z$ and $S^\pm$. Also $T_+(X)=T_-(X)^\top$.
+Contracting the physical bond therefore gives
+
+```math
+ g=-\langle X,(T_z^2+(T_+T_-+T_-T_+)/2)X\rangle
+   =\lVert T_z(X)\rVert_F^2+\lVert T_+(X)\rVert_F^2.
+```
+
+Label the virtual basis by spin, multiplicity and magnetic index
+$(i,r,a)$. Write $C_i(a)=\binom{2i}{i+a}$. The trial stores
+$X_{ir}$ repeated for every $a$ and multiplicity matrices $U_{ij}$
+for $i\le j$ with $|i-j|\le2\le i+j$. Both are integers scaled by
+$2^{-60}$. Use $U_{ji}=U_{ij}^\top$. Within these blocks the only
+nonzero letters are at $s=a-b$ with $|s|\le2$,
+
+```math
+ (A_s)_{ira,jvb}=(U_{ij})_{rv}\,p_{ij}(a,b)
+       \sqrt{C_2(s)C_j(b)/C_i(a)}.
+```
+
+For $i\le j$, $p$ is the integer table from
+[raw](../spin2/scripts/paper_v/transfer/angular.jl) at rank two.
+For $i>j$, set $p_{ij}(a,b)=(-1)^{a-b}p_{ji}(b,a)C_i(a)/C_j(b)$.
+On each diagonal block check this same law and symmetry of $U_{ii}$.
+These are definitions of trial entries. Optimality or a particular
+normalization of the angular tables is irrelevant to the bound.
+
+For fixed outer labels $(i,a),(j,b)$, the contribution through spin
+$k$ is $U_{ik}X_k U_{jk}^\top$ times
+
+```math
+\frac{\sum_c p_{ik}(a,c)p_{jk}(b,c)\,C_k(c)C_2(a-c)\,w(a-c)}
+     {\sqrt{C_i(a)C_j(b)}}.
+```
+
+For $T,T_z$ use $b=a$ and $w(s)=1,s$ respectively. For $T_+$
+use $b=a+1$ and $w(s)=2-s$, since
+$C_2(s+1)/C_2(s)=(2-s)/(3+s)$. The denominator becomes rational
+in every squared norm and diagonal trace. [Bulk.jl](src/Bulk.jl)
+takes the Gram matrix of the integer multiplicity products, contracting
+the remaining factors with exact rationals. The product-basis regression
+instead builds all five letters and applies the two-spin Hamiltonian
+directly.
+
+## Long periodic trials
+
+For 80, 160 and 256 sites use a single periodic trial of dimension 686,
+obtained by rounding the bulk letters in a different basis. Its
+amplitude at a word is the trace of the product of its letters.
+The local trial for the limiting energy does not require the
+spectral estimates below.
+
+### Matrices and symmetry sectors
+
+Use the normalized rank-$s$ matrices $E^s_m(i,j)$ from
+[angular.jl](../spin2/scripts/paper_v/transfer/angular.jl).
+The entry at $a-b=m$ is the primitive integer entry of `raw(i,j,s)`
+times $\sqrt{C_s(m)C_j(b)/C_i(a)}$, divided by the square root of the
+squared highest-component norm returned alongside the table. These
+are unit Frobenius norm angular momentum tensors. One way to see the
+normalization is to apply the raising commutator to the first row of
+the recursion, which gives zero. The remaining rows apply the lowering
+commutator divided by the spin-$s$ ladder coefficient in this gauge.
+Distinct spins are orthogonal by the Casimir and the different magnetic
+indices have disjoint support. The transpose rule is
+
+```math
+ E^s_m(i,j)^\top=(-1)^{i+j+m} E^s_{-m}(j,i).
+```
+
+It follows by reversing the two angular indices in the normalized
+spin coupling, with highest-component sign fixed by the first
+coefficient in `raw`. For the trial letters use $s=2$ and round the
+reduced coefficients $U_{ij}$ times the square root of the
+highest-component norm to multiples of $2^{-51}$, checking ties by
+integer squaring. Complete lower blocks by signed transposition.
+Taking a trace closes the virtual indices and gives a singlet.
+
+Let $T$ join the same letter in the bra and ket. Let $B,C,E$ join
+two or three successive letters with the following insertions between
+the physical indices, writing $K=h+4.761248I$,
+
+```math
+ B:\ K,\qquad C:\ K^2,\qquad E:\ K_{12}K_{23}.
+```
+
+Either order of the last product gives the same real expectation.
+The sibling `triples` constructs the reduced products. On two sites
+the coefficient for total spin $s$ is $s(s+1)/2-6+4.761248$.
+For three sites, first couple the left pair on one side and the
+right pair on the other, then change coupling order with the inner
+products computed by `recouple`. In `tensorproduct` and `channel`
+the coefficients are Frobenius inner products with the normalized
+output tensor, evaluated at the highest component. Equivariance
+makes this one component sufficient.
+
+The operator space splits into spins $q=0,\ldots,12$. Use one
+copy of the multiplicity problem, with weight $2q+1$.
+At magnetic index zero the involution of matrix transposition
+acts on a pair of blocks $i,k$ by exchanging them, transposing and
+multiplying by $(-1)^{i+k}$. Its parity $p$ selects symmetric or
+antisymmetric combinations with factors $1/\sqrt2$ off the diagonal.
+All four insertions commute with rotations. $T,B,C$ commute with
+transposition because their physical insertions are real symmetric.
+They are self-adjoint by the transpose law, invariance under reversal
+of the physical sites and spin rotation by $\pi$ about the $y$ axis.
+Only the diagonal compressions of $E$ are used. The sum of the
+dimensions with magnetic multiplicity must be $686^2$.
+
+### Retained modes and their responses
+
+In each sector let $M$ be the computed dense approximation to $T$,
+and let $z_i,v_i$ be trial eigenpairs. Choose a cutoff $r$ in a gap
+of the proposed absolute spectrum. For each sign $\sigma$ check a
+Cholesky residual for
+
+```math
+ r I-\sigma M+2V_\sigma V_\sigma^\top ,
+```
+
+where $V_\sigma$ consists of just the columns with that sign.
+The argument in [Discarded eigenspace](#discarded-eigenspace)
+bounds the number of eigenvalues above $r+2\cdot10^{-6}$ of
+$\sigma T$ by the column count. Both signs matter.
+
+For each column bound
+$\lVert Tv_i-z_i v_i\rVert/\lVert v_i\rVert$ by $\rho_i<10^{-9}$.
+Each interval $z_i\pm\rho_i$ therefore contains an eigenvalue.
+The intervals are disjoint and lie outside the enlarged cutoff.
+The sign counts prove simplicity and completeness there. Let $g_i$
+be the minimum distance from $z_i$ to the other centers or the enlarged
+cutoff, less $2\cdot10^{-9}$. Write $\lambda_i,x_i$ for the true
+eigenpair. After choosing the sign of the unit vector $x_i$,
+
+```math
+ \lVert v_i-x_i\rVert
+ \le |\lVert v_i\rVert-1|+\sqrt{2}\rho_i/g_i.
+```
+
+Indeed the orthogonal projection of the normalized trial away from
+$x_i$ has norm at most $\rho_i/g_i$.
+
+Suppress the index $i$. Compute $b,c,d$ as expectations of $B,C,E$
+in $x$. The disjoint bonds also need the response
+
+```math
+ f=(B-bI)x,\quad L=\lambda I-T,\qquad u=f^\top L^\dagger f.
+```
+
+The iteration `deflated` only supplies a candidate $y$. For **any**
+$y$ the difference between $u$ and $y^\top(2f-Ly)$ equals
+$(f-Ly)^\top L^\dagger(f-Ly)$. It is bounded in absolute value by
+$\lVert f-Ly\rVert^2/g_i$. Indeed $f$ is orthogonal to the kernel
+and the inverse on its complement has norm at most $1/g_i$.
+
+### Summing the powers
+
+Use [sector_moments](../spin2/scripts/paper_v/scalar/moments.jl)
+with rational centers and radii. For norm, first moment and second
+moment of the shifted periodic Hamiltonian, each retained mode gives
+
+```math
+ \lambda^n,\qquad n\lambda^{n-2}b,\qquad
+ n\left(\lambda^{n-2}c+2\lambda^{n-3}(d+u)
+           +(n-3)\lambda^{n-4}b^2\right).
+```
+
+In fact the equal and adjacent bonds give the $c,d$ terms. For
+disjoint bonds sum
+$\mathrm{Tr}(B T^j B T^{n-4-j})$ over $j=0,\ldots,n-4$.
+In the eigenbasis of $T$ the off-diagonal sum uses the divided
+difference of the power $n-3$. Splitting it by eigenvalue produces
+the response term, with both orderings. This split is only needed
+for pairs with at least one retained mode.
+
+If $m$ is the sector dimension and $r'$ the enlarged cutoff, the
+omitted norm is bounded by $m(r')^n$. For the first moment use
+$n\sqrt m\lVert B\rVert_F(r')^{n-2}$. The equal and adjacent
+bond terms have corresponding bounds with $C$ and $2E$ and powers
+$n-2$ and $n-3$. Disjoint pairs both in the remainder cost at most
+$n(n-3)\lVert B\rVert_F^2(r')^{n-4}$. With a retained partner,
+the omitted part of the divided difference costs at most
+$2n\lVert B\rVert_F^2(r')^{n-3}/g$, with $g$ a lower bound on
+the separation from the omitted spectrum. Sum with multiplicities
+and center at the estimated energy before dividing the upper
+second moment by the lower norm.
+
+### Numerical error bounds for the long trial
+
+[Long.jl](src/Long.jl) uses Julia arithmetic throughout. It reuses
+the sibling's angular tables and `Block` error bounds. None of the
+native kernels from the external archive are needed. The angular
+factors before conversion are signed multiples of $2^{-62}$,
+truncated with an integer square root. Charge $3\cdot10^{-19}$ per
+factor. The pair weights are rational with denominator dividing
+$10^6$ and absolute value below 9. The product of such a weight
+with a recoupling coefficient therefore needs at most
+$8\cdot10^{-18}$ absolute error. The reduced blocks are formed at
+256-bit precision. Their stored radii include $6\cdot10^{-18}$ times
+the product of Frobenius norms per small matrix product and
+$10^{-19}$ times the sum of norms per addition, each far above
+the roundoff at this precision for dimensions at most 40.
+
+* Each entry of $M$ uses at most two terms. Each has one angular
+  factor of magnitude at most 4 up to conversion, two exact dyadics
+  of magnitude at most one, and parity normalization at most
+  $\sqrt2$. Allowing $\gamma_{10}$ for these operations and the
+  angular errors costs less than $2\cdot10^{-14}$ per entry. With
+  dimension at most 6500 this gives Frobenius error below
+  $2\cdot10^{-10}$. For the Cholesky test add this to the residual
+  bound as in [Rounding model](#rounding-model), with update weight
+  two. Twice the lower triangular residual norm bounds the symmetric
+  norm. Require the total to be below $10^{-6}$.
+* For actions on columns, work directly in the spin blocks.
+  One summand is $w A X D^\top$ on a multiplicity matrix $X$.
+  Bound the Frobenius norm of this operator by
+  $(|w|+3\cdot10^{-19})(a+e_a)(d+e_d)$, where $a,d$ bound the
+  center norms of $A,D$ and $e_a,e_d$ their errors. For the
+  construction error use
+  $3\cdot10^{-19}(a+e_a)(d+e_d)+|w|((a+e_a)e_d+e_a d)$.
+  Add the bounds for like input and output blocks, then take the
+  Euclidean norm over block pairs. This also covers a coefficient
+  rounded to zero. Call the resulting bounds $F$ and $e$.
+* For each input column of norm $h$, apply the error bound
+  $h(e+\gamma_{120+2kl}F)$, with $k$ terms and $l$ possible
+  input blocks. The two inner products have lengths at most 34 each.
+  The remaining budget covers conversion to binary64, the expansion
+  and projection of the parity pairs, scaling, and up to $kl$
+  accumulated contributions. This follows by the dot-product bound
+  applied to absolute entries, using Frobenius norms in each block.
+  The block norm bounds and final radius each include a factor
+  1.001 and an absolute floor $10^{-90}$. These cover positive
+  bound evaluation (fewer than $10^6$ terms) and gradual underflow.
+  With input norms below $10^6$, block norms and weights below 100,
+  even $10^{20}$ errors of $10^{-300}$ amplified by $10^{30}$
+  are negligible on that scale.
+* For a sandwich, the change in the two vectors costs at most
+  $2.01F\lVert x-v\rVert$ in addition to the action error.
+  If $e_r,e_l$ bound the errors in $f,Ly$, add $e_r+e_l$
+  to the residual norm and $h(2e_r+e_l)$ to the response error,
+  now with $h=\lVert y\rVert$. These short scalar products use
+  256-bit precision with lengths below 6501. Conversion of the
+  resulting centers adds $2\cdot10^{-16}$ times their magnitude
+  plus $10^{-18}$. The positive error sums include 1 percent
+  slack. Finally the binary64 endpoints used by the rational
+  moment calculation are converted exactly.

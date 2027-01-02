@@ -49,6 +49,24 @@ axes without access to the trial archive of the projected proof.
    challenge is to avoid amplification of the residual by the inverse
    of the smallest Schmidt weight. A trace inequality does this.
 
+5. **Long rings.** Use the bulk tensor also for the 160- and 256-site
+   thermal variances. Diagonalizing the transfer on multiplicity
+   matrices is expensive, but only its outermost modes survive the
+   large powers. Try checking both tails by a low-rank shift and
+   Cholesky residuals. The cost is cubic in the sector dimensions,
+   independent of inverse temperature. Bounding the eigenvectors
+   accurately enough to handle cancellation in the variance is the
+   main risk.
+
+6. **Twisted rings.** On the two longest rings use one rank-one link
+   between matrix product tensors. At fixed site tensor the energy
+   and norm are quadratic forms in this link. Diagonalize the small
+   transfer blocks and sum the momentum phases to build both forms.
+   Only one side of each product needs a slowly decaying mode. The
+   proposal then costs at most linearly in the length with cubic
+   matrix work in the multiplicity spaces. Try an exact check of the
+   resulting vector by repeated squaring and angular recoupling.
+
 ## Choice
 
 Test the third route for supplying the spatial inputs of the second.
@@ -105,6 +123,32 @@ test now needs heat traces with up to four physical sites between the
 auxiliary ends. A sparse complement bound would be needed to verify
 the omitted spectrum on this scale. The full projected path, including
 the thermal steps, remains open.
+
+For the bulk input we first tested the residual inequality with a
+trial derived from [Samuil Petkov's published tensor][petkov].
+Independently optimizing the repository's own dimension-295 tensor
+and growing the multiplicities gave a self-contained proposal. At
+dimension 510 the exploratory negative energy was about 4.76124816,
+below the required 4.76124820. Dimension 686 clears this threshold
+and matches the multiplicities of the sibling transfer routines.
+All stored trials here start from the repository data.
+
+Using only the leading eigenvalue in each of the first two sectors
+gives inaccurate long-ring variances. We use both transpose parities
+and all 13 spins, bounding the discarded spectrum on both sides.
+At 80 sites a cutoff around 0.70 left too much error in the second
+moment. Choosing cutoffs between 0.63 and 0.66 also resolves this
+length. This gives singlet trial estimates independently of the
+connected trace calculation.
+
+For the negative spatial mode at $\beta=32$, reusing the 24-multiplet
+boundary optimized for the uncharged trial at $\beta=22$ worked better
+than using the 27-multiplet one from $\beta=10$. The smaller boundary
+gave a verified magnitude above 0.97024. This falls short of the
+reference magnitude 0.97033 in isolation. We therefore keep the
+measured values through all three final comparisons.
+
+[petkov]: https://github.com/lefttosolve2/open-math-agents/pull/329863
 
 [yuan]: https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture
 [later]: https://github.com/lefttosolve2/open-math-agents/pull/416097
