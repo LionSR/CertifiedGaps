@@ -7735,6 +7735,24 @@ records:
     date: "2026-12-26"
     pr: null
     contributors: ['stiege']
+  - id: spin2-heisenberg-projected
+    family: spin2-heisenberg
+    slug: spin2_bidir
+    parameter: 'periodic ring, $J=1$'
+    lengths: {L0: 320}
+    bound: {value: "3/200", strict: true, decimal: "0.015"}
+    seed: {n0: 139968, beta0: "18225"}
+    numerical_gap: "0.08917"
+    tier: certified
+    certificate: data/models/spin2_bidir/certificate.json
+    check: code/models/spin2_bidir/check.jl
+    date: "2027-01-02"
+    pr: null
+    contributors: ['lm1909']
+    method: 'Projected traces and ordinary seed purities'
+    notes: >-
+      The two-purity seed covers even rings of at least 139968 sites.
+      Projected trace comparisons cover the shorter even rings down to 320.
   - id: target-spin2
     family: spin2-heisenberg
     parameter: 'periodic ring'
