@@ -67,6 +67,17 @@ axes without access to the trial archive of the projected proof.
    matrix work in the multiplicity spaces. Try an exact check of the
    resulting vector by repeated squaring and angular recoupling.
 
+7. **Recover ordinary purities.** The projection deletes the spin-one
+   multiplets. Count the higher spins directly and rotate the entire
+   weight-one subspace in the two directions of the distributed twist.
+   The cost in the resulting trace comparison is exponential in the
+   ratio of inverse temperature to length. Keep that ratio bounded on
+   a geometric grid and track the two orientations of each edge
+   separately. The scalar work is logarithmic in length up to the
+   ordinary seed, with a proof by comparison needed for the infinite
+   tail. Use the same grid to test excitation energies at shorter
+   lengths, where a trace upper bound on its own can be too weak.
+
 ## Choice
 
 Test the third route for supplying the spatial inputs of the second.
@@ -120,9 +131,7 @@ At $\beta=22$, dimension 104 gave variance about 0.000227. Applying the
 transfer operator once improved this to about 0.000016 in a truncated
 spectral calculation. The target in Paper V is 0.000006111. Even this
 test now needs heat traces with up to four physical sites between the
-auxiliary ends. A sparse complement bound would be needed to verify
-the omitted spectrum on this scale. The full projected path, including
-the thermal steps, remains open.
+auxiliary ends. This motivated the sparse complement bound below.
 
 For the bulk input we first tested the residual inequality with a
 trial derived from [Samuil Petkov's published tensor][petkov].
@@ -176,6 +185,16 @@ row. The comparison only uses the norms and Rayleigh quotients of
 those trials, so a separate dimension-104 boundary suffices there.
 The four-site auxiliary tests keep the same cutoff convention and
 compare with diagonalization by physical magnetization.
+
+The enclosed variances after one power iteration are at most 0.00000378
+and 0.00000345 at inverse temperatures 15 and 22. The two orientations
+of the projected comparison can start from different bounds at length
+256. A useful pair of inverse temperatures for the ordinary seed is
+60 and 100. The first is chosen to keep the trace close to one, and
+the second to control its logarithm divided by the inverse temperature.
+For the shorter rings try the four-site transverse norm suggested in
+[the scalar continuation](../spin2/scripts/paper_v/scalar/continuation.jl).
+It lowers the cost of the twist in the charged excitation test.
 
 [petkov]: https://github.com/lefttosolve2/open-math-agents/pull/329863
 

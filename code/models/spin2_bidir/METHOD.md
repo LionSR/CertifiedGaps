@@ -1382,3 +1382,204 @@ by interlacing of the complementary compression with $A$ and the
 free-pair count above. This test needs neither a lower bound on
 the gaps between retained eigenvalues nor convergence of the
 linear solves.
+
+## From projected traces to an ordinary seed
+
+This section gives a separate continuation of the finite calculation.
+It uses two different bounds on adjacent edges of the grid in
+[the projected comparison](../../lean/CertifiedGaps/ProjectedCriterion/Comparison.lean).
+It also recovers **ordinary** partition functions. The comparison
+below is a paper argument with rational inequalities checked by
+[ProjectedGap.jl](src/ProjectedGap.jl). It is outside Lean.
+
+### Two upper bounds per scale
+
+Use $F=F_a$ with the bulk shift. The shift is unknown but any
+upper bound on $F_\kappa(L,t)$ may be multiplied by
+$\exp(-Lt(4.761248205-\kappa))$ to bound $F(L,t)$.
+Take the following grid and envelopes, indexing from zero.
+
+| $j$ | $x_j$ | $t_j$ | $U_j-1$ | $V_j-1$ |
+|---:|---:|---:|---:|---:|
+| 0 | 256 | 60 | 0.068 | 0.0437 |
+| 1 | 384 | 100 | 0.03528273 | 0.02999133 |
+| 2 | 576 | 150 | 0.01659853 | 0.01364758 |
+| 3 | 864 | 225 | 0.005089451 | 0.003936073 |
+| 4 | 1296 | 337.5 | 0.0008335411 | 0.000579653 |
+| 5 | 1944 | 506.25 | 0.00005437692 | 0.00003181382 |
+| 6 | 2916 | 759.375 | 0.0000009036189 | 0.0000004049793 |
+| 7 | 4374 | 1139.0625 | 0.0000000025 | 0.0000000025 |
+
+From index seven onward double both coordinates at each step.
+Set $w=1/40000000$ and $U_{7+k}=V_{7+k}=1+w^{2^k}/10$.
+The two claims to prove at every scale are
+
+```math
+ F(x_{j+1},t_j) \le U_j^{x_{j+1}/x_j},
+ \qquad F(x_j,t_{j+1}) \le V_j^{t_{j+1}/t_j}.
+```
+
+At index zero use the two thermal comparisons from inverse temperature
+32 at length 256, recomputing the output for 60 and 100 with the same
+verified trials as for 72. Check $F(256,60)\le U_0$ and
+$F(256,100)^3\le V_0^5$. The spatial power sum gives the first
+claim by monotonicity of the sequence norms. The second follows
+directly. Keeping this second, smaller starting bound matters even for
+the first orientation.
+
+### Excluding a maximum
+
+At each of the two edge points divide the log of the trace by the
+product of the two coordinates, and subtract $\log U_j/(x_jt_j)$
+or $\log V_j/(x_jt_j)$ respectively. If either claim fails, the
+positive maximum $\mu$ of these differences is attained, by the
+bulk limit proved above. It cannot be at index zero.
+
+Put $G(x,t)=F(x,t)\exp(-\mu x t)$. Both power sum representations
+remain valid by scaling their weights. Both claimed bounds now hold
+for $G$, with equality at the maximum. Suppose equality occurs in
+the first orientation, at $(x_{j+1},t_j)$. Use the thermal power sum
+at length $x_{j+1}$. Write $z_i$ for the individual contributions to
+$G(x_{j+1},t_{j-1})$. Put $p=t_j/t_{j-1}$ and $r=x_{j+1}/x_j$.
+Then
+
+```math
+ \begin{aligned}
+ \sum_i z_i
+ &\le U_{j-1}^{x_{j+1}/x_{j-1}} = H,\\
+ z_i &\le V_{j+1}^{t_{j-1}/t_{j+1}} = c,\\
+ \sum_i z_i^p &= U_j^r.
+ \end{aligned}
+```
+
+Indeed, the first inequality starts at $(x_j,t_{j-1})$ and uses the
+spatial power sum to increase length. For the second, the single
+term $z_i^{t_{j+2}/t_{j-1}}$ is bounded by the **whole** trace at
+$(x_{j+1},t_{j+2})$, where the opposite orientation applies.
+For a maximum in the second orientation, interchange $x,t$ and $U,V$
+throughout, using the other power sum. The history spectrum may be
+countably infinite. The same convexity bound applies to each partial
+sum and passes to the limit.
+
+If $c\le H<2c$, moving mass to a largest entry up to its cap yields
+$\sum_i z_i^p\le c^p+(H-c)^p$. For indices 1 through 7
+`crossing` computes upper bounds on **both** $H$ and $c$ with
+denominator $10^{22}$. It checks the ordering for these enlarged
+constraints and verifies that the resulting bound is strictly less
+than $U_j^r$, in both orientations. The rational power routine uses
+integer comparisons, with one grid unit subtracted from the rounded
+upper bound for the right side.
+
+For $j\ge8$ let $s=w^{2^{j-8}}$. Now $p=r=2$,
+$H=(1+s/10)^4$, $c=(1+s^4/10)^{1/4}$, and $U_j=1+s^2/10$.
+Here $1\le c\le 1+s^4/40<H<2c$. The binomial expansion gives
+$H-1<0.401s$ by checking at $s=w$. Therefore
+
+```math
+ c^2+(H-c)^2 \le 1+s^4/20+(0.401s)^2 < (1+s^2/10)^2.
+```
+
+This excludes the maximum. In particular at any even length
+$L\ge x_{j+1}$ the spatial power sum gives $F(L,t_j)\le U_j^{L/x_j}$.
+
+### Restoring the spin-one multiplets
+
+Write $Z_a(L,t)=\exp(-aLt)Z_L(t)$ for the shifted ordinary trace.
+For even $L\ge4$ we have
+
+```math
+ 1\le Z_a(L,t)\le 1+\max(7,2\exp(24t/L))\,(F(L,t)-1).
+```
+
+To see this, split the ordinary trace into spins. Each spin $s$ has
+$(2s+1+3(-1)^s)/4$ states invariant under the coordinate half turns.
+Except for spin one this dimension is at least $(2s+1)/7$. For the
+ground singlet only the excess over one needs to be counted. It is
+nonnegative since $E_0(L)+aL\le0$.
+
+For spin one, choose an orthonormal energy basis at magnetic weight
+one, one vector from each multiplet. The two rotations of
+[the excitation test](#detecting-the-first-excitation) send this
+family to two orthonormal families at the same magnetic weight.
+Let $H'$ be the twisted Hamiltonian. For either sign, the sum of
+the expectations of $\exp(-t(H'+aL))$ on that family is bounded
+above by the twisted odd trace. Apply Jensen's inequality to the
+spectral measure of each rotated vector and again to the two signs.
+The average energy of the two vectors from energy $E$ is at most
+$E+24/L$. Thus the twisted odd trace dominates the sum over spin-one
+multiplets of $\exp(-t(E+24/L+aL))$. The full spin-one contribution
+counts each multiplet three times, while the twisted term in $F$
+has coefficient $3/2$. This gives the factor $2\exp(24t/L)$.
+The argument uses orthogonality within each family only.
+
+### The two purities
+
+Take $n=2x_{11}=139968$, $b=t_{11}=18225$, and $z=w^{16}$.
+The projected bounds at $(n,b),(2n,b),(2n,2b)$ are respectively
+$(1+z/10)^2,(1+z/10)^4,(1+z^2/10)^2$.
+Applying the preceding inequality and $\log(1+y)\le y$ gives
+
+```math
+ \begin{aligned}
+ 0&\le\log Z_a(n,b)\le 10z,\\
+ 0&\le\log Z_a(2n,b)\le 10z,\\
+ 0&\le\log Z_a(2n,2b)\le 10z^2.
+ \end{aligned}
+```
+
+The same shift cancels in both ratios. Each purity is at least
+$\exp(-20z)\ge1-20z$. The checker applies the core's 48-step
+`certified_gap_bound` with these two exact defects and requires
+the lower endpoint to exceed $3/200$. This last part is the
+ordinary spacetime bootstrap on all even rings of length at least $n$.
+No ring of that size needs to be represented on the computer.
+
+### Extending to shorter even rings
+
+We use the optional transverse improvement in
+[the scalar continuation](../spin2/scripts/paper_v/scalar/continuation.jl).
+The transverse chain with bonds $D$ is reflection positive by
+keeping just the first two generators in the Cartesian basis.
+By the same sequence norm argument as for the bulk energy, its
+ground energy per site at even length $L\ge4$ is at least the
+four-site value. On four sites the Hamiltonian is the transverse
+coupling of the two sublattice spins $j,k$, each between zero and
+four. In total magnetic weight $m$ its diagonal is zero and
+the square of the matrix element from $(u,v)$ to $(u+1,v-1)$,
+where $v=m-u$, is
+
+```math
+ (j-u)(j+u+1)(k+v)(k-v+1)/4.
+```
+
+The exact tridiagonal determinant recurrence in `transverse`
+checks all leading minors after addition of $17.27I$.
+In the rotation argument the energy increase is bounded by
+$-(1-\cos(\pi/L))$ times the transverse ground energy. Hence the
+cost is bounded by $K/L$ with $K=64/3$, using
+$(22/7)^2 17.27/8<K$. Here the bound is on the **sum** of the
+transverse bonds, so it applies to the uniform rotation on the ring.
+
+Put $g=3/200$. If the gap is at most $g$, the spectral weights
+above require either $F(L,t)-1\ge e^{-tg}$ for every $t>0$
+or $F(L,t)-1\ge 6e^{-t(g+K/L)}$ for every $t>0$.
+On $2x_j\le L\le4x_j$ put $d=L/x_j$. Check
+
+```math
+ U_j^4-1 < e^{-t_j g},\qquad
+ (U_j^d-1)e^{t_j K/(d x_j)} < 6e^{-t_j g}\quad (d=2,4).
+```
+
+Only the endpoints are needed in the second test. For $A>1$ and
+$B>0$ the derivative of the logarithm of $(A^d-1)e^{B/d}$ has
+the sign of $d^2\log(A)/(1-A^{-d})-B$. This is increasing since
+$2(e^y-1)>y$ for $y=d\log A>0$. Thus the maximum is at an endpoint.
+The windows for indices zero through ten have no gaps and reach $n$.
+At indices seven through ten use powers of the exponential bound
+at index seven, since $t_j/x_j$ is fixed there.
+
+Finally, on $320\le L\le512$ use $F(256,60)\le1.068$ for the
+singlet test and $F(256,32)\le1.338$ for the charged test.
+The same endpoint argument applies at $d=5/4,2$. The rational tests
+in `windows` use the exponential and power enclosures in
+[arithmetic.jl](../spin2/scripts/paper_v/scalar/arithmetic.jl).
