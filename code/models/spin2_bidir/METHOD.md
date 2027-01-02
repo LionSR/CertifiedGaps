@@ -6,6 +6,61 @@ uses periodic matrix product states. Both use a variance estimate on
 a singlet together with lower bounds on charged spectral weights. The
 initial ceiling comes from diagonalization on at most eight sites.
 
+## Reading the certificate
+
+The [checker](src/ProjectedGap.jl) follows three steps.
+
+1. Start with the [short projected moments](#short-projected-moments-at-inverse-temperature-three)
+   and alternate changes of inverse temperature with changes of length.
+   The [coupled bound](#keeping-the-mass-required-by-the-variance-estimate)
+   applies in both directions. The [path](README.md#finite-calculation)
+   ends at length 256. The shift in all those comparisons is $\kappa=4.761248$.
+2. The [local bulk trial](#a-local-trial-for-the-bulk-energy) justifies
+   the change of shift. Use the
+   [two power sums and spectral weights](#relating-the-hypotheses-to-the-periodic-hamiltonian)
+   to interpret the resulting bounds on the periodic ring. These are the
+   ingredients needed by the earlier conditional theorem.
+3. For the new bound follow
+   [the separate continuation](#from-projected-traces-to-an-ordinary-seed).
+   It uses the two power sums at different scales and converts the projected
+   bounds into ordinary partition function enclosures. The standard
+   spacetime bootstrap handles the large rings. Shorter lengths use a
+   four-site estimate of the twist cost.
+
+### Input tables
+
+The [thermal trials](#thermal-trial-functions) give the following singlet
+energy intervals and variance ceilings at shift $\kappa$. The other
+three columns are upper energy bounds. The twisted labels are $n+1$
+and $1$ through 80 sites, then $n+1$ and $n+3$, up to conjugation
+modulo $2n$. No quintet is required on the two longest rings.
+
+| Sites | Singlet energy | Variance | Quintet | Twist 1 | Twist 2 |
+|---:|:---|---:|---:|---:|---:|
+| 16 | [−0.19588965, −0.19588962] | 0.00018122 | 0.73204582 | 0.89098195 | 1.13796608 |
+| 24 | [−0.11974208, −0.11974204] | 0.00162070 | 0.56038744 | 0.59490583 | 0.81909948 |
+| 36 | [−0.06993220, −0.06993216] | 0.00045099 | 0.44215371 | 0.41357559 | 0.64144361 |
+| 54 | [−0.0375736, −0.0375734] | 0.0002138 | 0.3659748 | 0.2670761 | 0.4400538 |
+| 80 | [−0.017932, −0.017930] | 0.000111 | 0.3390252 | 0.1922734 | 0.3717616 |
+| 160 | [−0.002564, −0.002562] | 0.0000195 | — | 0.125428 | 0.276819 |
+| 256 | [−0.0003381, −0.0003378] | 0.0000291 | — | 0.107246 | 0.189034 |
+
+These are the spatial inputs **before** conversion from $c=4.7612463$
+to $\kappa$. The last three columns are lower bounds on the quintet
+quotient and the moduli of the negative and positive twisted quotients.
+At 15 and 22 the singlet trial includes
+[one power iteration](#verifying-the-spatial-trial-after-one-power-iteration).
+At 32 only the negative probe is needed.
+
+| $\beta$ | Singlet quotient | Variance | Quintet | Negative | Positive |
+|---:|:---|---:|---:|---:|---:|
+| 5 | [1.03053159, 1.03053162] | 0.00000852 | 0.87580536 | 0.86486197 | 0.81725014 |
+| 7 | [1.01971655, 1.01971658] | 0.00000609 | 0.89865873 | 0.90164971 | 0.86003049 |
+| 10 | [1.01180032, 1.01180035] | 0.00002131 | 0.91676195 | 0.92964356 | 0.89103071 |
+| 15 | [1.00595646, 1.00595668] | 0.00000378 | 0.93177822 | 0.95065600 | 0.91163547 |
+| 22 | [1.00263674, 1.00263680] | 0.00000345 | 0.94076591 | 0.96273674 | 0.92145058 |
+| 32 | — | — | — | 0.970242 | — |
+
 ## Which finite matrices are needed for a length step?
 
 Take an auxiliary rotation representation $V$, a scalar $Q$ and a vector of
@@ -1145,8 +1200,8 @@ trial estimates at lengths 160 and 256.
 
 The following arguments concern the nonnumerical hypotheses of
 [the conditional theorem](../../lean/CertifiedGaps/SpinTwoHeisenberg/Gap.lean).
-They are mathematical arguments outside the Lean kernel. They do
-not supply missing numerical data for any of the comparisons.
+They are mathematical arguments outside the Lean kernel. The Julia
+checks supply the numerical inputs separately.
 
 ### Both power sums and the bulk limit
 

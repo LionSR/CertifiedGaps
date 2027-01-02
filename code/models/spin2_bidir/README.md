@@ -121,9 +121,11 @@ out=$(mktemp -d)
 julia --project=code/julia "$d/certify.jl" "$out"
 ```
 
-On a shared Linux aarch64 worker the quick check took 56 s.
-Rebuilding all inputs in batches took about 95 min including compilation.
-The full check also runs the spectral and trial computations.
+On a shared Linux aarch64 worker the quick check took 57 s and
+the 287 tests took 187 s. Rebuilding the inputs and combined
+certificate in batches took about 95 min including compilation and
+an intermediate search. The full check also runs the spectral
+and trial computations.
 
 The generator takes the dyadic trials from the tracked files,
 recomputes the enclosures and writes the combined certificate

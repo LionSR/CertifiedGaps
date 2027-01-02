@@ -196,6 +196,14 @@ For the shorter rings try the four-site transverse norm suggested in
 [the scalar continuation](../spin2/scripts/paper_v/scalar/continuation.jl).
 It lowers the cost of the twist in the charged excitation test.
 
+The connected calculation gives $F_\kappa(256,32)\le1.330789$ and
+$F_\kappa(256,72)\le1.062742$. Using the two additional inverse
+temperatures above yields an ordinary seed at 139968 sites and
+inverse temperature 18225. The 48-step interval bound at that
+seed exceeds 0.01513. The finite comparisons extend the strict
+bound $3/200$ to all even lengths from 320 sites. See
+[the ordinary seed argument](METHOD.md#from-projected-traces-to-an-ordinary-seed).
+
 [petkov]: https://github.com/lefttosolve2/open-math-agents/pull/329863
 
 [yuan]: https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture
