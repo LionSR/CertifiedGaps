@@ -17,12 +17,18 @@ function main(args)
     x = Spatial.initial(Spatial.HalfChain.truncate_boundary(h, n))
     println("Float64, D = ", sum(2x.s .+ 1), ", beta = ", beta)
     y = Spatial.optimize(x, beta, steps; report = progress)
+    extended = y
+    if beta == 22
+        n, steps = 24, 65
+        z = Spatial.initial(Spatial.HalfChain.truncate_boundary(h, n))
+        y = Spatial.optimize(z, beta, steps; report = progress)
+    end
     modes = Spatial.proposals(y, beta)
     for (name, m) in zip(("quintet", "negative", "positive"), modes)
         @printf("%s %.10f, margin %.5g\n", name, m.value, m.margin)
     end
     dyad(v) = string.(round.(Int, v .* 2.0^42))
-    trial = Dict(
+    trial = Dict{String,Any}(
         "beta" => string(beta),
         "multiplets" => string(n),
         "steps" => string(steps),
@@ -33,6 +39,11 @@ function main(args)
         "W" => dyad(modes[2].x),
         "Wp" => dyad(modes[3].x),
     )
+    if beta == 22
+        k = length(extended.s)
+        trial["extended"] = [string.(extended.s), dyad(extended.x[1:k]),
+                             dyad(extended.x[(k+1):end])]
+    end
     write_result(path, trial)
 end
 

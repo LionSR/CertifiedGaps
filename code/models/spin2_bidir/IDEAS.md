@@ -2,7 +2,7 @@
 
 We seek a gap bound above $1/100$ at unit exchange. The project already
 has a [conditional Lean theorem](../spin2/README.md) at this value. The
-[calculation of Yuan, Li, Jiang and Qi][yuan] uses the ordinary trace,
+[calculation of Yuan, Li, Jiang and Ye][yuan] uses the ordinary trace,
 finite ground energy estimates and spectral ordering on both axes to
 obtain $1/6200$. A [subsequent proposed bound][later] is $1/512$.
 Here the question is how to obtain a sufficiently accurate trace on both
@@ -101,7 +101,7 @@ Optimizing each charged insertion for the **margin** in its quotient
 inequality avoids directions with small norm. This matters because the
 verification cost in absolute error scales with the size of the tensor
 entries. See [METHOD.md](METHOD.md) for the calculation and [the study
-results](README.md#result) for the individual length steps.
+results](README.md#seeds-and-certified-bounds) for the individual length steps.
 
 The first three length steps use dimensions 78, 115 and 115. At
 $\beta=10$ the original use of the variance misses the reference

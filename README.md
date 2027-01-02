@@ -102,16 +102,16 @@ in Lean and is not included in the Lean leaderboard.
 |---|---:|---|---|---|
 | Square-lattice transverse-field Ising | 5 ($g/J=15,16,18,20,24$) | $8.14192J$, at $g/J=24$ | every even square side $L\ge4$ | [`code/models/square_tfim`](code/models/square_tfim/) |
 
-The [spin-2 Heisenberg chain](code/models/spin2/#result) has a conditional Lean bound
-of $E_1(L)-E_0(L)>1/100$ for even $L\ge512$. The numerical and spectral hypotheses remain open.
-A separate pilot uses short-ring spectra and trial states to bound the projected trace
-at shift $4.761248$ per site. This finite calculation gives no gap certificate.
+The [spin-2 Heisenberg chain](code/models/spin2_bidir/) has a computer-assisted bound
+from projected traces, ordinary seed purities and a finite comparison for shorter rings.
+The numerical inputs to the earlier [conditional Lean theorem](code/models/spin2/#result)
+for even $L\ge512$ are also checked in Julia. The stronger bound below is outside Lean.
 
-| Model | Projected trace upper bound | Sites | Inverse temperature | Directory |
-|---|---:|---:|---:|---|
-| Spin-2 Heisenberg | $2.0898941549791$ | 54 | 10 | [Study](code/models/spin2_bidir/) |
+| Model | Strict gap bound | Lengths | Directory |
+|---|---:|---|---|
+| Spin-2 Heisenberg | $3/200$ | Even $L\ge320$ | [Certificate](code/models/spin2_bidir/) |
 
-Other pilot studies without a gap certificate include the
+Pilot studies without a gap certificate include the
 [bilinear–biquadratic chain with complete spectra](code/models/blbq_haldane/) and
 [honeycomb AKLT](code/models/aklt/). The
 [short-ring reduction of the spin-1 trace table](code/models/spin1_short_table/) proves in

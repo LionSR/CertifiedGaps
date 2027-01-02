@@ -81,6 +81,7 @@ end
 include("Search.jl")
 include("Modes.jl")
 include("TraceBounds.jl")
+include("Krylov.jl")
 include("ModeBounds.jl")
 include("Reflection.jl")
 

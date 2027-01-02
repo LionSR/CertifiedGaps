@@ -107,6 +107,7 @@ end
 end
 
 include("trace_bounds.jl")
+include("krylov.jl")
 
 include("comparison.jl")
 
@@ -115,3 +116,7 @@ include("initial.jl")
 include("directcharged.jl")
 include("thermal.jl")
 include("thermal_search.jl")
+include("bulk.jl")
+include("long.jl")
+include("twists.jl")
+include("projected.jl")

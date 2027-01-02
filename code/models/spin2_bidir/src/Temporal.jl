@@ -32,16 +32,27 @@ end
 function singlet_bounds(n, m, X; order = 2)
     @assert order in (2, 6) && n >= 2order+2 && iseven(n)
     P = PaperVTrials
+    medium = n == 54
+    if medium
+        @assert order == 6
+        P.check_op(m, X, n)
+    end
     U = P.clusters(m, X, order)
     moments = fill((zero(RationalBig), zero(RationalBig)), order+1)
     for j in 0:(2length(m)-2)
         B = Dict(k => P.channel(m, j, v, k[2]) for (k, v) in U)
-        vals = order == 2 ? thermal_moments(B, n) : P.short_moments(B, n)
+        vals = if medium
+            P.medium_moments(m, j, B, n)
+        elseif order == 2
+            thermal_moments(B, n)
+        else
+            P.short_moments(B, n)
+        end
         for i in eachindex(moments)
             moments[i] = moments[i] .+ (2j+1) .* vals[i]
         end
     end
-    _, e, r, v = P.filter_trial(moments, n, order÷2-1, false)
+    _, e, r, v = P.filter_trial(moments, n, order÷2-1, medium)
     @assert v >= 0
     return (e-r+n*SHIFT, e+r+n*SHIFT, v)
 end

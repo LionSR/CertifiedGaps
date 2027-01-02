@@ -1,9 +1,14 @@
-# Projected trace calculations for the spin-2 Heisenberg chain
+# Spin-2 Heisenberg chain on even rings
 
-**No certificate.** This pilot studies the periodic spin-2 Heisenberg
-gap at unit exchange. It computes a projected trace bound using rings
-of at most eight sites, then alternates thermal and spatial steps.
-The input tensor for both directions comes from this repository.
+The computer-assisted bound is $\Delta_L>3/200$ on every even
+periodic ring of at least 320 sites. The proof starts with spectra
+of rings of at most eight sites, bounds a projected trace at length
+256, then recovers ordinary spatial and thermal purities. A separate
+finite comparison covers the lengths below the ordinary seed.
+
+| Parameter | Seed $(n_0,\beta_0)$ | Certified gap ≥ | Lengths covered |
+|---|---:|---:|---|
+| Unit exchange | $(139968,18225)$ | $0.015$ (strict) | Even $L\ge320$ |
 
 ## Model
 
@@ -12,8 +17,12 @@ Use unit exchange, periodic boundary conditions and zero on-site field,
 
 ```math
 H_L=\sum_{j=1}^L \mathbf S_j\cdot\mathbf S_{j+1},\qquad
-\mathbf S_{L+1}=\mathbf S_1.
+\mathbf S_{L+1}=\mathbf S_1,\qquad \mathbf S_j^2=6I.
 ```
+
+[Todo and Kato](https://arxiv.org/abs/cond-mat/9911047) estimate
+a gap of about 0.0892. [IDEAS.md](IDEAS.md) discusses earlier
+computer-assisted lower bounds.
 
 ## Reflection positivity
 
@@ -28,156 +37,133 @@ real antisymmetric in a Frobenius-orthonormal basis. With $G_a=i S^a$,
 [Reflection.jl](src/Reflection.jl) checks the identity, the spin commutators
 and the Casimir in an orthogonal rational basis with its exact Gram matrix.
 
-## Result
+## Seeds and certified bounds
 
-The [conditional Lean theorem](../spin2/README.md#result) for even $L\ge512$
-gives a gap above $1/100$ under numerical and spectral hypotheses. Here
-$F(n,\beta)$ denotes the **projected** trace at shift 4.761248 per site
-in that argument. The calculation is independent of the trial archive
-described in the [sibling study](../spin2/METHOD.md#julia-replay).
-The trace at length 256 and the low-temperature comparisons needed for
-the theorem remain open here.
+Write $a=-\lim E_0(L)/L$. The energy trial gives $a>4.761248205$.
+Use the [projected trace of Paper V](../spin2/METHOD.md#paper-v-projected-trace),
+which retains states fixed by three coordinate half turns and adds
+$3/2$ times the odd magnetic sector of a ring with a half turn at
+the seam. The subscript on $F$ denotes the energy shift per site.
 
-For $\beta=3$ the three eighth moments and their stored enclosures are
+### Finite calculation
 
-| Sector | Lower | Upper |
-|:---|---:|---:|
-| Trivial | 1.602347389 | 1.602347508 |
-| Nontrivial one-dimensional | 0.258884383 | 0.258884469 |
-| Odd, with a half turn | 0.270947770 | 0.270947834 |
+At $\kappa=4.761248$, quartic filters applied to the moments of
+orders two through eight give $F_\kappa(16,3)\le2.80968490$.
+Start at the rational ceiling $28097/10000$. Each row below uses
+the actual output of the preceding step.
 
-Squaring these upper bounds with multiplicities 1, 2 and 6 gives
-$F(16,3)\le3.14203625$. Applying quartic filters to all moments of
-orders two through eight gives $F(16,3)\le2.80968490$. We use the
-weaker rational ceiling $28097/10000$ to start the comparisons.
+| Sites | Inverse temperature | Upper bound on $F_\kappa$ |
+|---:|---:|---:|
+| 16 | 5 | 2.88954377984676 |
+| 24 | 5 | 2.50058714265137 |
+| 24 | 7 | 2.56858337252819 |
+| 36 | 7 | 2.31288477934109 |
+| 36 | 10 | 2.25409961786127 |
+| 54 | 10 | 2.0898941549791 |
+| 54 | 15 | 1.92781450273444 |
+| 80 | 15 | 1.75489837389413 |
+| 80 | 22 | 1.6102952135589 |
+| 160 | 22 | 1.55492475920731 |
+| 160 | 32 | 1.24143076377358 |
+| 256 | 32 | 1.3307880755638 |
+| 256 | 72 | 1.06274152423361 |
 
-The checker passes the actual output of each step to the next one.
-Here are upper bounds for the periodic chain from the short spectra
-and stored trial contractions, alongside the
-[reference ceilings](../spin2/scripts/paper_v/scalar/tables.jl).
+These bounds supply the three numerical inequalities of
+[the conditional Lean theorem](../../lean/CertifiedGaps/SpinTwoHeisenberg/Gap.lean)
+for a gap above $1/100$ at even $L\ge512$. The trials come from
+the repository's own dimension-295 tensor and require no archived
+proposals. The ordinary trace at length 256 and inverse temperature
+64 in [the earlier study](../spin2/README.md#result) remains a
+separate question.
 
-| Sites | $\beta$ | Projected trace upper bound | Reference |
-|---:|---:|---:|---:|
-| 16 | 5 | 2.88954377984676 | 3.1320857 |
-| 24 | 5 | 2.50058714265137 | 2.7490799 |
-| 24 | 7 | 2.56858337252819 | 2.7306938 |
-| 36 | 7 | 2.31288477934109 | 2.4433044 |
-| 36 | 10 | 2.25409961786127 | 2.3043140 |
-| 54 | 10 | 2.0898941549791 | 2.1265296 |
+### From the projection to ordinary purities
 
-The thermal trials use the comparison shift 4.761248. The last three
-columns are energy upper bounds, first for the spin-two sector and
-then for the two odd translation labels of the ring with a half turn.
+For the stronger bound, use $F_a(256,32)\le1.338$ and repeat
+the final thermal comparison at two other inverse temperatures.
+The checker verifies $F_a(256,60)\le1.068$ and
+$F_a(256,100)\le1.0437^{5/3}$. Use these two bounds separately
+for the two directions of the power sum comparison. The missing
+spin-one multiplets are controlled by applying Jensen's inequality
+to both distributed twists on a whole family of orthogonal states.
+This yields upper bounds on ordinary partition functions even at
+lengths far beyond those of the trials.
 
-| Sites | Singlet energy | Variance at most | Spin two | $k=n+1$ | $k=1$ |
-|---:|:---|---:|---:|---:|---:|
-| 16 | [-0.19588965, -0.19588962] | 0.00018122 | 0.73204582 | 0.89098195 | 1.13796608 |
-| 24 | [-0.11974208, -0.11974204] | 0.00162070 | 0.56038744 | 0.59490583 | 0.81909948 |
-| 36 | [-0.06993220, -0.06993216] | 0.00045099 | 0.44215371 | 0.41357559 | 0.64144361 |
+Put $n_0=139968$, $\beta_0=18225$, $z=(1/40000000)^{16}$.
+For $Z_a(L,t)=\exp(-aLt)Z_L(t)$ the resulting enclosures are
 
-The 24-site trial would give 2.78159234359379 from the reference
-ceiling 2.7490799. Using the sharper preceding bound is essential
-for this trial. At 36 sites the raw trial gives variance at most
-0.01174396 and an insufficient trace bound of 2.47250817113551 at
-$\beta=10$. The table uses a quadratic filter of the same singlet,
-evaluated using moments through degree six.
+```math
+\begin{aligned}
+0&\le\log Z_a(n_0,\beta_0)\le 10z,\\
+0&\le\log Z_a(2n_0,\beta_0)\le 10z,\\
+0&\le\log Z_a(2n_0,2\beta_0)\le 10z^2.
+\end{aligned}
+```
 
-### Individual length steps
-
-Each row here **assumes** the incoming reference ceiling, independently
-of the preceding rows. The separate estimate uses the variance only to
-cap the leading weight. The coupled estimate retains the second singlet
-weight forced by that same variance when maximizing over the remaining
-mass. This closes the last length step under its stated assumption.
-
-| $\beta$ | Sites | Incoming | Separate | Coupled | Reference |
-|---:|:---:|---:|---:|---:|---:|
-| 5 | 16 to 24 | 3.1320857 | 2.69606154019068 | 2.69398453612885 | 2.7490799 |
-| 7 | 24 to 36 | 2.7306938 | 2.42313299627958 | 2.42011646287331 | 2.4433044 |
-| 10 | 36 to 54 | 2.3043140 | 2.12663956724623 | 2.1188383765585 | 2.1265296 |
-
-The auxiliary inputs below use the spatial shift 4.7612463. The last three
-columns give lower bounds on the static quintet quotient and the magnitudes
-of the negative and positive twisted quotients. The intervals and bounds
-are for the specific stored trials.
-
-| $\beta$ | Dimension | Rayleigh interval | Variance at most | Quintet | Negative | Positive |
-|---:|---:|:---|---:|---:|---:|---:|
-| 5 | 78 | [1.03053159, 1.03053162] | 0.00000852 | 0.87580536 | 0.86486197 | 0.81725014 |
-| 7 | 115 | [1.01971655, 1.01971658] | 0.00000609 | 0.89865873 | 0.90164971 | 0.86003049 |
-| 10 | 115 | [1.01180032, 1.01180035] | 0.00002131 | 0.91676195 | 0.92964356 | 0.89103071 |
+The exact spatial and thermal defect ceilings are both $20z$.
+The 48-step interval bound exceeds $3/200$ for even $L\ge n_0$.
+Between 320 sites and $n_0$ the spectral weight test gives the
+same strict inequality. It uses the ground energy of the four-site
+transverse chain to bound the cost of the twist. See
+[the deduction](METHOD.md#from-projected-traces-to-an-ordinary-seed)
+for both parts of the bound.
 
 ## Reproduce
 
-From the repository root with Julia 1.12, run
+From the repository root with Julia 1.12, use
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
 d=code/models/spin2_bidir
 julia --project=code/julia "$d/check.jl"
-julia --project=code/julia "$d/check.jl" --full
 julia --project=code/julia "$d/test/runtests.jl"
+julia --project=code/julia "$d/check.jl" --full
+out=$(mktemp -d)
+julia --project=code/julia "$d/certify.jl" "$out"
 ```
 
-For new inputs choose a writable scratch directory. The generator
-rebuilds the projected moment enclosures from the Hamiltonian.
-The searches propose dyadics, which can vary with platform. To check a
-stored trial instead, use its study file as input to `measure_time.jl`
-or supply the `trial` object alone to `measure.jl`.
+On a shared Linux aarch64 worker the quick check took 56 s.
+Rebuilding all inputs in batches took about 95 min including compilation.
+The full check also runs the spectral and trial computations.
+
+The generator takes the dyadic trials from the tracked files,
+recomputes the enclosures and writes the combined certificate
+last. To rebuild selected parts, append their names to the command,
+for example `bulk long`. The final `certificate` step requires all
+thirteen enclosure files in the chosen directory.
+The search programs under [scripts/](scripts/) give alternative
+proposals. For example, the following commands search for the
+two largest spatial trials and enclose their moments.
 
 ```sh
-julia --project=code/julia "$d/scripts/seed.jl" "$TMPDIR/moments.json"
-for n in 16 24 36
-do
-    julia --project=code/julia "$d/scripts/search_time.jl" "$n" "$TMPDIR/mps$n.json"
-    if [ "$n" = 36 ]; then
-        julia --project=code/julia -e '
-            using CertifiedGaps.Results: read_result, write_result
-            t = read_result(ARGS[1])
-            t[2] = "6"
-            write_result(ARGS[1], t)' "$TMPDIR/mps$n.json"
-    fi
-    julia --project=code/julia "$d/scripts/measure_time.jl" \
-        "$TMPDIR/mps$n.json" "$TMPDIR/time$n.json"
-done
-julia --project=code/julia "$d/scripts/search.jl" 18 140 5 "$TMPDIR/proposal5.json"
-julia --project=code/julia "$d/scripts/search.jl" 27 150 7 "$TMPDIR/proposal7.json"
-julia --project=code/julia "$d/scripts/search.jl" 27 120 10 "$TMPDIR/proposal10.json"
-for b in 5 7 10
+julia --project=code/julia "$d/scripts/search.jl" 27 100 15 "$out/new15.json"
+julia --project=code/julia "$d/scripts/search.jl" 32 80 22 "$out/new22.json"
+for b in 15 22
 do
     julia --project=code/julia "$d/scripts/measure.jl" \
-        "$TMPDIR/proposal$b.json" "$TMPDIR/step$b.json"
+        "$out/new$b.json" "$out/step$b.json"
 done
 ```
-
-On a shared Linux aarch64 worker the initial spectral computation took
-818 s, plus 24 s for widening and storing the moments. The 16-site
-search took 219 s and the replay of this proposal took 51 s. The two
-larger thermal searches together with their enclosures took 482 s
-in one Julia process. The filtered 36-site replay, including the
-preceding scalar comparisons, took 257 s. The spatial searches took 156 s, 820 s and
-482 s. Enclosing the original spatial proposals took 90 s, 395 s and
-288 s. These times exclude queueing.
-The quick check took 35 s and the tests took 132 s. The full check
-includes the spectral computation and all six trial enclosures.
 
 ## What is rigorous
 
-The fast checker verifies the exact reflection-positivity identity, the
-local source hashes, input fingerprints and scalar comparisons. It uses
-the saved moment enclosures and variational bounds. The full checker
-also reconstructs the short-ring spectra, checks the thermal trials and
-recomputes the enclosed auxiliary heat traces and insertion quotients.
-See [METHOD.md](METHOD.md) for the transfer representation, polynomial
-filters, multiplicity arguments and error bounds.
+The fast checker verifies the exact reflection-positivity identity,
+model-local source hashes, trial fingerprints and enclosure file hashes.
+It recomputes the bulk energy inequality in exact arithmetic and checks
+the projected trace comparisons, both directional bounds, the recovery
+of the ordinary seed, the interval recurrence and the tests at smaller
+lengths. It relies on stored spectral and trial enclosures.
+The full checker additionally reconstructs the short-ring spectra
+and checks every trial from its saved dyadic coefficients.
 
-The arithmetic uses exact integers and rationals, integer balls with
-Frobenius radii, interval arithmetic, and IEEE binary64 with
-round-to-nearest, gradual underflow and the standard dot-product error
-bound, allowing arbitrary summation order and FMA. The code checks
-both the retained eigenvalues and an upper bound on the omitted heat
-trace. Trial optimization, gradients and mode selection are floating-point
-diagnostics. No part of this pilot is a Lean proof of the spin-2 inputs.
+The trusted base includes integer and rational arithmetic, integer
+balls with Frobenius radii, interval arithmetic, 256-bit MPFR
+arithmetic and IEEE binary64 with round-to-nearest, gradual underflow
+and the standard dot-product error bound, allowing arbitrary summation
+order and FMA. [METHOD.md](METHOD.md) gives the analytic reductions,
+symmetry counts, residual estimates and rounding allowances.
+The trial searches, gradients and unverified spectral proposals
+are floating-point diagnostics. The numerical inputs and the deductions
+in this directory have no Lean verification.
 
 ## Layout
 
@@ -189,18 +175,23 @@ diagnostics. No part of this pilot is a Lean proof of the spin-2 inputs.
   [Modes.jl](src/Modes.jl) construct spatial trial proposals.
   [Spatial.jl](src/Spatial.jl) uses the angular conventions of the sibling
   [transfer code](../spin2/scripts/paper_v/transfer/).
-- [TraceBounds.jl](src/TraceBounds.jl) and [ModeBounds.jl](src/ModeBounds.jl)
-  check auxiliary spectra and insertions.
-- [ThermalSearch.jl](src/ThermalSearch.jl) and
-  [ChargedSearch.jl](src/ChargedSearch.jl) construct periodic trials.
-  [Temporal.jl](src/Temporal.jl) checks them with the
-  [cluster code](../spin2/scripts/paper_v/trials/) and charged verifier.
+- [TraceBounds.jl](src/TraceBounds.jl), [Krylov.jl](src/Krylov.jl) and
+  [ModeBounds.jl](src/ModeBounds.jl) check auxiliary spectra and insertions.
+- [ThermalSearch.jl](src/ThermalSearch.jl), [ChargedSearch.jl](src/ChargedSearch.jl),
+  [BulkSearch.jl](src/BulkSearch.jl) and [TwistSearch.jl](src/TwistSearch.jl)
+  construct thermal trials. [Temporal.jl](src/Temporal.jl),
+  [Middle.jl](src/Middle.jl), [Long.jl](src/Long.jl) and
+  [Twists.jl](src/Twists.jl) check them using the sibling
+  [contractions](../spin2/scripts/paper_v/trials/).
+  [Bulk.jl](src/Bulk.jl) verifies the bulk energy bound.
 - [Pilot.jl](src/Pilot.jl) and [Coupled.jl](src/Coupled.jl) use the
   [scalar arithmetic](../spin2/scripts/paper_v/scalar/) to bound the trace.
-- [scripts/](scripts/) holds the trial and enclosure drivers. [results/](results/)
-  links to the stored study data. [check.jl](check.jl) replays the comparisons.
-  The files in `src/` and `scripts/`, together with `check.jl`, are pinned by
-  their SHA-256 hashes. The sibling code and core hashes are recorded
-  separately for provenance, as is the starting tensor for the proposals.
+  [ProjectedGap.jl](src/ProjectedGap.jl) combines the inputs and checks
+  the remaining scalar inequalities.
+- [results/](results/) links to the thirteen enclosure files and
+  [certificate.json](results/certificate.json). Files in `src/` and
+  `scripts/`, together with `check.jl` and `certify.jl`, are pinned by SHA-256.
+  The sibling code and core hashes are recorded separately for provenance,
+  as is the starting tensor for the proposals.
 - [test/](test/) includes independent product-basis checks, finite differences,
   synthetic spectra and deliberately incomplete trial eigenspaces.

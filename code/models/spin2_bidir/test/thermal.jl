@@ -67,14 +67,23 @@ end
     X = P.trial(m, [i == j == 2 ? 2^47 : 0 for (i, j) in t.pairs])
     clusters = P.clusters(m, X, 6)
     moments = fill((zero(P.F), zero(P.F)), 7)
+    balanced = copy(moments)
     for j in 0:2
         blocks = Dict(k => P.channel(m, j, v, k[2]) for (k, v) in clusters)
         row = P.short_moments(blocks, 8)
+        fast = P.medium_moments(m, j, blocks, 8)
         for i in eachindex(row)
             moments[i] = moments[i] .+ (2j+1) .* row[i]
+            balanced[i] = balanced[i] .+ (2j+1) .* fast[i]
         end
     end
     exact = direct_moments()
+    w, s = balanced[1]
+    @test w > s
+    for (i, (x, e)) in enumerate(balanced)
+        y = exact[i]/exact[1]
+        @test abs(x-w*y) <= e+s*abs(y)
+    end
     z, r = moments[1]
     @test z > r
     for (i, (x, e)) in enumerate(moments)

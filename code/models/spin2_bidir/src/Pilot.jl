@@ -11,7 +11,7 @@ include(joinpath(Spatial.HalfChain.SPIN2, "scripts", "paper_v", "scalar", "Scala
 
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 const DIRS = ("src", "scripts")
-const FILES = ("check.jl",)
+const FILES = ("certify.jl", "check.jl")
 const NAMES = ("spins", "q", "T", "X2", "W", "Wp")
 const DELTA = big(1)//10^8
 const SHIFT = Scalar.SHIFT
@@ -33,19 +33,36 @@ function parameters(t)
     for (l, x) in ((1, T), (2, X2), (1, W), (1, Wp))
         Spatial.R.tensors(s, l, x)
     end
-    return (; b, n, steps, s, q, T, probes = (X2, W, Wp))
+    # For the last spatial step the singlet and insertion boundaries
+    # have different virtual dimensions. The trials are independent.
+    @assert (b == 22) == haskey(t, "extended")
+    if b == 22
+        @assert length(t["extended"]) == 3
+        d, v, A = [parse.(Int, x) for x in t["extended"]]
+        @assert 1 <= length(d) == length(v) <= 64
+        Spatial.R.initialhalf((; spins = d, q = v, T = A, beta = b))
+        extended = (d, v, A)
+    else
+        extended = (s, q, T)
+    end
+    return (; b, n, steps, s, q, T, probes = (X2, W, Wp), extended)
 end
 
 function fingerprint(t, row)
     p = parameters(t)
     a = (p.b, p.n, p.steps, p.s, p.q, p.T, p.probes..., collect(string.(row)))
+    p.b == 22 && (a = (a, p.extended))
     return bytes2hex(sha256(JSON3.write(a)))
 end
 
 """Recompute the spectral inputs, returning oriented intervals for the scalar step."""
 function measure(t)
     p = parameters(t)
-    y = Spatial.bounded_moments(p.s, p.q, p.T, p.b)
+    y = if p.b >= 15
+        Spatial.krylov_moments(p.extended..., p.b; depth = p.b == 15 ? 24 : 26)
+    else
+        Spatial.bounded_moments(p.s, p.q, p.T, p.b)
+    end
     println("Auxiliary heat traces enclosed at beta = ", p.b)
     flush(stdout)
     x = Spatial.bounded_modes(p.s, p.q, p.T, p.b, p.probes)
@@ -65,7 +82,7 @@ end
 
 # Reuse Paper V's scalar arithmetic, with explicit replacement of the spatial
 # inputs. The incoming trace ceiling is an assumption, even on a full replay.
-function comparison(b, row; incoming = nothing)
+function comparison(b, row; incoming = nothing, pieces = 8)
     lo, hi, v, r, s, w = row
     @assert 0 < lo <= hi && v >= 0 && min(r, s, w) > 0
     i = only(i for i in 2:length(Scalar.PATH) if
@@ -83,7 +100,7 @@ function comparison(b, row; incoming = nothing)
     @assert 0 < l^n <= room < 2*l^n
     head(z) = ((u+z)^n, Scalar.up((u+z)^n))
     forced(z) = max(0, l-v/z)^n
-    lift = coupled_lift(total, m//n, Scalar.down(l^n), groups, head, forced)
+    lift = coupled_lift(total, m//n, Scalar.down(l^n), groups, head, forced; pieces)
     return (; n, m, total, target, result = lift.separate, coupled = lift.coupled)
 end
 
@@ -104,6 +121,13 @@ function study_metadata(config)
     end
     return meta
 end
+
+include("Bulk.jl")
+include("BulkSearch.jl")
+include("Long.jl")
+include("TwistSearch.jl")
+include("Twists.jl")
+include("Middle.jl")
 
 """Save the dyadic proposal and outward rational bounds for an auxiliary step."""
 function record(t, path)

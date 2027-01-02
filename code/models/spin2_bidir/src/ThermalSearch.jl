@@ -164,6 +164,17 @@ end
 
 include("ChargedSearch.jl")
 
+"""Propose the reflection-symmetric site for the 54-site singlet."""
+function medium(steps = 90)
+    m = [3, 5, 6, 5, 3, 1]
+    s, A, rho = initial(m)
+    reflect(X) = (X+X' .* R.parity.(s .+ s'))/2
+    X = reflect(optimize(s, reflect(A), rho, 54, steps, 4))
+    z = [string(round(Int, X[i, j]*2.0^47)) for i in eachindex(s)
+         for j in eachindex(s) if 2 in R.spins(s[i], s[j])]
+    return Any["54", "6", string.(m), z]
+end
+
 """Propose the four dyadic tensors for a short thermal step."""
 function proposal(n = 16; steps = 80, charged_steps = 15)
     @assert n in (16, 24, 36) && steps >= 0 && charged_steps >= 0
