@@ -499,25 +499,29 @@ records:
   - id: spin1-all-even
     family: spin1-heisenberg
     parameter: 'periodic ring'
-    lengths: {L0: 2}
-    bound: {value: "150148//1000000", decimal: "0.150148"}
-    seed: {n0: 56, beta0: "667/32", text: 'Seed $(56, 667/32)$ of blbq_lifted_seed, bridged to $L_0 = 2$ by verified spectra ($L = 2..8$) and direct trace-and-trial bounds ($L = 10..54$)'}
+    lengths: {L0: 2, parity: all}
+    bound: {value: "7/20", decimal: "0.35"}
+    seed:
+      n0: 8200
+      beta0: "1685"
+      text: 'Finite pressure comparison from twisted traces at $29/2$ and a 16402-site trial'
     numerical_gap: "0.41048"
     tier: certified
-    method: 'temperature lifting + direct trace-and-trial finite-length bridge'
-    certificate: data/models/blbq_all_even/certificate_theta_0.json
-    check: code/models/blbq_all_even/check.jl
-    date: "2026-12-20"
+    method: 'pressure comparison with momentum trials and triplet counting'
+    certificate: data/models/spin1_all_lengths/certificate.json
+    check: code/models/spin1_all_lengths/check.jl
+    date: "2026-12-31"
     pr: null
     contributors: ['lm1909']
     notes: >-
-      Extends the `spin1-partial-spectra` bound $\Delta_L \ge 0.150148$ from even $L \ge 56$ to
-      every even ring length $L \ge 2$, covering the previously uncertified short rings
-      $L = 2, 4, \dots, 34$ and raising $L = 36, \dots, 54$ from $0.0729$ to $0.150148$. Rings
-      $L = 2..8$ use complete verified spectra ($\Delta_L \ge 0.5935$); rings $L = 10..54$ combine
-      exact rational capped-mass trace bounds from the $q = 14$ sector table with verified
-      $\chi = 40$ MPS trial energies ($\min_{10 \le L \le 54} \Delta_L \ge 0.1841$ at $L = 20$).
-      The bridge inequality is formalized in `Leaderboard.FiniteBridge`.
+      Adds partial spectra at 16 sites to the inputs of spin1-partial-spectra. Finite-ring
+      momentum trials constrain the contribution of the lowest triplet. A rotated strand
+      network permits triplet counting in the spatial direction too. Signed spatial
+      moments and interpolation extend the bound to odd lengths. It also holds with
+      any spin rotation on the closing bond for $L \ge 328$.
+    history:
+      - {date: "2026-12-20", decimal: "0.150148", lengths: 'even L ≥ 2', tier: certified,
+         pr: 194, method: 'temperature lifting and a finite-length bridge'}
   - id: spin1-source1
     family: spin1-heisenberg
     parameter: 'periodic ring'
@@ -1450,6 +1454,54 @@ records:
       Same calculation as at $J_\perp = 1$, with complete verified spectra on 4, 6, 8 rungs and
       partial spectra on 10 rungs. Seeds of 2 and 4 rungs fail at this coupling (proved), and the
       coupled 6-rung seed fails as well.
+  - id: ladder-Jperp-1-all-even
+    family: heisenberg-ladder
+    parameter: '$J_\perp = 1$'
+    params: {Jperp: "1"}
+    lengths: {L0: 4}
+    bound: {value: "21/50", decimal: "0.42"}
+    seed:
+      n0: 8200
+      beta0: "1500"
+      text: 'Finite pressure comparison from twisted traces on even rings of $n \le 12$ rungs at $t_0 = 12$, momentum trials on 42 to 390 rungs, and a matrix-product state on 16402 rungs'
+    numerical_gap: "0.51478"
+    gap_source: '12-rung ring, Lanczos'
+    tier: certified
+    method: 'pressure comparison with momentum trials'
+    certificate: data/models/heisenberg_ladder_pressure/certificate_Jperp_1.json
+    check: code/models/heisenberg_ladder_pressure/check.jl
+    date: "2027-01-01"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      The isotropic ladder on every even ring of at least four rungs, from the levels and the
+      trial tensor of `ladder-Jperp-1-L48` and no new spectrum. The finite pressure comparison of
+      `spin1-all-even` is applied to a ring of cells with an internal reflection, with
+      multiplicity three in time (the triplet at the gap, with momentum $\pi$) and one in space.
+      The comparison, the sector decomposition and the triplet statement are proved on paper
+      (`METHOD.md` of the model); there is no Lean theorem for this bound.
+  - id: ladder-Jperp-2-all-even
+    family: heisenberg-ladder
+    parameter: '$J_\perp = 2$'
+    params: {Jperp: "2"}
+    lengths: {L0: 4}
+    bound: {value: "229/200", decimal: "1.145"}
+    seed:
+      n0: 8200
+      beta0: "520"
+      text: 'Finite pressure comparison from twisted traces on even rings of $n \le 10$ rungs at $t_0 = 8$, momentum trials on 20 to 390 rungs, and a matrix-product state on 16402 rungs'
+    numerical_gap: "1.2820"
+    gap_source: '10-rung ring, Lanczos'
+    tier: certified
+    method: 'pressure comparison with momentum trials'
+    certificate: data/models/heisenberg_ladder_pressure/certificate_Jperp_2.json
+    check: code/models/heisenberg_ladder_pressure/check.jl
+    date: "2027-01-01"
+    pr: null
+    contributors: ['lm1909']
+    notes: >-
+      Same calculation as `ladder-Jperp-1-all-even`, from the levels and the trial tensor of
+      `ladder-Jperp-2`. The rings of 26 to 40 rungs limit the uniform bound.
   # ---------------------------------------------------------------- two-leg-tfim
   - id: two-leg-tfim-g-11-4
     family: two-leg-tfim
