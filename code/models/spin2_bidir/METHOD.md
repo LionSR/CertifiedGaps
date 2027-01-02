@@ -280,7 +280,7 @@ integral with interval arithmetic.
 
 Each length step assumes a ceiling on the incoming trace. The short-ring
 and thermal calculations below supply the first such inputs. Use the
-shift $a=4.761248$ for this part. In the history representation, write
+shift $\kappa=4.761248$ for this part. In the history representation, write
 $X$ for the bulk kernel at this shift and $X_z$ for the kernel with a
 half turn inserted in the trace at time zero. Use the corresponding
 half turn in the auxiliary trace when testing $X_z$. The two kernels
@@ -325,7 +325,7 @@ $\beta$ times an integral in their difference, since the antiperiodic
 boundary condition cancels the sign of the odd Fourier harmonic.
 Taking the real part gives the cosine integral above. The common
 factor $\beta$ and the fixed component normalization cancel in the
-quotient. Multiplying the Rayleigh quotients by $e^{(c-a)\beta}$
+quotient. Multiplying the Rayleigh quotients by $e^{(c-\kappa)\beta}$
 converts to the scalar comparison shift. The variance multiplier is
 the square of this factor and is below one.
 
@@ -589,6 +589,49 @@ It bounds the variance by the second moment centered at the estimated
 mean, which dominates the variance even with an inexact center.
 The test on eight sites compares all six normalized moments, filtered
 mean and variance against a direct calculation with integer amplitudes.
+
+At 54 sites the same six moments are computed by balanced products
+in [the medium-ring code](../spin2/scripts/paper_v/trials/medium.jl).
+To see the change of recurrence, put
+$A=\sum K_{l,j} x^{l+1}y^j$. The ring moment of order $d<n$ is
+
+```math
+ n d!\,[x^n y^d]\sum_{r\ge1}\mathrm{Tr}(A^r)/r .
+```
+
+Choosing a starting site marks the first of $r$ blocks. Dividing by
+$r$ counts each cyclic decomposition once. This works also for
+periodic words, since block boundaries on the labeled ring are distinct.
+For a term $Q$ of bidegree $(i,j)$ with $i\le j$, replace $A$ by
+$A-Q+AQ$. This multiplies $I-A$ on the right by $I+Q$. The trace
+logarithm changes only by a series in powers of $Q$, by multiplicativity
+of the determinant. None contributes when $n>d$. Eliminate in order
+of increasing $j$, dropping terms of degree greater than six in $y$.
+Every initial bidegree has $i\le j+1$, and the substitution preserves
+this. At the end $i=j+1$ for every remaining term. The only required
+power for order $d$ is therefore $r=n-d$. The coefficient can be
+obtained by binary multiplication and a final trace pairing.
+
+The interchanges of bra and ket commute with every connected channel
+since the bond is real symmetric and all orderings are summed. Resolve
+the resulting signed transpose on the multiplicity spaces into both
+parities. Each mixed orbit contributes a normalized sum or difference.
+The verifier charges errors from the square roots in these basis
+changes and from rounding the products to the Frobenius radii.
+It also checks an integer positive-definiteness witness for the
+norm of the transfer by applying the transfer and its adjoint to
+a positive block matrix.
+
+
+More explicitly, for $T$ the one-site completely positive transfer,
+$B>0$ with $TT^*(B)<1.001B$ gives spectral radius at most $1.001$
+by positivity in the order interval $[-B,B]$. This bounds the
+operator on Hermitian matrices in the order-unit norm, and its
+complexification has the same spectral radius. Since $TT^*$ is
+positive semidefinite in the Hilbert–Schmidt inner product, this
+also gives $\|T\|_2^2\le1.001$. The code checks the two strict
+matrix inequalities by fraction-free elimination and verifies
+$1.001^n<1.21$ in integers.
 
 ### Charged trials
 
@@ -969,3 +1012,224 @@ the roundoff at this precision for dimensions at most 40.
   plus $10^{-18}$. The positive error sums include 1 percent
   slack. Finally the binary64 endpoints used by the rational
   moment calculation are converted exactly.
+
+## Twisted trials from a virtual spin-one operator
+
+On a ring of even length $n$, take rotationally covariant site matrices
+$A_s$ and a magnetic component $Y$ of a rank-one tensor on the virtual
+space. With $U$ the virtual half turn in the preceding charged trials,
+the amplitudes are
+
+```math
+ \sum_{d=0}^{n-1} z^d\,
+ \mathrm{Tr}\big(U A_{s_1}\cdots A_{s_d}Y A_{s_{d+1}}\cdots A_{s_n}\big),
+ \qquad z=-e^{i\pi k/n},\qquad k\text{ odd}.
+```
+
+Here $Y$ raises virtual magnetic weight by one. Moving it through $U$
+costs $-1=z^n$. This is a special case of the previous trial with
+$B_s=Y A_s$ and momentum index $n+k$. The two labels used at long
+lengths are $k=1,3$. Both conjugate pairs are distinct. At either
+length they supply two separate groups of six in the projected mass.
+
+### Computing the norm and energy
+
+Use [the angular reduction](../spin2/scripts/paper_v/trials/angular.jl)
+of the doubled transfer. Write $E$ for the site and $H$ for a pair of
+sites with the bond shifted by $19/4$. The two links act by $Y$ in
+the two layers, with magnetic differences $+1,-1$. Call them $U_1,V$
+respectively. The magnetic contraction closes with $(-1)^m$ at
+the seam. The code checks the angular factors for every admissible
+magnetic index, including zeros. In the following formulas sums over
+angular sectors and their magnetic factors are understood.
+
+Fix the first link by translation and divide both contractions by
+$n$. At a coincident pair the norm is the trace of the joint link
+times $E^n$. The single bond crossing the link gives the joint
+two-site insertion times $E^{n-2}$. The other bonds are accounted
+for below. Write $C$ for the first link with the magnetic trace
+factor of the pair included, $J$ for a bond centered on that link.
+To build $J$, a generator on a physical site is the commutator
+of the virtual generator with the site transfer by covariance.
+Sum the two generators with coefficients $1,1/2,1/2$ for the
+longitudinal and two opposite ladder pairs. The term $19E C E/4$
+accounts for the bond shift. The joint insertion uses the same
+construction around both links.
+
+For $t\ge1$ put
+$S_t=\sum_{i=0}^{t-1}z^i E^i V E^{t-1-i}$.
+Let $D_t$ denote the directional derivative of $E^t$ in direction $H$
+and $R_t$ the corresponding derivative of $S_t$ with the terms
+differentiating a factor before $V$ multiplied by an extra $z$.
+Indeed $H$ consumes two sites. Splitting $t=a+b$ gives
+
+```math
+ \begin{aligned}
+ S_t &= S_a E^b+z^a E^a S_b,\\
+ R_t &= R_a E^b+S_a D_b+z^a E^a R_b+z^{a+1}D_a S_b .
+ \end{aligned}
+```
+
+For $S=S_{n-1}$ and $R=R_{n-1}$ add the following terms to the
+coincident-pair calculation,
+
+```math
+ \begin{aligned}
+ Z_{\rm add} &= \mathrm{Re}\,z\,\mathrm{Tr}(E C E S),\\
+ W_{\rm add} &= \mathrm{Re}\left(
+ 2z\,\mathrm{Tr}(J S)+z^2\,\mathrm{Tr}(C H S)+z\,\mathrm{Tr}(C E R)
+ \right).
+ \end{aligned}
+```
+
+The norm includes each separation from 1 through $n-1$. The first
+energy term accounts for a bond crossing either one of two distinct
+links. Interchanging bra and ket conjugates this sum. For all other
+bonds, start with the word $C E S$ of length $n-1$ in sites and
+replace one $E$ by $H$.
+This places the bond away from the links and increases the length
+to $n$. After the replacement the separation runs through $1,\ldots,n$.
+Separation $n$ gives exactly the previously omitted coincident terms,
+since the phase $z^n$ cancels the sign at the seam.
+
+The [balanced contraction](../spin2/scripts/paper_v/trials/twists.jl)
+evaluates these recurrences with the same integer balls. The phase
+calculation uses Machin's formula and a Taylor remainder on $[0,2\pi]$.
+For a discarded pair of sectors it bounds both recurrences by
+submultiplication and adds the resulting bounds to the radii.
+The energy division requires a strictly positive lower norm.
+The four-site regression builds the full vector in a magnetic basis
+and measures every bond including the seam.
+
+### Choosing the links
+
+The norm and the energy numerator are quadratic in the real reduced
+entries of $Y$. To propose a link, diagonalize the one-site transfers
+and form the two matrices in link coordinates. Discard pairs of
+modes in which neither absolute eigenvalue clears a cutoff.
+For a simple retained eigenpair $(a,v)$ the diagonal energy insertion
+is $v^T H v$. A variation of the eigenvector contributes
+
+```math
+ \sum_{j:\,a_j\ne a} v_j\frac{v_j^T H v}{a-a_j}.
+```
+
+Use these derivatives and finite Fourier sums of the powers above
+to propose a generalized eigenvector. The cutoffs, simplicity of
+the eigenvalues and accuracy of this gradient are immaterial for
+verification, which contracts the rounded link from scratch.
+
+### The spatial step at inverse temperature 32
+
+For this step the single negative insertion suffices. Optimize the
+uncharged boundary at inverse temperature 22 and compute the angular
+forms and insertion integral at 32. If its negative modulus is at
+least $w$ at shift $4.7612463$, then six weights of size at least
+
+```math
+ u=\left(w\,\exp\big(32(4.7612463-4.761248)\big)\right)^{160}
+```
+
+are present in the incoming trace. For ceiling $A$ and $p=256/160$,
+convexity bounds the output by
+
+```math
+ \max\big\{6u^p+(A-6u)^p,\ 6(A/6)^p\big\}.
+```
+
+This requires no singlet approximation at 32. The two thermal
+steps surrounding it use the long periodic singlet and twisted
+trial estimates at lengths 160 and 256.
+
+## Relating the hypotheses to the periodic Hamiltonian
+
+The following arguments concern the nonnumerical hypotheses of
+[the conditional theorem](../../lean/CertifiedGaps/SpinTwoHeisenberg/Gap.lean).
+They are mathematical arguments outside the Lean kernel. They do
+not supply missing numerical data for any of the comparisons.
+
+### Both power sums and the bulk limit
+
+Take $a$ to be the limiting negative energy density as in the bulk
+trial. Changing the shift from $\kappa=4.761248$ to $a$ just scales
+each spatial operator by $\exp((\kappa-a)t)$ at inverse temperature
+$t$. In the ordinary trace the global rotation symmetry identifies
+the three half-turn traces. In either direction the four terms in
+$4F_a$ are therefore the trace on the invariant subspace multiplied
+by four, plus six times the twisted trace on odd magnetic weights.
+
+For the length direction use the two history operators above.
+On the odd subspace a perpendicular half turn exchanges positive
+and negative magnetic weights and commutes with the twisted kernel.
+Every nonzero eigenvalue on this subspace thus has even multiplicity.
+Take three copies of the spectrum for positive odd weights and
+one copy of the invariant spectrum, replacing eigenvalues by their
+absolute values. This countable list gives a single nonnegative
+power sum for *every* positive even length, starting with length
+two by the Hilbert–Schmidt estimate. For the temperature direction
+the identical magnetic pairing holds for the half-turned Hamiltonian.
+At fixed length $L$ use the same multiplicities for the weights
+$\exp(-9(E+aL)/32)$ of the two finite Hamiltonians. Pad finite lists
+by zeros and raise to $N_j$ to obtain $F_a(L,9N_j/32)$.
+
+The twisted Hamiltonian differs from the ordinary one by at most
+12 in norm. Thus
+
+```math
+ F_a(L,t)\le \frac52\,5^L \exp\big(-t(E_0(L)+aL-12)\big).
+```
+
+By definition $E_0(L)/L+a\to0$. On putting $L=N_i$, $t=9N_j/32$
+and dividing the logarithm by $N_iN_j$, the upper bound tends to
+zero whenever both indices diverge. In particular the maximum
+of the two adjacent rates in
+[the grid condition](../../lean/CertifiedGaps/ProjectedCriterion/Criterion.lean)
+has nonpositive limit superior. Positivity of the trace follows
+already from the singlet argument below.
+
+### Detecting the first excitation
+
+Let $L$ be even, $L\ge4$. In magnetic weight zero the minimum
+eigenvector is simple and strictly positive in the sublattice
+sign convention used for the quintet. A product of singlets
+on disjoint even-odd pairs is a singlet and is nonnegative in
+that convention, by the coefficients $(-1)^{2-m}/\sqrt5$ of
+a spin-two singlet. It has nonzero overlap with the minimum,
+which has definite spin by simplicity. Hence the minimum has
+spin zero. Every integer-spin multiplet contains a weight-zero
+vector, so this is the unique ground state on the whole ring.
+It contributes one term to the projected trace. The bulk
+argument gives $E_0(L)+aL\le0$.
+
+If there is a second singlet at $E_1(L)$, it supplies the other
+ordinary contribution in
+[the weight test](../../lean/CertifiedGaps/SpinTwoHeisenberg/TwistBound.lean).
+Otherwise choose an eigenstate of energy $E_1(L)$ with magnetic
+weight one. Rotate site $j$ about the $z$ axis through either
+$+j\pi/L$ at all sites or $-j\pi/L$ at all sites. With the extra
+half turn on the closing bond the relative rotations are uniform
+modulo $2\pi$. Averaging the two trial energies for the twisted
+Hamiltonian cancels the sine terms and multiplies each transverse
+bond $D=S^x\otimes S^x+S^y\otimes S^y$ by $\cos(\pi/L)$.
+The twisted minimum $e'$ at magnetic weight one satisfies
+
+```math
+ e'\le E_1(L)+L(1-\cos(\pi/L))\sqrt{22}.
+```
+
+Indeed $D$ is tridiagonal in each fixed-weight basis with zero
+diagonal. For absolute weights $0,1,2,3$ the off-diagonal lists
+are $(2,3,3,2)$, $(\sqrt6,3,\sqrt6)$, $(\sqrt6,\sqrt6)$ and
+$(2)$ respectively. Their norms are $\sqrt{22}$,
+$(3+\sqrt{33})/2$, $\sqrt{12}$ and 2, by the three-term determinant
+recurrence. Weight four contributes zero.
+
+Finally the twisted translation commutes with the Hamiltonian and
+its $L$-th power is the global half turn, acting here as $-1$.
+Choose a simultaneous eigenvector at $e'$. Its translation phase
+cannot be real since $L$ is even. Complex conjugation in the
+magnetic basis preserves magnetic weight and reverses the phase.
+A perpendicular half turn reverses magnetic weight. These give
+four orthogonal states at $e'$, contributing six times its
+Boltzmann weight. This establishes the required alternative at
+all positive temperatures independently of the link trials.

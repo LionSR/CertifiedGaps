@@ -148,6 +148,17 @@ gave a verified magnitude above 0.97024. This falls short of the
 reference magnitude 0.97033 in isolation. We therefore keep the
 measured values through all three final comparisons.
 
+For twisted trials the Hamiltonian and norm both depend quadratically
+on a single virtual spin-one link. Building their full matrices from
+the leading modes is inexpensive. In the search, reducing the virtual
+dimension from 137 to 96 raised the estimated shifted energy at
+length 256 and the first odd harmonic near momentum $\pi$ from 0.10725
+to 0.14271. The latter is too high for the final comparison. Use the
+larger site and check the rounded links without spectral truncation.
+The ordinary quintets are less sensitive. A separate dimension-24
+ansatz gave estimated shifted energies of 0.3660 and 0.3391 at 54
+and 80 sites. These search values are floating-point diagnostics.
+
 [petkov]: https://github.com/lefttosolve2/open-math-agents/pull/329863
 
 [yuan]: https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture
