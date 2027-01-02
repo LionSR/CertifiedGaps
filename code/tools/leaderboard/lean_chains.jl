@@ -92,75 +92,15 @@ function floor_decimal(r, β, k)
     return s[1:(end-k)] * "." * s[(end-k+1):end]
 end
 
-"""
-    fast_r(s, t, ε)
-
-The largest `DIGITS`-digit decimal `r` with `valid(s, t, r, ε)`. The rate conditions bound `r`
-by `((1 - zⱼ)/zⱼ)^(2⁻ʲ)` and `(5ε)^(-2⁻ᴶ)`; their minimum is found in `BigFloat`, and only the
-rounded candidate is checked exactly (the bisection of `best_r` checks every step exactly, which
-is slow at J = 14).
-"""
-function fast_r(s, t, ε)
-    setprecision(BigFloat, 512) do
-        logs = [
-            log((1 - BigFloat(z(s[j], t[j]))) / BigFloat(z(s[j], t[j]))) / big(2)^(j - 1) for
-            j in 1:(length(s)-1)
-        ]
-        push!(logs, -log(5 * BigFloat(ε)) / big(2)^(length(s) - 1))
-        r = round_down(Rational{BigInt}(exp(minimum(logs)) * (1 - big(10)^-40)), DIGITS)
-        e = floor(Int, log10(BigFloat(r))) - DIGITS + 1
-        step = e >= 0 ? big(10)^e // big(1) : big(1) // big(10)^(-e)
-        while r > 1 && !valid(s, t, r, ε)
-            r -= step
-        end
-        return r > 1 ? r : nothing
-    end
-end
-
 function lean_chain(εs, εt)
     c = chain(εs, εt, J, DIGITS)
     c === nothing && error("the recurrence leaves z < 1 within $J steps")
     s, t = c
     ε = max(s[end], t[end])
     ε <= 1 // 100 || error("defects at scale $J are $(Float64(ε)) > 1/100")
-    r = fast_r(s, t, ε)
+    r = best_r(s, t, ε, DIGITS)
     r === nothing && error("no r > 1 satisfies the rate conditions")
     return s, t, r, ε
-end
-
-"""
-    lean_literal(q)
-
-The Lean literal `me-k` of a chain entry `q = m / 10^k` with at most `DIGITS` significant digits.
-`lean` of chain_certificate.jl finds `k` by trying `k = 0, 1, …`, which is quadratic for the
-entries near 10⁻⁹⁰⁰⁰⁰ of a deep chain; here `k` follows from the size of `q`.
-"""
-function lean_literal(q::Rational{BigInt})
-    k = max(DIGITS - 1 - floor(Int, log10(BigFloat(q))), 0)
-    m = q * big(10)^k
-    denominator(m) == 1 || error("$q is not a $DIGITS-digit decimal")
-    m = numerator(m)
-    while k > 0 && m % 10 == 0
-        m, k = div(m, 10), k - 1
-    end
-    return k == 0 ? string(m) : string(m, "e-", k)
-end
-
-"`  name := [a, b, …]` of chain entries, wrapped at 100 columns (as `lean_list`)."
-function literal_list(name, xs)
-    lines, cur = String[], "  $name := ["
-    for (i, x) in enumerate(xs)
-        tok = lean_literal(x) * (i < length(xs) ? "," : "]")
-        cand = endswith(cur, "[") ? cur * tok : cur * " " * tok
-        if length(cand) <= 100
-            cur = cand
-        else
-            push!(lines, cur)
-            cur = "      " * tok
-        end
-    end
-    push!(lines, cur)
-    return join(lines, "\n")
 end
 
 function rational_string(q)
@@ -189,10 +129,10 @@ function main()
             /-- `$(rec["id"])`: seed `(n₀, β₀) = ($(numerator(n0)), $(rational_string(β0)))` from
             $src; `log r / β₀ ≥ $dec`. -/
             def $thm : ChainCertificate where
-            $(literal_list("s", s))
-            $(literal_list("t", t))
-              r := $(lean_literal(r))
-              ε := $(lean_literal(ε))
+            $(lean_list("s", s, DIGITS))
+            $(lean_list("t", t, DIGITS))
+              r := $(lean(r, DIGITS))
+              ε := $(lean(ε, DIGITS))
 
             theorem $(thm)_valid : $thm.Valid := by decide +kernel
             """

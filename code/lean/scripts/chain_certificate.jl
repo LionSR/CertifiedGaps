@@ -76,34 +76,52 @@ function valid(s, t, r, ε)
     return ε <= 1 // 100 && s[end] <= ε && t[end] <= ε && r^(big(2)^J) * 5ε <= 1
 end
 
-"Largest `r` (bisection in floating point, then a `digits`-digit decimal) with `valid`."
+"""
+    best_r(s, t, ε, digits)
+
+Largest `digits`-digit decimal `r > 1` with `valid(s, t, r, ε)`. The rate
+conditions bound `r` by `((1 - zⱼ)/zⱼ)^(2⁻ʲ)` and `(5ε)^(-2⁻ᴶ)`; their minimum
+is found in `BigFloat`, and the rounded candidate is verified in exact
+`Rational{BigInt}` arithmetic.
+"""
 function best_r(s, t, ε, digits)
-    lo, hi = big"1.0", big"1e6"
-    ok(x) = valid(s, t, Rational{BigInt}(x), ε)
-    ok(lo) || return nothing
-    for _ in 1:200
-        mid = (lo + hi) / 2
-        ok(mid) ? (lo = mid) : (hi = mid)
+    setprecision(BigFloat, 512) do
+        logs = [
+            log((1 - BigFloat(z(s[j], t[j]))) / BigFloat(z(s[j], t[j]))) / big(2)^(j - 1) for
+            j in 1:(length(s)-1)
+        ]
+        push!(logs, -log(5 * BigFloat(ε)) / big(2)^(length(s) - 1))
+        r = round_down(Rational{BigInt}(exp(minimum(logs)) * (1 - big(10)^-40)), digits)
+        e = floor(Int, log10(BigFloat(r))) - digits + 1
+        step = e >= 0 ? big(10)^e // big(1) : big(1) // big(10)^(-e)
+        while r > 1 && !valid(s, t, r, ε)
+            r -= step
+        end
+        return r > 1 ? r : nothing
     end
-    r = round_down(Rational{BigInt}(lo), digits)
-    return valid(s, t, r, ε) ? r : nothing
 end
 
 "Decimal literal `me-k` for a rational with denominator dividing a power of ten (exact in Lean)."
-function lean(q::Rational)
-    k = 0
+function lean(q::Rational, digits::Union{Nothing,Integer}=nothing)
+    q == 0 && return "0"
+    k =
+        digits === nothing ? 0 :
+        max(digits - 1 - floor(Int, log10(abs(BigFloat(q)))), 0)
     while denominator(q * big(10)^k) != 1
         k += 1
     end
     m = numerator(q * big(10)^k)
+    while k > 0 && m % 10 == 0
+        m, k = div(m, 10), k - 1
+    end
     return k == 0 ? string(m) : string(m, "e-", k)
 end
 
 "`  name := [a, b, …]`, wrapped at 100 columns with a 6-space continuation indent."
-function lean_list(name, xs)
+function lean_list(name, xs, digits::Union{Nothing,Integer}=nothing)
     lines, cur = String[], "  $name := ["
     for (i, x) in enumerate(xs)
-        tok = lean(x) * (i < length(xs) ? "," : "]")
+        tok = lean(x, digits) * (i < length(xs) ? "," : "]")
         cand = endswith(cur, "[") ? cur * tok : cur * " " * tok
         if length(cand) <= 100
             cur = cand
